@@ -5,11 +5,13 @@ from __future__ import annotations
 import datetime as dt
 import io
 import json
+import types
 import zipfile
 from pathlib import Path
 from typing import Any
 
 import httpx2
+import pytest
 from quantilica.cli.sdk import EXIT_SYNC_PARTIAL, FetcherApp
 from quantilica.core.http import HttpClient
 from typer.testing import CliRunner
@@ -224,3 +226,77 @@ def test_sync_404_de_ano_fechado_nunca_e_perdoado(tmp_path: Path) -> None:
     code, data = _sync(_app(dt.date(2027, 1, 1), _transport(2026)), tmp_path)
     assert code == EXIT_SYNC_PARTIAL
     assert len(data["errors"]) == 1
+
+
+# ------------------------------ folgas por grupo e catálogo montado na listagem
+
+
+def _freeze(monkeypatch: pytest.MonkeyPatch, today: dt.date) -> None:
+    """Fixa ``date.today()`` nos módulos do catálogo (as listagens leem o dia)."""
+    from cvm_fetcher import (
+        _catalog_base,
+        catalog_cias,
+        catalog_estruturados,
+        catalog_fundos,
+        catalog_mercado,
+    )
+
+    class _Today(dt.date):
+        @classmethod
+        def today(cls) -> dt.date:
+            return today
+
+    fake = types.SimpleNamespace(date=_Today, timedelta=dt.timedelta)
+    for mod in (
+        _catalog_base,
+        catalog_cias,
+        catalog_estruturados,
+        catalog_fundos,
+        catalog_mercado,
+    ):
+        monkeypatch.setattr(mod, "dt", fake)
+
+
+def _marked(group: str, year: int) -> bool:
+    from cvm_fetcher.catalog import list_canonical_datasets
+
+    (entry,) = [e for e in list_canonical_datasets(group) if e.year == year]
+    return entry.pending_publication
+
+
+def test_folgas_por_grupo_no_catalogo_real(monkeypatch: pytest.MonkeyPatch) -> None:
+    # 150 dias: FCA, FRE, CGVN e ITR já não são pendentes em 01/06
+    _freeze(monkeypatch, dt.date(2027, 6, 1))
+    for group in ("cia-fca", "cia-fre", "cia-cgvn", "cia-itr"):
+        assert not _marked(group, 2027), group
+    assert _marked("cia-dfp", 2027)  # DFP: 180 dias
+    assert _marked("fii-inf-anual", 2027)  # FII anual: 260 dias
+    assert _marked("fip-inf", 2027)  # FIP quadrimestral: 230 dias
+    # 180 dias: DFP acaba em 30/06
+    _freeze(monkeypatch, dt.date(2027, 7, 1))
+    assert not _marked("cia-dfp", 2027)
+    assert _marked("fii-inf-anual", 2027) and _marked("fip-inf", 2027)
+    # 230 e 260 dias
+    _freeze(monkeypatch, dt.date(2027, 9, 19))
+    assert not _marked("fip-inf", 2027)
+    assert not _marked("fii-inf-anual", 2027)
+    assert not _marked("fii-inf-mensal", 2027)  # padrão
+
+
+def test_catalogo_e_montado_na_listagem_e_nao_na_importacao(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Um processo que atravessa a meia-noite vê o dia novo, com marcas novas."""
+    from cvm_fetcher.catalog import list_canonical_datasets
+
+    _freeze(monkeypatch, dt.date(2026, 12, 31))
+    antes = list_canonical_datasets("fi-inf-diario")
+    assert antes[-1].year == 2026 and antes[-1].month == 12
+    assert antes[-1].pending_publication is False  # dezembro: já passou dos 7 dias
+    assert max(e.year for e in list_canonical_datasets("cia-itr")) == 2026
+
+    _freeze(monkeypatch, dt.date(2027, 1, 1))
+    depois = list_canonical_datasets("fi-inf-diario")
+    assert (depois[-1].year, depois[-1].month) == (2027, 1)
+    assert depois[-1].pending_publication is True
+    assert max(e.year for e in list_canonical_datasets("cia-itr")) == 2027

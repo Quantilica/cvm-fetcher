@@ -30,12 +30,21 @@ WINDOW = 3  # anos/meses de janela padrão quando não especificado
 # observação de 2026-11 (arquivo do mês corrente ainda ausente no meio do mês),
 # não medidas. Ajuste aqui se a CVM passar a publicar mais cedo ou mais tarde.
 #
-# Anual: o arquivo do ano ``Y`` é o ano de ENTREGA e passa a existir com a
-# primeira entrega do ano. Dias contados desde 1º de janeiro de ``Y``.
-#   - padrão: até ~30/05 (DFP até 31/03, ITR e informes de FII até meados de maio);
-#   - lento: até ~19/08 (FRE, FCA, CGVN e a quadrimestral de FIP têm prazos de
-#     cinco a sete meses depois do exercício).
+# Anual: o arquivo do ano ``Y`` passa a existir com a primeira entrega que cai
+# nele. Em FCA, FRE e IPE o ano do arquivo é o ano de ENTREGA; em DFP, ITR, CGVN,
+# FII (mensal, trimestral e anual), CRA e CRI é o ano de REFERÊNCIA/competência.
+# Dias contados desde 1º de janeiro de ``Y``. Folgas pela primeira entrega medida
+# em cada família (anos recentes):
+#   - padrão, 150 dias (~31/05): FCA (02/01), FRE (até 03/02), CGVN (24-29/04),
+#     ITR e os demais;
+#   - DFP, 180 dias (~30/06): a primeira entrega do ano cai em 7-9/05, só por
+#     poucas companhias com exercício em fevereiro; sem elas seria setembro;
+#   - FII anual, 260 dias (~18/09): o arquivo do ano só aparece em meados de
+#     agosto (primeira entrega em 01/08/2024, 30/07/2025, 07/08/2026);
+#   - FIP quadrimestral, 230 dias (~19/08): prazos longos depois do período.
 ANNUAL_PENDING_GRACE_DAYS = 150
+ANNUAL_DFP_PENDING_GRACE_DAYS = 180
+ANNUAL_FII_ANUAL_PENDING_GRACE_DAYS = 260
 ANNUAL_SLOW_PENDING_GRACE_DAYS = 230
 # Mensal (informes publicados DEPOIS do mês): o arquivo do mês ``M`` fica pendente
 # durante todo o mês e até 15 dias depois do último dia dele. Dias contados desde
