@@ -7,7 +7,11 @@ demonstrações financeiras de Fundos Imobiliários (FII), Direitos Creditórios
 
 from __future__ import annotations
 
-from ._catalog_base import annual_datasets, monthly_datasets
+from ._catalog_base import (
+    ANNUAL_SLOW_PENDING_GRACE_DAYS,
+    annual_datasets,
+    monthly_datasets,
+)
 from .contracts import DatasetEntry, GroupInfo
 
 macro = "estruturados"
@@ -89,6 +93,7 @@ _FIP_QUADRIM: list[DatasetEntry] = annual_datasets(
     slug="inf_quadrimestral_fip",
     path_pattern=("FIP/DOC/INF_QUADRIMESTRAL/DADOS/inf_quadrimestral_fip_{year}.csv"),
     start_year=_FIP_QUADRIM_START,
+    pending_grace_days=ANNUAL_SLOW_PENDING_GRACE_DAYS,
     description="Informe quadrimestral dos fundos de participação (CSV).",
 )
 

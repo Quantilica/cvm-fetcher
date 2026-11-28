@@ -5,6 +5,18 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Corrigido
+
+- `catalog`: a virada de ano (e de mês) não gera mais 404 e saída 3 diários até a CVM publicar. O catálogo gera o arquivo do período corrente antes da primeira entrega (`dfp_cia_aberta_2027.zip`, `inf_mensal_fii_2027.zip`, `inf_diario_fi_202701.zip` em 1º de janeiro), e o espelho responde 404 até lá. Essas entradas passam a levar `pending_publication` (`DatasetEntry.pending_publication`, enviada ao host só quando verdadeira), e o `sync` do host trata o 404 delas como "ainda não publicado": pula, sem erro e sem afetar o código de saída (no `--dry-run`/`check`, motivo `pending-publication`).
+- A marca vale só durante uma folga documentada em `_catalog_base.py`; passada a folga, o 404 volta a ser erro (nome presumido errado não vira silêncio eterno). Folgas, por família: anual (arquivo do ano de entrega), 150 dias desde 1º de janeiro (FRE, FCA, CGVN e a quadrimestral de FIP, de prazos mais longos: 230 dias); mensal (informes publicados depois do mês), o mês inteiro e mais 15 dias depois do último dia dele; informe diário (`fi-inf-diario`), 7 dias desde o 1º dia do mês. As folgas são estimadas dos prazos regulatórios e da observação de 2026-11, não medidas: ajuste as constantes se a CVM publicar mais cedo ou mais tarde.
+- `annual_datasets` e `monthly_datasets` ganham `pending_grace_days` (e `pending_anchor` no mensal) e `today` (só para testes).
+
+### Alterado
+
+- Requer `quantilica-cli>=0.30.0` como host (primeira versão que reconhece `pending_publication`); antes dela, a marca é ignorada e o 404 continua sendo erro.
+
 ## [0.5.1] - 2026-11-19
 
 ### Alterado

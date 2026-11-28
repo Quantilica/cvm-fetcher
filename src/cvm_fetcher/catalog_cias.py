@@ -9,7 +9,7 @@ Todos particionados anualmente em ZIPs no espelho da CVM.
 
 from __future__ import annotations
 
-from ._catalog_base import annual_datasets
+from ._catalog_base import ANNUAL_SLOW_PENDING_GRACE_DAYS, annual_datasets
 from .contracts import DatasetEntry, GroupInfo
 
 macro = "cias"
@@ -42,6 +42,7 @@ _ENTRIES: dict[str, list[DatasetEntry]] = {
         slug="fre_cia_aberta",
         path_pattern="CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_{year}.zip",
         start_year=_FRE_START,
+        pending_grace_days=ANNUAL_SLOW_PENDING_GRACE_DAYS,
         description="Formulário de Referência — demonstrações financeiras.",
     ),
     "cia-fca": annual_datasets(
@@ -49,6 +50,7 @@ _ENTRIES: dict[str, list[DatasetEntry]] = {
         slug="fca_cia_aberta",
         path_pattern="CIA_ABERTA/DOC/FCA/DADOS/fca_cia_aberta_{year}.zip",
         start_year=_FCA_START,
+        pending_grace_days=ANNUAL_SLOW_PENDING_GRACE_DAYS,
         description="Formulário Cadastral.",
     ),
     "cia-ipe": annual_datasets(
@@ -63,6 +65,7 @@ _ENTRIES: dict[str, list[DatasetEntry]] = {
         slug="cgvn_cia_aberta",
         path_pattern="CIA_ABERTA/DOC/CGVN/DADOS/cgvn_cia_aberta_{year}.zip",
         start_year=_CGVN_START,
+        pending_grace_days=ANNUAL_SLOW_PENDING_GRACE_DAYS,
         description="Consultas e Junta de Governança Corporativa (CGVN).",
     ),
 }

@@ -21,6 +21,9 @@ class DatasetEntry:
         description: Descrição opcional do conjunto de dados.
         year: Ano da partição, ou None para arquivos estáticos.
         month: Mês da partição (1-12), ou None.
+        pending_publication: ``True`` se o período da entrada ainda pode não
+            estar publicado pela CVM (virada de ano/mês); o 404 dessa entrada
+            não é erro para o ``sync`` do host.
     """
 
     group: str
@@ -30,6 +33,7 @@ class DatasetEntry:
     description: str = ""
     year: int | None = None
     month: int | None = None
+    pending_publication: bool = False
 
     @property
     def partition(self) -> CvmPartitionType:
@@ -43,7 +47,12 @@ class DatasetEntry:
     def to_dict(self) -> dict[str, Any]:
         """Serializar a entrada no schema canônico do SDK (``FetcherApp``)."""
         data = asdict(self)
-        return {k: v for k, v in data.items() if v not in ("", None)}
+        # ``pending_publication`` só vai ao SDK quando verdadeira.
+        return {
+            k: v
+            for k, v in data.items()
+            if v not in ("", None) and not (k == "pending_publication" and not v)
+        }
 
     @classmethod
     def validate(cls, data: dict[str, Any]) -> DatasetEntry:
@@ -70,6 +79,7 @@ class DatasetEntry:
             description=data.get("description", ""),
             year=data.get("year"),
             month=data.get("month"),
+            pending_publication=bool(data.get("pending_publication", False)),
         )
 
 

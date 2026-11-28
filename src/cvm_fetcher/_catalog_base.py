@@ -7,8 +7,9 @@ anuais e mensais (com janelas de cobertura plausíveis).
 
 from __future__ import annotations
 
+import calendar
 import datetime as dt
-from typing import Any
+from typing import Any, Literal
 
 from .contracts import DatasetEntry
 
@@ -17,6 +18,34 @@ DEFAULT_END_YEAR_PAD = 1
 
 # Janelas de cobertura por prefixo de arquivo (derivadas do espelho público).
 WINDOW = 3  # anos/meses de janela padrão quando não especificado
+
+# Publicação pendente. O catálogo é determinístico: gera o arquivo do período
+# corrente antes de a CVM tê-lo publicado (1º de janeiro pede ``..._2027``, dia
+# 1º de cada mês pede o mês novo), e o espelho responde 404 até a primeira
+# entrega. Essas entradas levam ``pending_publication`` (o host trata o 404 delas
+# como "ainda não publicado", sem erro) SÓ durante a folga abaixo; passada a
+# folga, o 404 volta a ser erro (nome presumido errado não vira silêncio eterno).
+#
+# As folgas são estimativas a partir dos prazos regulatórios de entrega e da
+# observação de 2026-11 (arquivo do mês corrente ainda ausente no meio do mês),
+# não medidas. Ajuste aqui se a CVM passar a publicar mais cedo ou mais tarde.
+#
+# Anual: o arquivo do ano ``Y`` é o ano de ENTREGA e passa a existir com a
+# primeira entrega do ano. Dias contados desde 1º de janeiro de ``Y``.
+#   - padrão: até ~30/05 (DFP até 31/03, ITR e informes de FII até meados de maio);
+#   - lento: até ~19/08 (FRE, FCA, CGVN e a quadrimestral de FIP têm prazos de
+#     cinco a sete meses depois do exercício).
+ANNUAL_PENDING_GRACE_DAYS = 150
+ANNUAL_SLOW_PENDING_GRACE_DAYS = 230
+# Mensal (informes publicados DEPOIS do mês): o arquivo do mês ``M`` fica pendente
+# durante todo o mês e até 15 dias depois do último dia dele. Dias contados desde
+# o fim do mês.
+MONTHLY_PENDING_GRACE_DAYS = 15
+# Mensal com arquivo que nasce no próprio mês (informe diário: a primeira cota
+# sai no dia útil seguinte ao pregão). Dias contados desde o 1º dia do mês.
+DAILY_PENDING_GRACE_DAYS = 7
+
+PendingAnchor = Literal["start", "end"]
 
 
 def dataset_url(*path_segments: str) -> str:
@@ -31,11 +60,38 @@ def dataset_url(*path_segments: str) -> str:
     return f"{CVM_BASE_URL}/{'/'.join(s.strip('/') for s in path_segments)}"
 
 
-def _partition_start_year(start: int | None) -> int:
+def _partition_start_year(start: int | None, today: dt.date | None = None) -> int:
     """Resolver o primeiro ano de cobertura da partição."""
     if start is not None:
         return start
-    return dt.date.today().year - DEFAULT_END_YEAR_PAD
+    return (today or dt.date.today()).year - DEFAULT_END_YEAR_PAD
+
+
+def _is_pending(
+    period_start: dt.date,
+    period_end: dt.date,
+    *,
+    grace_days: int | None,
+    anchor: PendingAnchor,
+    today: dt.date,
+) -> bool:
+    """Dizer se a entrada do período ainda pode não estar publicada.
+
+    Args:
+        period_start: Primeiro dia do período da entrada.
+        period_end: Último dia do período da entrada.
+        grace_days: Folga em dias; ``None`` desliga a marca.
+        anchor: ``"start"`` conta a folga desde o início do período e
+            ``"end"`` desde o fim dele.
+        today: Dia da geração do catálogo.
+
+    Returns:
+        bool: ``True`` enquanto ``today`` não passa do limite da folga.
+    """
+    if grace_days is None:
+        return False
+    base = period_start if anchor == "start" else period_end
+    return today <= base + dt.timedelta(days=grace_days)
 
 
 def static_dataset(
@@ -76,6 +132,8 @@ def annual_datasets(
     start_year: int | None = None,
     end_year: int | None = None,
     description: str = "",
+    pending_grace_days: int | None = ANNUAL_PENDING_GRACE_DAYS,
+    today: dt.date | None = None,
     **extra: Any,
 ) -> list[DatasetEntry]:
     """Construir entradas com partição anual (``{prefixo}_{ano}.{ext}``).
@@ -88,6 +146,10 @@ def annual_datasets(
         start_year: Primeiro ano coberto (padrão: ano atual - janela).
         end_year: Último ano coberto (padrão: ano atual).
         description: Descrição opcional aplicada às entradas.
+        pending_grace_days: Dias, desde 1º de janeiro, em que a entrada do
+            ano ainda pode não estar publicada (``pending_publication``);
+            ``None`` não marca nenhuma entrada.
+        today: Dia de referência (padrão: hoje); existe para os testes.
         **extra: Metadados extras encaminhados às entradas.
 
     Returns:
@@ -96,8 +158,9 @@ def annual_datasets(
     Raises:
         ValueError: Se a janela ficar vazia ou negativa.
     """
-    end = end_year or dt.date.today().year
-    start = _partition_start_year(start_year)
+    today = today or dt.date.today()
+    end = end_year or today.year
+    start = _partition_start_year(start_year, today)
     if end < start:
         msg = f"Janela anual inválida: {start} > {end}"
         raise ValueError(msg)
@@ -117,6 +180,13 @@ def annual_datasets(
                 ext=ext,
                 description=description,
                 year=year,
+                pending_publication=_is_pending(
+                    dt.date(year, 1, 1),
+                    dt.date(year, 12, 31),
+                    grace_days=pending_grace_days,
+                    anchor="start",
+                    today=today,
+                ),
                 **extra,
             )
         )
@@ -132,6 +202,9 @@ def monthly_datasets(
     end_year: int | None = None,
     months: tuple[int, ...] | None = None,
     description: str = "",
+    pending_grace_days: int | None = MONTHLY_PENDING_GRACE_DAYS,
+    pending_anchor: PendingAnchor = "end",
+    today: dt.date | None = None,
     **extra: Any,
 ) -> list[DatasetEntry]:
     """Construir entradas com partição mensal (``{prefixo}_{ano}{mes}.zip``).
@@ -149,6 +222,13 @@ def monthly_datasets(
             use-o para séries que nasceram no meio de um ano (ex.: FIAGRO em
             2025-05). Se None, todos os meses em todos os anos.
         description: Descrição opcional aplicada às entradas.
+        pending_grace_days: Dias em que a entrada do mês ainda pode não estar
+            publicada (``pending_publication``); ``None`` não marca nenhuma.
+        pending_anchor: De onde contar a folga: ``"end"`` (padrão) desde o
+            último dia do mês, para informes publicados depois do mês, e
+            ``"start"`` desde o 1º dia, para arquivos que nascem no próprio mês
+            (informe diário).
+        today: Dia de referência (padrão: hoje); existe para os testes.
         **extra: Metadados extras encaminhados às entradas.
 
     Returns:
@@ -157,9 +237,9 @@ def monthly_datasets(
     Raises:
         ValueError: Se a janela ficar vazia ou negativa.
     """
-    today = dt.date.today()
+    today = today or dt.date.today()
     end = end_year or today.year
-    start = _partition_start_year(start_year)
+    start = _partition_start_year(start_year, today)
     if end < start:
         msg = f"Janela mensal inválida: {start} > {end}"
         raise ValueError(msg)
@@ -198,6 +278,13 @@ def monthly_datasets(
                 description=description,
                 year=year,
                 month=month,
+                pending_publication=_is_pending(
+                    dt.date(year, month, 1),
+                    dt.date(year, month, calendar.monthrange(year, month)[1]),
+                    grace_days=pending_grace_days,
+                    anchor=pending_anchor,
+                    today=today,
+                ),
                 **extra,
             )
         )

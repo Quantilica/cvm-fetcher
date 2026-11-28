@@ -7,7 +7,11 @@ lâminas, perfil mensal, balancetes e controle de entregas.
 
 from __future__ import annotations
 
-from ._catalog_base import annual_datasets, monthly_datasets
+from ._catalog_base import (
+    DAILY_PENDING_GRACE_DAYS,
+    annual_datasets,
+    monthly_datasets,
+)
 from .contracts import DatasetEntry, GroupInfo
 
 macro = "fundos"
@@ -28,6 +32,8 @@ _INF_DIARIO: list[DatasetEntry] = monthly_datasets(
     path_pattern="FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_{year}{month:02d}.zip",
     start_year=_INF_DIARIO_START[0],
     months=tuple(range(_INF_DIARIO_START[1], 13)),
+    pending_grace_days=DAILY_PENDING_GRACE_DAYS,
+    pending_anchor="start",
     description="Informe diário de cotas e patrimônio líquido.",
 )
 

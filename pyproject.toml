@@ -62,9 +62,10 @@ dev = [
     "pytest>=8.0.0",
     # Só para os testes: tests/test_plugin.py exercita o FetcherApp do host e
     # typer.testing. Nunca em [project].dependencies — o plugin consome o que o
-    # host já traz. Piso = 0.13.0, primeira versão com o convert do lake
-    # (--lake, --dataset, --force), que este plugin usa.
-    "quantilica-cli>=0.17.0",
+    # host já traz. Piso = 0.30.0, primeira versão que reconhece a marca
+    # ``pending_publication`` na entrada do catálogo (404 do período corrente
+    # vira "ainda não publicado"); o convert do lake vem do 0.13.0.
+    "quantilica-cli>=0.30.0",
     "quantilica-core[docs]>=0.19.0",
     "typer>=0.15.0",
     "rich>=13.0.0",
