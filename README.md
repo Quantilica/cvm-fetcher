@@ -5,21 +5,31 @@ ecossistema Quantilica.
 
 Consome o espelho determinístico `https://dados.cvm.gov.br/dados/` (Nginx
 auto-index) — sem dependência da API CKAN em tempo de sincronização — e cobre
-mais de 50 conjuntos de dados organizados em 5 macro-domínios:
+31 grupos de conjuntos de dados (36 séries de arquivos) organizados em 5 macro-domínios (macro-aliases):
 
-| Macro-domínio | Conteúdo |
+| Macro-alias | Conteúdo |
 |---|---|
-| `cadastros` | Cias abertas, fundos de investimento (ICVM 555 / RCVM 175), intermediários, auditores, agentes autônomos, consultores e administradores de carteira |
+| `cadastros` | Cias abertas, fundos de investimento (ICVM 555 / RCVM 175), intermediários, auditores, agentes autônomos, consultores, administradores de carteira e agentes fiduciários |
 | `cias` | Demonstrações Financeiras Padronizadas (DFP), Informações Trimestrais (ITR), FRE, FCA, IPE e CGVN |
-| `fundos` | Informe diário, CDA (carteiras), extratos, lâminas, perfil mensal e balancetes |
+| `fundos` | Informe diário, CDA (carteiras), extratos, lâminas, perfil mensal, balancetes e controle de entregas |
 | `estruturados` | FII, FIDC, FIAGRO e FIP |
-| `mercado` | Ofertas públicas de distribuição e securitização (CRI/CRA) |
+| `ofertas` | Ofertas públicas de distribuição e securitização (CRI/CRA) |
 
-> **Instalação (ecossistema Quantilica):**
->
-> ```bash
-> quantilica install cvm
-> ```
+## Instalação
+
+Requer **Python >= 3.12**.
+
+```bash
+# Via CLI unificada
+quantilica install cvm
+
+# Com suporte a leitura de CSV e conversão para o lake Parquet (extra analysis)
+quantilica install cvm --extra analysis
+
+# Ou como biblioteca no seu projeto
+uv add cvm-fetcher --index https://index.quantilica.com/simple/
+uv add 'cvm-fetcher[analysis]' --index https://index.quantilica.com/simple/
+```
 
 ## Uso
 
@@ -27,17 +37,19 @@ mais de 50 conjuntos de dados organizados em 5 macro-domínios:
 # Listar todos os grupos e datasets do catálogo
 cvm-fetcher list
 
-# Planejar (dry-run) o download do informe diário de fundos de 2026-09
-cvm-fetcher sync fundos -y 2026 -m 9 --dry-run -o /data/cvm
+# Planejar (dry-run) o download dos conjuntos de fundos
+cvm-fetcher sync fundos --dry-run -o /data/cvm
 
-# Baixar DFPs de 2025
-cvm-fetcher sync cias -y 2025
+# Baixar apenas o grupo de demonstrações financeiras padronizadas (DFP)
+cvm-fetcher sync cia-dfp
 
 # Baixar apenas cadastros (com macro-alias)
 cvm-fetcher sync cadastros
 
-# Converter CSV/ZIP brutos para Parquet (requer extras de análise)
-cvm-fetcher convert -i /data/cvm -o /data/cvm/parquet
+# Converter CSV/ZIP brutos para o lake Parquet Hive (requer o extra analysis)
+# --lake (alias -o/--output) usa por padrão QUANTILICA_LAKE_DIR (~/.local/share/quantilica/lake)
+# e grava em <lake>/cvm/<grupo>/[ano=.../][mes=.../]<arquivo>.parquet
+cvm-fetcher convert -i /data/cvm --lake /data/lake
 ```
 
 Comandos equivalentes via CLI do ecossistema: `quantilica cvm <comando> ...`.
@@ -55,10 +67,11 @@ origem e data de coleta (`DownloadManifest` de `quantilica-core`).
 
 ## Arquitetura
 
-`cvm-fetcher` é um **adaptador de fonte puro**: apenas extração HTTP, catálogo
-de URLs determinísticos e manifestos de proveniência. A representação analítica
-(DataFrames/Parquet/SQL) pertence às camadas ETL e analíticas do ecossistema.
-Dependência de runtime única: `quantilica-core`.
+O pacote base depende apenas de `quantilica-core` para extração HTTP, catálogo
+de URLs determinísticos e manifestos de proveniência (`DownloadManifest`). Com o
+extra opcional `analysis` (`quantilica-analytics` e `polars`), inclui também a
+leitura de CSV (`cvm_fetcher.reader`) e a conversão para o lake Parquet no
+layout Hive (`cvm_fetcher.lake`, registrada no entry point `quantilica.lake`).
 
 ## Desenvolvimento
 
