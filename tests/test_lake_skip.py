@@ -336,3 +336,37 @@ def test_versao_do_pacote_nao_reconverte(
     r = converter.convert(raw, lake, datasets=["fi-inf-diario"])
     assert (r.converted, r.skipped, r.errors) == (0, 2, [])
     assert leituras == []
+
+
+def test_zip_retificado_remove_parquet_de_membro_desaparecido(tmp_path: Path) -> None:
+    """Se um membro CSV some na nova versão do ZIP, o Parquet órfão é removido."""
+    raw, lake = _bruto(tmp_path), tmp_path / "lake"
+    converter.convert(raw, lake, datasets=["fi-inf-diario"])
+    part_dir = lake / "cvm" / "fi-inf-diario" / "ano=2024" / "mes=05"
+    assert (
+        part_dir / "inf_diario_fi_2024-05__inf_diario_fi_202405_b.parquet"
+    ).is_file()
+
+    # Nova versão do ZIP sem o membro `_b`
+    new_zip = raw / "fi-inf-diario" / "inf_diario_fi_2024-05@20240602.zip"
+    with zipfile.ZipFile(new_zip, "w") as z:
+        z.writestr(
+            "inf_diario_fi_202405.csv",
+            _FI + "22.222.222/0001-22;2024-05-03;2000000.00\n",
+        )
+    _sidecars(raw / "fi-inf-diario")
+
+    r = converter.convert(raw, lake, datasets=["fi-inf-diario"])
+    assert r.errors == []
+    assert (part_dir / "inf_diario_fi_2024-05__inf_diario_fi_202405.parquet").is_file()
+    assert not (
+        part_dir / "inf_diario_fi_2024-05__inf_diario_fi_202405_b.parquet"
+    ).exists()
+
+    # Mesmo no caminho de skip (em_dia), Parquet órfão deixado no diretório é removido
+    orphan = part_dir / "inf_diario_fi_2024-05__membro_antigo.parquet"
+    orphan.write_bytes(b"stale")
+    r_skip = converter.convert(raw, lake, datasets=["fi-inf-diario"])
+    assert r_skip.errors == []
+    assert r_skip.skipped >= 1
+    assert not orphan.exists()

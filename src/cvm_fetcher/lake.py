@@ -19,11 +19,17 @@ from typing import Any
 
 try:
     import polars as pl
-    from quantilica.analytics.lake import LakeError, LakeWriter, output_id
+    from quantilica.analytics.lake import (
+        LakeError,
+        LakeWriter,
+        output_id,
+        partition_dir,
+    )
     from quantilica.core.files import decompress_archive
     from quantilica.core.lake import (
         DatasetDescriptor,
         composite_file_key,
+        file_key,
         partition_types_for,
         select_current,
     )
@@ -109,6 +115,24 @@ def _read_csv_with_codes(path: Path) -> pl.DataFrame:
 def _zip_converter_tag() -> str:
     """Tag gravada nos Parquets de ZIP: só a revisão do layout, nunca a versão."""
     return f"cvm-fetcher layout-{LAKE_LAYOUT_REVISION}"
+
+
+def _prune_stale_zip_outputs(
+    writer: LakeWriter,
+    zip_path: Path,
+    partitions: dict[str, Any],
+    valid_stems: set[str],
+) -> None:
+    """Remove Parquets órfãos de membros removidos numa retificação do ZIP."""
+    if not valid_stems:
+        return
+    part_dir = partition_dir(writer.dataset_dir, partitions)
+    if not part_dir.is_dir():
+        return
+    prefix = f"{file_key(zip_path)}__"
+    for parquet in part_dir.glob(f"{prefix}*.parquet"):
+        if parquet.stem not in valid_stems:
+            parquet.unlink(missing_ok=True)
 
 
 def _zip_outputs_current(
@@ -331,6 +355,16 @@ class LakeConverter:
                     )
                     em_dia = None
                 if em_dia is not None:
+                    outputs = (
+                        writer.origin_outputs(path, converter=_zip_converter_tag())
+                        or []
+                    )
+                    _prune_stale_zip_outputs(
+                        writer,
+                        path,
+                        part_vals,
+                        {o.rsplit("/", 1)[-1] for o in outputs},
+                    )
                     result.skipped += em_dia
                     continue
                 with tempfile.TemporaryDirectory() as tmp:
@@ -377,6 +411,9 @@ class LakeConverter:
                                 result.skipped += 1
                             else:
                                 result.converted += 1
+                        _prune_stale_zip_outputs(
+                            zip_writer, path, part_vals, set(keys.values())
+                        )
                     except (
                         LakeError,
                         OSError,
