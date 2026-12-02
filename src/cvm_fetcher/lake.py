@@ -23,13 +23,13 @@ try:
         LakeError,
         LakeWriter,
         output_id,
-        partition_dir,
     )
     from quantilica.core.files import decompress_archive
     from quantilica.core.lake import (
         DatasetDescriptor,
         composite_file_key,
         file_key,
+        partition_dir,
         partition_types_for,
         select_current,
     )
