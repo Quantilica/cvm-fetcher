@@ -79,7 +79,7 @@ MACRO_ALIASES: dict[str, list[str]] = {
     "ofertas": ["ofertas", "securit-cra", "securit-cri"],
 }
 
-# Alias listado no ADR como macro-domínio "fundos-estruturados" — mantido como
+# Alias "fundos-estruturados" para o macro-domínio de estruturados — mantido como
 # alias canônico retrocompatível para os grupos de estruturados.
 MACRO_ALIASES["fundos-estruturados"] = MACRO_ALIASES["estruturados"]
 

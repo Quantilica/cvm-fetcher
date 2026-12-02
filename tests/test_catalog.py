@@ -96,7 +96,7 @@ def test_macro_aliases_cover_every_group() -> None:
     assert set(MACRO_ALIASES["fundos"]) == set(catalog_fundos.GROUPS)
     assert set(MACRO_ALIASES["estruturados"]) == set(catalog_estruturados.GROUPS)
     assert set(MACRO_ALIASES["ofertas"]) == set(catalog_mercado.GROUPS)
-    # ADR permite "fundos-estruturados" como alias canônico retrocompatível.
+    # "fundos-estruturados" segue como alias canônico retrocompatível.
     assert GROUP_ALIASES["fundos-estruturados"] == MACRO_ALIASES["estruturados"]
 
 
