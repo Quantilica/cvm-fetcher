@@ -5,6 +5,18 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [0.6.1] - 2026-12-01
+
+### Corrigido
+
+- `lake`: quando a CVM retifica um ZIP e a nova versão deixa de conter um membro, os Parquets desse membro (que ficavam órfãos na partição) são removidos, tanto na conversão quanto no caminho em que o ZIP já está em dia.
+
+## [0.6.1] - 2026-12-01
+
+### Corrigido
+
+- `lake`: quando a CVM retifica um ZIP e a nova versão deixa de conter um membro, os Parquets desse membro (que ficavam órfãos na partição) são removidos, tanto na conversão quanto no caminho em que o ZIP já está em dia.
+
 ## [0.6.0] - 2026-11-28
 
 ### Corrigido
