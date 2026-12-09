@@ -56,7 +56,7 @@ O fetcher declara **31 datasets**, um por conjunto de dados do portal; muitos re
 
 | Dataset | O que é | Arquivos no catálogo | Página |
 |---|---|---|---|
-| `ofertas` | Ofertas públicas de distribuição de valores mobiliários registradas na CVM: o ofertante, o valor, o coordenador e as características da oferta, nos regimes anterior e posterior à Resolução CVM 160 (o ZIP da fonte estava vazio em 2026-11-16: sem conversão para o lake) | 1 | [ofertas](datasets/ofertas.md) |
+| `ofertas` | Ofertas públicas de distribuição de valores mobiliários registradas na CVM: o ofertante, o valor, o coordenador e as características da oferta, nos regimes anterior e posterior à Resolução CVM 160, em duas tabelas de leiautes diferentes (`oferta_distribuicao` e `oferta_resolucao_160`) | 1 | [ofertas](datasets/ofertas.md) |
 | `securit-cra` | Securitização de Certificados de Recebíveis do Agronegócio (CRA): as demonstrações financeiras anuais das securitizadoras (`dfin_cra`) e o informe mensal de cada CRA (`inf_mensal_cra`), em tabelas separadas | 16 | [securit-cra](datasets/securit-cra.md) |
 | `securit-cri` | Securitização de Certificados de Recebíveis Imobiliários (CRI): as demonstrações financeiras anuais das securitizadoras (`dfin_cri`) e o informe mensal de cada CRI (`inf_mensal_cri`), em tabelas separadas | 17 | [securit-cri](datasets/securit-cri.md) |
 

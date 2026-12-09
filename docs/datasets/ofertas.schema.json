@@ -1,0 +1,850 @@
+{
+  "fonte": "cvm",
+  "dataset": "ofertas",
+  "gerado_em": "2026-12-09T18:27:54+00:00",
+  "particoes": [],
+  "colunas": [
+    {
+      "nome": "Numero_Processo",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Numero_Registro_Oferta",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Tipo_Oferta",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Tipo_Componente_Oferta_Mista",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Tipo_Ativo",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "CNPJ_Emissor",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Nome_Emissor",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "CNPJ_Lider",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Nome_Lider",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Nome_Vendedor",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "CNPJ_Ofertante",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Nome_Ofertante",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Rito_Oferta",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Modalidade_Oferta",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Modalidade_Registro",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Modalidade_Dispensa_Registro",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_Abertura_Processo",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_Protocolo",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_Dispensa_Oferta",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_Registro_Oferta",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_Inicio_Oferta",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_Encerramento_Oferta",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Emissao",
+      "tipos": [
+        "int64",
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Classe_Ativo",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Serie",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Especie_Ativo",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Forma_Ativo",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_Emissao",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_Vencimento",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Quantidade_Sem_Lote_Suplementar",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Quantidade_No_Lote_Suplementar",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Quantidade_Total",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Preco_Unitario",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Valor_Total",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Oferta_Inicial",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Oferta_Incentivo_Fiscal",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Oferta_Regime_Fiduciario",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Atualizacao_Monetaria",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Juros",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Projeto_Audiovisual",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Tipo_Societario_Emissor",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Tipo_Fundo_Investimento",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Ultimo_Comunicado",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_Comunicado",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Nr_Pessoa_Fisica",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtd_Pessoa_Fisica",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Nr_Clube_Investimento",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtd_Clube_Investimento",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Nr_Fundos_Investimento",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtd_Fundos_Investimento",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Nr_Entidade_Previdencia_Privada",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtd_Entidade_Previdencia_Privada",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Nr_Companhia_Seguradora",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtd_Companhia_Seguradora",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Nr_Investidor_Estrangeiro",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtd_Investidor_Estrangeiro",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Nr_Instit_Intermed_Partic_Consorcio_Distrib",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtd_Instit_Intermed_Partic_Consorcio_Distrib",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Nr_Instit_Financ_Emissora_Partic_Consorcio",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtd_Instit_Financ_Emissora_Partic_Consorcio",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Nr_Demais_Instit_Financ",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtd_Demais_Instit_Financ",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Nr_Demais_Pessoa_Juridica_Emissora_Partic_Consorcio",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtd_Demais_Pessoa_Juridica_Emissora_Partic_Consorcio",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Nr_Demais_Pessoa_Juridica",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtd_Demais_Pessoa_Juridica",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Nr_Soc_Adm_Emp_Prop_Demais_Pess_Jurid_Emiss_Partic_Consorcio",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qdt_Soc_Adm_Emp_Prop_Demais_Pess_Jurid_Emiss_Partic_Consorcio",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Nr_Outros",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtd_Outros",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Qtd_Cli_Pessoa_Fisica",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Qtd_Cli_Pessoa_Juridica",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtd_Cli_Pessoa_Juridica_Ligada_Adm",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "QtD_Cli_Demais_Pessoa_Juridica",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtd_Cli_Investidor_Estrangeiro",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtd_Cli_Soc_Adm_Emp_Prop_Demais_Pess_Jurid_Emiss_Partic_Consorcio",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Numero_Requerimento",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Rito_Requerimento",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_requerimento",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_Registro",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_Encerramento",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Status_Requerimento",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Valor_Mobiliario",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Tipo_requerimento",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Bookbuilding",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Grupo_Coordenador",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Qtde_Total_Registrada",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Valor_Total_Registrado",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Oferta_inicial",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Oferta_vasos_comunicantes",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Publico_alvo",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Reabertura_serie",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Titulo_classificado_como_sustentavel",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Titulo_padronizado",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Destinacao_recursos",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_deliberacao_aprovou_oferta",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Mercado_negociacao",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Tipo_lastro",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Regime_fiduciario",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Ativos_alvo",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Descricao_garantias",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Descricao_lastro",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Identificacao_devedores_coobrigados",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Possibilidade_revolvencia",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "FIDC_nao_padronizado",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Titulo_incentivado",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Regime_distribuicao",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Tipo_societario",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Administrador",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Gestor",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Agente_fiduciario",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Escriturador",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Custodiante",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Avaliador_Risco",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Processo_SEI",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Endereco_emissor_rede_mundial_computadores",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Num_Invest_Pessoa_Natural",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtde_VM_Pessoa_Natural",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Num_Invest_Clube_Investimento",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtde_VM_Clube_Investimento",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Num_Invest_Fundos_Investimento",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtde_VM_Fundos_Investimento",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Num_Invest_Entidade_Previdencia_Privada",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtde_VM_Entidade_Previdencia_Privada",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Num_Invest_Companhia_Seguradora",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtde_VM_Companhia_Seguradora",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Num_Invest_Investidor_Estrangeiro",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtde_VM_Investidor_Estrangeiro",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Num_Invest_Instit_Intermed_Partic_Consorcio_Distrib",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtde_VM_Instit_Intermed_Partic_Consorcio_Distrib",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Num_Invest_Instit_Financ_Emissora_Partic_Consorcio",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtde_VM_Instit_Financ_Emissora_Partic_Consorcio",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Num_Invest_Demais_Instit_Financ",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtde_VM_Demais_Instit_Financ",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Num_Invest_Demais_Pessoa_Juridica_Emissora_Partic_Consorcio",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtde_VM_Demais_Pessoa_Juridica_Emissora_Partic_Consorcio",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Num_Invest_Demais_Pessoa_Juridica",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qtde_VM_Demais_Pessoa_Juridica",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Num_Invest_Soc_Adm_Emp_Prop_Demais_Pess_Jurid_Emiss_Partic_Consorcio",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Qdte_VM_Soc_Adm_Emp_Prop_Demais_Pess_Jurid_Emiss_Partic_Consorcio",
+      "tipos": [
+        "int64"
+      ]
+    }
+  ],
+  "arquivos": 2
+}
