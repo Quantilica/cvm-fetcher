@@ -7,6 +7,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-09
+
 ### Corrigido
 
 - `docs`: a página do dataset `ofertas` passa de `so-bruto` a `convertido`. A página anterior foi escrita a partir de uma cópia vazia do ZIP da fonte (publicada só em 2026-11-14); agora traz o esquema de referência (`ofertas.schema.json`, 140 colunas em dois Parquet de leiautes diferentes, com 7 colunas em comum), o dicionário conferido contra os cabeçalhos, as unidades de medida e os cuidados de uso (sem chave única em `oferta_distribuicao`, linhas repetidas, datas e valores fora do possível, grafias diferentes entre as tabelas).
