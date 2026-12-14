@@ -164,3 +164,22 @@ def test_erro_que_nao_e_de_tipo_fixo_nao_vira_aviso_de_tipo(
         with pytest.raises(Exception):  # noqa: B017, PT011
             _read_csv_with_codes(path, "fip-inf")
     assert "tipo fixo" not in caplog.text
+
+
+def test_coluna_so_de_espacos_ou_vazia_vira_nula_e_nao_texto(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    path = tmp_path / "inf_trimestral_fip_2020.csv"
+    path.write_text(
+        "CNPJ_FUNDO;QT_COTA;VL_PATRIM_COTA\n"
+        "00.000.000/0001-91;  ;1.5\n"
+        "00.000.000/0002-72; ;n/d\n",
+        encoding="latin-1",
+    )
+    with caplog.at_level(logging.WARNING, logger="cvm_fetcher.lake"):
+        df = _read_csv_with_codes(path, "fip-inf")
+    assert df.schema["QT_COTA"] == pl.Float64
+    assert df["QT_COTA"].null_count() == 2
+    assert df.schema["VL_PATRIM_COTA"] == pl.String  # n/d: esta sim vira texto
+    assert "QT_COTA" not in caplog.text
+    assert "VL_PATRIM_COTA" in caplog.text

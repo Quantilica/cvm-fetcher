@@ -10,7 +10,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ### Alterado
 
 - **Mudança de contrato:** o tipo de colunas de 12 datasets muda no lake (o próximo release é minor, 0.7.0). Passam de inteiro (ou de tipo variável entre arquivos) para texto, sem perder o zero à esquerda: `adm-cart-cad` (`CEP`, `DDD`, `TEL`); `agente-auton-cad` (`CEP`, `DDD`, `TEL`); `agente-fiduc-cad` (`CEP`, `DDD_TEL`, `TEL`); `auditor-cad` (`CEP`); `cia-cad` (`CEP`, `DDD_TEL`, `TEL`, `DDD_FAX`, `FAX`, `CEP_RESP`, `DDD_TEL_RESP`, `TEL_RESP`, `DDD_FAX_RESP`, `FAX_RESP`); `cia-fca` (`CEP`, `DDD_Telefone`, `Telefone`, `DDD_Fax`, `Fax`); `cia-fre` (`CPF_Auditor`, `CPF_Responsavel_Tecnico`, `CEP`, `DDD_Telefone`, `Telefone`, `Fax`); `consultor-cad` (`CEP`, `DDD`, `TEL`); `fi-lamina` (`TEL_SAC`); `fii-inf-anual` (`CPF`); `intermed-cad` (`CEP`, `DDD_TEL`, `TEL`, `DDD_FAX`, `FAX`). Em `fip-inf`, as 46 colunas `QT_*`, `VL_*`, `NR_*` e `PR_*` passam a `Float64` em todos os arquivos (45 delas tinham tipo diferente de um arquivo para outro). Consumidores que liam essas colunas como número (`CEP`, `DDD`, telefone, `CPF`) precisam tratá-las como texto. O build reconverte esses 12 datasets sozinho, sem `--force`, pela revisão do conversor por dataset (`REVISAO_DO_CONVERSOR`, gravada no rodapé de cada Parquet).
-- `quantilica-analytics>=0.18.0` no extra `analysis` (a revisão do conversor usa `converter_revision` e `if_converter_older` do `LakeWriter`).
+- Pisos do extra `analysis`: `quantilica-analytics>=0.18.0` (a revisão do conversor usa `converter_revision` e `if_converter_older` do `LakeWriter`) e `polars>=1.30.0` (o analytics 0.18 não grava Parquet com o polars 1.0).
 
 ### Corrigido
 

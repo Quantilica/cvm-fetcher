@@ -68,6 +68,9 @@ LAKE_LAYOUT_REVISION = 1
 #: 1: CEP, DDD, telefone e CPF passam a texto; ``fip-inf`` passa a ter as colunas
 #: numéricas sempre decimais (``cvm_fetcher.tipos``). Mudar de novo o tipo de uma
 #: coluna de um dataset pede subir o valor dele aqui.
+#:
+#: Atenção: subir a revisão de um dataset pesado (``fi-cda``, ``fi-inf-diario``)
+#: reconverte tudo dele no build diário, sem interruptor. Combine antes.
 REVISAO_DO_CONVERSOR: dict[str, int] = {
     dataset: 1
     for dataset in (
@@ -159,7 +162,11 @@ def _read_csv_with_codes(path: Path, group: str | None = None) -> pl.DataFrame:
         falhas = []
         for coluna, tipo in fixos.items():
             try:
-                df = df.with_columns(pl.col(coluna).cast(tipo, strict=True))
+                # Vazio (ou só espaços) é nulo, não texto: uma coluna sem valor
+                # nenhum não deve virar texto por causa disso.
+                limpo = pl.col(coluna).str.strip_chars()
+                limpo = pl.when(limpo == "").then(None).otherwise(limpo)
+                df = df.with_columns(limpo.cast(tipo, strict=True).alias(coluna))
             except pl.exceptions.PolarsError:
                 falhas.append(coluna)
         if falhas:

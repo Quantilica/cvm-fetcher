@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import datetime as dt
+import os
+import shutil
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -74,19 +76,54 @@ class _CvmFetcherApp(FetcherApp):
 
     def _download_file(self, url: str, output: Path, *args: Any, **kwargs: Any) -> Path:
         antes = _marca(output)
-        path = super()._download_file(url, output, *args, **kwargs)
-        if path.suffix.lower() == ".zip" and _marca(path) != antes:
-            try:
-                vazio = zip_sem_arquivos(path)
-            except (OSError, zipfile.BadZipFile):
-                return path  # corrompido é assunto da validação do cliente
-            if vazio:
-                path.unlink(missing_ok=True)
-                path.with_name(f"{path.name}.manifest.json").unlink(missing_ok=True)
-                raise EmptyPayloadError(
-                    f"{url}: a fonte publicou um ZIP sem arquivos; versão descartada"
-                )
-        return path
+        laterais = _guardar(output)
+        try:
+            path = super()._download_file(url, output, *args, **kwargs)
+            if path.suffix.lower() == ".zip" and _marca(path) != antes:
+                try:
+                    vazio = zip_sem_arquivos(path)
+                except (OSError, zipfile.BadZipFile):
+                    return path  # corrompido é assunto da validação do cliente
+                if vazio:
+                    path.unlink(missing_ok=True)
+                    _sidecar(path).unlink(missing_ok=True)
+                    # Se o núcleo regravou o mesmo nome (uma versão legítima já no
+                    # disco), a cópia lateral volta ao lugar.
+                    for original, lateral in laterais:
+                        if lateral.exists():
+                            os.replace(lateral, original)
+                    raise EmptyPayloadError(
+                        f"{url}: a fonte publicou um ZIP sem arquivos; "
+                        "versão descartada"
+                    )
+            return path
+        finally:
+            for _, lateral in laterais:
+                lateral.unlink(missing_ok=True)
+
+
+def _sidecar(path: Path) -> Path:
+    return path.with_name(f"{path.name}.manifest.json")
+
+
+def _guardar(output: Path) -> list[tuple[Path, Path]]:
+    """Cópias laterais ocultas do arquivo e do manifesto que já estão no disco.
+
+    Hard link (ou cópia, se o link falhar): ``temp.replace(target)`` do núcleo
+    troca o nome, e o link mantém o conteúdo anterior.
+    """
+    pares = []
+    for original in (output, _sidecar(output)):
+        if not original.is_file():
+            continue
+        lateral = original.with_name(f".{original.name}.antes")
+        lateral.unlink(missing_ok=True)
+        try:
+            os.link(original, lateral)
+        except OSError:
+            shutil.copy2(original, lateral)
+        pares.append((original, lateral))
+    return pares
 
 
 def _marca(path: Path) -> tuple[int, int] | None:

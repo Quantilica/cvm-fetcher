@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import inspect
 import io
+import os
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -33,8 +35,14 @@ class _Cliente:
     ) -> Path:
         target = Path(target_path)
         if self.payload is not None:
-            target.write_bytes(self.payload)
-            target.with_name(f"{target.name}.manifest.json").write_text("{}")
+            # Como o núcleo: grava num temporário e troca o nome (novo inode).
+            tmp = target.with_name(f"{target.name}.tmp")
+            tmp.write_bytes(self.payload)
+            os.replace(tmp, target)
+            manifest = target.with_name(f"{target.name}.manifest.json")
+            tmp_manifest = manifest.with_name(f"{manifest.name}.tmp")
+            tmp_manifest.write_text("{}")
+            os.replace(tmp_manifest, manifest)
         return target
 
 
@@ -102,3 +110,59 @@ def test_zip_sem_arquivos_pelo_namelist(tmp_path: Path) -> None:
     ruim.write_bytes(b"isto nao e zip")
     with pytest.raises(zipfile.BadZipFile):
         zip_sem_arquivos(ruim)
+
+
+def _laterais(pasta: Path) -> list[str]:
+    return sorted(p.name for p in pasta.iterdir() if p.name.startswith("."))
+
+
+def test_mesmo_nome_regravado_vazio_restaura_a_versao_legitima(
+    tmp_path: Path, com_cliente
+) -> None:
+    alvo = tmp_path / "oferta_distribuicao@20261114.zip"
+    sidecar = tmp_path / f"{alvo.name}.manifest.json"
+    bom = _zip({"oferta_distribuicao.csv": "a\n1\n"})
+    alvo.write_bytes(bom)
+    sidecar.write_text('{"sha256": "legitimo"}')
+    com_cliente(_zip({}))  # o núcleo regrava o mesmo nome com um ZIP vazio
+
+    with pytest.raises(EmptyPayloadError):
+        fetcher._download_file(URL, alvo)
+
+    assert alvo.read_bytes() == bom
+    assert sidecar.read_text() == '{"sha256": "legitimo"}'
+    assert _laterais(tmp_path) == []
+
+
+def test_mesmo_nome_regravado_com_conteudo_nao_deixa_lateral(
+    tmp_path: Path, com_cliente
+) -> None:
+    alvo = tmp_path / "oferta_distribuicao@20261114.zip"
+    alvo.write_bytes(_zip({"a.csv": "x\n"}))
+    alvo.with_name(f"{alvo.name}.manifest.json").write_text("{}")
+    novo = _zip({"b.csv": "y\n"})
+    com_cliente(novo)
+    assert fetcher._download_file(URL, alvo) == alvo
+    assert alvo.read_bytes() == novo
+    assert _laterais(tmp_path) == []
+
+
+def test_arquivo_em_dia_nao_deixa_lateral(tmp_path: Path, com_cliente) -> None:
+    alvo = tmp_path / "oferta_distribuicao@20261114.zip"
+    alvo.write_bytes(_zip({"a.csv": "x\n"}))
+    com_cliente(None)
+    fetcher._download_file(URL, alvo)
+    assert _laterais(tmp_path) == []
+
+
+def test_host_ainda_tem_download_file_com_a_assinatura_usada() -> None:
+    """Sem ``_download_file`` no host a guarda do ZIP vazio sumiria em silêncio."""
+    from quantilica.cli.sdk import FetcherApp
+
+    from cvm_fetcher.plugin import _CvmFetcherApp
+
+    assert "_download_file" in vars(FetcherApp)
+    params = list(inspect.signature(FetcherApp._download_file).parameters)
+    assert params[:3] == ["self", "url", "output"]
+    assert "_download_file" in vars(_CvmFetcherApp)
+    assert isinstance(fetcher, FetcherApp)
