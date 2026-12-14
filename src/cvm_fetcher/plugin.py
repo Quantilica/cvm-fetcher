@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import datetime as dt
+import zipfile
 from pathlib import Path
 from typing import Any
 
 from quantilica.cli.sdk import FetcherApp, make_resolve_groups
+from quantilica.core.exceptions import EmptyPayloadError
 from quantilica.core.registry import FetcherInfo
 from quantilica.core.sync import FreshnessPolicy
 
@@ -14,6 +16,7 @@ from .catalog import GROUP_ALIASES as CATALOG_GROUP_ALIASES
 from .catalog import GROUPS, MACRO_ALIASES, list_canonical_datasets
 from .contracts import DatasetEntry
 from .storage import DataRepository
+from .zips import zip_sem_arquivos
 
 __all__ = ["app", "fetcher", "path_builder", "resolve_groups"]
 
@@ -57,7 +60,45 @@ def path_builder(
     return DataRepository(output_dir).path_for_entry(entry, last_modified=last_modified)
 
 
-fetcher = FetcherApp(
+class _CvmFetcherApp(FetcherApp):
+    """``FetcherApp`` que recusa o ZIP sem arquivos publicado pela fonte.
+
+    A CVM chegou a publicar o ZIP de ofertas vazio (22 bytes, só o registro de
+    fim). O cliente HTTP aceita essa assinatura, então o download gravava uma
+    versão nova vazia, que passava a ser a vigente do bruto. Aqui o ZIP recém
+    baixado é aberto; sem nenhum membro, a versão e o manifesto são removidos e o
+    download falha (falha transitória: a próxima rodada tenta de novo, e a versão
+    anterior segue vigente). Um ZIP que já estava no disco e foi dado como em dia
+    não é tocado.
+    """
+
+    def _download_file(self, url: str, output: Path, *args: Any, **kwargs: Any) -> Path:
+        antes = _marca(output)
+        path = super()._download_file(url, output, *args, **kwargs)
+        if path.suffix.lower() == ".zip" and _marca(path) != antes:
+            try:
+                vazio = zip_sem_arquivos(path)
+            except (OSError, zipfile.BadZipFile):
+                return path  # corrompido é assunto da validação do cliente
+            if vazio:
+                path.unlink(missing_ok=True)
+                path.with_name(f"{path.name}.manifest.json").unlink(missing_ok=True)
+                raise EmptyPayloadError(
+                    f"{url}: a fonte publicou um ZIP sem arquivos; versão descartada"
+                )
+        return path
+
+
+def _marca(path: Path) -> tuple[int, int] | None:
+    """(mtime, tamanho) do arquivo, ou ``None`` se não existe."""
+    try:
+        stat = path.stat()
+    except OSError:
+        return None
+    return stat.st_mtime_ns, stat.st_size
+
+
+fetcher = _CvmFetcherApp(
     name="cvm-fetcher",
     help="Dados abertos da CVM (Comissão de Valores Mobiliários).",
     info=FetcherInfo(
