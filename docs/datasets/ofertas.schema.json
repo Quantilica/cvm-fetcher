@@ -1,7 +1,7 @@
 {
   "fonte": "cvm",
   "dataset": "ofertas",
-  "gerado_em": "2026-12-09T18:27:54+00:00",
+  "gerado_em": "2026-12-14T21:33:40+00:00",
   "particoes": [],
   "colunas": [
     {
@@ -194,7 +194,8 @@
     {
       "nome": "Quantidade_Total",
       "tipos": [
-        "double"
+        "double",
+        "int64"
       ]
     },
     {
@@ -462,6 +463,120 @@
       ]
     },
     {
+      "nome": "Nome_Valor_Mobiliario",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_Referencia_Oferta",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "ICVM",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Modalidade_Dispensa",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Dispensada_Registro",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Classe",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Especie",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_Inicio",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_Ultima_Atualizacao",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Data_Encerramento",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Situacao_Oferta",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Numero_Investidores",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Sistema_Origem",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "ID_Origem",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Valor_Preco_Unitario",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Quantidade_Valor_Mobiliario",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "Valor_Captado",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "Tokenizavel",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
+      "nome": "Plataforma_Eletronica",
+      "tipos": [
+        "large_string"
+      ]
+    },
+    {
       "nome": "Numero_Requerimento",
       "tipos": [
         "int64"
@@ -481,12 +596,6 @@
     },
     {
       "nome": "Data_Registro",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Data_Encerramento",
       "tipos": [
         "large_string"
       ]
@@ -846,5 +955,5 @@
       ]
     }
   ],
-  "arquivos": 2
+  "arquivos": 3
 }
