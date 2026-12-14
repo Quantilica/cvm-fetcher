@@ -200,10 +200,10 @@ def test_zip_interrompido_completa_na_rodada_seguinte(
     raw, lake = _bruto(tmp_path), tmp_path / "lake"
     original = lake_mod._read_csv_with_codes
 
-    def falha_no_b(path):  # noqa: ANN001, ANN202
+    def falha_no_b(path, group=None):  # noqa: ANN001, ANN202
         if path.name.endswith("_b.csv"):
             raise RuntimeError("disco cheio")
-        return original(path)
+        return original(path, group)
 
     monkeypatch.setattr(lake_mod, "_read_csv_with_codes", falha_no_b)
     r1 = converter.convert(raw, lake, datasets=["fi-inf-diario"])
@@ -228,10 +228,10 @@ def test_erro_deterministico_de_zip_volta_a_cada_build(
     raw, lake = _bruto(tmp_path), tmp_path / "lake"
     original = lake_mod._read_csv_with_codes
 
-    def falha_no_b(path):  # noqa: ANN001, ANN202
+    def falha_no_b(path, group=None):  # noqa: ANN001, ANN202
         if path.name.endswith("_b.csv"):
             raise ValueError("coluna inválida")
-        return original(path)
+        return original(path, group)
 
     monkeypatch.setattr(lake_mod, "_read_csv_with_codes", falha_no_b)
     r1 = converter.convert(raw, lake, datasets=["fi-inf-diario"])

@@ -43,6 +43,7 @@ except ImportError as exc:
 from cvm_fetcher import __version__
 from cvm_fetcher.catalog import GROUPS
 from cvm_fetcher.reader import read_csv_smart
+from cvm_fetcher.tipos import codigo_overrides, eh_coluna_de_codigo, tipo_overrides
 
 SOURCE_ID = "cvm"
 
@@ -74,41 +75,60 @@ _Y = re.compile(r"[-_](?P<ano>(?:19|20)\d{2})(?:@|\.|$|\b)")
 
 
 def _cast_code_columns(df: pl.DataFrame) -> pl.DataFrame:
-    """Garante que CNPJ, ISIN e códigos CVM permaneçam como pl.String."""
-    exprs = []
-    for col in df.columns:
-        norm = col.lower().replace("-", "_")
-        if any(key in norm for key in ("cnpj", "isin", "codigo_cvm", "cd_cvm")):
-            if df.schema[col] != pl.String:
-                exprs.append(pl.col(col).cast(pl.String))
+    """Garante que as colunas de código permaneçam como pl.String."""
+    exprs = [
+        pl.col(col).cast(pl.String)
+        for col in df.columns
+        if eh_coluna_de_codigo(col) and df.schema[col] != pl.String
+    ]
     return df.with_columns(exprs) if exprs else df
 
 
-def _detect_code_overrides(path: Path) -> dict[str, Any]:
-    """Detecta colunas de código pelo cabeçalho para leitura direta como pl.String."""
+def _detect_code_overrides(path: Path, group: str | None = None) -> dict[str, Any]:
+    """Detecta pelo cabeçalho as colunas de tipo fixo, para leitura direta.
+
+    Colunas de código (CNPJ, CPF, CEP, DDD, telefone, ISIN, código CVM) saem como
+    ``pl.String``; as do dataset ``group`` que têm tipo fixo em
+    ``TIPOS_POR_DATASET`` saem no tipo declarado.
+    """
     try:
         with open(path, "rb") as f:
             line = f.readline().decode("latin-1", errors="replace").strip()
         headers = [h.strip('" ') for h in line.split(";")]
-        overrides: dict[str, Any] = {}
-        for h in headers:
-            norm = h.lower().replace("-", "_")
-            if any(key in norm for key in ("cnpj", "isin", "codigo_cvm", "cd_cvm")):
-                overrides[h] = pl.String
-        return overrides
+        return {**tipo_overrides(group, headers), **codigo_overrides(headers)}
     except Exception as exc:  # noqa: BLE001 - cabeçalho ilegível não deve abortar a conversão
         logger.warning(
-            "%s: cabeçalho ilegível (%s); sem override de código; "
-            "colunas de CNPJ/ISIN podem vir tipadas errado",
+            "%s: cabeçalho ilegível (%s); sem override de tipo; "
+            "colunas de código podem vir tipadas errado",
             path.name,
             exc,
         )
         return {}
 
 
-def _read_csv_with_codes(path: Path) -> pl.DataFrame:
-    """Lê um CSV da CVM mantendo CNPJ, ISIN e códigos CVM como ``pl.String``."""
-    df = read_csv_smart(path, schema_overrides=_detect_code_overrides(path))
+def _read_csv_with_codes(path: Path, group: str | None = None) -> pl.DataFrame:
+    """Lê um CSV da CVM com os tipos fixos (códigos como texto, esquema estável).
+
+    Se o tipo fixo de uma coluna numérica não couber nos valores do arquivo
+    (texto onde se esperava número), o arquivo é lido de novo só com os códigos
+    como texto e o tipo inferido, com um aviso: a conversão não falha por isso.
+    """
+    overrides = _detect_code_overrides(path, group)
+    try:
+        df = read_csv_smart(path, schema_overrides=overrides)
+    except pl.exceptions.PolarsError:
+        fixos = {c: t for c, t in overrides.items() if t != pl.String}
+        if not fixos:
+            raise
+        logger.warning(
+            "%s: tipo fixo não coube nos valores (%s); lido com o tipo inferido",
+            path.name,
+            ", ".join(sorted(fixos)),
+        )
+        df = read_csv_smart(
+            path,
+            schema_overrides={c: t for c, t in overrides.items() if c not in fixos},
+        )
     return _cast_code_columns(df)
 
 
@@ -335,7 +355,7 @@ class LakeConverter:
                     if writer.is_current(path, partitions=part_vals):
                         result.skipped += 1
                         continue
-                    df = _read_csv_with_codes(path)
+                    df = _read_csv_with_codes(path, group)
                     written = writer.write_polars(
                         df,
                         path,
@@ -429,7 +449,7 @@ class LakeConverter:
                             ):
                                 result.skipped += 1
                                 continue
-                            df = _read_csv_with_codes(member)
+                            df = _read_csv_with_codes(member, group)
                             written = zip_writer.write_polars(
                                 df,
                                 path,
