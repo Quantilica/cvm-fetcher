@@ -347,7 +347,7 @@
     {
       "nome": "CPF_Auditor",
       "tipos": [
-        "int64"
+        "large_string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -459,7 +459,7 @@
     {
       "nome": "CPF_Responsavel_Tecnico",
       "tipos": [
-        "int64"
+        "large_string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2022"
@@ -507,7 +507,7 @@
     {
       "nome": "CEP",
       "tipos": [
-        "int64"
+        "large_string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2022"
@@ -523,7 +523,7 @@
     {
       "nome": "DDD_Telefone",
       "tipos": [
-        "int64"
+        "large_string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2022"
@@ -531,7 +531,6 @@
     {
       "nome": "Telefone",
       "tipos": [
-        "int64",
         "large_string"
       ],
       "periodo_inicio": "2010",
@@ -540,7 +539,6 @@
     {
       "nome": "Fax",
       "tipos": [
-        "int64",
         "large_string"
       ],
       "periodo_inicio": "2010",

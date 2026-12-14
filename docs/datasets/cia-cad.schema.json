@@ -151,31 +151,31 @@
     {
       "nome": "CEP",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {
       "nome": "DDD_TEL",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {
       "nome": "TEL",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {
       "nome": "DDD_FAX",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {
       "nome": "FAX",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {
@@ -241,31 +241,31 @@
     {
       "nome": "CEP_RESP",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {
       "nome": "DDD_TEL_RESP",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {
       "nome": "TEL_RESP",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {
       "nome": "DDD_FAX_RESP",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {
       "nome": "FAX_RESP",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {

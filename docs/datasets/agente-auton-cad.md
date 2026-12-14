@@ -98,9 +98,9 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 | `BAIRRO` | `BAIRRO` | texto | Bairro (só em: `cad_agente_auton_pj`) | — | todo |
 | `MUN` | `MUN` | texto | Nome do município (só em: `cad_agente_auton_pj`) | — | todo |
 | `UF` | `UF` | texto | Unidade da Federação (só em: `cad_agente_auton_pj`) | — | todo |
-| `CEP` | `CEP` | inteiro | CEP (só em: `cad_agente_auton_pj`) | código ou número de identificação (sem unidade) | todo |
-| `DDD` | `DDD` | inteiro | Código DDD (só em: `cad_agente_auton_pj`) | código ou número de identificação (sem unidade) | todo |
-| `TEL` | `TEL` | inteiro | Telefone (só em: `cad_agente_auton_pj`) | código ou número de identificação (sem unidade) | todo |
+| `CEP` | `CEP` | texto | CEP (só em: `cad_agente_auton_pj`) | código ou número de identificação (sem unidade) | todo |
+| `DDD` | `DDD` | texto | Código DDD (só em: `cad_agente_auton_pj`) | código ou número de identificação (sem unidade) | todo |
+| `TEL` | `TEL` | texto | Telefone (só em: `cad_agente_auton_pj`) | código ou número de identificação (sem unidade) | todo |
 | `EMAIL` | `EMAIL` | texto | Endereço de e-mail (só em: `cad_agente_auton_pj`) | — | todo |
 | `SITE_ADMIN` | `SITE_ADMIN` | texto | Site do administrador (só em: `cad_agente_auton_pj`) | — | todo |
 
@@ -115,7 +115,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
 - **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`LOGRADOURO`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
-- **CEP, DDD e telefones viram número.** O conversor infere o tipo de cada CSV e lê `CEP`, `DDD`, `TEL` como inteiro, o que descarta zeros à esquerda (CEP de 8 dígitos começado por zero, por exemplo); reconstrua o texto com `lpad` quando precisar do código.
+- **CEP, DDD, telefone e CPF são texto.** `CEP`, `DDD`, `TEL` saem como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. Lakes convertidos até a versão 0.6.2 do fetcher têm essas colunas com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; reconverta o dataset.
 
 ## Exemplos
 

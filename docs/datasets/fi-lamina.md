@@ -208,7 +208,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 | `REMUN_DISTRIB` | `REMUN_DISTRIB` | texto | Descrição da forma de remuneração dos distribuidores (só em: `lamina_fi`) | — | todo |
 | `DISTRIB_GESTOR_UNICO` | `DISTRIB_GESTOR_UNICO` | texto | Informa se o principal distribuidor oferta, para o público alvo do fundo, preponderantemente fundos geridos por um único gestor, ou por gestores ligados a um mesmo grupo econômico (só em: `lamina_fi`) | — | todo |
 | `CONFLITO_VENDA` | `CONFLITO_VENDA` | texto | Informa se existe conflito de interesses no esforço de venda (só em: `lamina_fi`) | — | todo |
-| `TEL_SAC` | `TEL_SAC` | inteiro | Telefone do serviço de atendimento ao cotista (só em: `lamina_fi`) | código ou número de identificação (sem unidade) | todo |
+| `TEL_SAC` | `TEL_SAC` | texto | Telefone do serviço de atendimento ao cotista (só em: `lamina_fi`) | código ou número de identificação (sem unidade) | todo |
 | `ENDER_ELETRONICO_RECLAMACAO` | `ENDER_ELETRONICO_RECLAMACAO` | texto | Endereço eletrônico e demais canais disponíveis para o encaminhamento de reclamações (só em: `lamina_fi`) | — | todo |
 | `INF_SAC` | `INF_SAC` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: inf sac (só em: `lamina_fi`) | — | todo |
 | `TP_ATIVO` | `TP_ATIVO` | texto | Tipo de ativo (só em: `lamina_fi_carteira`) | — | todo |
@@ -243,7 +243,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 - **Texto livre com espaços nas pontas.** Colunas como `OBJETIVO`, `POLIT_INVEST`, `DISTRIB_GESTOR_UNICO` e `CONFLITO_VENDA` têm espaços no início ou no fim do texto; aplique `trim` antes de comparar.
 - **Percentuais fora de 0 a 100.** `PR_PL_ATIVO` (carteira) vai de -282 a 2.407 em 2026-10, porque um ativo (um derivativo, por exemplo) pode superar o patrimônio ou ter sinal negativo; as rentabilidades e `PR_ATIVO_EMISSOR` também vêm em pontos percentuais, não em fração.
 - **Tipo inferido varia entre arquivos.** 1 coluna(s) (`PR_ATIVO_EMISSOR`) ficam com tipos diferentes em arquivos diferentes (por exemplo, número num arquivo e texto noutro, ou texto quando o arquivo traz a coluna toda vazia), porque o conversor infere o tipo de cada CSV. Converta com `CAST` ao ler vários arquivos.
-- **CEP, DDD, telefone e CPF viram número.** O conversor infere o tipo de cada CSV e lê `TEL_SAC` como inteiro, o que descarta zeros à esquerda; reconstrua o texto com `lpad` quando precisar do código.
+- **CEP, DDD, telefone e CPF são texto.** `TEL_SAC` sai como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. Lakes convertidos até a versão 0.6.2 do fetcher têm essas colunas com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; reconverta o dataset.
 
 ## Exemplos
 

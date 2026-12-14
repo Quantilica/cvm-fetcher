@@ -127,19 +127,19 @@
     {
       "nome": "CEP",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {
       "nome": "DDD",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {
       "nome": "TEL",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {

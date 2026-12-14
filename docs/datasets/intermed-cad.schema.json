@@ -133,31 +133,31 @@
     {
       "nome": "CEP",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {
       "nome": "DDD_TEL",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {
       "nome": "TEL",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {
       "nome": "DDD_FAX",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {
       "nome": "FAX",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     },
     {

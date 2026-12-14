@@ -547,7 +547,6 @@
     {
       "nome": "CPF",
       "tipos": [
-        "int64",
         "large_string"
       ],
       "periodo_inicio": "2016",

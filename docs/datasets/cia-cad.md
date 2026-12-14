@@ -108,11 +108,11 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 | `MUN` | `MUN` | texto | Nome do município | — | todo |
 | `UF` | `UF` | texto | Unidade da Federação | — | todo |
 | `PAIS` | `PAIS` | texto | País | — | todo |
-| `CEP` | `CEP` | inteiro | CEP | código ou número de identificação (sem unidade) | todo |
-| `DDD_TEL` | `DDD_TEL` | inteiro | Código de DDD (Telefone) | código ou número de identificação (sem unidade) | todo |
-| `TEL` | `TEL` | inteiro | Telefone | código ou número de identificação (sem unidade) | todo |
-| `DDD_FAX` | `DDD_FAX` | inteiro | Código de DDD (FAX) | código ou número de identificação (sem unidade) | todo |
-| `FAX` | `FAX` | inteiro | FAX | código ou número de identificação (sem unidade) | todo |
+| `CEP` | `CEP` | texto | CEP | código ou número de identificação (sem unidade) | todo |
+| `DDD_TEL` | `DDD_TEL` | texto | Código de DDD (Telefone) | código ou número de identificação (sem unidade) | todo |
+| `TEL` | `TEL` | texto | Telefone | código ou número de identificação (sem unidade) | todo |
+| `DDD_FAX` | `DDD_FAX` | texto | Código de DDD (FAX) | código ou número de identificação (sem unidade) | todo |
+| `FAX` | `FAX` | texto | FAX | código ou número de identificação (sem unidade) | todo |
 | `EMAIL` | `EMAIL` | texto | Endereço de e-mail | — | todo |
 | `TP_RESP` | `TP_RESP` | texto | Tipo de responsável | — | todo |
 | `RESP` | `RESP` | texto | Nome do Responsável | — | todo |
@@ -123,11 +123,11 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 | `MUN_RESP` | `MUN_RESP` | texto | Nome do município do responsável | — | todo |
 | `UF_RESP` | `UF_RESP` | texto | Unidade da Federação do responsável | — | todo |
 | `PAIS_RESP` | `PAIS_RESP` | texto | País do responsável | — | todo |
-| `CEP_RESP` | `CEP_RESP` | inteiro | CEP do responsável | código ou número de identificação (sem unidade) | todo |
-| `DDD_TEL_RESP` | `DDD_TEL_RESP` | inteiro | Código de DDD (Telefone) do responsável | código ou número de identificação (sem unidade) | todo |
-| `TEL_RESP` | `TEL_RESP` | inteiro | Telefone do responsável | código ou número de identificação (sem unidade) | todo |
-| `DDD_FAX_RESP` | `DDD_FAX_RESP` | inteiro | Código de DDD (FAX) do responsável | código ou número de identificação (sem unidade) | todo |
-| `FAX_RESP` | `FAX_RESP` | inteiro | FAX do responsável | código ou número de identificação (sem unidade) | todo |
+| `CEP_RESP` | `CEP_RESP` | texto | CEP do responsável | código ou número de identificação (sem unidade) | todo |
+| `DDD_TEL_RESP` | `DDD_TEL_RESP` | texto | Código de DDD (Telefone) do responsável | código ou número de identificação (sem unidade) | todo |
+| `TEL_RESP` | `TEL_RESP` | texto | Telefone do responsável | código ou número de identificação (sem unidade) | todo |
+| `DDD_FAX_RESP` | `DDD_FAX_RESP` | texto | Código de DDD (FAX) do responsável | código ou número de identificação (sem unidade) | todo |
+| `FAX_RESP` | `FAX_RESP` | texto | FAX do responsável | código ou número de identificação (sem unidade) | todo |
 | `EMAIL_RESP` | `EMAIL_RESP` | texto | Endereço de e-mail do responsável | — | todo |
 | `CNPJ_AUDITOR` | `CNPJ_AUDITOR` | texto | CNPJ do Auditor | — | todo |
 | `AUDITOR` | `AUDITOR` | texto | Nome do Auditor | — | todo |
@@ -145,7 +145,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 - A CVM mantém no cadastro também as companhias com registro cancelado (`SIT` = `CANCELADA`: 1.917 de 2.680 em 2026-11-15); filtre pela situação antes de contar companhias em atividade.
 - Esta tabela é o retrato do dia: não guarda histórico de mudanças de situação, setor ou auditor. Para uma série, guarde as versões do bruto.
 - **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`LOGRADOURO`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
-- **CEP, DDD e telefones viram número.** O conversor infere o tipo de cada CSV e lê `CEP`, `DDD_TEL`, `TEL`, `DDD_FAX`, `FAX`, `CEP_RESP` e outras como inteiro, o que descarta zeros à esquerda (CEP de 8 dígitos começado por zero, por exemplo); reconstrua o texto com `lpad` quando precisar do código.
+- **CEP, DDD, telefone e CPF são texto.** `CEP`, `DDD_TEL`, `TEL`, `DDD_FAX`, `FAX`, `CEP_RESP`, `DDD_TEL_RESP`, `TEL_RESP`, `DDD_FAX_RESP`, `FAX_RESP` saem como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. Lakes convertidos até a versão 0.6.2 do fetcher têm essas colunas com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; reconverta o dataset.
 
 ## Exemplos
 

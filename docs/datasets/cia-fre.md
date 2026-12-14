@@ -343,7 +343,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 | `Consequencia_Perda_Direito` | `Consequencia_Perda_Direito` | texto | Domínio : (só em: `fre_cia_aberta_ativo_intangivel`) | — | 2010 a 2022 |
 | `ID_Auditor` | `ID_Auditor` | inteiro | Domínio : (só em: `fre_cia_aberta_auditor`, `fre_cia_aberta_auditor_responsavel`) | código ou número de identificação (sem unidade) | todo |
 | `Auditor` | `Auditor` | texto | Nome do Auditor (só em: `fre_cia_aberta_auditor`) | — | todo |
-| `CPF_Auditor` | `CPF_Auditor` | inteiro | Domínio : (só em: `fre_cia_aberta_auditor`) | código ou número de identificação (sem unidade) | todo |
+| `CPF_Auditor` | `CPF_Auditor` | texto | Domínio : (só em: `fre_cia_aberta_auditor`) | código ou número de identificação (sem unidade) | todo |
 | `CNPJ_Auditor` | `CNPJ_Auditor` | texto | CNPJ do Auditor (só em: `fre_cia_aberta_auditor`) | — | todo |
 | `Codigo_CVM_Auditor` | `Codigo_CVM_Auditor` | texto | Código CVM do auditor (só em: `fre_cia_aberta_auditor`) | Númerico | todo |
 | `Tipo_Origem_Auditor` | `Tipo_Origem_Auditor` | texto | Domínio : (só em: `fre_cia_aberta_auditor`) | — | todo |
@@ -357,17 +357,17 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 | `Data_Inicio_Responsavel_Tecnico` | `Data_Inicio_Responsavel_Tecnico` | texto | Domínio : (só em: `fre_cia_aberta_auditor_responsavel`) | — | 2010 a 2022 |
 | `Data_Fim_Responsavel_Tecnico` | `Data_Fim_Responsavel_Tecnico` | texto | Domínio : (só em: `fre_cia_aberta_auditor_responsavel`) | — | 2010 a 2022 |
 | `Responsavel_Tecnico` | `Responsavel_Tecnico` | texto | Responsável técnico (só em: `fre_cia_aberta_auditor_responsavel`) | — | 2010 a 2022 |
-| `CPF_Responsavel_Tecnico` | `CPF_Responsavel_Tecnico` | inteiro | CPF do responsável técnico (só em: `fre_cia_aberta_auditor_responsavel`) | código ou número de identificação (sem unidade) | 2010 a 2022 |
+| `CPF_Responsavel_Tecnico` | `CPF_Responsavel_Tecnico` | texto | CPF do responsável técnico (só em: `fre_cia_aberta_auditor_responsavel`) | código ou número de identificação (sem unidade) | 2010 a 2022 |
 | `Logradouro` | `Logradouro` | texto | Logradouro (só em: `fre_cia_aberta_auditor_responsavel`) | — | 2010 a 2022 |
 | `Complemento` | `Complemento` | texto | Complemento (só em: `fre_cia_aberta_auditor_responsavel`) | — | 2010 a 2022 |
 | `Bairro` | `Bairro` | texto | Bairro (só em: `fre_cia_aberta_auditor_responsavel`) | — | 2010 a 2022 |
 | `Cidade` | `Cidade` | texto | Cidade (só em: `fre_cia_aberta_auditor_responsavel`) | — | 2010 a 2022 |
 | `Sigla_UF` | `Sigla_UF` | texto | Sigla da Unidade da Federação (só em: `fre_cia_aberta_auditor_responsavel`, `fre_cia_aberta_posicao_acionaria`) | — | todo |
-| `CEP` | `CEP` | inteiro | CEP (só em: `fre_cia_aberta_auditor_responsavel`) | código ou número de identificação (sem unidade) | 2010 a 2022 |
+| `CEP` | `CEP` | texto | CEP (só em: `fre_cia_aberta_auditor_responsavel`) | código ou número de identificação (sem unidade) | 2010 a 2022 |
 | `DDI_Telefone` | `DDI_Telefone` | texto | Código de DDI (Telefone) (só em: `fre_cia_aberta_auditor_responsavel`) | — | 2010 a 2022 |
-| `DDD_Telefone` | `DDD_Telefone` | inteiro | Código de DDD (Telefone) (só em: `fre_cia_aberta_auditor_responsavel`) | código ou número de identificação (sem unidade) | 2010 a 2022 |
-| `Telefone` | `Telefone` | inteiro / texto | Telefone (só em: `fre_cia_aberta_auditor_responsavel`) | — | 2010 a 2022 |
-| `Fax` | `Fax` | inteiro / texto | FAX (só em: `fre_cia_aberta_auditor_responsavel`) | — | 2010 a 2022 |
+| `DDD_Telefone` | `DDD_Telefone` | texto | Código de DDD (Telefone) (só em: `fre_cia_aberta_auditor_responsavel`) | código ou número de identificação (sem unidade) | 2010 a 2022 |
+| `Telefone` | `Telefone` | texto | Telefone (só em: `fre_cia_aberta_auditor_responsavel`) | — | 2010 a 2022 |
+| `Fax` | `Fax` | texto | FAX (só em: `fre_cia_aberta_auditor_responsavel`) | — | 2010 a 2022 |
 | `Email` | `Email` | texto | Endereço de e-mail (só em: `fre_cia_aberta_auditor_responsavel`) | — | 2010 a 2022 |
 | `ID_Capital_Social` | `ID_Capital_Social` | inteiro | Domínio : (só em: `fre_cia_aberta_capital_social`, `fre_cia_aberta_capital_social_classe_acao`, `fre_cia_aberta_capital_social_titulo_conversivel`) | código ou número de identificação (sem unidade) | todo |
 | `Tipo_Capital` | `Tipo_Capital` | texto | Domínio : (só em: `fre_cia_aberta_capital_social`) | — | todo |
@@ -705,8 +705,8 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 - O FRE é reentregue com frequência: o mesmo `CNPJ_Companhia` pode ter várias versões no mesmo ano (`Versao`); use a maior para o retrato mais recente.
 - O formulário tem muitas tabelas que mudam de composição entre anos; a lista de tabelas da seção Conteúdo é a dos arquivos convertidos nesta página.
 - **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`CPF`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
-- **CEP, DDD e telefones viram número.** O conversor infere o tipo de cada CSV e lê `CEP`, `DDD_Telefone` como inteiro, o que descarta zeros à esquerda (CEP de 8 dígitos começado por zero, por exemplo); reconstrua o texto com `lpad` quando precisar do código.
-- **Tipo inferido varia entre arquivos.** 22 coluna(s) (`Numero_Mandatos_Consecutivos`, ...) ficam com tipos diferentes em arquivos diferentes (por exemplo, número num arquivo e texto noutro), porque o conversor infere o tipo de cada CSV. Converta com `CAST` ao ler vários arquivos.
+- **CEP, DDD, telefone e CPF são texto.** `CPF_Auditor`, `CPF_Responsavel_Tecnico`, `CEP`, `DDD_Telefone`, `Telefone`, `Fax` saem como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. Lakes convertidos até a versão 0.6.2 do fetcher têm essas colunas com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; reconverta o dataset.
+- **Tipo inferido varia entre arquivos.** 20 coluna(s) (`Numero_Mandatos_Consecutivos`, `Percentual_Participacao_Reunioes`, `Quantidade_Pessoa_Fisica`...) ficam com tipos diferentes em arquivos diferentes (por exemplo, número num arquivo e texto noutro), porque o conversor infere o tipo de cada CSV. Converta com `CAST` ao ler vários arquivos.
 
 ## Exemplos
 

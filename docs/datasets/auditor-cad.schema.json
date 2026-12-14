@@ -79,7 +79,7 @@
     {
       "nome": "CEP",
       "tipos": [
-        "int64"
+        "large_string"
       ]
     }
   ],

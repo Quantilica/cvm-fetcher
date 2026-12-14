@@ -41,8 +41,7 @@
     {
       "nome": "QT_COTA",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -50,8 +49,7 @@
     {
       "nome": "VL_PATRIM_COTA",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -59,8 +57,7 @@
     {
       "nome": "NR_COTST",
       "tipos": [
-        "int64",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -84,8 +81,7 @@
     {
       "nome": "VL_CAP_COMPROM",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -93,8 +89,7 @@
     {
       "nome": "QT_COTA_SUBSCR",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -102,8 +97,7 @@
     {
       "nome": "VL_CAP_SUBSCR",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -111,8 +105,7 @@
     {
       "nome": "QT_COTA_INTEGR",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -120,8 +113,7 @@
     {
       "nome": "VL_CAP_INTEGR",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -129,8 +121,7 @@
     {
       "nome": "VL_INVEST_FIP_COTA",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -138,8 +129,7 @@
     {
       "nome": "NR_COTST_SUBSCR_PF",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -147,8 +137,7 @@
     {
       "nome": "PR_COTA_SUBSCR_PF",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -156,8 +145,7 @@
     {
       "nome": "NR_COTST_SUBSCR_PJ_NAO_FINANC",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -165,8 +153,7 @@
     {
       "nome": "PR_COTA_SUBSCR_PJ_NAO_FINANC",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -174,8 +161,7 @@
     {
       "nome": "NR_COTST_SUBSCR_BANCO",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -183,8 +169,7 @@
     {
       "nome": "PR_COTA_SUBSCR_BANCO",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -192,8 +177,7 @@
     {
       "nome": "NR_COTST_SUBSCR_CORRETORA_DISTRIB",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -201,8 +185,7 @@
     {
       "nome": "PR_COTA_SUBSCR_CORRETORA_DISTRIB",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -210,8 +193,7 @@
     {
       "nome": "NR_COTST_SUBSCR_PJ_FINANC",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -219,8 +201,7 @@
     {
       "nome": "PR_COTA_SUBSCR_PJ_FINANC",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -228,8 +209,7 @@
     {
       "nome": "NR_COTST_SUBSCR_INVNR",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -237,8 +217,7 @@
     {
       "nome": "PR_COTA_SUBSCR_INVNR",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -246,8 +225,7 @@
     {
       "nome": "NR_COTST_SUBSCR_EAPC",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -255,8 +233,7 @@
     {
       "nome": "PR_COTA_SUBSCR_EAPC",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -264,8 +241,7 @@
     {
       "nome": "NR_COTST_SUBSCR_EFPC",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -273,8 +249,7 @@
     {
       "nome": "PR_COTA_SUBSCR_EFPC",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -282,8 +257,7 @@
     {
       "nome": "NR_COTST_SUBSCR_RPPS",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -291,8 +265,7 @@
     {
       "nome": "PR_COTA_SUBSCR_RPPS",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -300,8 +273,7 @@
     {
       "nome": "NR_COTST_SUBSCR_SEGUR",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -309,8 +281,7 @@
     {
       "nome": "PR_COTA_SUBSCR_SEGUR",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -318,8 +289,7 @@
     {
       "nome": "NR_COTST_SUBSCR_CAPITALIZ",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -327,8 +297,7 @@
     {
       "nome": "PR_COTA_SUBSCR_CAPITALIZ",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -336,8 +305,7 @@
     {
       "nome": "NR_COTST_SUBSCR_FII",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -345,8 +313,7 @@
     {
       "nome": "PR_COTA_SUBSCR_FII",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -354,8 +321,7 @@
     {
       "nome": "NR_COTST_SUBSCR_FI",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -363,8 +329,7 @@
     {
       "nome": "PR_COTA_SUBSCR_FI",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -372,8 +337,7 @@
     {
       "nome": "NR_COTST_SUBSCR_DISTRIB",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -381,8 +345,7 @@
     {
       "nome": "PR_COTA_SUBSCR_DISTRIB",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -390,8 +353,7 @@
     {
       "nome": "NR_COTST_SUBSCR_OUTRO",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -399,8 +361,7 @@
     {
       "nome": "PR_COTA_SUBSCR_OUTRO",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -408,8 +369,7 @@
     {
       "nome": "NR_TOTAL_COTST_SUBSCR",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -417,8 +377,7 @@
     {
       "nome": "PR_TOTAL_COTA_SUBSCR",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -434,8 +393,7 @@
     {
       "nome": "NR_COTST_SUBSCR_CLASSE",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -443,8 +401,7 @@
     {
       "nome": "QT_COTA_SUBSCR_CLASSE",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -452,8 +409,7 @@
     {
       "nome": "QT_COTA_INTEGR_CLASSE",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -461,8 +417,7 @@
     {
       "nome": "VL_QUOTA_CLASSE",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"

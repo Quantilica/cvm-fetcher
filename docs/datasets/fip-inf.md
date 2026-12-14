@@ -131,54 +131,54 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 | `DENOM_SOCIAL` | `DENOM_SOCIAL` | texto | Denominação Social | — | todo |
 | `DT_COMPTC` | `DT_COMPTC` | texto | Data de competência do documento | — | todo |
 | `VL_PATRIM_LIQ` | `VL_PATRIM_LIQ` | decimal | Valor do patrimônio líquido | moeda (R$) | todo |
-| `QT_COTA` | `QT_COTA` | decimal / texto | Quantidade de Cotas | quantidade | todo |
-| `VL_PATRIM_COTA` | `VL_PATRIM_COTA` | decimal / texto | Valor Patrimonial da Cota | moeda (R$ por cota) | todo |
-| `NR_COTST` | `NR_COTST` | inteiro / texto | Número de cotistas | quantidade | todo |
+| `QT_COTA` | `QT_COTA` | decimal | Quantidade de Cotas | quantidade | todo |
+| `VL_PATRIM_COTA` | `VL_PATRIM_COTA` | decimal | Valor Patrimonial da Cota | moeda (R$ por cota) | todo |
+| `NR_COTST` | `NR_COTST` | decimal | Número de cotistas | quantidade | todo |
 | `ENTID_INVEST` | `ENTID_INVEST` | texto | Indica se o fundo é entidade de investimento | S/N | todo |
 | `PUBLICO_ALVO` | `PUBLICO_ALVO` | texto | Público-alvo | — | todo |
-| `VL_CAP_COMPROM` | `VL_CAP_COMPROM` | decimal / texto | Valor total do capital comprometido | moeda (R$) | todo |
-| `QT_COTA_SUBSCR` | `QT_COTA_SUBSCR` | decimal / texto | Quantidade de cotas subscritas | quantidade | todo |
-| `VL_CAP_SUBSCR` | `VL_CAP_SUBSCR` | decimal / texto | Valor total do capital subscrito | moeda (R$) | todo |
-| `QT_COTA_INTEGR` | `QT_COTA_INTEGR` | decimal / texto | Quantidade de cotas integralizadas | quantidade | todo |
-| `VL_CAP_INTEGR` | `VL_CAP_INTEGR` | decimal / texto | Valor total do capital integralizado | moeda (R$) | todo |
-| `VL_INVEST_FIP_COTA` | `VL_INVEST_FIP_COTA` | decimal / texto | Valor total investido em cotas de outros FIP | moeda (R$) | todo |
-| `NR_COTST_SUBSCR_PF` | `NR_COTST_SUBSCR_PF` | decimal / texto | Número de cotistas subscritores na categoria Pessoa Física | quantidade | todo |
-| `PR_COTA_SUBSCR_PF` | `PR_COTA_SUBSCR_PF` | decimal / texto | Percentual das cotas subscritas na categoria Pessoa Física | percentual (%) | todo |
-| `NR_COTST_SUBSCR_PJ_NAO_FINANC` | `NR_COTST_SUBSCR_PJ_NAO_FINANC` | decimal / texto | Número de cotistas subscritores na categoria Pessoa Jurídica Não Financeira | quantidade | todo |
-| `PR_COTA_SUBSCR_PJ_NAO_FINANC` | `PR_COTA_SUBSCR_PJ_NAO_FINANC` | decimal / texto | Percentual das cotas subscritas na categoria Pessoa Jurídica Não Financeira | percentual (%) | todo |
-| `NR_COTST_SUBSCR_BANCO` | `NR_COTST_SUBSCR_BANCO` | decimal / texto | Número de cotistas subscritores na categoria Banco Comercial | quantidade | todo |
-| `PR_COTA_SUBSCR_BANCO` | `PR_COTA_SUBSCR_BANCO` | decimal / texto | Percentual das cotas subscritas na categoria Banco Comercial | percentual (%) | todo |
-| `NR_COTST_SUBSCR_CORRETORA_DISTRIB` | `NR_COTST_SUBSCR_CORRETORA_DISTRIB` | decimal / texto | Número de cotistas subscritores na categoria Corretora ou Distribuidora | quantidade | todo |
-| `PR_COTA_SUBSCR_CORRETORA_DISTRIB` | `PR_COTA_SUBSCR_CORRETORA_DISTRIB` | decimal / texto | Percentual das cotas subscritas na categoria Corretora ou Distribuidora | percentual (%) | todo |
-| `NR_COTST_SUBSCR_PJ_FINANC` | `NR_COTST_SUBSCR_PJ_FINANC` | decimal / texto | Número de cotistas subscritores na categoria Outras Pessoas Jurídicas Financeiras | quantidade | todo |
-| `PR_COTA_SUBSCR_PJ_FINANC` | `PR_COTA_SUBSCR_PJ_FINANC` | decimal / texto | Percentual das cotas subscritas na categoria Outras Pessoas Jurídicas Financeiras | percentual (%) | todo |
-| `NR_COTST_SUBSCR_INVNR` | `NR_COTST_SUBSCR_INVNR` | decimal / texto | Número de cotistas subscritores na categoria Investidores Não Residentes | quantidade | todo |
-| `PR_COTA_SUBSCR_INVNR` | `PR_COTA_SUBSCR_INVNR` | decimal / texto | Percentual das cotas subscritas na categoria Investidores Não Residentes | percentual (%) | todo |
-| `NR_COTST_SUBSCR_EAPC` | `NR_COTST_SUBSCR_EAPC` | decimal / texto | Número de cotistas subscritores na categoria Entidade Aberta de Previdência Complementar | quantidade | todo |
-| `PR_COTA_SUBSCR_EAPC` | `PR_COTA_SUBSCR_EAPC` | decimal / texto | Percentual das cotas subscritas na categoria Entidade Aberta de Previdência Complementar | percentual (%) | todo |
-| `NR_COTST_SUBSCR_EFPC` | `NR_COTST_SUBSCR_EFPC` | decimal / texto | Número de cotistas subscritores na categoria Entidade Fechada de Previdência Complementar | quantidade | todo |
-| `PR_COTA_SUBSCR_EFPC` | `PR_COTA_SUBSCR_EFPC` | decimal / texto | Percentual das cotas subscritas na categoria Entidade Fechada de Previdência Complementar | percentual (%) | todo |
-| `NR_COTST_SUBSCR_RPPS` | `NR_COTST_SUBSCR_RPPS` | decimal / texto | Número de cotistas subscritores na categoria Regime Próprio de Previdência dos Servidores Públicos | quantidade | todo |
-| `PR_COTA_SUBSCR_RPPS` | `PR_COTA_SUBSCR_RPPS` | decimal / texto | Percentual das cotas subscritas na categoria Regime Próprio de Previdência dos Servidores Públicos | percentual (%) | todo |
-| `NR_COTST_SUBSCR_SEGUR` | `NR_COTST_SUBSCR_SEGUR` | decimal / texto | Número de cotistas subscritores na categoria Sociedade Seguradora ou Resseguradora | quantidade | todo |
-| `PR_COTA_SUBSCR_SEGUR` | `PR_COTA_SUBSCR_SEGUR` | decimal / texto | Percentual das cotas subscritas na categoria Sociedade Seguradora ou Resseguradora | percentual (%) | todo |
-| `NR_COTST_SUBSCR_CAPITALIZ` | `NR_COTST_SUBSCR_CAPITALIZ` | decimal / texto | Número de cotistas subscritores na categoria Sociedade de Capitalização e de Arrendamento Mercantil | quantidade | todo |
-| `PR_COTA_SUBSCR_CAPITALIZ` | `PR_COTA_SUBSCR_CAPITALIZ` | decimal / texto | Percentual das cotas subscritas na categoria Sociedade de Capitalização e de Arrendamento Mercantil | percentual (%) | todo |
-| `NR_COTST_SUBSCR_FII` | `NR_COTST_SUBSCR_FII` | decimal / texto | Número de cotistas subscritores na categoria Fundos de Investimento Imobiliário | quantidade | todo |
-| `PR_COTA_SUBSCR_FII` | `PR_COTA_SUBSCR_FII` | decimal / texto | Percentual das cotas subscritas na categoria Fundos de Investimento Imobiliário | percentual (%) | todo |
-| `NR_COTST_SUBSCR_FI` | `NR_COTST_SUBSCR_FI` | decimal / texto | Número de cotistas subscritores na categoria Outros Fundos de Investimento | quantidade | todo |
-| `PR_COTA_SUBSCR_FI` | `PR_COTA_SUBSCR_FI` | decimal / texto | Percentual das cotas subscritas na categoria Outros Fundos de Investimento | percentual (%) | todo |
-| `NR_COTST_SUBSCR_DISTRIB` | `NR_COTST_SUBSCR_DISTRIB` | decimal / texto | Número de cotistas subscritores na categoria Cotistas de Distribuidores do Fundo | quantidade | todo |
-| `PR_COTA_SUBSCR_DISTRIB` | `PR_COTA_SUBSCR_DISTRIB` | decimal / texto | Percentual das cotas subscritas na categoria Cotistas de Distribuidores do Fundo | percentual (%) | todo |
-| `NR_COTST_SUBSCR_OUTRO` | `NR_COTST_SUBSCR_OUTRO` | decimal / texto | Número de cotistas subscritores na categoria Outros Tipos de Cotistas Não Relacionados | quantidade | todo |
-| `PR_COTA_SUBSCR_OUTRO` | `PR_COTA_SUBSCR_OUTRO` | decimal / texto | Percentual das cotas subscritas na categoria Outros Tipos de Cotistas Não Relacionados | percentual (%) | todo |
-| `NR_TOTAL_COTST_SUBSCR` | `NR_TOTAL_COTST_SUBSCR` | decimal / texto | Número total de cotistas subscritores | quantidade | todo |
-| `PR_TOTAL_COTA_SUBSCR` | `PR_TOTAL_COTA_SUBSCR` | decimal / texto | Percentual total das cotas subscritas | percentual (%) | todo |
+| `VL_CAP_COMPROM` | `VL_CAP_COMPROM` | decimal | Valor total do capital comprometido | moeda (R$) | todo |
+| `QT_COTA_SUBSCR` | `QT_COTA_SUBSCR` | decimal | Quantidade de cotas subscritas | quantidade | todo |
+| `VL_CAP_SUBSCR` | `VL_CAP_SUBSCR` | decimal | Valor total do capital subscrito | moeda (R$) | todo |
+| `QT_COTA_INTEGR` | `QT_COTA_INTEGR` | decimal | Quantidade de cotas integralizadas | quantidade | todo |
+| `VL_CAP_INTEGR` | `VL_CAP_INTEGR` | decimal | Valor total do capital integralizado | moeda (R$) | todo |
+| `VL_INVEST_FIP_COTA` | `VL_INVEST_FIP_COTA` | decimal | Valor total investido em cotas de outros FIP | moeda (R$) | todo |
+| `NR_COTST_SUBSCR_PF` | `NR_COTST_SUBSCR_PF` | decimal | Número de cotistas subscritores na categoria Pessoa Física | quantidade | todo |
+| `PR_COTA_SUBSCR_PF` | `PR_COTA_SUBSCR_PF` | decimal | Percentual das cotas subscritas na categoria Pessoa Física | percentual (%) | todo |
+| `NR_COTST_SUBSCR_PJ_NAO_FINANC` | `NR_COTST_SUBSCR_PJ_NAO_FINANC` | decimal | Número de cotistas subscritores na categoria Pessoa Jurídica Não Financeira | quantidade | todo |
+| `PR_COTA_SUBSCR_PJ_NAO_FINANC` | `PR_COTA_SUBSCR_PJ_NAO_FINANC` | decimal | Percentual das cotas subscritas na categoria Pessoa Jurídica Não Financeira | percentual (%) | todo |
+| `NR_COTST_SUBSCR_BANCO` | `NR_COTST_SUBSCR_BANCO` | decimal | Número de cotistas subscritores na categoria Banco Comercial | quantidade | todo |
+| `PR_COTA_SUBSCR_BANCO` | `PR_COTA_SUBSCR_BANCO` | decimal | Percentual das cotas subscritas na categoria Banco Comercial | percentual (%) | todo |
+| `NR_COTST_SUBSCR_CORRETORA_DISTRIB` | `NR_COTST_SUBSCR_CORRETORA_DISTRIB` | decimal | Número de cotistas subscritores na categoria Corretora ou Distribuidora | quantidade | todo |
+| `PR_COTA_SUBSCR_CORRETORA_DISTRIB` | `PR_COTA_SUBSCR_CORRETORA_DISTRIB` | decimal | Percentual das cotas subscritas na categoria Corretora ou Distribuidora | percentual (%) | todo |
+| `NR_COTST_SUBSCR_PJ_FINANC` | `NR_COTST_SUBSCR_PJ_FINANC` | decimal | Número de cotistas subscritores na categoria Outras Pessoas Jurídicas Financeiras | quantidade | todo |
+| `PR_COTA_SUBSCR_PJ_FINANC` | `PR_COTA_SUBSCR_PJ_FINANC` | decimal | Percentual das cotas subscritas na categoria Outras Pessoas Jurídicas Financeiras | percentual (%) | todo |
+| `NR_COTST_SUBSCR_INVNR` | `NR_COTST_SUBSCR_INVNR` | decimal | Número de cotistas subscritores na categoria Investidores Não Residentes | quantidade | todo |
+| `PR_COTA_SUBSCR_INVNR` | `PR_COTA_SUBSCR_INVNR` | decimal | Percentual das cotas subscritas na categoria Investidores Não Residentes | percentual (%) | todo |
+| `NR_COTST_SUBSCR_EAPC` | `NR_COTST_SUBSCR_EAPC` | decimal | Número de cotistas subscritores na categoria Entidade Aberta de Previdência Complementar | quantidade | todo |
+| `PR_COTA_SUBSCR_EAPC` | `PR_COTA_SUBSCR_EAPC` | decimal | Percentual das cotas subscritas na categoria Entidade Aberta de Previdência Complementar | percentual (%) | todo |
+| `NR_COTST_SUBSCR_EFPC` | `NR_COTST_SUBSCR_EFPC` | decimal | Número de cotistas subscritores na categoria Entidade Fechada de Previdência Complementar | quantidade | todo |
+| `PR_COTA_SUBSCR_EFPC` | `PR_COTA_SUBSCR_EFPC` | decimal | Percentual das cotas subscritas na categoria Entidade Fechada de Previdência Complementar | percentual (%) | todo |
+| `NR_COTST_SUBSCR_RPPS` | `NR_COTST_SUBSCR_RPPS` | decimal | Número de cotistas subscritores na categoria Regime Próprio de Previdência dos Servidores Públicos | quantidade | todo |
+| `PR_COTA_SUBSCR_RPPS` | `PR_COTA_SUBSCR_RPPS` | decimal | Percentual das cotas subscritas na categoria Regime Próprio de Previdência dos Servidores Públicos | percentual (%) | todo |
+| `NR_COTST_SUBSCR_SEGUR` | `NR_COTST_SUBSCR_SEGUR` | decimal | Número de cotistas subscritores na categoria Sociedade Seguradora ou Resseguradora | quantidade | todo |
+| `PR_COTA_SUBSCR_SEGUR` | `PR_COTA_SUBSCR_SEGUR` | decimal | Percentual das cotas subscritas na categoria Sociedade Seguradora ou Resseguradora | percentual (%) | todo |
+| `NR_COTST_SUBSCR_CAPITALIZ` | `NR_COTST_SUBSCR_CAPITALIZ` | decimal | Número de cotistas subscritores na categoria Sociedade de Capitalização e de Arrendamento Mercantil | quantidade | todo |
+| `PR_COTA_SUBSCR_CAPITALIZ` | `PR_COTA_SUBSCR_CAPITALIZ` | decimal | Percentual das cotas subscritas na categoria Sociedade de Capitalização e de Arrendamento Mercantil | percentual (%) | todo |
+| `NR_COTST_SUBSCR_FII` | `NR_COTST_SUBSCR_FII` | decimal | Número de cotistas subscritores na categoria Fundos de Investimento Imobiliário | quantidade | todo |
+| `PR_COTA_SUBSCR_FII` | `PR_COTA_SUBSCR_FII` | decimal | Percentual das cotas subscritas na categoria Fundos de Investimento Imobiliário | percentual (%) | todo |
+| `NR_COTST_SUBSCR_FI` | `NR_COTST_SUBSCR_FI` | decimal | Número de cotistas subscritores na categoria Outros Fundos de Investimento | quantidade | todo |
+| `PR_COTA_SUBSCR_FI` | `PR_COTA_SUBSCR_FI` | decimal | Percentual das cotas subscritas na categoria Outros Fundos de Investimento | percentual (%) | todo |
+| `NR_COTST_SUBSCR_DISTRIB` | `NR_COTST_SUBSCR_DISTRIB` | decimal | Número de cotistas subscritores na categoria Cotistas de Distribuidores do Fundo | quantidade | todo |
+| `PR_COTA_SUBSCR_DISTRIB` | `PR_COTA_SUBSCR_DISTRIB` | decimal | Percentual das cotas subscritas na categoria Cotistas de Distribuidores do Fundo | percentual (%) | todo |
+| `NR_COTST_SUBSCR_OUTRO` | `NR_COTST_SUBSCR_OUTRO` | decimal | Número de cotistas subscritores na categoria Outros Tipos de Cotistas Não Relacionados | quantidade | todo |
+| `PR_COTA_SUBSCR_OUTRO` | `PR_COTA_SUBSCR_OUTRO` | decimal | Percentual das cotas subscritas na categoria Outros Tipos de Cotistas Não Relacionados | percentual (%) | todo |
+| `NR_TOTAL_COTST_SUBSCR` | `NR_TOTAL_COTST_SUBSCR` | decimal | Número total de cotistas subscritores | quantidade | todo |
+| `PR_TOTAL_COTA_SUBSCR` | `PR_TOTAL_COTA_SUBSCR` | decimal | Percentual total das cotas subscritas | percentual (%) | todo |
 | `CLASSE_COTA` | `CLASSE_COTA` | texto | Classe de cotas | — | todo |
-| `NR_COTST_SUBSCR_CLASSE` | `NR_COTST_SUBSCR_CLASSE` | decimal / texto | Número de cotistas subscritores na classe | quantidade | todo |
-| `QT_COTA_SUBSCR_CLASSE` | `QT_COTA_SUBSCR_CLASSE` | decimal / texto | Quantidade de cotas subscritas na classe | quantidade | todo |
-| `QT_COTA_INTEGR_CLASSE` | `QT_COTA_INTEGR_CLASSE` | decimal / texto | Quantidade de cotas integralizadas na classe | quantidade | todo |
-| `VL_QUOTA_CLASSE` | `VL_QUOTA_CLASSE` | decimal / texto | Valor da cota da classe | moeda (R$ por cota) | todo |
+| `NR_COTST_SUBSCR_CLASSE` | `NR_COTST_SUBSCR_CLASSE` | decimal | Número de cotistas subscritores na classe | quantidade | todo |
+| `QT_COTA_SUBSCR_CLASSE` | `QT_COTA_SUBSCR_CLASSE` | decimal | Quantidade de cotas subscritas na classe | quantidade | todo |
+| `QT_COTA_INTEGR_CLASSE` | `QT_COTA_INTEGR_CLASSE` | decimal | Quantidade de cotas integralizadas na classe | quantidade | todo |
+| `VL_QUOTA_CLASSE` | `VL_QUOTA_CLASSE` | decimal | Valor da cota da classe | moeda (R$ por cota) | todo |
 | `DIREITO_POLIT_CLASSE` | `DIREITO_POLIT_CLASSE` | texto | Indica se a classe de cotas possui direitos políticos especiais | S/N | todo |
 | `DIREITO_ECON_CLASSE` | `DIREITO_ECON_CLASSE` | texto | Indica se a classe de cotas possui distintos direitos econômico-financeiros | S/N | todo |
 | `TP_FUNDO_CLASSE` | `TP_FUNDO_CLASSE` | texto | Tipo de fundo/classe (só em: `inf_quadrimestral_fip`) | — | todo |
@@ -198,9 +198,9 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 - **Datas de competência no futuro.** O arquivo quadrimestral de 2026, coletado em 2026-11-16, traz 2 linhas com `DT_COMPTC` = 2026-12-31 (ainda não ocorrida); trate-as como erro de preenchimento ou entrega antecipada.
 - **Último trimestre no arquivo quadrimestral.** O arquivo quadrimestral de 2024 traz 156 linhas de `DT_COMPTC` = 2024-03-31 (o último trimestre, entregue no layout anterior), seguidas de 2024-04-30, 2024-08-31 e 2024-12-31 (2.177, 2.258 e 2.230 linhas).
 - **Duas séries, duas tabelas.** Para a série contínua de 2010 a 2026, junte `inf_trimestral_fip` e `inf_quadrimestral_fip` pelas colunas em comum e lembre que a periodicidade mudou.
-- **Tipos inferidos varia muito entre arquivos de FIP.** O trimestral tem dezenas de colunas com tipo diferente entre arquivos (por exemplo `QT_COTA`, `VL_PATRIM_COTA`, `NR_COTST` e `VL_CAP_COMPROM`), porque as colunas vazias viram texto; converta com `CAST`.
+- **Colunas numéricas com tipo fixo.** As 46 colunas `QT_*`, `VL_*`, `NR_*` e `PR_*` são sempre decimais (`double`), em qualquer arquivo, mesmo as de contagem (`NR_COTST`). O leiaute trimestral (2010 a 2023) não traz as colunas por classe e por tipo de cotista que o quadrimestral traz; elas ficam nulas e, antes da correção, saíam como texto (45 colunas com tipo diferente entre arquivos). Lakes convertidos até a versão 0.6.2 do fetcher têm esses tipos misturados; reconverta o dataset. Um valor não numérico numa dessas colunas faz o conversor ler aquele arquivo com o tipo inferido, com aviso.
 - **Linhas repetidas.** O quadrimestral de 2026 tem 6 linhas inteiramente repetidas; remova duplicatas antes de contar fundos.
-- **Tipo inferido varia entre arquivos.** 45 coluna(s) (`QT_COTA`, `VL_PATRIM_COTA`, `NR_COTST`...) ficam com tipos diferentes em arquivos diferentes (por exemplo, número num arquivo e texto noutro, ou texto quando o arquivo traz a coluna toda vazia), porque o conversor infere o tipo de cada CSV. Converta com `CAST` ao ler vários arquivos.
+
 - **Linhas repetidas.** No arquivo mais recente convertido há linhas inteiramente repetidas em: `inf_quadrimestral_fip` (6). Remova as duplicatas antes de contar ou somar.
 
 ## Exemplos

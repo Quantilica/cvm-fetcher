@@ -240,7 +240,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 | `Link_Download_Anexo` | `Link_Download_Anexo` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: link download anexo (só em: `inf_anual_fii_complemento`) | — | todo |
 | `Nome_Diretor_Responsavel` | `Nome_Diretor_Responsavel` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome diretor responsavel (só em: `inf_anual_fii_diretor_responsavel`) | — | todo |
 | `Idade` | `Idade` | texto | Idade (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_representante_cotista`) | — | todo |
-| `CPF` | `CPF` | inteiro / texto | Cadastro de Pessoas Físicas (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_representante_cotista`) | código ou número de identificação (sem unidade) | todo |
+| `CPF` | `CPF` | texto | Cadastro de Pessoas Físicas (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_representante_cotista`) | código ou número de identificação (sem unidade) | todo |
 | `Profissao` | `Profissao` | texto | Profissão (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_representante_cotista`) | — | todo |
 | `Email` | `Email` | texto | Endereço de e-mail (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_geral`, `inf_anual_fii_representante_cotista`) | — | todo |
 | `Formacao_Academica` | `Formacao_Academica` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: formacao academica (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_representante_cotista`) | — | todo |
@@ -362,13 +362,13 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 ## Cuidados de uso
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
-- **CPF em formatos diferentes.** `CPF` em `inf_anual_fii_diretor_responsavel` (arquivo de 2026) vem com máscara em 249 valores, só com 11 dígitos em 130, com 10 dígitos em 24 e com 9 em 4 (zeros à esquerda perdidos na origem), além de poucos outros formatos; em `inf_anual_fii_representante_cotista` o tipo varia entre inteiro e texto conforme o arquivo. Normalize (`regexp_replace(CPF::VARCHAR, '\D', '', 'g')` e `lpad(..., 11, '0')`) antes de usar.
+- **CPF em formatos diferentes.** `CPF` em `inf_anual_fii_diretor_responsavel` (arquivo de 2026) vem com máscara em 249 valores, só com 11 dígitos em 130, com 10 dígitos em 24 e com 9 em 4 (zeros à esquerda perdidos na origem), além de poucos outros formatos; a coluna é sempre texto no lake (nas conversões até a versão 0.6.2, em `inf_anual_fii_representante_cotista` ela vinha como inteiro nos arquivos de alguns anos). Normalize (`regexp_replace(CPF::VARCHAR, '\D', '', 'g')` e `lpad(..., 11, '0')`) antes de usar.
 - **CNPJ de prestadores misto.** `CNPJ_Gestor`, `CNPJ_Custodiante`, `CNPJ_Auditor_Independente` e `CNPJ_Administrador` misturam valores com e sem máscara (por exemplo, 22% com máscara e 63% só com dígitos em `CNPJ_Gestor`); normalize antes de juntar.
 - **Tabelas de ativos com linhas repetidas.** `inf_anual_fii_ativo_transacao` (158), `ativo_valor_contabil` (32) e `ativo_adquirido` (6) têm linhas inteiramente repetidas no arquivo de 2026; remova duplicatas antes de somar.
 - **Dados pessoais.** Há nome, CPF, e-mail e telefone de diretores e representantes de cotistas, e endereço e telefone de prestadores. O fetcher e o lake preservam o que a fonte publica.
-- **Tipo inferido varia entre arquivos.** 7 coluna(s) (`Valor_Pago_Ano_Referencia`, `Percentual_Patrimonio_Valor_Mercado`, `CPF`...) ficam com tipos diferentes em arquivos diferentes (por exemplo, número num arquivo e texto noutro, ou texto quando o arquivo traz a coluna toda vazia), porque o conversor infere o tipo de cada CSV. Converta com `CAST` ao ler vários arquivos.
+- **Tipo inferido varia entre arquivos.** 6 coluna(s) (`Valor_Pago_Ano_Referencia`, `Percentual_Patrimonio_Valor_Mercado`, `Quantidade_Cotas_FII_Detidas`...) ficam com tipos diferentes em arquivos diferentes (por exemplo, número num arquivo e texto noutro, ou texto quando o arquivo traz a coluna toda vazia), porque o conversor infere o tipo de cada CSV. Converta com `CAST` ao ler vários arquivos.
 - **Linhas repetidas.** No arquivo mais recente convertido há linhas inteiramente repetidas em: `inf_anual_fii_ativo_adquirido` (6), `inf_anual_fii_ativo_transacao` (158), `inf_anual_fii_ativo_valor_contabil` (32). Remova as duplicatas antes de contar ou somar.
-- **CEP, DDD, telefone e CPF viram número.** O conversor infere o tipo de cada CSV e lê `CPF` como inteiro, o que descarta zeros à esquerda; reconstrua o texto com `lpad` quando precisar do código.
+- **CEP, DDD, telefone e CPF são texto.** `CPF` sai como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. Lakes convertidos até a versão 0.6.2 do fetcher têm essas colunas com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; reconverta o dataset.
 
 ## Exemplos
 

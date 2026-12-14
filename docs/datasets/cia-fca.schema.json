@@ -291,7 +291,6 @@
     {
       "nome": "CEP",
       "tipos": [
-        "int64",
         "large_string"
       ],
       "periodo_inicio": "2010",
@@ -308,7 +307,6 @@
     {
       "nome": "DDD_Telefone",
       "tipos": [
-        "int64",
         "large_string"
       ],
       "periodo_inicio": "2010",
@@ -317,7 +315,6 @@
     {
       "nome": "Telefone",
       "tipos": [
-        "int64",
         "large_string"
       ],
       "periodo_inicio": "2010",
@@ -334,7 +331,6 @@
     {
       "nome": "DDD_Fax",
       "tipos": [
-        "int64",
         "large_string"
       ],
       "periodo_inicio": "2010",
@@ -343,7 +339,6 @@
     {
       "nome": "Fax",
       "tipos": [
-        "int64",
         "large_string"
       ],
       "periodo_inicio": "2010",

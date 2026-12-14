@@ -116,11 +116,11 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 | `MUN` | `MUN` | texto | Nome do município (só em: `cad_intermed`) | — | todo |
 | `UF` | `UF` | texto | Unidade da Federação (só em: `cad_intermed`) | — | todo |
 | `PAIS` | `PAIS` | texto | País (só em: `cad_intermed`) | — | todo |
-| `CEP` | `CEP` | inteiro | CEP (só em: `cad_intermed`) | código ou número de identificação (sem unidade) | todo |
-| `DDD_TEL` | `DDD_TEL` | inteiro | Código de DDD (Telefone) (só em: `cad_intermed`) | código ou número de identificação (sem unidade) | todo |
-| `TEL` | `TEL` | inteiro | Telefone (só em: `cad_intermed`) | código ou número de identificação (sem unidade) | todo |
-| `DDD_FAX` | `DDD_FAX` | inteiro | Código de DDD (FAX) (só em: `cad_intermed`) | código ou número de identificação (sem unidade) | todo |
-| `FAX` | `FAX` | inteiro | FAX (só em: `cad_intermed`) | código ou número de identificação (sem unidade) | todo |
+| `CEP` | `CEP` | texto | CEP (só em: `cad_intermed`) | código ou número de identificação (sem unidade) | todo |
+| `DDD_TEL` | `DDD_TEL` | texto | Código de DDD (Telefone) (só em: `cad_intermed`) | código ou número de identificação (sem unidade) | todo |
+| `TEL` | `TEL` | texto | Telefone (só em: `cad_intermed`) | código ou número de identificação (sem unidade) | todo |
+| `DDD_FAX` | `DDD_FAX` | texto | Código de DDD (FAX) (só em: `cad_intermed`) | código ou número de identificação (sem unidade) | todo |
+| `FAX` | `FAX` | texto | FAX (só em: `cad_intermed`) | código ou número de identificação (sem unidade) | todo |
 | `EMAIL` | `EMAIL` | texto | Endereço de e-mail (só em: `cad_intermed`) | — | todo |
 | `SITE_WEB` | `SITE_WEB` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: site web (só em: `cad_intermed`) | — | todo |
 | `TP_RESP` | `TP_RESP` | texto | Tipo de responsável (só em: `cad_intermed_resp`) | — | todo |
@@ -140,7 +140,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 - **Cadastro com cancelados.** A maior parte das linhas é de participantes cancelados; filtre `SIT = 'EM FUNCIONAMENTO NORMAL'` para o conjunto ativo. O arquivo é o retrato do último dia útil: o histórico de situação só existe nas cópias que você guardar.
 - **Responsáveis.** A tabela `cad_intermed_resp` repete `TP_PARTIC`, `CNPJ` e `DENOM_SOCIAL` do participante em cada linha e tem uma linha por responsável; `TP_RESP` é nulo em 1.787 das 5.581 linhas (contatos sem tipo informado).
 - **Dados de contato e identificação.** O cadastro traz endereço, telefone, e-mail e nome de responsáveis (`RESP`, `EMAIL_RESP`); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
-- **CEP, DDD, telefone e CPF viram número.** O conversor infere o tipo de cada CSV e lê `CEP`, `DDD_TEL`, `TEL`, `DDD_FAX`, `FAX` como inteiro, o que descarta zeros à esquerda; reconstrua o texto com `lpad` quando precisar do código.
+- **CEP, DDD, telefone e CPF são texto.** `CEP`, `DDD_TEL`, `TEL`, `DDD_FAX`, `FAX` saem como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. Na fonte há CEP de 8 dígitos publicado com 7 (por exemplo, `4551010`), que o lake preserva como veio. Lakes convertidos até a versão 0.6.2 do fetcher têm essas colunas com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; reconverta o dataset.
 
 ## Exemplos
 

@@ -595,7 +595,7 @@
     {
       "nome": "TEL_SAC",
       "tipos": [
-        "int64"
+        "large_string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-10"

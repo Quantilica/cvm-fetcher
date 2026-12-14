@@ -134,13 +134,13 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 | `Bairro` | `Bairro` | texto | Bairro (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador`) | — | todo |
 | `Cidade` | `Cidade` | texto | Cidade (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador`) | — | todo |
 | `Pais` | `Pais` | texto | País (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador` e mais 1) | — | todo |
-| `CEP` | `CEP` | inteiro / texto | CEP (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador`) | — | todo |
+| `CEP` | `CEP` | texto | CEP (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador`) | — | todo |
 | `DDI_Telefone` | `DDI_Telefone` | texto | Código de DDI (Telefone) (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador`) | — | todo |
-| `DDD_Telefone` | `DDD_Telefone` | inteiro / texto | Código de DDD (Telefone) (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador`) | — | todo |
-| `Telefone` | `Telefone` | inteiro / texto | Telefone (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador`) | — | todo |
+| `DDD_Telefone` | `DDD_Telefone` | texto | Código de DDD (Telefone) (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador`) | — | todo |
+| `Telefone` | `Telefone` | texto | Telefone (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador`) | — | todo |
 | `DDI_Fax` | `DDI_Fax` | texto | DDI fax (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador`) | — | todo |
-| `DDD_Fax` | `DDD_Fax` | inteiro / texto | Código de DDD (FAX) (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador`) | — | todo |
-| `Fax` | `Fax` | inteiro / texto | FAX (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador`) | — | todo |
+| `DDD_Fax` | `DDD_Fax` | texto | Código de DDD (FAX) (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador`) | — | todo |
+| `Fax` | `Fax` | texto | FAX (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador`) | — | todo |
 | `Email` | `Email` | texto | Endereço de e-mail (só em: `fca_cia_aberta_departamento_acionistas`, `fca_cia_aberta_dri`, `fca_cia_aberta_endereco`, `fca_cia_aberta_escriturador`) | — | todo |
 | `Tipo_Responsavel` | `Tipo_Responsavel` | texto | Tipo de responsável (só em: `fca_cia_aberta_dri`) | — | todo |
 | `Responsavel` | `Responsavel` | texto | Responsável (só em: `fca_cia_aberta_dri`) | — | todo |
@@ -200,7 +200,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
 - O FCA é reentregue com frequência: o mesmo `CNPJ_Companhia` pode ter várias versões no mesmo ano (`Versao`); use a maior para o retrato mais recente.
 - **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`CPF_CNPJ_Auditor`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
-- **Tipo inferido varia entre arquivos.** 7 coluna(s) (`Versao`, ...) ficam com tipos diferentes em arquivos diferentes (por exemplo, número num arquivo e texto noutro), porque o conversor infere o tipo de cada CSV. Converta com `CAST` ao ler vários arquivos.
+- **Tipo inferido varia entre arquivos.** 2 coluna(s) (`Versao`, `ID_Documento`) ficam com tipos diferentes em arquivos diferentes (por exemplo, número num arquivo e texto noutro), porque o conversor infere o tipo de cada CSV. Converta com `CAST` ao ler vários arquivos.
 
 ## Exemplos
 
