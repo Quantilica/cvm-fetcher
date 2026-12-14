@@ -136,12 +136,31 @@ def test_fip_inf_tem_o_mesmo_tipo_com_coluna_toda_vazia(tmp_path: Path) -> None:
     assert {e["CNPJ_FUNDO"] for e in esquemas} == {pl.String}
 
 
-def test_tipo_fixo_que_nao_cabe_cai_para_o_inferido(
+def test_tipo_fixo_que_nao_cabe_so_a_coluna_culpada_vira_texto(
     tmp_path: Path, caplog: pytest.LogCaptureFixture
 ) -> None:
     path = tmp_path / "inf_trimestral_fip_2020.csv"
-    path.write_text("CNPJ_FUNDO;QT_COTA\n00.000.000/0001-91;n/d\n", encoding="latin-1")
+    path.write_text(
+        "CNPJ_FUNDO;QT_COTA;VL_PATRIM_COTA;NR_COTST\n"
+        "00.000.000/0001-91;n/d;1.5;3\n"
+        "00.000.000/0002-72;10;2.5;\n",
+        encoding="latin-1",
+    )
     with caplog.at_level(logging.WARNING, logger="cvm_fetcher.lake"):
         df = _read_csv_with_codes(path, "fip-inf")
-    assert df["QT_COTA"].to_list() == ["n/d"]
+    assert df["QT_COTA"].to_list() == ["n/d", "10"]
+    assert df.schema["VL_PATRIM_COTA"] == pl.Float64
+    assert df.schema["NR_COTST"] == pl.Float64
     assert "QT_COTA" in caplog.text
+    assert "VL_PATRIM_COTA" not in caplog.text
+    assert "NR_COTST" not in caplog.text
+
+
+def test_erro_que_nao_e_de_tipo_fixo_nao_vira_aviso_de_tipo(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    path = tmp_path / "inexistente.csv"  # a leitura falha por outra causa
+    with caplog.at_level(logging.WARNING, logger="cvm_fetcher.lake"):
+        with pytest.raises(Exception):  # noqa: B017, PT011
+            _read_csv_with_codes(path, "fip-inf")
+    assert "tipo fixo" not in caplog.text

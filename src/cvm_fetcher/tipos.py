@@ -79,11 +79,14 @@ def _regra(padrao: str, tipo: pl.DataType | type) -> RegraDeTipo:
 
 #: Tipos fixos por dataset, para colunas numéricas cujo tipo inferido muda de um
 #: arquivo para outro (coluna toda vazia num arquivo vira texto; inteira num e
-#: decimal noutro). ``Float64`` guarda sem perda as contagens e os valores.
+#: decimal noutro). ``Float64`` guarda sem perda inteiros até 2**53 (cerca de 15
+#: dígitos), o que cobre as contagens e os valores desses datasets; um código
+#: longo que pareça número não deve entrar aqui (use texto).
 TIPOS_POR_DATASET: dict[str, tuple[RegraDeTipo, ...]] = {
-    # 45 das 46 colunas numéricas mudavam de tipo: as do leiaute trimestral
-    # (2010 a 2023) não têm as colunas por classe e as de subscrição por tipo de
-    # cotista, que o leiaute quadrimestral traz.
+    # 45 das 46 colunas numéricas mudavam de tipo: em parte dos arquivos (por
+    # exemplo, as de subscrição por tipo de cotista nos trimestrais antigos e
+    # ``QT_COTA`` nos quadrimestrais) a coluna existe, mas vem vazia, e o Polars
+    # a lia como texto.
     "fip-inf": (_regra(r"(QT|VL|NR|PR)_[A-Z_]+", pl.Float64),),
 }
 

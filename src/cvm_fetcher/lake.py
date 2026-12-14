@@ -44,6 +44,7 @@ from cvm_fetcher import __version__
 from cvm_fetcher.catalog import GROUPS
 from cvm_fetcher.reader import read_csv_smart
 from cvm_fetcher.tipos import codigo_overrides, eh_coluna_de_codigo, tipo_overrides
+from cvm_fetcher.zips import zip_sem_arquivos
 
 SOURCE_ID = "cvm"
 
@@ -56,6 +57,34 @@ logger = logging.getLogger(__name__)
 #: com outra revisão no lake, o ZIP é reconvertido. Não é a versão do pacote, que
 #: muda sem mexer no layout. A reconversão não apaga as saídas de chaves antigas.
 LAKE_LAYOUT_REVISION = 1
+
+#: Revisão do que o conversor grava, por dataset: sobe quando a mudança não toca o
+#: bruto, só o tipo ou o valor das colunas (``LAKE_LAYOUT_REVISION`` não serve: ele
+#: reconverte todo ZIP). O ``LakeWriter`` grava a revisão em cada Parquet e, com
+#: ``if_converter_older``, reconverte sozinho no build seguinte o que foi gravado
+#: com revisão menor (ausente vale 0), sem ``--force``. Dataset fora do mapa não
+#: declara revisão e nada muda para ele.
+#:
+#: 1: CEP, DDD, telefone e CPF passam a texto; ``fip-inf`` passa a ter as colunas
+#: numéricas sempre decimais (``cvm_fetcher.tipos``). Mudar de novo o tipo de uma
+#: coluna de um dataset pede subir o valor dele aqui.
+REVISAO_DO_CONVERSOR: dict[str, int] = {
+    dataset: 1
+    for dataset in (
+        "adm-cart-cad",
+        "agente-auton-cad",
+        "agente-fiduc-cad",
+        "auditor-cad",
+        "cia-cad",
+        "cia-fca",
+        "cia-fre",
+        "consultor-cad",
+        "fi-lamina",
+        "fii-inf-anual",
+        "fip-inf",
+        "intermed-cad",
+    )
+}
 
 DATASET_ALIASES: dict[str, str] = {
     "securit-cri": "securitizacao_cri",
@@ -110,8 +139,8 @@ def _read_csv_with_codes(path: Path, group: str | None = None) -> pl.DataFrame:
     """Lê um CSV da CVM com os tipos fixos (códigos como texto, esquema estável).
 
     Se o tipo fixo de uma coluna numérica não couber nos valores do arquivo
-    (texto onde se esperava número), o arquivo é lido de novo só com os códigos
-    como texto e o tipo inferido, com um aviso: a conversão não falha por isso.
+    (texto onde se esperava número), só essa coluna sai como texto, com um aviso
+    (dado depois da segunda leitura): a conversão não falha por isso.
     """
     overrides = _detect_code_overrides(path, group)
     try:
@@ -120,16 +149,44 @@ def _read_csv_with_codes(path: Path, group: str | None = None) -> pl.DataFrame:
         fixos = {c: t for c, t in overrides.items() if t != pl.String}
         if not fixos:
             raise
-        logger.warning(
-            "%s: tipo fixo não coube nos valores (%s); lido com o tipo inferido",
-            path.name,
-            ", ".join(sorted(fixos)),
-        )
+        # Só a coluna que não cabe no tipo fixo fica como texto: lê as fixas como
+        # texto (se ainda falhar, o erro é de outra causa e segue) e converte
+        # cada uma; as que não convertem ficam texto, com aviso.
         df = read_csv_smart(
             path,
-            schema_overrides={c: t for c, t in overrides.items() if c not in fixos},
+            schema_overrides={**overrides, **{c: pl.String for c in fixos}},
         )
+        falhas = []
+        for coluna, tipo in fixos.items():
+            try:
+                df = df.with_columns(pl.col(coluna).cast(tipo, strict=True))
+            except pl.exceptions.PolarsError:
+                falhas.append(coluna)
+        if falhas:
+            logger.warning(
+                "%s: tipo fixo não coube nos valores (%s); essas colunas ficam "
+                "como texto",
+                path.name,
+                ", ".join(sorted(falhas)),
+            )
     return _cast_code_columns(df)
+
+
+def _novo_writer(
+    dataset_dir: Path,
+    descriptor: DatasetDescriptor,
+    group: str,
+    *,
+    force: bool = False,
+) -> LakeWriter:
+    """``LakeWriter`` do dataset, com a revisão do conversor dele (se houver)."""
+    return LakeWriter(
+        dataset_dir,
+        descriptor,
+        force=force,
+        converter_revision=REVISAO_DO_CONVERSOR.get(group),
+        if_converter_older=True,
+    )
 
 
 def _zip_converter_tag() -> str:
@@ -198,22 +255,6 @@ def _revisao_do_layout_velha(writer: LakeWriter, path: Path) -> bool:
     return writer.origin_complete(path) and not writer.origin_complete(
         path, converter=_zip_converter_tag()
     )
-
-
-def _zip_sem_arquivos(path: Path) -> bool:
-    """O ZIP não tem arquivo nenhum (a fonte às vezes publica o ZIP vazio).
-
-    Um ZIP vazio tem 22 bytes (só o registro de fim do diretório central), ou 0
-    byte quando a coleta gravou um corpo vazio. Um ZIP corrompido que não é nada
-    disso continua levantando ``BadZipFile``: é erro de verdade.
-    """
-    try:
-        with zipfile.ZipFile(path) as z:
-            return not any(not nome.endswith("/") for nome in z.namelist())
-    except zipfile.BadZipFile:
-        if path.stat().st_size == 0:
-            return True
-        raise
 
 
 @dataclass
@@ -335,7 +376,7 @@ class LakeConverter:
 
             if writer_key not in writers:
                 alias = DATASET_ALIASES.get(group, group.replace("-", "_"))
-                writers[writer_key] = LakeWriter(
+                writers[writer_key] = _novo_writer(
                     lake_dir / SOURCE_ID / group,
                     DatasetDescriptor(
                         source_id=SOURCE_ID,
@@ -344,6 +385,7 @@ class LakeConverter:
                         partition_keys=part_keys,
                         partition_types=partition_types_for(part_keys),
                     ),
+                    group,
                     force=force,
                 )
             writer = writers[writer_key]
@@ -382,8 +424,8 @@ class LakeConverter:
                 try:
                     em_dia = _zip_outputs_current(writer, path, part_vals)
                     if em_dia is None and _revisao_do_layout_velha(writer, path):
-                        zip_writer = LakeWriter(
-                            writer.dataset_dir, writer.descriptor, force=True
+                        zip_writer = _novo_writer(
+                            writer.dataset_dir, writer.descriptor, group, force=True
                         )
                 except Exception as exc:  # noqa: BLE001 - na dúvida, converte como antes
                     logger.warning(
@@ -404,9 +446,13 @@ class LakeConverter:
                     result.skipped += em_dia
                     continue
                 try:
-                    vazio = _zip_sem_arquivos(path)
-                except (OSError, zipfile.BadZipFile) as exc:
-                    result.errors.append(f"{path.name}: {exc}")
+                    vazio = zip_sem_arquivos(path)
+                except Exception as exc:  # noqa: BLE001 - erro só deste arquivo
+                    # Inclui UnicodeDecodeError (nome de membro inválido com a
+                    # flag UTF-8): um ZIP ruim não derruba o convert() inteiro.
+                    message = str(exc).strip()
+                    first_line = message.splitlines()[0] if message else repr(exc)
+                    result.errors.append(f"{path.name}: {first_line}")
                     continue
                 if vazio:
                     # Retratos vazios não substituem a conversão anterior: nada é

@@ -120,3 +120,29 @@ def test_zip_corrompido_continua_sendo_erro(tmp_path: Path) -> None:
     (raw / "oferta_distribuicao@20261114.zip").write_bytes(b"isto nao e um zip")
     res, _ = _converter(tmp_path / "raw", tmp_path, "ofertas")
     assert len(res.errors) == 1
+
+
+def test_zip_com_nome_de_membro_invalido_e_erro_so_dele(tmp_path: Path) -> None:
+    raw = tmp_path / "raw" / "ofertas"
+    raw.mkdir(parents=True)
+    ruim = raw / "oferta_distribuicao@20261114.zip"
+    with zipfile.ZipFile(ruim, "w") as z:
+        z.writestr("aa.csv", "x\n1\n")
+    dados = bytearray(ruim.read_bytes().replace(b"aa.csv", b"\xff\xfe.csv"))
+    # Liga a flag "nome em UTF-8" (bit 11) nos cabeçalhos local e central.
+    for marca, deslocamento in ((b"PK\x03\x04", 6), (b"PK\x01\x02", 8)):
+        i = dados.index(marca) + deslocamento
+        dados[i + 1] |= 0x08
+    ruim.write_bytes(bytes(dados))
+    # Outro dataset no mesmo convert: precisa ser convertido mesmo assim.
+    cad = tmp_path / "raw" / "cia-cad"
+    cad.mkdir()
+    (cad / "cad_cia_aberta@20261201.csv").write_text(
+        "CNPJ_CIA\n1\n", encoding="latin-1"
+    )
+
+    res = converter.convert(tmp_path / "raw", tmp_path / "lake")
+
+    assert len(res.errors) == 1
+    assert res.errors[0].startswith("oferta_distribuicao@20261114.zip:")
+    assert res.converted == 1
