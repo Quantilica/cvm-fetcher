@@ -7,6 +7,11 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Corrigido
+
+- `lake`: o ZIP da fonte sem arquivo nenhum (22 bytes, só o registro de fim; a CVM publicou assim o de `ofertas` em 2026-11-14) deixa de ser erro de conversão. O ZIP é pulado com aviso, nada é gravado nem podado, e o próximo ZIP com conteúdo reconverta o dataset. Um ZIP corrompido continua sendo erro.
+- `ofertas`: o ZIP passou a trazer três CSV (`oferta_distribuicao`, `oferta_resolucao_160` e `oferta_plataforma_crowdfunding`, este novo). O conversor já gravava todos os membros do ZIP; a mudança é coberta por teste. **Reconverta `ofertas`** para ganhar o Parquet de `oferta_plataforma_crowdfunding`.
+
 ## [0.6.2] - 2026-12-09
 
 ### Corrigido

@@ -180,6 +180,22 @@ def _revisao_do_layout_velha(writer: LakeWriter, path: Path) -> bool:
     )
 
 
+def _zip_sem_arquivos(path: Path) -> bool:
+    """O ZIP não tem arquivo nenhum (a fonte às vezes publica o ZIP vazio).
+
+    Um ZIP vazio tem 22 bytes (só o registro de fim do diretório central), ou 0
+    byte quando a coleta gravou um corpo vazio. Um ZIP corrompido que não é nada
+    disso continua levantando ``BadZipFile``: é erro de verdade.
+    """
+    try:
+        with zipfile.ZipFile(path) as z:
+            return not any(not nome.endswith("/") for nome in z.namelist())
+    except zipfile.BadZipFile:
+        if path.stat().st_size == 0:
+            return True
+        raise
+
+
 @dataclass
 class ConvertResult:
     """Counts of a conversion run; ``errors`` holds one message per failure."""
@@ -366,6 +382,21 @@ class LakeConverter:
                         {o.rsplit("/", 1)[-1] for o in outputs},
                     )
                     result.skipped += em_dia
+                    continue
+                try:
+                    vazio = _zip_sem_arquivos(path)
+                except (OSError, zipfile.BadZipFile) as exc:
+                    result.errors.append(f"{path.name}: {exc}")
+                    continue
+                if vazio:
+                    # Retratos vazios não substituem a conversão anterior: nada é
+                    # gravado nem podado, e o próximo ZIP com conteúdo reconverte.
+                    logger.warning(
+                        "%s: ZIP sem arquivos (a fonte publicou o arquivo vazio); "
+                        "pulado, o lake mantém a conversão anterior",
+                        path.name,
+                    )
+                    result.skipped += 1
                     continue
                 with tempfile.TemporaryDirectory() as tmp:
                     try:
