@@ -1,7 +1,7 @@
 {
   "fonte": "cvm",
   "dataset": "fii-inf-anual",
-  "gerado_em": "2026-11-16T03:58:45+00:00",
+  "gerado_em": "2026-12-14T21:56:25+00:00",
   "particoes": [
     "ano"
   ],
@@ -12,7 +12,7 @@
         "large_string"
       ],
       "periodo_inicio": "2016",
-      "periodo_fim": "2016"
+      "periodo_fim": "2020"
     },
     {
       "nome": "Data_Referencia",
@@ -475,7 +475,8 @@
       "nome": "Percentual_Patrimonio_Valor_Mercado",
       "tipos": [
         "double",
-        "int64"
+        "int64",
+        "large_string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
@@ -539,6 +540,7 @@
     {
       "nome": "Idade",
       "tipos": [
+        "int64",
         "large_string"
       ],
       "periodo_inicio": "2016",
@@ -671,6 +673,7 @@
     {
       "nome": "Numero_Cotistas_Faixa_5a10",
       "tipos": [
+        "double",
         "int64"
       ],
       "periodo_inicio": "2016",
@@ -791,6 +794,7 @@
     {
       "nome": "Numero_Cotistas_Faixa_20a30",
       "tipos": [
+        "double",
         "int64"
       ],
       "periodo_inicio": "2016",
@@ -895,7 +899,8 @@
     {
       "nome": "Percentual_Detido_PF_Faixa_40a50",
       "tipos": [
-        "double"
+        "double",
+        "int64"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
@@ -911,6 +916,7 @@
     {
       "nome": "Numero_Cotistas_Faixa_Acima_50",
       "tipos": [
+        "double",
         "int64"
       ],
       "periodo_inicio": "2016",
@@ -1010,7 +1016,7 @@
         "large_string"
       ],
       "periodo_inicio": "2016",
-      "periodo_fim": "2021"
+      "periodo_fim": "2022"
     },
     {
       "nome": "Data_Funcionamento",
@@ -1362,7 +1368,7 @@
         "large_string"
       ],
       "periodo_inicio": "2016",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "Causa_Contingencia",
@@ -1370,7 +1376,7 @@
         "large_string"
       ],
       "periodo_inicio": "2016",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "Nome_Representante",
@@ -1378,7 +1384,7 @@
         "large_string"
       ],
       "periodo_inicio": "2016",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "Forma_Remuneracao",
@@ -1386,7 +1392,7 @@
         "large_string"
       ],
       "periodo_inicio": "2016",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "Data_Eleicao",
@@ -1394,7 +1400,7 @@
         "large_string"
       ],
       "periodo_inicio": "2016",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "Termino_Mandato",
@@ -1402,7 +1408,7 @@
         "large_string"
       ],
       "periodo_inicio": "2016",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "CNPJ_Fundo_Classe",
@@ -1429,5 +1435,5 @@
       "periodo_fim": "2026"
     }
   ],
-  "arquivos": 36
+  "arquivos": 137
 }

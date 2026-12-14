@@ -92,7 +92,7 @@ dataset:
     - {desde: 2023-10, mudanca: "as ofertas em rito automático (Resolução CVM 160, requeridas desde 2023-01) passam a ser publicadas no segundo CSV, `oferta_resolucao_160` (segundo o portal, desde 2023-10-27)"}
     - {desde: 2026-12, mudanca: "o ZIP passa a trazer um terceiro CSV, `oferta_plataforma_crowdfunding` (ofertas de plataformas de investimento participativo, ICVM 588); a cópia de 2026-12-08 ainda tinha dois CSV e a de 2026-12-10 já tinha os três"}
   revisado_em: 2026-12-14
-  versao_fetcher: 0.6.2
+  versao_fetcher: 0.7.0
 ---
 
 # Ofertas Públicas de Distribuição
@@ -124,7 +124,7 @@ Ofertas públicas de distribuição de valores mobiliários registradas ou dispe
 | Dados pessoais | `Nome_Ofertante` (nome de pessoa física (diretor, responsável ou representante)); `Nome_Vendedor` (nome de pessoa física (diretor, responsável ou representante)) |
 | Eras | 2022-05: entram `Modalidade_Oferta`, `Data_Inicio_Oferta`, `Tipo_Societario_Emissor`, `Tipo_Fundo_Investimento`, `Ultimo_Comunicado` e `Data_Comunicado`; `Modalidade_Registro_Oferta` e `Modalidade_Dispensa_Oferta` viram `Modalidade_Registro` e `Modalidade_Dispensa_Registro` (segundo o portal); 2023-10: as ofertas em rito automático (Resolução CVM 160, requeridas desde 2023-01) passam a ser publicadas no segundo CSV, `oferta_resolucao_160` (segundo o portal, desde 2023-10-27); 2026-12: o ZIP passa a trazer um terceiro CSV, `oferta_plataforma_crowdfunding` (ofertas de plataformas de investimento participativo, ICVM 588); a cópia de 2026-12-08 ainda tinha dois CSV e a de 2026-12-10 já tinha os três |
 | Revisado em | 2026-12-14 |
-| Versão do fetcher | 0.6.2 |
+| Versão do fetcher | 0.7.0 |
 
 ## Origem e coleta
 
@@ -326,7 +326,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, conferidas contra
 
 ## Cuidados de uso
 
-Conferido em 2026-12-14, com os três Parquet de uma conversão local do ZIP de 2026-12-14 e o código do fetcher posterior à versão 0.6.2 (uma conversão feita antes de o ZIP trazer o terceiro CSV não tem a tabela `oferta_plataforma_crowdfunding`; reconverta).
+Conferido em 2026-12-14, com os três Parquet de uma conversão local do ZIP de 2026-12-14 e a versão 0.7.0 do fetcher (uma conversão feita antes de o ZIP trazer o terceiro CSV não tem a tabela `oferta_plataforma_crowdfunding`; reconverta).
 
 - **Três tabelas de leiautes distintos no mesmo dataset.** `oferta_distribuicao` (76 colunas), `oferta_resolucao_160` (71) e `oferta_plataforma_crowdfunding` (30) compartilham poucas colunas (7 entre as duas primeiras; quatro estão nas três). Leia cada Parquet separadamente: empilhá-los deixa nulas as colunas exclusivas de cada uma nas linhas das outras. O mesmo conceito tem nomes diferentes nas duas tabelas: `Data_Registro_Oferta` e `Data_Registro`, `Data_Encerramento_Oferta` e `Data_Encerramento`, `Valor_Total` e `Valor_Total_Registrado`, `Quantidade_Total` e `Qtde_Total_Registrada`, `Oferta_Inicial` e `Oferta_inicial`.
 - **Três regimes, sem chave comum.** Ofertas ICVM e as de rito ordinário da RCVM 160 estão em `oferta_distribuicao`; as de rito automático da RCVM 160, em `oferta_resolucao_160`; as das plataformas de investimento participativo (ICVM 588), em `oferta_plataforma_crowdfunding`, que não traz `Numero_Processo`. Os números de processo têm formatos diferentes (`RJ-1988-4140` contra `SRE/0001/2023`) e nenhum coincide entre as tabelas, então não dá para cruzá-las por `Numero_Processo`; confira o `Rito_Oferta` antes de somar as duas.

@@ -1,7 +1,7 @@
 {
   "fonte": "cvm",
   "dataset": "cia-fre",
-  "gerado_em": "2026-11-16T00:42:54+00:00",
+  "gerado_em": "2026-12-14T21:58:21+00:00",
   "particoes": [
     "ano"
   ],
@@ -254,7 +254,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Pais",
@@ -262,7 +262,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "UF",
@@ -270,7 +270,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Municipio",
@@ -278,7 +278,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Tipo_Propriedade",
@@ -286,7 +286,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Tipo_Ativo",
@@ -294,7 +294,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Descricao_Ativo",
@@ -302,7 +302,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Duracao",
@@ -310,7 +310,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Evento_Perda_Direito",
@@ -318,7 +318,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Consequencia_Perda_Direito",
@@ -326,7 +326,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "ID_Auditor",
@@ -438,7 +438,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Data_Fim_Responsavel_Tecnico",
@@ -446,7 +446,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Responsavel_Tecnico",
@@ -454,7 +454,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "CPF_Responsavel_Tecnico",
@@ -462,7 +462,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Logradouro",
@@ -470,7 +470,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Complemento",
@@ -478,7 +478,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Bairro",
@@ -486,7 +486,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Cidade",
@@ -494,7 +494,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Sigla_UF",
@@ -510,7 +510,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "DDI_Telefone",
@@ -518,7 +518,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "DDD_Telefone",
@@ -526,7 +526,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Telefone",
@@ -534,7 +534,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Fax",
@@ -542,7 +542,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Email",
@@ -550,7 +550,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "ID_Capital_Social",
@@ -622,7 +622,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Data_Deliberacao",
@@ -630,7 +630,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Orgao_Deliberacao_Aumento",
@@ -638,7 +638,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Data_Emissao",
@@ -654,7 +654,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Tipo_Subscricao",
@@ -662,7 +662,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Subscricao_Capital_Anterior",
@@ -670,7 +670,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Fator_Cotacao",
@@ -678,7 +678,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Preco_Emissao",
@@ -686,7 +686,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Criterio_Determinacao_Preco_Emissao",
@@ -694,7 +694,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Forma_Integralizacao",
@@ -702,7 +702,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Tipo_Classe_Acao_Preferencial",
@@ -726,7 +726,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Data_Aprovacao",
@@ -734,7 +734,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Tipo_Evento",
@@ -742,7 +742,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Quantidade_Acoes_Ordinarias_Antes_Aprovacao",
@@ -750,7 +750,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Quantidade_Acoes_Preferenciais_Antes_Aprovacao",
@@ -758,7 +758,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Quantidade_Total_Acoes_Antes_Aprovacao",
@@ -766,7 +766,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Quantidade_Acoes_Ordinarias_Depois_Aprovacao",
@@ -774,7 +774,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Quantidade_Acoes_Preferenciais_Depois_Aprovacao",
@@ -782,7 +782,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Quantidade_Total_Acoes_Depois_Aprovacao",
@@ -790,7 +790,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Quantidade_Acoes_Antes_Aprovacao",
@@ -814,7 +814,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Data_Reducao",
@@ -822,7 +822,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Total_Reducao",
@@ -830,7 +830,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Reducao_Capital_Anterior",
@@ -838,7 +838,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Restituido_Por_Acao",
@@ -846,7 +846,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Forma_Restituicao",
@@ -854,7 +854,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Razao_Reducao",
@@ -862,7 +862,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Titulo_Conversivel_Acao",
@@ -886,7 +886,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Classe_Acao_Preferencial",
@@ -894,7 +894,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Percentual_Tag_Along",
@@ -902,7 +902,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Direito_Dividendo",
@@ -910,7 +910,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Direito_Voto",
@@ -918,7 +918,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Conversibilidade",
@@ -934,7 +934,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Condicao_Conversibilidade_Efeito_Capital_Social",
@@ -950,7 +950,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Restricao_Circulacao",
@@ -966,7 +966,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Descricao_Restricao_Circulacao",
@@ -1126,7 +1126,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Taxa_Retorno_Patrimonio_Liquido_Emissor",
@@ -1134,7 +1134,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Lucro_Liquido_Retido",
@@ -1142,7 +1142,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Dividendo_Distribuido_Lucro_Liquido_Ajustado",
@@ -1150,7 +1150,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Dividendo_Distribuido_Total",
@@ -1158,7 +1158,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Data_Aprovacao_Retencao",
@@ -1166,7 +1166,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Classe_Acao",
@@ -1174,7 +1174,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Dividendo_Distribuido",
@@ -1182,7 +1182,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Montante",
@@ -1190,7 +1190,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Data_Pagamento_Dividendo",
@@ -1198,7 +1198,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Passivo",
@@ -1206,7 +1206,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Indice_Endividamento",
@@ -1214,7 +1214,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Tipo_Indice",
@@ -1222,7 +1222,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Descricao_Outro_Indice",
@@ -1230,7 +1230,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Data_Operacao",
@@ -1238,7 +1238,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2014"
+      "periodo_fim": "2016"
     },
     {
       "nome": "Descricao_Operacao",
@@ -1246,7 +1246,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2014"
+      "periodo_fim": "2016"
     },
     {
       "nome": "Evento_Societario",
@@ -1254,7 +1254,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2014"
+      "periodo_fim": "2016"
     },
     {
       "nome": "Data_Constituicao_Emissor",
@@ -1262,7 +1262,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Forma_Constituicao_Emissor",
@@ -1270,7 +1270,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Sigla_Pais_Constituicao_Emissor",
@@ -1278,7 +1278,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Pais_Constituicao_Emissor",
@@ -1286,7 +1286,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Prazo_Duracao_Emissor",
@@ -1294,7 +1294,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Data_Registro_Emissor",
@@ -1302,7 +1302,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Requisicao_Registro_Emissor",
@@ -1310,7 +1310,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Codigo_Conta",
@@ -1318,7 +1318,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Descricao_Conta",
@@ -1326,7 +1326,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor",
@@ -1342,7 +1342,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Tipo_Moeda",
@@ -1350,7 +1350,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Escala_Moeda",
@@ -1358,7 +1358,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Tipo_Comite",
@@ -1398,7 +1398,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Tipo_Garantia",
@@ -1406,7 +1406,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Descricao_Outras_Garantias",
@@ -1414,7 +1414,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Divida_Inferior_1_Ano",
@@ -1422,7 +1422,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Divida_1a3Anos",
@@ -1430,7 +1430,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Divida_3a5Anos",
@@ -1438,7 +1438,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Divida_Superior_5Anos",
@@ -1446,7 +1446,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Divida_Total",
@@ -1454,7 +1454,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Observacao",
@@ -1676,7 +1676,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Variacao_Percentual_Valor_Contabil",
@@ -1684,7 +1684,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Variacao_Percentual_Valor_Mercado",
@@ -1692,7 +1692,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Montante_Dividendos_Recebidos",
@@ -1700,7 +1700,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "ID_Plano_Recompra",
@@ -1708,7 +1708,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Data_Inicio_Recompra",
@@ -1716,7 +1716,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Data_Fim_Recompra",
@@ -1724,7 +1724,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Reserva_Disponivel_Recompra",
@@ -1732,7 +1732,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Outras_Caracteristicas_Importantes",
@@ -1740,7 +1740,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Quantidade_Adquirida",
@@ -1748,7 +1748,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Escala_Cotacao",
@@ -1756,7 +1756,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Quantidade_Prevista",
@@ -1764,7 +1764,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Preco_Medio",
@@ -1772,7 +1772,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Percentual_Previsto",
@@ -1780,7 +1780,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Percentual_Adquirido",
@@ -1788,7 +1788,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "ID_Politica",
@@ -1796,7 +1796,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Orgao_Aprovacao",
@@ -1804,7 +1804,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Principais_Caracteristicas",
@@ -1812,7 +1812,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Vedacao_Procedimentos_Fiscalizacao",
@@ -1820,7 +1820,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Cargo_Pessoa_Vinculada",
@@ -1828,7 +1828,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "ID_Acionista",
@@ -2454,7 +2454,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Quantidade_Inicial",
@@ -2462,7 +2462,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Total_Inicial",
@@ -2471,7 +2471,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Preco_Medio_Inicial",
@@ -2480,7 +2480,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Total_Adquirido",
@@ -2489,7 +2489,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Preco_Medio_Adquirido",
@@ -2497,7 +2497,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Quantidade_Alienada",
@@ -2505,7 +2505,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Total_Alienado",
@@ -2514,7 +2514,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Preco_Medio_Alienado",
@@ -2522,7 +2522,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Quantidade_Cancelada",
@@ -2530,7 +2530,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Total_Cancelado",
@@ -2539,7 +2539,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Preco_Medio_Cancelado",
@@ -2548,7 +2548,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Quantidade_Final",
@@ -2556,7 +2556,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Total_Final",
@@ -2565,7 +2565,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Preco_Medio_Final",
@@ -2574,7 +2574,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Percentual_Relacao_Valores_Mobiliarios_Circulacao",
@@ -2583,7 +2583,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Quantidade_Valor_Mobiliario",
@@ -2591,7 +2591,7 @@
         "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2014"
+      "periodo_fim": "2016"
     },
     {
       "nome": "Data_Aquisicao",
@@ -2599,7 +2599,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2014"
+      "periodo_fim": "2016"
     },
     {
       "nome": "Percentual_Circulacao",
@@ -2607,7 +2607,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2014"
+      "periodo_fim": "2016"
     },
     {
       "nome": "Data_Fim_Trimestre",
@@ -2615,7 +2615,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Mercado_Valor_Mobiliario",
@@ -2623,7 +2623,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Entidade_Administradora_Mercado",
@@ -2631,7 +2631,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Descricao_Outro_Valor_Mobiliario",
@@ -2639,7 +2639,7 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Volume_Negociado",
@@ -2647,7 +2647,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Maior_Cotacao",
@@ -2655,7 +2655,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Menor_Cotacao",
@@ -2663,7 +2663,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
     },
     {
       "nome": "Valor_Cotacao_Media",
@@ -2672,7 +2672,55 @@
         "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "Valor_Nominal",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Condicao_Conversibilidade",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Possibilidade_Resgate",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Hipotese_Calculo_Resgate",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Caracteristicas_Divida",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "Outras_Caracteristicas",
+      "tipos": [
+        "large_string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
     },
     {
       "nome": "Quantidade_Investidor",
@@ -2683,59 +2731,11 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Nominal",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2018",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Condicao_Conversibilidade",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2018",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Possibilidade_Resgate",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2018",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Hipotese_Calculo_Resgate",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2018",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Caracteristicas_Divida",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2018",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Outras_Caracteristicas",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2018",
-      "periodo_fim": "2026"
-    },
-    {
       "nome": "Pais_Negociacao",
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2022",
+      "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
@@ -2743,7 +2743,7 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2022",
+      "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
@@ -2751,7 +2751,7 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2022",
+      "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
@@ -2759,7 +2759,7 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2022",
+      "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
@@ -2767,7 +2767,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2022",
+      "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
@@ -2775,7 +2775,7 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2022",
+      "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
@@ -2783,7 +2783,7 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2022",
+      "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
@@ -2791,7 +2791,7 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2022",
+      "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
@@ -2799,7 +2799,7 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2022",
+      "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
@@ -2807,7 +2807,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2815,7 +2815,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2823,7 +2823,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2831,7 +2831,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2839,7 +2839,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2847,7 +2847,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2855,7 +2855,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2863,7 +2863,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2871,7 +2871,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2879,7 +2879,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2887,7 +2887,7 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2895,7 +2895,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2903,7 +2903,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2911,7 +2911,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2919,7 +2919,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2927,7 +2927,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2935,7 +2935,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2943,7 +2943,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2951,7 +2951,7 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2959,7 +2959,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2967,7 +2967,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2975,7 +2975,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2983,7 +2983,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2991,7 +2991,7 @@
       "tipos": [
         "large_string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -2999,7 +2999,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3007,7 +3007,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3015,7 +3015,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3023,7 +3023,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3031,7 +3031,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3039,7 +3039,7 @@
       "tipos": [
         "int64"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3047,7 +3047,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3055,7 +3055,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3063,7 +3063,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3071,7 +3071,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3079,7 +3079,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3087,7 +3087,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3095,7 +3095,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3103,7 +3103,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3111,7 +3111,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3119,7 +3119,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3127,7 +3127,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     },
     {
@@ -3135,9 +3135,9 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2023",
       "periodo_fim": "2026"
     }
   ],
-  "arquivos": 249
+  "arquivos": 740
 }

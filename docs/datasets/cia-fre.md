@@ -705,7 +705,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 - O FRE é reentregue com frequência: o mesmo `CNPJ_Companhia` pode ter várias versões no mesmo ano (`Versao`); use a maior para o retrato mais recente.
 - O formulário tem muitas tabelas que mudam de composição entre anos; a lista de tabelas da seção Conteúdo é a dos arquivos convertidos nesta página.
 - **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`CPF`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
-- **CEP, DDD, telefone e CPF são texto.** `CPF_Auditor`, `CPF_Responsavel_Tecnico`, `CEP`, `DDD_Telefone`, `Telefone`, `Fax` saem como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. Lakes convertidos até a versão 0.6.2 do fetcher têm essas colunas com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; reconverta o dataset.
+- **CEP, DDD, telefone e CPF são texto.** `CPF_Auditor`, `CPF_Responsavel_Tecnico`, `CEP`, `DDD_Telefone`, `Telefone`, `Fax` saem como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. **Mudança de contrato na versão 0.7.0 do fetcher:** até a 0.6.2 essas colunas saíam com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; o build reconverte o dataset (a revisão do conversor sobe).
 - **Tipo inferido varia entre arquivos.** 20 coluna(s) (`Numero_Mandatos_Consecutivos`, `Percentual_Participacao_Reunioes`, `Quantidade_Pessoa_Fisica`...) ficam com tipos diferentes em arquivos diferentes (por exemplo, número num arquivo e texto noutro), porque o conversor infere o tipo de cada CSV. Converta com `CAST` ao ler vários arquivos.
 
 ## Exemplos

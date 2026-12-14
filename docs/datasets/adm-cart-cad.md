@@ -129,7 +129,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
 - **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`LOGRADOURO`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
-- **CEP, DDD, telefone e CPF são texto.** `CEP`, `DDD`, `TEL` saem como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. Lakes convertidos até a versão 0.6.2 do fetcher têm essas colunas com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; reconverta o dataset.
+- **CEP, DDD, telefone e CPF são texto.** `CEP`, `DDD`, `TEL` saem como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. **Mudança de contrato na versão 0.7.0 do fetcher:** até a 0.6.2 essas colunas saíam com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; o build reconverte o dataset (a revisão do conversor sobe).
 
 ## Exemplos
 

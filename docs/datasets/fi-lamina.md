@@ -192,7 +192,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 | `PR_VARIACAO_PERFM` | `PR_VARIACAO_PERFM` | decimal | Variação do desempenho do fundo (valor percentual) (só em: `lamina_fi`) | percentual (%) | todo |
 | `CALC_RENTAB_FUNDO` | `CALC_RENTAB_FUNDO` | texto | Fórmula de cálculo de sua rentabilidade (só em: `lamina_fi`) | — | todo |
 | `RENTAB_GATILHO` | `RENTAB_GATILHO` | texto | Indicação dos valores dos cenários ou gatilhos que afetam a rentabilidade (só em: `lamina_fi`) | — | todo |
-| `DS_RENTAB_GATILHO` | `DS_RENTAB_GATILHO` | texto | Descrição de como o cenário/gatilho afeta a variação do desempenho do fundo (só em: `lamina_fi`) | — | todo |
+| `DS_RENTAB_GATILHO` | `DS_RENTAB_GATILHO` | inteiro / texto | Descrição de como o cenário/gatilho afeta a variação do desempenho do fundo (só em: `lamina_fi`) | — | todo |
 | `ANO_EXEMPLO` | `ANO_EXEMPLO` | inteiro | Ano de referência (exemplo para comparar custos e benefícios de se investir no fundo) (só em: `lamina_fi`) | ano | todo |
 | `ANO_ANTER_EXEMPLO` | `ANO_ANTER_EXEMPLO` | inteiro | Ano anterior ao de referência (exemplo para comparar custos e benefícios de se investir no fundo) (só em: `lamina_fi`) | ano | todo |
 | `VL_RESGATE_EXEMPLO` | `VL_RESGATE_EXEMPLO` | decimal | Valor que poderia ser resgatado já deduzido dos impostos (exemplo para comparar custos e benefícios de se investir no fundo) (só em: `lamina_fi`) | moeda (R$) | todo |
@@ -242,8 +242,8 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 - **Troca de coluna de identificação em 2023-11.** Até 2023-10 o CNPJ está em `CNPJ_FUNDO`; depois, em `CNPJ_FUNDO_CLASSE`, com `TP_FUNDO_CLASSE` e `ID_SUBCLASSE`. Coalesça as duas colunas ao ler vários meses.
 - **Texto livre com espaços nas pontas.** Colunas como `OBJETIVO`, `POLIT_INVEST`, `DISTRIB_GESTOR_UNICO` e `CONFLITO_VENDA` têm espaços no início ou no fim do texto; aplique `trim` antes de comparar.
 - **Percentuais fora de 0 a 100.** `PR_PL_ATIVO` (carteira) vai de -282 a 2.407 em 2026-10, porque um ativo (um derivativo, por exemplo) pode superar o patrimônio ou ter sinal negativo; as rentabilidades e `PR_ATIVO_EMISSOR` também vêm em pontos percentuais, não em fração.
-- **Tipo inferido varia entre arquivos.** 1 coluna(s) (`PR_ATIVO_EMISSOR`) ficam com tipos diferentes em arquivos diferentes (por exemplo, número num arquivo e texto noutro, ou texto quando o arquivo traz a coluna toda vazia), porque o conversor infere o tipo de cada CSV. Converta com `CAST` ao ler vários arquivos.
-- **CEP, DDD, telefone e CPF são texto.** `TEL_SAC` sai como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. Lakes convertidos até a versão 0.6.2 do fetcher têm essas colunas com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; reconverta o dataset.
+- **Tipo inferido varia entre arquivos.** 2 coluna(s) (`PR_ATIVO_EMISSOR`, `DS_RENTAB_GATILHO`) ficam com tipos diferentes em arquivos diferentes (por exemplo, número num arquivo e texto noutro, ou texto quando o arquivo traz a coluna toda vazia), porque o conversor infere o tipo de cada CSV. Converta com `CAST` ao ler vários arquivos.
+- **CEP, DDD, telefone e CPF são texto.** `TEL_SAC` sai como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. **Mudança de contrato na versão 0.7.0 do fetcher:** até a 0.6.2 essas colunas saíam com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; o build reconverte o dataset (a revisão do conversor sobe).
 
 ## Exemplos
 

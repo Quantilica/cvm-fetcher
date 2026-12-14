@@ -140,7 +140,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de colun
 - **Cadastro com cancelados.** A maior parte das linhas é de participantes cancelados; filtre `SIT = 'EM FUNCIONAMENTO NORMAL'` para o conjunto ativo. O arquivo é o retrato do último dia útil: o histórico de situação só existe nas cópias que você guardar.
 - **Responsáveis.** A tabela `cad_intermed_resp` repete `TP_PARTIC`, `CNPJ` e `DENOM_SOCIAL` do participante em cada linha e tem uma linha por responsável; `TP_RESP` é nulo em 1.787 das 5.581 linhas (contatos sem tipo informado).
 - **Dados de contato e identificação.** O cadastro traz endereço, telefone, e-mail e nome de responsáveis (`RESP`, `EMAIL_RESP`); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
-- **CEP, DDD, telefone e CPF são texto.** `CEP`, `DDD_TEL`, `TEL`, `DDD_FAX`, `FAX` saem como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. Na fonte há CEP de 8 dígitos publicado com 7 (por exemplo, `4551010`), que o lake preserva como veio. Lakes convertidos até a versão 0.6.2 do fetcher têm essas colunas com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; reconverta o dataset.
+- **CEP, DDD, telefone e CPF são texto.** `CEP`, `DDD_TEL`, `TEL`, `DDD_FAX`, `FAX` saem como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. Na fonte há CEP de 8 dígitos publicado com 7 (por exemplo, `4551010`), que o lake preserva como veio. **Mudança de contrato na versão 0.7.0 do fetcher:** até a 0.6.2 essas colunas saíam com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; o build reconverte o dataset (a revisão do conversor sobe).
 
 ## Exemplos
 

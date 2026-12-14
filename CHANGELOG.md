@@ -7,26 +7,25 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Alterado
+
+- **Mudança de contrato:** o tipo de colunas de 12 datasets muda no lake (o próximo release é minor, 0.7.0). Passam de inteiro (ou de tipo variável entre arquivos) para texto, sem perder o zero à esquerda: `adm-cart-cad` (`CEP`, `DDD`, `TEL`); `agente-auton-cad` (`CEP`, `DDD`, `TEL`); `agente-fiduc-cad` (`CEP`, `DDD_TEL`, `TEL`); `auditor-cad` (`CEP`); `cia-cad` (`CEP`, `DDD_TEL`, `TEL`, `DDD_FAX`, `FAX`, `CEP_RESP`, `DDD_TEL_RESP`, `TEL_RESP`, `DDD_FAX_RESP`, `FAX_RESP`); `cia-fca` (`CEP`, `DDD_Telefone`, `Telefone`, `DDD_Fax`, `Fax`); `cia-fre` (`CPF_Auditor`, `CPF_Responsavel_Tecnico`, `CEP`, `DDD_Telefone`, `Telefone`, `Fax`); `consultor-cad` (`CEP`, `DDD`, `TEL`); `fi-lamina` (`TEL_SAC`); `fii-inf-anual` (`CPF`); `intermed-cad` (`CEP`, `DDD_TEL`, `TEL`, `DDD_FAX`, `FAX`). Em `fip-inf`, as 46 colunas `QT_*`, `VL_*`, `NR_*` e `PR_*` passam a `Float64` em todos os arquivos (45 delas tinham tipo diferente de um arquivo para outro). Consumidores que liam essas colunas como número (`CEP`, `DDD`, telefone, `CPF`) precisam tratá-las como texto. O build reconverte esses 12 datasets sozinho, sem `--force`, pela revisão do conversor por dataset (`REVISAO_DO_CONVERSOR`, gravada no rodapé de cada Parquet).
+- `quantilica-analytics>=0.18.0` no extra `analysis` (a revisão do conversor usa `converter_revision` e `if_converter_older` do `LakeWriter`).
+
 ### Corrigido
 
-- `lake`: colunas de CEP, DDD, DDI, telefone, fax e CPF saem sempre como texto (`String`), em todos os datasets. Antes, o tipo era inferido de cada CSV: `CEP`, `DDD_*`, `TEL*`, `FAX*` viravam inteiro e perdiam o zero à esquerda em `adm-cart-cad`, `agente-auton-cad`, `agente-fiduc-cad`, `auditor-cad`, `consultor-cad`, `intermed-cad`, `cia-cad`, `cia-fca`, `cia-fre` e `fi-lamina` (`TEL_SAC`); `CPF` variava entre inteiro e texto em `fii-inf-anual` (e `CPF_Auditor` e `CPF_Responsavel_Tecnico` eram inteiros em `cia-fre`). O valor é o que a fonte publica, sem preenchimento: um CEP que a CVM grava sem o zero continua sem ele. **Reconverta** esses dez datasets e `fii-inf-anual`.
-- `lake`: `fip-inf` fixa o tipo das 46 colunas numéricas (`QT_*`, `VL_*`, `NR_*`, `PR_*`) em `Float64`. Antes, a coluna toda vazia num arquivo saía como texto e nos outros como decimal ou inteiro (45 colunas com tipo diferente entre os Parquet). Se um arquivo trouxer texto numa coluna fixada, o conversor avisa e lê aquele arquivo com o tipo inferido, sem falhar. **Reconverta `fip-inf`**. Os tipos fixos por dataset ficam em `cvm_fetcher.tipos.TIPOS_POR_DATASET`.
-- `lake`: o ZIP da fonte sem arquivo nenhum (22 bytes, só o registro de fim; a CVM publicou assim o de `ofertas` em 2026-11-14) deixa de ser erro de conversão. O ZIP é pulado com aviso, nada é gravado nem podado, e o próximo ZIP com conteúdo reconverte o dataset. Um ZIP corrompido continua sendo erro.
-- `docs`: as páginas e os esquemas de `adm-cart-cad`, `agente-auton-cad`, `agente-fiduc-cad`, `auditor-cad`, `consultor-cad`, `intermed-cad`, `cia-cad`, `cia-fca`, `cia-fre`, `fi-lamina`, `fii-inf-anual` e `fip-inf` passam a descrever os tipos fixos acima (CEP, DDD, telefone e CPF como texto; colunas numéricas de `fip-inf` como decimal).
-- `docs`: a página e o esquema de `ofertas` passam a descrever as três tabelas do ZIP (158 colunas), conferidos contra uma conversão da cópia de 2026-12-14; `oferta_plataforma_crowdfunding` (2.626 linhas, 30 colunas) entra com dicionário, unidades e cuidados de uso.
-- `ofertas`: o ZIP passou a trazer três CSV (`oferta_distribuicao`, `oferta_resolucao_160` e `oferta_plataforma_crowdfunding`, este novo). O conversor já gravava todos os membros do ZIP; a mudança é coberta por teste. **Reconverta `ofertas`** para ganhar o Parquet de `oferta_plataforma_crowdfunding`.
+- `lake`: colunas de CEP, DDD, DDI, telefone, fax e CPF saem sempre como texto (`String`), em qualquer dataset, pelo nome da coluna. O valor é o que a fonte publica, sem preenchimento: um CEP que a CVM grava sem o zero continua sem ele. `fip-inf` fixa as colunas numéricas em `Float64`; se um arquivo trouxer texto numa coluna fixada, só essa coluna sai como texto, com aviso, sem falhar a conversão. Os tipos fixos por dataset ficam em `cvm_fetcher.tipos.TIPOS_POR_DATASET`.
+- Download: um ZIP sem nenhum arquivo (22 bytes, só o registro de fim; a CVM publicou assim o de `ofertas` em 2026-11-14) é recusado como falha do download: a versão e o manifesto recém-gravados são removidos e a versão anterior segue vigente.
+- `lake`: um ZIP sem arquivos que já esteja no bruto é pulado com aviso na conversão (antes era erro), sem gravar nem podar nada. Um ZIP corrompido, ou com nome de membro inválido, continua sendo erro só daquele arquivo.
+- `ofertas`: o ZIP passou a trazer três CSV (`oferta_distribuicao`, `oferta_resolucao_160` e `oferta_plataforma_crowdfunding`, este novo). O conversor já gravava todos os membros do ZIP; a mudança é coberta por teste.
+- `docs`: as páginas e os esquemas de `adm-cart-cad`, `agente-auton-cad`, `agente-fiduc-cad`, `auditor-cad`, `consultor-cad`, `intermed-cad`, `cia-cad`, `cia-fca`, `cia-fre`, `fi-lamina`, `fii-inf-anual`, `fip-inf` descrevem os tipos acima, conferidos contra uma conversão do bruto vigente.
+- `docs`: a página e o esquema de `ofertas` descrevem as três tabelas do ZIP (158 colunas), conferidos contra uma conversão da cópia de 2026-12-14; `oferta_plataforma_crowdfunding` (2.626 linhas, 30 colunas) entra com dicionário, unidades e cuidados de uso.
 
 ## [0.6.2] - 2026-12-09
 
 ### Corrigido
 
 - `docs`: a página do dataset `ofertas` passa de `so-bruto` a `convertido`. A página anterior foi escrita a partir de uma cópia vazia do ZIP da fonte (publicada só em 2026-11-14); agora traz o esquema de referência (`ofertas.schema.json`, 140 colunas em dois Parquet de leiautes diferentes, com 7 colunas em comum), o dicionário conferido contra os cabeçalhos, as unidades de medida e os cuidados de uso (sem chave única em `oferta_distribuicao`, linhas repetidas, datas e valores fora do possível, grafias diferentes entre as tabelas).
-
-## [0.6.1] - 2026-12-01
-
-### Corrigido
-
-- `lake`: quando a CVM retifica um ZIP e a nova versão deixa de conter um membro, os Parquets desse membro (que ficavam órfãos na partição) são removidos, tanto na conversão quanto no caminho em que o ZIP já está em dia.
 
 ## [0.6.1] - 2026-12-01
 
