@@ -14,7 +14,11 @@ import polars as pl  # noqa: E402
 
 from cvm_fetcher import lake  # noqa: E402
 from cvm_fetcher.lake import SOURCE_ID, converter, resolve_group  # noqa: E402
-from cvm_fetcher.tipos import TIPOS_POR_DATASET, RegraDeTipo, tipo_overrides  # noqa: E402
+from cvm_fetcher.tipos import (  # noqa: E402
+    TIPOS_POR_DATASET,
+    RegraDeTipo,
+    tipo_overrides,
+)
 
 HIST = "fi-cda-historico"
 
