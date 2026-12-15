@@ -7,6 +7,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-15
+
 ### Adicionado
 
 - Dataset `fi-cda-historico`: o CDA dos fundos nos ZIPs **anuais** que a CVM publica na subpasta `HIST/` (`.../FI/DOC/CDA/DADOS/HIST/cda_fi_AAAA.zip`), para 2021 e 2022 (os anos anteriores, até 2005, entram estendendo o catálogo). O `fi-cda` mensal segue começando em 2023-01; pôr mês e ano na mesma pasta do lake quebraria a leitura (níveis de partição diferentes), então o histórico é um grupo próprio, partido só por `ano` (`ano=2021/`, `ano=2022/`). O arquivo bruto é `fi-cda-historico/fi-cda-historico_AAAA@AAAAMMDD.zip` (prefixo igual à pasta, como manda a norma de identificadores), e as entradas do catálogo (2021 e 2022, 128 MB e 147 MB) não são marcadas como publicação pendente: os anos fechados não são atualizados. Entra no macro-alias `fundos`.
