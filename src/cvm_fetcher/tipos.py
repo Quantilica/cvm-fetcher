@@ -30,6 +30,7 @@ except ImportError as exc:
 
 __all__ = [
     "TIPOS_POR_DATASET",
+    "TIPOS_COMO",
     "codigo_overrides",
     "eh_coluna_de_codigo",
     "tipo_overrides",
@@ -91,11 +92,18 @@ TIPOS_POR_DATASET: dict[str, tuple[RegraDeTipo, ...]] = {
 }
 
 
+#: Dataset que usa as regras de tipo de outro: ``fi-cda-historico`` é o mesmo CDA
+#: em arquivos anuais, e tem de sair com os tipos do ``fi-cda``. Uma regra nova
+#: para o ``fi-cda`` vale para os dois.
+TIPOS_COMO: dict[str, str] = {"fi-cda-historico": "fi-cda"}
+
+
 def tipo_overrides(
     dataset: str | None, cabecalho: list[str]
 ) -> dict[str, pl.DataType | type]:
     """Tipos fixos do dataset para as colunas presentes no cabeçalho."""
-    regras = TIPOS_POR_DATASET.get(dataset or "", ())
+    dataset = TIPOS_COMO.get(dataset or "", dataset or "")
+    regras = TIPOS_POR_DATASET.get(dataset, ())
     fixos: dict[str, pl.DataType | type] = {}
     for nome in cabecalho:
         for regra in regras:

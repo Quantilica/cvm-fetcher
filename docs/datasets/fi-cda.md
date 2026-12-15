@@ -85,7 +85,7 @@ Composição e Diversificação das Aplicações (CDA) dos fundos de investiment
 - Particionado por `ano` e `mes`; o catálogo cobre 2023-01 a 2026-11, e conferimos as amostras 2023-01, 2024-12, 2026-10.
 - Os blocos seguem o padrão XML do Informe CDA. As tabelas `cda_fiim` e `cda_fie` repetem as colunas de todos os blocos (31 colunas) numa só tabela; no lake, cada arquivo de origem traz uma ou outra conforme a data em que a CVM o regravou (o arquivo de 2023-01 tem `cda_fiim`; os de 2024-12 e 2026-10, `cda_fie`).
 - As posições confidenciais só aparecem em `cda_fi_confid` e `cda_fie_confid`, de forma consolidada (sem o ativo), até expirar o prazo de confidencialidade; o arquivo de 2026-10 tem 55.037 linhas em `cda_fi_confid` e 770 em `cda_fie_confid`.
-- Tamanho no arquivo de 2026-10: `cda_fi_blc_4` (demais ativos codificados) tem 132.385 linhas, `cda_fi_blc_8` 141.808, `cda_fi_blc_7` 55.567 e `cda_fi_pl` 24.775 fundos ou classes. O catálogo do fetcher parte de 2023-01 (o portal tem histórico desde 2021-01).
+- Tamanho no arquivo de 2026-10: `cda_fi_blc_4` (demais ativos codificados) tem 132.385 linhas, `cda_fi_blc_8` 141.808, `cda_fi_blc_7` 55.567 e `cda_fi_pl` 24.775 fundos ou classes. O catálogo deste dataset parte de 2023-01; os anos de 2021 e 2022 saem em arquivos anuais e estão no dataset [`fi-cda-historico`](fi-cda-historico.md).
 - Este dataset reúne 13 tabelas (um arquivo por tabela em cada período), gravadas como arquivos Parquet separados no mesmo dataset; o nome do arquivo no lake é `<arquivo de origem>__<csv>.parquet` (ou só o nome do CSV, quando o arquivo não é ZIP):
 
 | Tabela (nome do CSV sem o período) | Colunas | Linhas no maior arquivo convertido | Chave candidata (única no arquivo mais recente convertido) | O que é |

@@ -5,10 +5,14 @@ Each raw file lands in
 Monthly datasets (e.g. Informes Diários de Fundos) are partitioned by ``ano=/mes=``;
 annual reports (e.g. DFP) by ``ano=``; and static registrations (cadastros) are stored
 unpartitioned.
+
+The annual CDA archives (``fi-cda-historico``, 600 MB of CSV in one member) are
+converted one member at a time, streamed to Parquet (``GRUPOS_ZIP_EM_FLUXO``).
 """
 
 from __future__ import annotations
 
+import codecs
 import logging
 import re
 import tempfile
@@ -89,6 +93,15 @@ REVISAO_DO_CONVERSOR: dict[str, int] = {
     )
 }
 
+#: Grupos cujo ZIP é lido em fluxo: um membro por vez, extraído do ZIP em blocos
+#: para um arquivo temporário (em UTF-8) e gravado no lake com ``scan_csv`` e
+#: ``sink_parquet``, sem carregar o CSV na memória. Os ZIPs anuais do CDA trazem
+#: membros de até 650 MB; o caminho dos demais ZIPs extrai todos os membros de uma
+#: vez e lê cada CSV inteiro, o que não cabe neles.
+GRUPOS_ZIP_EM_FLUXO: frozenset[str] = frozenset({"fi-cda-historico"})
+
+_BLOCO = 1024 * 1024
+
 DATASET_ALIASES: dict[str, str] = {
     "securit-cri": "securitizacao_cri",
     "securit-cra": "securitizacao_cra",
@@ -116,7 +129,9 @@ def _cast_code_columns(df: pl.DataFrame) -> pl.DataFrame:
     return df.with_columns(exprs) if exprs else df
 
 
-def _detect_code_overrides(path: Path, group: str | None = None) -> dict[str, Any]:
+def _detect_code_overrides(
+    path: Path, group: str | None = None, *, encoding: str = "latin-1"
+) -> dict[str, Any]:
     """Detecta pelo cabeçalho as colunas de tipo fixo, para leitura direta.
 
     Colunas de código (CNPJ, CPF, CEP, DDD, telefone, ISIN, código CVM) saem como
@@ -125,7 +140,7 @@ def _detect_code_overrides(path: Path, group: str | None = None) -> dict[str, An
     """
     try:
         with open(path, "rb") as f:
-            line = f.readline().decode("latin-1", errors="replace").strip()
+            line = f.readline().decode(encoding, errors="replace").strip()
         headers = [h.strip('" ') for h in line.split(";")]
         return {**tipo_overrides(group, headers), **codigo_overrides(headers)}
     except Exception as exc:  # noqa: BLE001 - cabeçalho ilegível não deve abortar a conversão
@@ -194,6 +209,147 @@ def _novo_writer(
         converter_revision=REVISAO_DO_CONVERSOR.get(group),
         if_converter_older=True,
     )
+
+
+def _extrair_membro_utf8(
+    zf: zipfile.ZipFile, info: zipfile.ZipInfo, destino: Path
+) -> str:
+    """Extrai um membro do ZIP para ``destino`` em UTF-8, em blocos.
+
+    O membro é gravado como veio se for UTF-8 válido do começo ao fim; senão é
+    regravado do zero decodificado como ISO-8859-1 (a mesma ordem de tentativa de
+    ``read_csv_smart``). Nunca guarda o membro inteiro na memória nem em duas
+    cópias no disco.
+
+    Returns:
+        str: O encoding de origem, ``"utf-8"`` ou ``"latin-1"``.
+    """
+    decoder = codecs.getincrementaldecoder("utf-8")()
+    try:
+        with zf.open(info) as origem, open(destino, "wb") as saida:
+            while bloco := origem.read(_BLOCO):
+                decoder.decode(bloco)
+                saida.write(bloco)
+            decoder.decode(b"", final=True)
+        return "utf-8"
+    except UnicodeDecodeError:
+        pass
+    with zf.open(info) as origem, open(destino, "wb") as saida:
+        while bloco := origem.read(_BLOCO):
+            saida.write(bloco.decode("latin-1").encode("utf-8"))
+    return "latin-1"
+
+
+def _escrever_csv_em_fluxo(
+    writer: LakeWriter,
+    zip_path: Path,
+    csv_path: Path,
+    group: str,
+    **kwargs: Any,
+) -> Any:
+    """Grava um CSV UTF-8 no lake em fluxo (``scan_csv`` e ``sink_parquet``).
+
+    Mesma leitura de ``_read_csv_with_codes``: separador ``;``, tipos inferidos do
+    arquivo todo, colunas de código e tipos fixos do dataset vindos do cabeçalho,
+    aspas como delimitador e, se falhar, como texto. Se nenhuma das duas leituras
+    em fluxo servir (linhas com ``;`` a mais, tipo fixo que não cabe), cai na
+    leitura em memória, que repara o arquivo, e avisa.
+    """
+    overrides = _detect_code_overrides(csv_path, group, encoding="utf-8")
+    for quote in ('"', None):
+        try:
+            lazy = pl.scan_csv(
+                csv_path,
+                separator=";",
+                quote_char=quote,
+                infer_schema_length=None,
+                schema_overrides=overrides,
+            )
+            schema = lazy.collect_schema()
+            texto = [
+                pl.col(c).cast(pl.String)
+                for c in schema.names()
+                if eh_coluna_de_codigo(c) and schema[c] != pl.String
+            ]
+            if texto:
+                lazy = lazy.with_columns(texto)
+            return writer.write_polars(lazy, zip_path, **kwargs)
+        except pl.exceptions.PolarsError as exc:
+            logger.info("%s: leitura em fluxo falhou (%s)", csv_path.name, exc)
+    logger.warning(
+        "%s: leitura em fluxo falhou; lido inteiro na memória", csv_path.name
+    )
+    return writer.write_polars(
+        _read_csv_with_codes(csv_path, group), zip_path, **kwargs
+    )
+
+
+def _converter_zip_em_fluxo(
+    writer: LakeWriter,
+    path: Path,
+    group: str,
+    part_vals: dict[str, str],
+    result: ConvertResult,
+) -> None:
+    """Converte um ZIP membro a membro, sem extrair o ZIP inteiro.
+
+    Cada CSV é conferido antes de ser extraído (membro em dia no lake não é
+    lido) e o temporário dele some ao fim do membro: no disco ou na memória, só
+    um membro por vez. Mesmas chaves, saídas declaradas e poda do caminho dos
+    demais ZIPs. O erro de um membro não impede os outros; sem erro nenhum, as
+    saídas de membros que o ZIP deixou de ter são removidas.
+    """
+    with zipfile.ZipFile(path) as zf:
+        infos = sorted(
+            (
+                i
+                for i in zf.infolist()
+                if not i.is_dir() and i.filename.lower().endswith(".csv")
+            ),
+            key=lambda i: i.filename,
+        )
+        if not infos:
+            raise ValueError("o ZIP não tem nenhum CSV")
+        keys = {
+            i.filename: composite_file_key(path, Path(i.filename).stem) for i in infos
+        }
+        saidas = sorted({output_id(part_vals, k) for k in keys.values()})
+        erros = 0
+        for info in infos:
+            key = keys[info.filename]
+            try:
+                if writer.is_current(
+                    path,
+                    partitions=part_vals,
+                    file_key_name=key,
+                    origin_outputs=saidas,
+                ):
+                    result.skipped += 1
+                    continue
+                with tempfile.TemporaryDirectory() as tmp:
+                    csv_path = Path(tmp) / "membro.csv"
+                    _extrair_membro_utf8(zf, info, csv_path)
+                    written = _escrever_csv_em_fluxo(
+                        writer,
+                        path,
+                        csv_path,
+                        group,
+                        partitions=part_vals,
+                        file_key_name=key,
+                        converter=_zip_converter_tag(),
+                        origin_outputs=saidas,
+                    )
+                if written.status == "skipped":
+                    result.skipped += 1
+                else:
+                    result.converted += 1
+            except Exception as exc:  # noqa: BLE001 - erro só deste membro
+                erros += 1
+                message = str(exc).strip()
+                first_line = message.splitlines()[0] if message else repr(exc)
+                result.errors.append(f"{path.name}:{info.filename}: {first_line}")
+        if not erros:
+            _prune_stale_zip_outputs(writer, path, part_vals, set(keys.values()))
 
 
 def _zip_converter_tag() -> str:
@@ -279,7 +435,8 @@ def resolve_group(path: Path) -> str | None:
         return path.parent.name
     if path.parent.parent.name in GROUPS:
         return path.parent.parent.name
-    for group in GROUPS:
+    # O nome mais longo vence: ``fi-cda-historico_...`` também começa com ``fi-cda``.
+    for group in sorted(GROUPS, key=len, reverse=True):
         if path.name.startswith(group):
             return group
     return None
@@ -470,6 +627,16 @@ class LakeConverter:
                         path.name,
                     )
                     result.skipped += 1
+                    continue
+                if group in GRUPOS_ZIP_EM_FLUXO:
+                    try:
+                        _converter_zip_em_fluxo(
+                            zip_writer, path, group, part_vals, result
+                        )
+                    except Exception as exc:  # noqa: BLE001 - erro só deste arquivo
+                        message = str(exc).strip()
+                        first_line = message.splitlines()[0] if message else repr(exc)
+                        result.errors.append(f"{path.name}: {first_line}")
                     continue
                 with tempfile.TemporaryDirectory() as tmp:
                     try:

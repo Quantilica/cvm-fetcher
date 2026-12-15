@@ -22,6 +22,11 @@ macro = "fundos"
 # Primeiro mês/ano publicado no espelho (confirmado via servidor).
 _INF_DIARIO_START = (2021, 1)
 _CDA_START = (2023, 1)
+# Antes de 2023 a CVM publica o CDA em ZIPs anuais, na subpasta ``HIST/``
+# (``cda_fi_2005.zip`` a ``cda_fi_2022.zip``). O catálogo cobre 2021 e 2022; os
+# anos anteriores entram estendendo ``_CDA_HIST_START``.
+_CDA_HIST_START = 2021
+_CDA_HIST_END = 2022
 _LAMINA_START = (2019, 1)
 _PERFIL_START = (2019, 1)
 _BALANCETE_START = (2015, 1)
@@ -55,6 +60,23 @@ def _entries_for(today: dt.date) -> dict[str, list[DatasetEntry]]:
         start_year=_CDA_START[0],
         months=tuple(range(_CDA_START[1], 13)),
         description="Composição e Diversificação das Aplicações (carteiras).",
+    )
+
+    # Grupo próprio, partido só por ano: pôr os anuais na pasta do ``fi-cda``
+    # (``ano=/mes=``) misturaria dois níveis de partição no mesmo dataset. O prefixo
+    # do arquivo no bruto é o id do grupo (norma de identificadores), e a CVM não
+    # republica os anos fechados com folga de calendário: nada fica pendente.
+    _CDA_HIST: list[DatasetEntry] = annual_datasets(
+        "fi-cda-historico",
+        slug="fi-cda-historico",
+        path_pattern="FI/DOC/CDA/DADOS/HIST/cda_fi_{year}.zip",
+        start_year=_CDA_HIST_START,
+        end_year=_CDA_HIST_END,
+        pending_grace_days=None,
+        description=(
+            "Composição e Diversificação das Aplicações (carteiras), "
+            "arquivos anuais anteriores a 2023."
+        ),
     )
 
     _LAMINA: list[DatasetEntry] = monthly_datasets(
@@ -106,6 +128,7 @@ def _entries_for(today: dt.date) -> dict[str, list[DatasetEntry]]:
     return {
         "fi-inf-diario": _INF_DIARIO,
         "fi-cda": _CDA,
+        "fi-cda-historico": _CDA_HIST,
         "fi-extrato": _EXTRATO,
         "fi-lamina": _LAMINA,
         "fi-perfil": _PERFIL,
@@ -128,6 +151,16 @@ GROUPS: dict[str, GroupInfo] = {
         description="Composição e diversificação das aplicações (mensal).",
         macro=macro,
         partition="monthly",
+    ),
+    "fi-cda-historico": GroupInfo(
+        id="fi-cda-historico",
+        name="Composição da Carteira (CDA), histórico anual",
+        description=(
+            "Composição e diversificação das aplicações, arquivos anuais "
+            "anteriores a 2023 (2021 e 2022)."
+        ),
+        macro=macro,
+        partition="annual",
     ),
     "fi-extrato": GroupInfo(
         id="fi-extrato",

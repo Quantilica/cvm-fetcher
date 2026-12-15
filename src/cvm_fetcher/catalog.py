@@ -61,6 +61,7 @@ MACRO_ALIASES: dict[str, list[str]] = {
     "fundos": [
         "fi-inf-diario",
         "fi-cda",
+        "fi-cda-historico",
         "fi-extrato",
         "fi-lamina",
         "fi-perfil",

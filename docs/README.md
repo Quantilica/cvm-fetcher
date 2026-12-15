@@ -2,7 +2,7 @@
 
 O `cvm-fetcher` coleta os dados abertos da Comissão de Valores Mobiliários (CVM), o regulador do mercado de capitais brasileiro, e os converte para o lake em Parquet particionado por ano (e mês, quando o nome do arquivo traz o hífen). Os dados cobrem os cadastros de participantes do mercado, as companhias abertas (demonstrações financeiras, formulários e documentos), os fundos de investimento (cadastro, informe diário, carteiras, balancetes), os fundos estruturados (FIAGRO, FIDC, FII, FIP), as ofertas públicas e a securitização.
 
-O fetcher declara **31 datasets**, um por conjunto de dados do portal; muitos reúnem várias tabelas (um CSV por tabela dentro de cada ZIP).
+O fetcher declara **32 datasets**, um por conjunto de dados do portal; muitos reúnem várias tabelas (um CSV por tabela dentro de cada ZIP).
 
 ## Cadastros de participantes do mercado
 
@@ -34,6 +34,7 @@ O fetcher declara **31 datasets**, um por conjunto de dados do portal; muitos re
 | `fi-cad` | Cadastro dos fundos de investimento: o cadastro vigente (`cad_fi`), o histórico de alterações (`cad_fi_hist`) e o registro de fundos e classes sob a Resolução CVM 175 (`registro_fundo_classe`) | 3 | [fi-cad](datasets/fi-cad.md) |
 | `fi-balancete` | Balancetes mensais dos fundos de investimento: o saldo de cada conta do plano contábil do fundo, no fim de cada mês | 143 | [fi-balancete](datasets/fi-balancete.md) |
 | `fi-cda` | Composição e Diversificação das Aplicações (CDA) dos fundos: as posições de cada fundo por tipo de ativo (títulos públicos, ações, cotas de fundos, derivativos e outros), em tabelas separadas | 47 | [fi-cda](datasets/fi-cda.md) |
+| `fi-cda-historico` | Composição e Diversificação das Aplicações (CDA) dos fundos nos arquivos anuais anteriores a 2023 (2021 e 2022), no mesmo leiaute do `fi-cda` até 2023-11, em 10 tabelas; partição só por `ano` | 2 | [fi-cda-historico](datasets/fi-cda-historico.md) |
 | `fi-entrega` | Registro das entregas de documentos pelos fundos de investimento: o documento, a competência, a data prevista e a data de entrega | 23 | [fi-entrega](datasets/fi-entrega.md) |
 | `fi-extrato` | Extrato anual das informações dos fundos de investimento: dados cadastrais e de estrutura do fundo no ano de referência | 12 | [fi-extrato](datasets/fi-extrato.md) |
 | `fi-inf-diario` | Informe diário dos fundos de investimento: o valor da cota, o patrimônio líquido, a captação, os resgates e o número de cotistas de cada fundo em cada dia útil | 71 | [fi-inf-diario](datasets/fi-inf-diario.md) |
@@ -66,6 +67,7 @@ O fetcher declara **31 datasets**, um por conjunto de dados do portal; muitos re
 - Os arquivos são CSV com ponto e vírgula, avulsos ou dentro de ZIP (um CSV por tabela). Os conjuntos de documentos (`DOC`) têm um arquivo por ano ou por mês; os cadastros (`CAD`) têm um arquivo único reenviado todo dia.
 - A CVM reenvia os arquivos do período corrente todos os dias; os de anos fechados mudam quando há reapresentações.
 - Os dicionários de dados são arquivos de texto (ou ZIP de textos) no formato 'Campo, Descrição, Domínio, Tipo, Tamanho', um por tabela.
+- Alguns conjuntos têm, ao lado dos arquivos mensais, uma subpasta `HIST` com ZIPs anuais dos anos mais antigos (o CDA de fundos tem `HIST/cda_fi_2005.zip` a `cda_fi_2022.zip`, e a pasta mensal só começa em 2023-01). O fetcher trata cada recorte como um dataset próprio (`fi-cda-historico` e `fi-cda`), porque a partição de um é só por ano e a do outro é por ano e mês.
 - A licença do portal é a Open Data Commons Open Database License (ODbL).
 - O catálogo do fetcher lista os arquivos por contagem de períodos desde o primeiro ano publicado; arquivos do mês corrente ainda não publicados respondem 404 (por exemplo, `..._202611` em 2026-11-15).
 - O conversor lê cada CSV com tipos inferidos e mantém os nomes de coluna como a CVM os publica (a caixa varia entre conjuntos: `CNPJ_CIA`, `CNPJ_Companhia`, `CNPJ_FUNDO`).

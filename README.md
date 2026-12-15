@@ -11,7 +11,7 @@ auto-index) — sem dependência da API CKAN em tempo de sincronização — e c
 |---|---|
 | `cadastros` | Cias abertas, fundos de investimento (ICVM 555 / RCVM 175), intermediários, auditores, agentes autônomos, consultores, administradores de carteira e agentes fiduciários |
 | `cias` | Demonstrações Financeiras Padronizadas (DFP), Informações Trimestrais (ITR), FRE, FCA, IPE e CGVN |
-| `fundos` | Informe diário, CDA (carteiras), extratos, lâminas, perfil mensal, balancetes e controle de entregas |
+| `fundos` | Informe diário, CDA (carteiras; mensal desde 2023 e anual em 2021 e 2022), extratos, lâminas, perfil mensal, balancetes e controle de entregas |
 | `estruturados` | FII, FIDC, FIAGRO e FIP |
 | `ofertas` | Ofertas públicas de distribuição e securitização (CRI/CRA) |
 

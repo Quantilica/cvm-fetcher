@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -59,6 +60,7 @@ _EXPECTED_GROUPS = {
     # fundos
     "fi-inf-diario",
     "fi-cda",
+    "fi-cda-historico",
     "fi-extrato",
     "fi-lamina",
     "fi-perfil",
@@ -344,3 +346,43 @@ def test_monthly_window_future_months_excluded() -> None:
     calendars = {e.year for e in custom}
     assert 2021 in calendars and 2024 in calendars
     assert all(e.month is not None for e in custom)
+
+
+def test_cda_historico_anual_2021_2022() -> None:
+    """O CDA anterior a 2023 é um grupo anual próprio, em ``HIST/``."""
+    entries = list_canonical_datasets("fi-cda-historico")
+    assert [e.year for e in entries] == [2021, 2022]
+    assert {e.month for e in entries} == {None}
+    assert {e.partition for e in entries} == {"annual"}
+    assert {e.group for e in entries} == {"fi-cda-historico"}
+    assert {e.id for e in entries} == {"fi-cda-historico"}
+    assert {e.ext for e in entries} == {"zip"}
+    assert [e.url for e in entries] == [
+        f"{CVM_BASE_URL}/FI/DOC/CDA/DADOS/HIST/cda_fi_{ano}.zip" for ano in (2021, 2022)
+    ]
+    # anos fechados: o 404 nunca é "ainda não publicado"
+    assert not any(e.pending_publication for e in entries)
+    assert "fi-cda-historico" in MACRO_ALIASES["fundos"]
+    assert GROUPS["fi-cda-historico"].partition == "annual"
+
+
+def test_cda_mensal_e_historico_nao_se_misturam() -> None:
+    """O mensal segue em 2023-01; o histórico não repete nenhum mês."""
+    mensal = list_canonical_datasets("fi-cda")
+    assert min((e.year, e.month) for e in mensal) == (2023, 1)
+    assert not any("/HIST/" in e.url for e in mensal)
+    historico = list_canonical_datasets("fi-cda-historico")
+    assert max(e.year for e in historico) < min(e.year for e in mensal)
+
+
+def test_cda_historico_obedece_a_norma_de_identificadores(tmp_path: Path) -> None:
+    from cvm_fetcher.storage import DataRepository
+
+    entry = list_canonical_datasets("fi-cda-historico")[0].to_dict()
+    caminho = DataRepository(tmp_path).path_for_entry(entry)
+    # pasta do bruto == id do dataset == prefixo do arquivo
+    assert caminho.parent.name == "fi-cda-historico"
+    assert caminho.name.startswith("fi-cda-historico_2021@")
+    # o módulo de identificadores só existe nos cores mais novos que o piso
+    identifiers = pytest.importorskip("quantilica.core.identifiers")
+    assert identifiers.check_dataset_id("fi-cda-historico", source_id="cvm") == []
