@@ -281,3 +281,111 @@ def test_resolve_group_prefere_o_nome_mais_longo(tmp_path: Path) -> None:
     assert resolve_group(Path("fi-cda_2023-01@20261215.zip")) == "fi-cda"
     assert resolve_group(Path(f"raw/{HIST}/qualquer@1.zip")) == HIST
     assert HIST in converter.datasets()
+
+
+def _mal_formado_grande() -> str:
+    """CSV com uma linha de ``;`` a mais, que só a leitura em memória repara."""
+    return (
+        "TP_FUNDO;CNPJ_FUNDO;DENOM_SOCIAL;VL_PATRIM_LIQ\n"
+        "FI;00.000.000/0001-91;FUNDO A;10.5\n"
+        "FI;11.111.111/0001-11;FUNDO B; SERIE 1;20.5\n"
+    )
+
+
+def test_fallback_em_memoria_so_ate_o_limite(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Acima do limite, o membro vira erro em vez de ser lido inteiro na memória."""
+    monkeypatch.setattr(lake, "LIMITE_LEITURA_EM_MEMORIA", 50)
+    raw = tmp_path / "raw"
+    _anual(raw, **{"cda_fi_BLC_9_2021.csv": _mal_formado_grande()})
+    res, dataset_dir = _converter(raw, tmp_path / "lake")
+    assert res.converted == 3  # os outros membros não são afetados
+    assert len(res.errors) == 1
+    assert "cda_fi_BLC_9_2021.csv" in res.errors[0]
+    assert "acima do limite" in res.errors[0]
+    assert not list(dataset_dir.rglob("*blc_9*"))
+
+
+def test_fallback_em_memoria_abaixo_do_limite_repara(tmp_path: Path) -> None:
+    raw = tmp_path / "raw"
+    _anual(raw, **{"cda_fi_BLC_9_2021.csv": _mal_formado_grande()})
+    res, dataset_dir = _converter(raw, tmp_path / "lake")
+    assert not res.errors, res.errors
+    blc9 = pl.read_parquet(
+        dataset_dir / "ano=2021" / f"{HIST}_2021__cda_fi_blc_9_2021.parquet"
+    )
+    assert blc9.height == 2
+
+
+def _revisao_gravada(parquet: Path) -> int:
+    import pyarrow.parquet as pq
+
+    meta = pq.read_metadata(parquet).metadata or {}
+    return int(meta.get(b"quantilica.converter_revision", b"0"))
+
+
+def test_historico_acompanha_a_revisao_do_fi_cda(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Subir a revisão do ``fi-cda`` reconverte também o histórico, sem ``force``."""
+    raw = tmp_path / "raw"
+    _anual(raw)
+    alvo = tmp_path / "lake" / SOURCE_ID / HIST / "ano=2021"
+    pl_pq = alvo / f"{HIST}_2021__cda_fi_pl_2021.parquet"
+    monkeypatch.setitem(lake.REVISAO_DO_CONVERSOR, "fi-cda", 3)
+    res, _ = _converter(raw, tmp_path / "lake")
+    assert res.converted == 3
+    assert _revisao_gravada(pl_pq) == 3
+    # sem mudança: nada a fazer
+    res, _ = _converter(raw, tmp_path / "lake")
+    assert (res.converted, res.skipped) == (0, 3)
+    # a revisão do fi-cda sobe: o histórico reconverte sozinho
+    monkeypatch.setitem(lake.REVISAO_DO_CONVERSOR, "fi-cda", 4)
+    res, _ = _converter(raw, tmp_path / "lake")
+    assert (res.converted, res.errors) == (3, [])
+    assert _revisao_gravada(pl_pq) == 4
+
+
+def test_temporario_leva_o_nome_do_membro_e_a_pasta_do_scratch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    scratch = tmp_path / "scratch"
+    monkeypatch.setenv("QUANTILICA_LAKE_SCRATCH", str(scratch))
+    vistos: list[tuple[str, str, str]] = []
+    original = lake._escrever_csv_em_fluxo
+
+    def _espia(writer, zip_path, csv_path, group, **kwargs):
+        vistos.append(
+            (csv_path.name, csv_path.parent.name, str(csv_path.parent.parent))
+        )
+        return original(writer, zip_path, csv_path, group, **kwargs)
+
+    monkeypatch.setattr(lake, "_escrever_csv_em_fluxo", _espia)
+    raw = tmp_path / "raw"
+    _anual(raw)
+    res, _ = _converter(raw, tmp_path / "lake")
+    assert not res.errors, res.errors
+    assert sorted(n for n, _, _ in vistos) == [
+        "cda_fi_BLC_1_2021.csv",
+        "cda_fi_PL_2021.csv",
+        "cda_fiim_2021.csv",
+    ]
+    assert all(pasta.startswith("quantilica_extract_") for _, pasta, _ in vistos)
+    assert {pai for _, _, pai in vistos} == {str(scratch)}
+    # nada fica para trás
+    assert not list(scratch.glob("quantilica_extract_*"))
+
+
+@pytest.mark.parametrize(
+    ("nome", "esperado"),
+    [
+        ("cda_fi_BLC_1_2022.csv", "cda_fi_BLC_1_2022.csv"),
+        ("dir/sub/cda_fi_PL_2022.csv", "cda_fi_PL_2022.csv"),
+        ("..", "membro.csv"),
+        ("../../etc/x y.csv", "x_y.csv"),
+        ("", "membro.csv"),
+    ],
+)
+def test_nome_do_temporario_e_seguro(nome: str, esperado: str) -> None:
+    assert lake._nome_temporario(nome) == esperado

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import codecs
 import logging
+import os
 import re
 import tempfile
 import zipfile
@@ -47,7 +48,12 @@ except ImportError as exc:
 from cvm_fetcher import __version__
 from cvm_fetcher.catalog import GROUPS
 from cvm_fetcher.reader import read_csv_smart
-from cvm_fetcher.tipos import codigo_overrides, eh_coluna_de_codigo, tipo_overrides
+from cvm_fetcher.tipos import (
+    TIPOS_COMO,
+    codigo_overrides,
+    eh_coluna_de_codigo,
+    tipo_overrides,
+)
 from cvm_fetcher.zips import zip_sem_arquivos
 
 SOURCE_ID = "cvm"
@@ -101,6 +107,15 @@ REVISAO_DO_CONVERSOR: dict[str, int] = {
 GRUPOS_ZIP_EM_FLUXO: frozenset[str] = frozenset({"fi-cda-historico"})
 
 _BLOCO = 1024 * 1024
+
+#: Tamanho máximo (descomprimido) de um CSV que a leitura em fluxo pode devolver à
+#: leitura em memória, que reparte linhas com ``;`` a mais e carrega o arquivo
+#: inteiro: num membro de 600 MB passa de 5 GB. Acima disso, o erro é do membro.
+LIMITE_LEITURA_EM_MEMORIA = 200 * 1024 * 1024
+
+#: Variável de ambiente do ``quantilica-analytics`` com a pasta de trabalho do lake
+#: (extração, derramamento em disco); o temporário de cada membro vai para ela.
+_SCRATCH_ENV = "QUANTILICA_LAKE_SCRATCH"
 
 DATASET_ALIASES: dict[str, str] = {
     "securit-cri": "securitizacao_cri",
@@ -206,7 +221,7 @@ def _novo_writer(
         dataset_dir,
         descriptor,
         force=force,
-        converter_revision=REVISAO_DO_CONVERSOR.get(group),
+        converter_revision=REVISAO_DO_CONVERSOR.get(TIPOS_COMO.get(group, group)),
         if_converter_older=True,
     )
 
@@ -240,6 +255,20 @@ def _extrair_membro_utf8(
     return "latin-1"
 
 
+def _pasta_temporaria() -> tempfile.TemporaryDirectory[str]:
+    """Pasta do temporário de um membro: a do lake (``QUANTILICA_LAKE_SCRATCH``)."""
+    base = os.environ.get(_SCRATCH_ENV) or None
+    if base:
+        Path(base).mkdir(parents=True, exist_ok=True)
+    return tempfile.TemporaryDirectory(prefix="quantilica_extract_", dir=base)
+
+
+def _nome_temporario(nome_no_zip: str) -> str:
+    """Nome do CSV temporário: o do membro, para os logs dizerem de qual se trata."""
+    nome = re.sub(r"[^A-Za-z0-9._-]", "_", Path(nome_no_zip).name).lstrip(".")
+    return nome or "membro.csv"
+
+
 def _escrever_csv_em_fluxo(
     writer: LakeWriter,
     zip_path: Path,
@@ -253,9 +282,11 @@ def _escrever_csv_em_fluxo(
     arquivo todo, colunas de código e tipos fixos do dataset vindos do cabeçalho,
     aspas como delimitador e, se falhar, como texto. Se nenhuma das duas leituras
     em fluxo servir (linhas com ``;`` a mais, tipo fixo que não cabe), cai na
-    leitura em memória, que repara o arquivo, e avisa.
+    leitura em memória, que repara o arquivo, e avisa; um arquivo acima de
+    ``LIMITE_LEITURA_EM_MEMORIA`` não cai nela: é erro do membro.
     """
     overrides = _detect_code_overrides(csv_path, group, encoding="utf-8")
+    ultimo_erro: Exception | None = None
     for quote in ('"', None):
         try:
             lazy = pl.scan_csv(
@@ -275,7 +306,16 @@ def _escrever_csv_em_fluxo(
                 lazy = lazy.with_columns(texto)
             return writer.write_polars(lazy, zip_path, **kwargs)
         except pl.exceptions.PolarsError as exc:
+            ultimo_erro = exc
             logger.info("%s: leitura em fluxo falhou (%s)", csv_path.name, exc)
+    tamanho = csv_path.stat().st_size
+    if tamanho > LIMITE_LEITURA_EM_MEMORIA:
+        motivo = str(ultimo_erro).strip().splitlines()[0] if ultimo_erro else "?"
+        raise ValueError(
+            f"leitura em fluxo falhou ({motivo}) e o arquivo tem "
+            f"{tamanho / 1024**2:.0f} MB, acima do limite de "
+            f"{LIMITE_LEITURA_EM_MEMORIA / 1024**2:.0f} MB para ler em memória"
+        )
     logger.warning(
         "%s: leitura em fluxo falhou; lido inteiro na memória", csv_path.name
     )
@@ -326,8 +366,8 @@ def _converter_zip_em_fluxo(
                 ):
                     result.skipped += 1
                     continue
-                with tempfile.TemporaryDirectory() as tmp:
-                    csv_path = Path(tmp) / "membro.csv"
+                with _pasta_temporaria() as tmp:
+                    csv_path = Path(tmp) / _nome_temporario(info.filename)
                     _extrair_membro_utf8(zf, info, csv_path)
                     written = _escrever_csv_em_fluxo(
                         writer,
