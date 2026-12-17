@@ -52,7 +52,7 @@ def test_ofertas_grava_os_tres_membros(tmp_path: Path) -> None:
         "oferta_distribuicao__oferta_resolucao_160.parquet",
     ]
     crowd = pl.read_parquet(dataset_dir / nomes[1])
-    assert crowd["cnpj_ofertante"].to_list() == ["00.000.000/0001-91"]
+    assert crowd["cnpj_ofertante"].to_list() == ["00000000000191"]
 
 
 def test_ofertas_zip_novo_com_membro_a_mais_reconverte(tmp_path: Path) -> None:

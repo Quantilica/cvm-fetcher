@@ -58,8 +58,10 @@ def _exemplo(campo: Field) -> str:
     tipo = campo.tipo or ""
     nome = campo.name
     if tipo == "string":
-        if nome == "cep":
-            return "01001000"
+        if campo.limpeza == "digitos":  # a fonte publica com máscara
+            return {14: "11.111.111/0001-11", 11: "123.456.789-09", 8: "01.001-000"}[
+                campo.tamanho
+            ]
         if "cnpj" in nome:
             return "11.111.111/0001-11"
         return f"texto {nome}"
@@ -103,6 +105,8 @@ def _valor_esperado(campo: Field):
     if tipo.startswith("decimal"):
         casas = int(tipo[len("decimal(") : -1].split(",")[1])
         return Decimal("12.5") if casas else Decimal("12")
+    if tipo == "string" and campo.limpeza == "digitos":
+        return "".join(c for c in _exemplo(campo) if c.isdigit())
     if tipo == "date":
         return date(2024, 5, 2) if _formato(campo) != "aaaamm" else date(2024, 5, 1)
     if tipo == "timestamp":
@@ -159,7 +163,7 @@ def test_contrato_valido_e_conforme(dataset: str) -> None:
     c.check_definition()
     assert isinstance(c, DataContract) and c.conformado
     assert c.dataset_id == dataset
-    assert c.version == 2
+    assert c.version == (3 if any(f.limpeza for f in c.fields) else 2)
     nomes = [f.name for f in c.fields]
     assert len(nomes) == len(set(nomes))
     for f in c.fields:
@@ -248,14 +252,14 @@ def test_sinonimos_de_eras_viram_uma_coluna(tmp_path: Path) -> None:
     assert len(esquemas) == 1  # as duas eras saem com o mesmo esquema
 
 
-def test_codigos_ficam_texto_com_zero_e_mascara_da_fonte(tmp_path: Path) -> None:
+def test_codigos_ficam_texto_so_com_digitos_e_zero_a_esquerda(tmp_path: Path) -> None:
     c = contrato("cia-cad")
     campos = [f for f in c.fields if f.name in ("cnpj", "cep", "ddd_telefone")]
     assert {f.name for f in campos} == {"cnpj", "cep", "ddd_telefone"}
     cab = ";".join(f.nome_na_fonte[0] for f in campos)
     linhas = {
         "cnpj": "00.000.000/0001-91",
-        "cep": "01001000",
+        "cep": "1001000",
         "ddd_telefone": "011",
     }
     corpo = ";".join(linhas[f.name] for f in campos)
@@ -263,9 +267,48 @@ def test_codigos_ficam_texto_com_zero_e_mascara_da_fonte(tmp_path: Path) -> None
     res = converter.convert(raw, tmp_path / "lake")
     assert not res.errors, res.errors
     linha = pq.read_table(_parquets(tmp_path / "lake", "cia-cad")[0]).to_pylist()[0]
-    assert linha["cnpj"] == "00.000.000/0001-91"  # espelha a máscara da fonte
-    assert linha["cep"] == "01001000"
+    assert linha["cnpj"] == "00000000000191"  # só dígitos, 14 posições
+    assert linha["cep"] == "01001000"  # o zero que a fonte perdeu é reposto
     assert linha["ddd_telefone"] == "011"
+
+
+def test_cnpj_cpf_e_cep_vazio_ou_curto_ficam_nulo_ou_com_zeros(tmp_path: Path) -> None:
+    cab = "CNPJ_CIA;CNPJ_AUDITOR;CEP_RESP"
+    linhas = [
+        "00.000.000/0001-91;;1001000",  # auditor vazio; CEP de 7 dígitos
+        "11111111000111;123456789012;60.115-170",  # 12 dígitos: zero à esquerda
+    ]
+    corpo = "\n".join(linhas)
+    raw = _bruto(tmp_path, "cia-cad", {"x.csv": f"{cab}\n{corpo}\n"})
+
+    res = converter.convert(raw, tmp_path / "lake")
+
+    assert not res.errors, res.errors
+    tabela = pq.read_table(_parquets(tmp_path / "lake", "cia-cad")[0]).to_pylist()
+    assert [r["cnpj_auditor"] for r in tabela] == [None, "00123456789012"]
+    assert [r["cep_responsavel"] for r in tabela] == ["01001000", "60115170"]
+
+
+def test_cnpj_com_digitos_a_mais_derruba_o_arquivo_acima_do_limite(
+    tmp_path: Path,
+) -> None:
+    corpo = "\n".join(["00.000.000/0001-91"] * 5 + ["123456789012345"] * 5)
+    raw = _bruto(tmp_path, "cia-cad", {"x.csv": f"CNPJ_CIA\n{corpo}\n"})
+
+    res = converter.convert(raw, tmp_path / "lake")
+
+    assert res.converted == 0
+    assert "cnpj" in res.errors[0] and "123456789012345" in res.errors[0]
+
+
+def test_cnpj_sem_nenhum_digito_e_falha(tmp_path: Path) -> None:
+    corpo = "\n".join(["00.000.000/0001-91"] * 5 + ["N/A"] * 5)
+    raw = _bruto(tmp_path, "cia-cad", {"x.csv": f"CNPJ_CIA\n{corpo}\n"})
+
+    res = converter.convert(raw, tmp_path / "lake")
+
+    assert res.converted == 0
+    assert "N/A" in res.errors[0]
 
 
 def test_valor_que_nao_converte_acima_do_limite_derruba_o_arquivo(
@@ -294,7 +337,7 @@ def test_coluna_que_o_arquivo_nao_tem_fica_nula(tmp_path: Path) -> None:
     pf = pq.ParquetFile(arquivo)
     assert pf.schema_arrow.names == [f.name for f in c.fields]
     linha = pf.read().to_pylist()[0]
-    assert linha["cnpj"] == "11.111.111/0001-11"
+    assert linha["cnpj"] == "11111111000111"
     assert linha["valor_conta"] is None
     assert str(pf.schema_arrow.field("valor_conta").type).startswith("decimal128")
     assert b"valor_conta" in pf.schema_arrow.metadata[b"quantilica.missing_columns"]
@@ -364,9 +407,9 @@ def test_leitura_em_texto_repara_linha_com_ponto_e_virgula_a_mais(
 def test_cnpj_da_sociedade_do_fre_tem_coluna_propria(tmp_path: Path) -> None:
     """``CNPJ`` da participação societária (a investida) não vira a coluna ``cnpj``.
 
-    O motor casa o cabeçalho da fonte também com o nome das colunas do contrato; o
-    conversor apelida o cabeçalho antes (``CNPJ_Sociedade``) para a coluna da
-    investida ter nome próprio, ao lado de ``cnpj`` (a companhia).
+    O contrato declara ``CNPJ`` em ``nome_na_fonte`` de ``cnpj_sociedade``, e um
+    ``nome_na_fonte`` declarado vence o nome de outra coluna: o cabeçalho ``CNPJ`` vai
+    para a investida, ao lado de ``cnpj`` (a companhia, ``CNPJ_Companhia``).
     """
     csv = (
         "CNPJ_Companhia;ID_Sociedade;Razao_Social;CNPJ\n"
@@ -380,6 +423,6 @@ def test_cnpj_da_sociedade_do_fre_tem_coluna_propria(tmp_path: Path) -> None:
     res = converter.convert(raw, tmp_path / "lake")
     assert not res.errors, res.errors
     linha = pq.read_table(_parquets(tmp_path / "lake", "cia-fre")[0]).to_pylist()[0]
-    assert linha["cnpj"] == "00.000.000/0001-91"
-    assert linha["cnpj_sociedade"] == "22.222.222/0001-22"
+    assert linha["cnpj"] == "00000000000191"
+    assert linha["cnpj_sociedade"] == "22.222.222/0001-22"  # como a fonte publica
     assert linha["razao_social"] == "SOCIEDADE X"

@@ -4,15 +4,17 @@
 
 [dataset]
 id = "cia-fre"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
 nome = "cnpj"
 nome_na_fonte = ["CNPJ_CIA", "CNPJ_Companhia"]
 tipo = "string"
+limpeza = "digitos"
+tamanho = 14
 chave_cruzamento = true
-descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove)."
 
 [[coluna]]
 nome = "data_referencia_documento"
@@ -764,13 +766,17 @@ descricao = "Nome do Auditor. Só na tabela fre_cia_aberta_auditor."
 nome = "cpf_auditor"
 nome_na_fonte = ["CPF_Auditor"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cpf auditor. Só na tabela fre_cia_aberta_auditor."
+limpeza = "digitos"
+tamanho = 11
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cpf auditor. Só dígitos, com 11 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela fre_cia_aberta_auditor."
 
 [[coluna]]
 nome = "cnpj_auditor"
 nome_na_fonte = ["CNPJ_Auditor"]
 tipo = "string"
-descricao = "CNPJ do Auditor. Só na tabela fre_cia_aberta_auditor."
+limpeza = "digitos"
+tamanho = 14
+descricao = "CNPJ do Auditor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela fre_cia_aberta_auditor."
 
 [[coluna]]
 nome = "codigo_cvm_auditor"
@@ -853,7 +859,9 @@ descricao = "Responsável técnico. Só na tabela fre_cia_aberta_auditor_respons
 nome = "cpf_responsavel_tecnico"
 nome_na_fonte = ["CPF_Responsavel_Tecnico"]
 tipo = "string"
-descricao = "CPF do responsável técnico. Só na tabela fre_cia_aberta_auditor_responsavel."
+limpeza = "digitos"
+tamanho = 11
+descricao = "CPF do responsável técnico. Só dígitos, com 11 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela fre_cia_aberta_auditor_responsavel."
 
 [[coluna]]
 nome = "logradouro"
@@ -877,7 +885,9 @@ descricao = "Bairro. Só na tabela fre_cia_aberta_auditor_responsavel."
 nome = "cep"
 nome_na_fonte = ["CEP"]
 tipo = "string"
-descricao = "CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só na tabela fre_cia_aberta_auditor_responsavel."
+limpeza = "digitos"
+tamanho = 8
+descricao = "CEP do endereço, só dígitos, com 8 posições: a CVM não completa os zeros à esquerda (um CEP que começa por 0 vem com 7 dígitos), e o conversor os repõe. Só na tabela fre_cia_aberta_auditor_responsavel."
 
 [[coluna]]
 nome = "ddi_telefone"
@@ -1516,9 +1526,9 @@ descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: razao s
 
 [[coluna]]
 nome = "cnpj_sociedade"
-nome_na_fonte = ["CNPJ_Sociedade"]
+nome_na_fonte = ["CNPJ_Sociedade", "CNPJ"]
 tipo = "string"
-descricao = "Cadastro Nacional de Pessoas Jurídicas. Só na tabela fre_cia_aberta_participacao_sociedade."
+descricao = "Cadastro Nacional de Pessoas Jurídicas. Só na tabela fre_cia_aberta_participacao_sociedade. Fica como a fonte publica (com máscara e, em poucas linhas, `NA`)."
 
 [[coluna]]
 nome = "tipo_sociedade"
@@ -1863,13 +1873,17 @@ descricao = "Nome do Emissor. Só na tabela fre_cia_aberta_relacao_familiar."
 nome = "cnpj_emissor"
 nome_na_fonte = ["CNPJ_Emissor"]
 tipo = "string"
-descricao = "CNPJ do emissor. Só na tabela fre_cia_aberta_relacao_familiar."
+limpeza = "digitos"
+tamanho = 14
+descricao = "CNPJ do emissor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela fre_cia_aberta_relacao_familiar."
 
 [[coluna]]
 nome = "cpf_pessoa_relacionada"
 nome_na_fonte = ["CPF_Pessoa_Relacionada"]
 tipo = "string"
-descricao = "CPF da pessoa relacionada. Só na tabela fre_cia_aberta_relacao_familiar."
+limpeza = "digitos"
+tamanho = 11
+descricao = "CPF da pessoa relacionada. Só dígitos, com 11 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela fre_cia_aberta_relacao_familiar."
 
 [[coluna]]
 nome = "nome_emissor_pessoa_relacionada"
@@ -1881,7 +1895,9 @@ descricao = "Nome do emissor (Pessoa Relacionada). Só na tabela fre_cia_aberta_
 nome = "cnpj_emissor_pessoa_relacionada"
 nome_na_fonte = ["CNPJ_Emissor_Pessoa_Relacionada"]
 tipo = "string"
-descricao = "Nome do emissor (Pessoa Relacionada). Só na tabela fre_cia_aberta_relacao_familiar."
+limpeza = "digitos"
+tamanho = 14
+descricao = "Nome do emissor (Pessoa Relacionada). Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela fre_cia_aberta_relacao_familiar."
 
 [[coluna]]
 nome = "tipo_parentesco"

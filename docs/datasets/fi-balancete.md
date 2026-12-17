@@ -75,7 +75,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj` | `CNPJ_FUNDO` / `CNPJ_FUNDO_CLASSE` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | 2015-01 a 2026-11 |
+| `cnpj` | `CNPJ_FUNDO` / `CNPJ_FUNDO_CLASSE` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). | — | 2015-01 a 2026-11 |
 | `data_competencia` | `DT_COMPTC` | data | Data de competência do documento. | — | 2015-01 a 2026-11 |
 | `plano_conta_balancete` | `PLANO_CONTA_BALCTE` | texto | Plano contábil utilizado no balancete. | — | 2015-01 a 2026-11 |
 | `codigo_conta_balancete` | `CD_CONTA_BALCTE` | texto | Código da conta. | — | 2015-01 a 2026-11 |
@@ -97,7 +97,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 - **Troca de coluna de identificação.** Até 2023-10 o CNPJ está em `cnpj` e o arquivo não tem `tipo_fundo_classe`; desde 2023-11 o CNPJ está em `cnpj`. Ao ler vários meses com `union_by_name`, coalesça as duas colunas.
 - **O saldo não traz descrição da conta.** O arquivo traz só o código (`codigo_conta_balancete`) e o plano; a descrição de cada conta está no plano COFI, fora do dataset.
 - **Saldos com sinal.** `valor_saldo_balancete` é negativo em cerca de 19% das linhas (377.113 de 1.954.887 em 2026-10); o sinal segue a natureza da conta no plano, então confira o código antes de somar contas.
-- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
+- **CNPJ, CPF e CEP só com dígitos.** `cnpj` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte).
 
 ## Exemplos
 
@@ -109,7 +109,7 @@ import duckdb
 duckdb.sql("""
     SELECT codigo_conta_balancete, valor_saldo_balancete
     FROM read_parquet('lake/cvm/fi-balancete/ano=2026/mes=10/*.parquet')
-    WHERE cnpj = '00.017.024/0001-53'
+    WHERE cnpj = '00017024000153'
     ORDER BY codigo_conta_balancete
 """).show()
 ```

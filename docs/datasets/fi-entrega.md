@@ -80,7 +80,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
 | `tipo_fundo_classe` | `Tipo_Fundo_Classe` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. | — | 2025-01 a 2026-12 |
-| `cnpj` | `CNPJ_Fundo_Classe` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | 2025-01 a 2026-12 |
+| `cnpj` | `CNPJ_Fundo_Classe` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). | — | 2025-01 a 2026-12 |
 | `codigo_subclasse` | `ID_Subclasse` | texto | Identificador da subclasse. | — | 2025-01 a 2026-12 |
 | `tipo_documento` | `Tipo_Documento` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo documento. | — | 2025-01 a 2026-12 |
 | `data_inicio_competencia` | `Data_Inicio_Competencia` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: data inicio competencia. | — | 2025-01 a 2026-12 |
@@ -103,12 +103,12 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 ## Cuidados de uso
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
-- **CNPJ só com dígitos.** `cnpj` vem com os 14 dígitos, sem máscara, ao contrário dos conjuntos de informes e balancetes (`00.000.000/0000-00`); normalize antes de juntar.
+- **CNPJ com 14 dígitos; a fonte perde o zero à esquerda.** A fonte publica `cnpj` sem máscara e, em cerca de 2,6% dos registros, sem os zeros à esquerda (13, 12 ou 11 dígitos); o conversor repõe os zeros até 14 posições.
 - **Reapresentações.** Uma competência pode ter várias entregas (`tipo_apresentacao`: apresentação ou reapresentação); `ativo` (lógico; `S`/`N` na fonte) marca com verdadeiro a entrega que prevalece e com falso as demais (o dicionário da CVM não o descreve; é o padrão observado no arquivo de 2026-10). Filtre `ativo` antes de contar entregas.
 - **Janela de doze meses.** O portal publica os últimos doze meses e arquivos históricos desde 2021; o catálogo do fetcher parte de 2025-01 e lista 23 arquivos.
 - **`codigo_subclasse` quase sempre vazio.** A coluna é nula em mais de 98% das linhas da tabela de documentos: a entrega é por fundo ou classe, raramente por subclasse.
 - **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 11 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
-- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
+- **CNPJ, CPF e CEP só com dígitos.** `cnpj` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte).
 
 ## Exemplos
 

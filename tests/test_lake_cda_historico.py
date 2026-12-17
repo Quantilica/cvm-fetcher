@@ -230,9 +230,9 @@ def test_aspas_no_texto_e_linha_com_ponto_e_virgula_a_mais(tmp_path: Path) -> No
     _anual(raw, **{"cda_fi_BLC_9_2021.csv": aspas})
     mal_formado = (
         "TP_FUNDO;CNPJ_FUNDO;DENOM_SOCIAL;VL_PATRIM_LIQ\n"
-        "FI;00.000.000/0001-91;FUNDO A;10.5\n"
+        "FI;00.000.000/0001-91;FUNDO A DE INVESTIMENTO LONGO;10.5\n"
         "FI;11.111.111/0001-11;FUNDO B; SERIE 1;20.5\n"
-        "FI;22.222.222/0001-22;FUNDO C;30.5\n"
+        "FI;22.222.222/0001-22;FUNDO C DE INVESTIMENTO LONGO;30.5\n"
     )
     _anual(raw, 2022, **{"cda_fi_BLC_9_2022.csv": mal_formado})
     res, dataset_dir = _converter(raw, tmp_path / "lake")

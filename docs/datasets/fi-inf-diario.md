@@ -81,7 +81,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
 | `tipo_fundo_classe` | `TP_FUNDO` / `TP_FUNDO_CLASSE` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. | — | 2021-01 a 2026-12 |
-| `cnpj` | `CNPJ_FUNDO` / `CNPJ_FUNDO_CLASSE` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | 2021-01 a 2026-12 |
+| `cnpj` | `CNPJ_FUNDO` / `CNPJ_FUNDO_CLASSE` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). | — | 2021-01 a 2026-12 |
 | `data_competencia` | `DT_COMPTC` | data | Data de competência do documento. | — | 2021-01 a 2026-12 |
 | `valor_total` | `VL_TOTAL` | decimal | Valor total da carteira. | R$ | 2021-01 a 2026-12 |
 | `valor_quota` | `VL_QUOTA` | decimal | Valor da cota. | R$ por cota | 2021-01 a 2026-12 |
@@ -108,7 +108,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 - **Valores extremos e negativos.** `valor_quota` tem mínimo negativo em todos os meses amostrados (-16.194 em 2026-10) e `valor_total` chega a 3,4e14 em 2026-10, contra 3,0e11 no máximo de `valor_patrimonio_liquido`; trate outliers antes de calcular rentabilidade ou somar.
 - **Soma de patrimônio pode contar em dobro.** Os fundos que aplicam em cotas de outros fundos (FIC) aparecem no arquivo junto com os fundos em que investem; somar `valor_patrimonio_liquido` de todas as linhas conta duas vezes o patrimônio investido entre fundos.
 - **Janela de doze meses.** O portal mantém os últimos doze meses atualizados; o catálogo do fetcher parte de 2021-01 e lista 71 arquivos.
-- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
+- **CNPJ, CPF e CEP só com dígitos.** `cnpj` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte).
 
 ## Exemplos
 

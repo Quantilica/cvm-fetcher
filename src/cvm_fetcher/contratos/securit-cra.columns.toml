@@ -4,14 +4,16 @@
 
 [dataset]
 id = "securit-cra"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
 nome = "cnpj_emissora"
 nome_na_fonte = ["CNPJ_Emissora"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj emissora."
+limpeza = "digitos"
+tamanho = 14
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj emissora. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto)."
 
 [[coluna]]
 nome = "data_referencia_documento"
@@ -1265,7 +1267,9 @@ descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: agente 
 nome = "cnpj_agente_fiduciario"
 nome_na_fonte = ["CNPJ_Agente_Fiduciario"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj agente fiduciario. Só na tabela inf_mensal_cra_geral."
+limpeza = "digitos"
+tamanho = 14
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj agente fiduciario. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela inf_mensal_cra_geral."
 
 [[coluna]]
 nome = "nome_custodiante"

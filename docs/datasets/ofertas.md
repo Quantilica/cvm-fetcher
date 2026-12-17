@@ -149,13 +149,13 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj_emissor` | `CNPJ_Emissor` | texto | CNPJ do emissor. | — | — |
+| `cnpj_emissor` | `CNPJ_Emissor` | texto | CNPJ do emissor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). | — | — |
 | `nome_emissor` | `Nome_Emissor` | texto | Nome do Emissor. | — | — |
-| `cnpj_lider` | `CNPJ_Lider` | texto | CNPJ do Líder. | — | — |
+| `cnpj_lider` | `CNPJ_Lider` | texto | CNPJ do Líder. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). | — | — |
 | `nome_lider` | `Nome_Lider` | texto | Nome do Líder. | — | — |
 | `numero_processo` | `Numero_Processo` | texto | Número do Processo Administrativo. Só nas tabelas oferta_distribuicao, oferta_resolucao_160. | — | — |
 | `tipo_oferta` | `Tipo_Oferta` | texto | Tipo da Oferta: se primária, secundária ou mista. Só nas tabelas oferta_distribuicao, oferta_resolucao_160. | — | — |
-| `cnpj_ofertante` | `CNPJ_Ofertante` | texto | CNPJ do Ofertante. Só nas tabelas oferta_distribuicao, oferta_plataforma_crowdfunding. | — | — |
+| `cnpj_ofertante` | `CNPJ_Ofertante` | texto | CNPJ do Ofertante. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas oferta_distribuicao, oferta_plataforma_crowdfunding. | — | — |
 | `nome_ofertante` | `Nome_Ofertante` | texto | Nome do Ofertante. Só nas tabelas oferta_distribuicao, oferta_plataforma_crowdfunding. | — | — |
 | `rito_oferta` | `Rito_Oferta` | texto | Rito seguido para a realização da oferta. Só nas tabelas oferta_distribuicao, oferta_plataforma_crowdfunding. | — | — |
 | `modalidade_oferta` | `Modalidade_Oferta` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: modalidade oferta. Só nas tabelas oferta_distribuicao, oferta_plataforma_crowdfunding. | — | — |
@@ -330,7 +330,7 @@ Conferido em 2026-12-14, com os três Parquet de uma conversão local do ZIP de 
 - **Crowdfunding: situação, datas e valores pouco confiáveis.** `situacao_oferta` é `Iniciada` nas 2.626 linhas, inclusive nas 2.023 com `data_encerramento`; use a data, não a situação. `data_encerramento` é nula em 603 linhas, anterior a `data_inicio` em 1 e `data_referencia_oferta` e `data_encerramento` chegam a 2027-08-04. `valor_captado` é nulo em 833 linhas e maior que `valor_total` em 139 (por exemplo, R$ 300 milhões captados contra R$ 300 mil de valor total); `valor_total` é 0 em 3 linhas. `nome_lider` é nulo em 2.460 linhas (2.362 delas com `cnpj_lider` preenchido), `nome_valor_mobiliario` em 494 e `tokenizavel` em 775. `cnpj_ofertante` é igual a `cnpj_emissor` em todas as linhas.
 - **Retrato completo, reenviado todo dia.** As ofertas em andamento mudam de situação (`status_requerimento`) entre cópias; reconverta antes de fechar um período. A coleta de 2026-11-14 veio com o ZIP vazio (22 bytes, sem arquivo dentro) e a seguinte voltou ao normal; o conversor pula o ZIP sem arquivos, com aviso, e não grava nem apaga Parquet, de modo que nesse caso o lake mantém a conversão anterior.
 - **Dados pessoais.** `nome_ofertante` e `nome_vendedor` podem ser de pessoa física (há nomes de pessoas em `nome_vendedor`). O fetcher e o lake preservam o que a fonte publica.
-- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
+- **CNPJ, CPF e CEP só com dígitos.** `cnpj_emissor`, `cnpj_lider`, `cnpj_ofertante` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte).
 
 ## Exemplos
 

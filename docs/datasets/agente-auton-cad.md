@@ -85,7 +85,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `situacao` | `SIT` | texto | Situação. | — | — |
 | `data_inicio_situacao` | `DT_INI_SIT` | data | Data início da situação. | — | — |
 | `nome` | `NOME` | texto | Nome da Pessoa Física. Só na tabela cad_agente_auton_pf. | — | — |
-| `cnpj` | `CNPJ` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. Só na tabela cad_agente_auton_pj. | — | — |
+| `cnpj` | `CNPJ` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Só na tabela cad_agente_auton_pj. | — | — |
 | `denominacao_social` | `DENOM_SOCIAL` | texto | Denominação Social. Só na tabela cad_agente_auton_pj. | — | — |
 | `denominacao_comercial` | `DENOM_COMERC` | texto | Denominação Comercial. Só na tabela cad_agente_auton_pj. | — | — |
 | `tipo_endereco` | `TP_ENDER` | texto | Tipo de endereço. Só na tabela cad_agente_auton_pj. | — | — |
@@ -94,7 +94,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `bairro` | `BAIRRO` | texto | Bairro. Só na tabela cad_agente_auton_pj. | — | — |
 | `nome_municipio` | `MUN` | texto | Nome do município. Só na tabela cad_agente_auton_pj. | — | — |
 | `sigla_uf` | `UF` | texto | Sigla da unidade da federação (duas letras), como a fonte publica. Só na tabela cad_agente_auton_pj. | — | — |
-| `cep` | `CEP` | texto | CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só na tabela cad_agente_auton_pj. | — | — |
+| `cep` | `CEP` | texto | CEP do endereço, só dígitos, com 8 posições: a CVM não completa os zeros à esquerda (um CEP que começa por 0 vem com 7 dígitos), e o conversor os repõe. Só na tabela cad_agente_auton_pj. | — | — |
 | `ddd_telefone` | `DDD` | texto | Código DDD. Só na tabela cad_agente_auton_pj. | — | — |
 | `telefone` | `TEL` | texto | Telefone. Só na tabela cad_agente_auton_pj. | — | — |
 | `email` | `EMAIL` | texto | Endereço de e-mail. Só na tabela cad_agente_auton_pj. | — | — |
@@ -113,7 +113,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
 - **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`logradouro`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
 - **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 20 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
-- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
+- **CNPJ, CPF e CEP só com dígitos.** `cnpj`, `cep` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte).
 
 ## Exemplos
 

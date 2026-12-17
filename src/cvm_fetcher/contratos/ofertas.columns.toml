@@ -4,14 +4,16 @@
 
 [dataset]
 id = "ofertas"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
 nome = "cnpj_emissor"
 nome_na_fonte = ["CNPJ_Emissor"]
 tipo = "string"
-descricao = "CNPJ do emissor."
+limpeza = "digitos"
+tamanho = 14
+descricao = "CNPJ do emissor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto)."
 
 [[coluna]]
 nome = "nome_emissor"
@@ -23,7 +25,9 @@ descricao = "Nome do Emissor."
 nome = "cnpj_lider"
 nome_na_fonte = ["CNPJ_Lider"]
 tipo = "string"
-descricao = "CNPJ do Líder."
+limpeza = "digitos"
+tamanho = 14
+descricao = "CNPJ do Líder. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto)."
 
 [[coluna]]
 nome = "nome_lider"
@@ -47,7 +51,9 @@ descricao = "Tipo da Oferta: se primária, secundária ou mista. Só nas tabelas
 nome = "cnpj_ofertante"
 nome_na_fonte = ["CNPJ_Ofertante"]
 tipo = "string"
-descricao = "CNPJ do Ofertante. Só nas tabelas oferta_distribuicao, oferta_plataforma_crowdfunding."
+limpeza = "digitos"
+tamanho = 14
+descricao = "CNPJ do Ofertante. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas oferta_distribuicao, oferta_plataforma_crowdfunding."
 
 [[coluna]]
 nome = "nome_ofertante"

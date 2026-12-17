@@ -4,14 +4,16 @@
 
 [dataset]
 id = "fiagro-inf-mensal"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
 nome = "cnpj_classe"
 nome_na_fonte = ["CNPJ_Classe"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj classe."
+limpeza = "digitos"
+tamanho = 14
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj classe. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto)."
 
 [[coluna]]
 nome = "nome_classe"
@@ -53,7 +55,9 @@ descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: classe 
 nome = "cnpj_administrador"
 nome_na_fonte = ["CNPJ_Administrador"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj administrador. Só na tabela inf_mensal_fiagro."
+limpeza = "digitos"
+tamanho = 14
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj administrador. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela inf_mensal_fiagro."
 
 [[coluna]]
 nome = "nome_administrador"
@@ -152,7 +156,9 @@ descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome ge
 nome = "cnpj_gestor"
 nome_na_fonte = ["CNPJ_Gestor"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj gestor. Só na tabela inf_mensal_fiagro."
+limpeza = "digitos"
+tamanho = 14
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj gestor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela inf_mensal_fiagro."
 
 [[coluna]]
 nome = "numero_cotistas"

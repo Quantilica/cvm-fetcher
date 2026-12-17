@@ -150,33 +150,14 @@ def _uma_linha(exc: BaseException, limite: int = 600) -> str:
     return texto if len(texto) <= limite else texto[: limite - 1] + "…"
 
 
-#: Cabeçalhos que a leitura renomeia antes do contrato, por (grupo, tabela): o motor
-#: casa o cabeçalho da fonte também com o *nome* das colunas do contrato, e ``CNPJ``
-#: casa com ``cnpj``. Na tabela de participações societárias do FRE essa coluna é o
-#: CNPJ da sociedade investida (a da companhia é ``CNPJ_Companhia``), e o contrato a
-#: nomeia ``cnpj_sociedade``: sem o apelido o motor a trataria como a coluna ``cnpj``.
-_APELIDOS_DE_CABECALHO: dict[tuple[str, str], dict[str, str]] = {
-    ("cia-fre", "fre_cia_aberta_participacao_sociedade"): {"CNPJ": "CNPJ_Sociedade"},
-}
-_ANO_NO_NOME = re.compile(r"_(?:19|20)\d{2}(?:-?\d{2})?$")
-
-
-def _ler_csv_texto(path: Path, group: str | None = None) -> pl.DataFrame:
+def _ler_csv_texto(path: Path) -> pl.DataFrame:
     """Lê um CSV da CVM com todas as colunas como texto.
 
     Nenhum tipo é inferido aqui: códigos (CNPJ, CEP, telefone, ISIN) mantêm o zero
-    à esquerda e a máscara da fonte, e o contrato de colunas converte datas,
-    números e sinalizadores na gravação.
+    à esquerda e o contrato de colunas converte datas, números, sinalizadores e a
+    limpeza dos identificadores (só dígitos) na gravação.
     """
-    df = read_csv_smart(path, texto=True)
-    if group is not None:
-        tabela = _ANO_NO_NOME.sub("", path.stem).lower()
-        apelidos = _APELIDOS_DE_CABECALHO.get((group, tabela))
-        if apelidos:
-            df = df.rename(
-                {de: para for de, para in apelidos.items() if de in df.columns}
-            )
-    return df
+    return read_csv_smart(path, texto=True)
 
 
 def _novo_writer(
@@ -308,7 +289,7 @@ def _escrever_csv_em_fluxo(
         "%s: leitura em fluxo falhou; lido inteiro na memória", csv_path.name
     )
     return writer.write_polars(
-        _ler_csv_texto(csv_path, contract.dataset_id),
+        _ler_csv_texto(csv_path),
         zip_path,
         contract=contract,
         **kwargs,
@@ -618,7 +599,7 @@ class LakeConverter:
                     if writer.is_current(path, partitions=part_vals, contract=contract):
                         result.skipped += 1
                         continue
-                    df = _ler_csv_texto(path, group)
+                    df = _ler_csv_texto(path)
                     written = writer.write_polars(
                         df,
                         path,
@@ -726,7 +707,7 @@ class LakeConverter:
                                 ):
                                     result.skipped += 1
                                     continue
-                                df = _ler_csv_texto(member, group)
+                                df = _ler_csv_texto(member)
                                 written = zip_writer.write_polars(
                                     df,
                                     path,

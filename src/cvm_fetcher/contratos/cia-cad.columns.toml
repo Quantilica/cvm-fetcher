@@ -4,15 +4,17 @@
 
 [dataset]
 id = "cia-cad"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
 nome = "cnpj"
 nome_na_fonte = ["CNPJ_CIA"]
 tipo = "string"
+limpeza = "digitos"
+tamanho = 14
 chave_cruzamento = true
-descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove)."
 
 [[coluna]]
 nome = "denominacao_social"
@@ -163,7 +165,9 @@ descricao = "País."
 nome = "cep"
 nome_na_fonte = ["CEP"]
 tipo = "string"
-descricao = "CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos)."
+limpeza = "digitos"
+tamanho = 8
+descricao = "CEP do endereço, só dígitos, com 8 posições: a CVM não completa os zeros à esquerda (um CEP que começa por 0 vem com 7 dígitos), e o conversor os repõe."
 
 [[coluna]]
 nome = "ddd_telefone"
@@ -254,7 +258,9 @@ descricao = "País do responsável."
 nome = "cep_responsavel"
 nome_na_fonte = ["CEP_RESP"]
 tipo = "string"
-descricao = "CEP do endereço do responsável, só dígitos e sem hífen, como a fonte publica (sem completar zeros à esquerda)."
+limpeza = "digitos"
+tamanho = 8
+descricao = "CEP do endereço do responsável, só dígitos, com 8 posições (o conversor repõe os zeros à esquerda que a fonte não completa)."
 
 [[coluna]]
 nome = "ddd_telefone_responsavel"
@@ -290,7 +296,9 @@ descricao = "Endereço de e-mail do responsável."
 nome = "cnpj_auditor"
 nome_na_fonte = ["CNPJ_AUDITOR"]
 tipo = "string"
-descricao = "CNPJ do Auditor."
+limpeza = "digitos"
+tamanho = 14
+descricao = "CNPJ do Auditor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto)."
 
 [[coluna]]
 nome = "nome_auditor"

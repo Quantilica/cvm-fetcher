@@ -155,7 +155,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj` | `CNPJ_FUNDO` / `CNPJ_FUNDO_CLASSE` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | 2015 a 2026 |
+| `cnpj` | `CNPJ_FUNDO` / `CNPJ_FUNDO_CLASSE` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). | — | 2015 a 2026 |
 | `denominacao_social` | `DENOM_SOCIAL` | texto | Denominação Social. | — | 2015 a 2026 |
 | `data_competencia` | `DT_COMPTC` | data | Data de competência do documento. | — | 2015 a 2026 |
 | `condominio` | `CONDOM` | texto | Forma de condomínio. | — | 2015 a 2026 |
@@ -289,7 +289,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 - **Várias versões por fundo.** Um fundo aparece em várias datas de competência no mesmo ano: para o extrato vigente, tome a maior `data_competencia` de cada CNPJ.
 - **Taxas com valores absurdos.** `taxa_administracao` do arquivo de 2026 chega a 262.600 (mediana de 0,09); trate valores muito acima de 100 como erro de preenchimento antes de agregar.
 - **Colunas quase vazias.** `prazo_atualizacao_cota`, `quantidade_dia_resgate_cotas`, `taxa_ingresso_real` e `taxa_ingresso_pr` têm mais de 98% de nulos no arquivo de 2026; os limites de aplicação (`PR_*_MIN`, `PR_*_MAX`) valem como declarados no regulamento, não como posição da carteira.
-- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
+- **CNPJ, CPF e CEP só com dígitos.** `cnpj` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte).
 
 ## Exemplos
 

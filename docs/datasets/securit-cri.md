@@ -291,7 +291,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj_emissora` | `CNPJ_Emissora` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj emissora. | — | 2018 a 2026 |
+| `cnpj_emissora` | `CNPJ_Emissora` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj emissora. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). | — | 2018 a 2026 |
 | `data_referencia_documento` | `Data_Referencia` | data | Data de referência do documento. | — | 2018 a 2026 |
 | `versao` | `Versao` | inteiro | Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação. | versão do documento | 2018 a 2026 |
 | `codigo_identificacao_certificado` | `Codigo_Identificacao_Certificado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: codigo identificacao certificado. | — | 2018 a 2026 |
@@ -517,7 +517,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `companhia_emissora` | `Companhia_Emissora` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: companhia emissora. Só na tabela inf_mensal_cri_geral. | — | 2018 a 2026 |
 | `instituicao_regime_fiduciario` | `Instituicao_Regime_Fiduciario` | lógico | Sem descrição no dicionário da CVM; pelo nome da coluna: instituicao regime fiduciario. Só na tabela inf_mensal_cri_geral. | — | 2018 a 2026 |
 | `agente_fiduciario` | `Agente_Fiduciario` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: agente fiduciario. Só na tabela inf_mensal_cri_geral. | — | 2018 a 2026 |
-| `cnpj_agente_fiduciario` | `CNPJ_Agente_Fiduciario` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj agente fiduciario. Só na tabela inf_mensal_cri_geral. | — | 2018 a 2026 |
+| `cnpj_agente_fiduciario` | `CNPJ_Agente_Fiduciario` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj agente fiduciario. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela inf_mensal_cri_geral. | — | 2018 a 2026 |
 | `nome_custodiante` | `Custodiante` | texto | Nome do Custodiante. Só na tabela inf_mensal_cri_geral. | — | 2018 a 2026 |
 | `cnpj_custodiante` | `CNPJ_Custodiante` | texto | CNPJ do Custodiante. Só na tabela inf_mensal_cri_geral. | — | 2018 a 2026 |
 | `segmento_creditos_vinculados` | `Segmento_Creditos_Vinculados` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: segmento creditos vinculados. Só na tabela inf_mensal_cri_geral. | — | 2018 a 2026 |
@@ -573,7 +573,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 - **Competência como primeiro dia do mês.** `data_referencia_documento` vem como `AAAA-MM-01` nos informes mensais.
 - **Linhas repetidas.** No arquivo mais recente convertido há linhas inteiramente repetidas em: `inf_mensal_cri_classe` (136). Remova as duplicatas antes de contar ou somar.
 - **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 263 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
-- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
+- **CNPJ, CPF e CEP só com dígitos.** `cnpj_emissora`, `cnpj_agente_fiduciario` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte). `cnpj_custodiante`, `cnpj_agencia_classificadora`, `cnpj` continuam como a fonte publica (texto, com máscara e formatos misturados, sem normalização): normalize antes de juntar.
 
 ## Exemplos
 

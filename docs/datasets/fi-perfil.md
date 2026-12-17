@@ -149,7 +149,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj` | `CNPJ_FUNDO` / `CNPJ_FUNDO_CLASSE` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | 2019-01 a 2026-11 |
+| `cnpj` | `CNPJ_FUNDO` / `CNPJ_FUNDO_CLASSE` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). | — | 2019-01 a 2026-11 |
 | `denominacao_social` | `DENOM_SOCIAL` | texto | Denominação Social. | — | 2019-01 a 2026-11 |
 | `data_competencia` | `DT_COMPTC` | data | Data de competência do documento. | — | 2019-01 a 2026-11 |
 | `versao` | `VERSAO` | inteiro | Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação. | versão do documento | 2019-01 a 2026-11 |
@@ -272,7 +272,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 - **Troca de coluna de identificação em 2023-12.** Até 2023-11 o CNPJ está em `cnpj`; de 2023-12 em diante, em `cnpj`, com `tipo_fundo_classe`. Coalesça as duas colunas ao ler vários meses.
 - **Colunas quase vazias.** `numero_cotistas_entidade_previd_complemento`, `percentual_cotistas_entidade_previd_complemento`, `numero_dias_cinquenta_por_cento`, `numero_dias_cem_por_cento` e `situacao_liquidez` têm mais de 98% de nulos no arquivo de 2026-10; as colunas `numero_cotistas_eapc` e `numero_cotistas_efpc` (previdência aberta e fechada) existem desde 2019-01.
 - **Comitentes e emissores.** `CPF_CNPJ_COMITENTE_*` e `CPF_CNPJ_EMISSOR_*` trazem CNPJ com máscara; há poucos CPF de pessoa física misturados (uma linha com 11 dígitos em cada arquivo amostrado). O fetcher e o lake preservam o que a fonte publica.
-- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
+- **CNPJ, CPF e CEP só com dígitos.** `cnpj` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte). `cpf_cnpj_comitente_1`, `cpf_cnpj_comitente_2`, `cpf_cnpj_comitente_3`, `cpf_cnpj_emissor_1`, `cpf_cnpj_emissor_2`, `cpf_cnpj_emissor_3` continuam como a fonte publica (texto, com máscara e formatos misturados, sem normalização): normalize antes de juntar.
 
 ## Exemplos
 

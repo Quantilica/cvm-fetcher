@@ -110,7 +110,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
 | `data_registro` | `DT_REG` / `Data_Registro` | data | Data de registro. Presente em 22 das 23 tabelas do dataset. | — | — |
-| `cnpj_fundo` | `CNPJ_FUNDO` / `CNPJ_Fundo` | texto | CNPJ do fundo. Presente em 21 das 23 tabelas do dataset. | — | — |
+| `cnpj_fundo` | `CNPJ_FUNDO` / `CNPJ_Fundo` | texto | CNPJ do fundo. Presente em 21 das 23 tabelas do dataset. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). | — | — |
 | `denominacao_social` | `DENOM_SOCIAL` / `Denominacao_Social` | texto | Denominação Social. Presente em 5 das 23 tabelas do dataset. | — | — |
 | `situacao` | `SIT` / `Situacao` | texto | Situação. Presente em 5 das 23 tabelas do dataset. | — | — |
 | `data_inicio_situacao` | `DT_INI_SIT` / `Data_Inicio_Situacao` | data | Data início da situação. Presente em 5 das 23 tabelas do dataset. | — | — |
@@ -125,16 +125,16 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `valor_patrimonio_liquido` | `Patrimonio_Liquido` / `VL_PATRIM_LIQ` | decimal | Valor do patrimônio líquido. Só nas tabelas cad_fi, registro_classe, registro_fundo. | R$ | — |
 | `data_patrimonio_liquido` | `DT_PATRIM_LIQ` / `Data_Patrimonio_Liquido` | data | Data do patrimônio líquido. Só nas tabelas cad_fi, registro_classe, registro_fundo. | — | — |
 | `nome_diretor` | `DIRETOR` / `Diretor` | texto | Nome do Diretor Responsável. Só nas tabelas cad_fi, cad_fi_hist_diretor_resp, registro_fundo. | — | — |
-| `cnpj_administrador` | `CNPJ_ADMIN` / `CNPJ_Administrador` | texto | CNPJ do Administrador. Só nas tabelas cad_fi, cad_fi_hist_admin, registro_fundo. | — | — |
+| `cnpj_administrador` | `CNPJ_ADMIN` / `CNPJ_Administrador` | texto | CNPJ do Administrador. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas cad_fi, cad_fi_hist_admin, registro_fundo. | — | — |
 | `nome_administrador` | `ADMIN` / `Administrador` | texto | Nome do Administrador. Só nas tabelas cad_fi, cad_fi_hist_admin, registro_fundo. | — | — |
 | `tipo_pessoa_gestor` | `PF_PJ_GESTOR` / `Tipo_Pessoa_Gestor` | texto | Indica se o gestor é pessoa física ou jurídica. Só nas tabelas cad_fi, cad_fi_hist_gestor, registro_fundo. | — | — |
 | `cpf_cnpj_gestor` | `CPF_CNPJ_GESTOR` / `CPF_CNPJ_Gestor` | texto | Informa o código de identificação do gestor pessoa física ou jurídica. Só nas tabelas cad_fi, cad_fi_hist_gestor, registro_fundo. | — | — |
 | `nome_gestor` | `GESTOR` / `Gestor` | texto | Nome do Gestor. Só nas tabelas cad_fi, cad_fi_hist_gestor, registro_fundo. | — | — |
-| `cnpj_auditor` | `CNPJ_AUDITOR` / `CNPJ_Auditor` | texto | CNPJ do Auditor. Só nas tabelas cad_fi, cad_fi_hist_auditor, registro_classe. | — | — |
+| `cnpj_auditor` | `CNPJ_AUDITOR` / `CNPJ_Auditor` | texto | CNPJ do Auditor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas cad_fi, cad_fi_hist_auditor, registro_classe. | — | — |
 | `nome_auditor` | `AUDITOR` / `Auditor` | texto | Nome do Auditor. Só nas tabelas cad_fi, cad_fi_hist_auditor, registro_classe. | — | — |
-| `cnpj_custodiante` | `CNPJ_CUSTODIANTE` / `CNPJ_Custodiante` | texto | CNPJ do Custodiante. Só nas tabelas cad_fi, cad_fi_hist_custodiante, registro_classe. | — | — |
+| `cnpj_custodiante` | `CNPJ_CUSTODIANTE` / `CNPJ_Custodiante` | texto | CNPJ do Custodiante. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas cad_fi, cad_fi_hist_custodiante, registro_classe. | — | — |
 | `nome_custodiante` | `CUSTODIANTE` / `Custodiante` | texto | Nome do Custodiante. Só nas tabelas cad_fi, cad_fi_hist_custodiante, registro_classe. | — | — |
-| `cnpj_controlador` | `CNPJ_CONTROLADOR` / `CNPJ_Controlador` | texto | CNPJ do Controlador. Só nas tabelas cad_fi, cad_fi_hist_controlador, registro_classe. | — | — |
+| `cnpj_controlador` | `CNPJ_CONTROLADOR` / `CNPJ_Controlador` | texto | CNPJ do Controlador. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas cad_fi, cad_fi_hist_controlador, registro_classe. | — | — |
 | `nome_controlador` | `CONTROLADOR` / `Controlador` | texto | Nome do Controlador. Só nas tabelas cad_fi, cad_fi_hist_controlador, registro_classe. | — | — |
 | `tipo_fundo` | `TP_FUNDO` / `Tipo_Fundo` | texto | Tipo de fundo. Só nas tabelas cad_fi, registro_fundo. | — | — |
 | `data_cancelamento` | `DT_CANCEL` / `Data_Cancelamento` | data | Data de cancelamento. Só nas tabelas cad_fi, registro_fundo. | — | — |
@@ -186,7 +186,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `data_inicio_taxa_performance` | `DT_INI_TAXA_PERFM` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: dt ini taxa perfm. Só na tabela cad_fi_hist_taxa_perfm. | — | — |
 | `data_inicio_tributacao_longo_prazo` | `DT_INI_ST_TRIB_LPRAZO` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: dt ini st trib lprazo. Só na tabela cad_fi_hist_trib_lprazo. | — | — |
 | `data_fim_tributacao_longo_prazo` | `DT_FIM_ST_TRIB_LPRAZO` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: dt fim st trib lprazo. Só na tabela cad_fi_hist_trib_lprazo. | — | — |
-| `cnpj_classe` | `CNPJ_Classe` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj classe. Só na tabela registro_classe. | — | — |
+| `cnpj_classe` | `CNPJ_Classe` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj classe. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela registro_classe. | — | — |
 | `tipo_classe` | `Tipo_Classe` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo classe. Só na tabela registro_classe. | — | — |
 | `classificacao` | `Classificacao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: classificacao. Só na tabela registro_classe. | — | — |
 | `indicador_desempenho` | `Indicador_Desempenho` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: indicador desempenho. Só na tabela registro_classe. | — | — |
@@ -210,13 +210,13 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
 - **Dois arquivos de cadastro.** Para a lista completa de fundos hoje, use `registro_fundo`; `cad_fi` cobre só os fundos ainda não adaptados à RCVM 175 e deixou de receber os demais em 2024-10. Para o histórico anterior à RCVM 175, use as tabelas `cad_fi_hist_*`.
-- **CNPJ com e sem máscara.** `cad_fi` e `cad_fi_hist_*` trazem o CNPJ com máscara (`00.000.000/0000-00`); as tabelas `registro_*` trazem só os 14 dígitos (`cnpj_fundo`, `cnpj_classe`, `cnpj_administrador`, `cpf_cnpj_gestor`). Normalize antes de juntar.
+- **CNPJ só com dígitos, `cpf_cnpj_gestor` como a fonte publica.** `cad_fi` e `cad_fi_hist_*` trazem o CNPJ com máscara (`00.000.000/0000-00`) e as tabelas `registro_*`, só os 14 dígitos; o conversor deixa `cnpj_fundo`, `cnpj_classe`, `cnpj_administrador`, `cnpj_auditor`, `cnpj_custodiante` e `cnpj_controlador` só com dígitos. `cpf_cnpj_gestor` mistura CPF e CNPJ e fica como a fonte publica.
 - **Situações com maiúsculas diferentes.** `cad_fi` e o histórico escrevem `EM FUNCIONAMENTO NORMAL` e `CANCELADA`; `registro_fundo` escreve `Em Funcionamento Normal` e `Cancelado`. As tabelas de histórico de situação têm um valor a mais (`EM LIQUIDAÇÃO ORDINÁRIA`, 1 linha).
 - **Taxas com valores absurdos.** `taxa_administracao` e `taxa_performance` de `cad_fi` chegam a 450.000 (a mediana de `taxa_administracao` é 0,46); trate valores muito acima de 100 como erro de digitação na fonte antes de agregar.
 - **Dados pessoais.** `nome_diretor` traz o nome do diretor responsável, e `cpf_cnpj_gestor` o CNPJ do gestor ou, para gestor pessoa física, o CPF (226 linhas de `registro_fundo` têm 11 dígitos). O fetcher e o lake preservam o que a fonte publica.
 - **Linhas repetidas.** No arquivo mais recente convertido há linhas inteiramente repetidas em: `cad_fi_hist_admin` (12), `cad_fi_hist_auditor` (35), `cad_fi_hist_controlador` (16), `cad_fi_hist_custodiante` (26), `cad_fi_hist_denom_social` (567), `cad_fi_hist_diretor_resp` (24) e mais 3. Remova as duplicatas antes de contar ou somar.
 - **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 88 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
-- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
+- **CNPJ, CPF e CEP só com dígitos.** `cnpj_fundo`, `cnpj_administrador`, `cnpj_auditor`, `cnpj_custodiante`, `cnpj_controlador`, `cnpj_classe` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte). `cpf_cnpj_gestor` continuam como a fonte publica (texto, com máscara e formatos misturados, sem normalização): normalize antes de juntar.
 
 ## Exemplos
 

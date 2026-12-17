@@ -4,7 +4,7 @@
 
 [dataset]
 id = "fi-cda"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -17,8 +17,10 @@ descricao = "Tipo do fundo ou da classe de cotas, como a fonte publica. Até 202
 nome = "cnpj"
 nome_na_fonte = ["CNPJ_FUNDO", "CNPJ_FUNDO_CLASSE"]
 tipo = "string"
+limpeza = "digitos"
+tamanho = 14
 chave_cruzamento = true
-descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove)."
 
 [[coluna]]
 nome = "denominacao_social"
@@ -306,7 +308,9 @@ descricao = "Data de emissão. Só na tabela cda_fi_BLC_1."
 nome = "cnpj_fundo_cota"
 nome_na_fonte = ["CNPJ_FUNDO_CLASSE_COTA", "CNPJ_FUNDO_COTA"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj fundo classe cota. Só na tabela cda_fi_BLC_2."
+limpeza = "digitos"
+tamanho = 14
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj fundo classe cota. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela cda_fi_BLC_2."
 
 [[coluna]]
 nome = "nome_fundo_cota"
@@ -343,7 +347,9 @@ descricao = "Data fim da vigência. Só na tabela cda_fi_BLC_4."
 nome = "cnpj_emissor"
 nome_na_fonte = ["CNPJ_EMISSOR"]
 tipo = "string"
-descricao = "CNPJ do emissor. Só na tabela cda_fi_BLC_5."
+limpeza = "digitos"
+tamanho = 14
+descricao = "CNPJ do emissor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela cda_fi_BLC_5."
 
 [[coluna]]
 nome = "titulo_cetip"
@@ -365,7 +371,9 @@ descricao = "Indica se o título possui garantia ou seguro. Só na tabela cda_fi
 nome = "cnpj_instituicao_financeira_coobrigacao"
 nome_na_fonte = ["CNPJ_INSTITUICAO_FINANC_COOBR"]
 tipo = "string"
-descricao = "CNPJ da instituição financeira com coobrigação. Só na tabela cda_fi_BLC_6."
+limpeza = "digitos"
+tamanho = 14
+descricao = "CNPJ da instituição financeira com coobrigação. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela cda_fi_BLC_6."
 
 [[coluna]]
 nome = "investimento_coletivo"

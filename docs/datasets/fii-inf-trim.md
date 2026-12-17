@@ -254,7 +254,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj` | `CNPJ_Fundo` / `CNPJ_Fundo_Classe` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | 2016 a 2026 |
+| `cnpj` | `CNPJ_Fundo` / `CNPJ_Fundo_Classe` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). | — | 2016 a 2026 |
 | `data_referencia_documento` | `Data_Referencia` | data | Data de referência do documento. | — | 2016 a 2026 |
 | `versao` | `Versao` | inteiro | Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação. | versão do documento | 2016 a 2026 |
 | `endereco` | `Endereco` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco. Presente em 6 das 16 tabelas do dataset. | — | 2016 a 2026 |
@@ -351,7 +351,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `entidade_administradora_bvmf` | `Entidade_Administradora_BVMF` | lógico | Indica se a entidade administradora de mercado organizado é BVMF. Só na tabela inf_trimestral_fii_geral. | — | 2016 a 2026 |
 | `entidade_administradora_cetip` | `Entidade_Administradora_CETIP` | lógico | Indica se a entidade administradora de mercado organizado é CETIP. Só na tabela inf_trimestral_fii_geral. | — | 2016 a 2026 |
 | `nome_administrador` | `Nome_Administrador` | texto | Nome do administrador. Só na tabela inf_trimestral_fii_geral. | — | 2016 a 2026 |
-| `cnpj_administrador` | `CNPJ_Administrador` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj administrador. Só na tabela inf_trimestral_fii_geral. | — | 2016 a 2026 |
+| `cnpj_administrador` | `CNPJ_Administrador` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj administrador. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela inf_trimestral_fii_geral. | — | 2016 a 2026 |
 | `logradouro` | `Logradouro` | texto | Logradouro. Só na tabela inf_trimestral_fii_geral. | — | 2016 a 2026 |
 | `numero` | `Numero` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: numero. Só na tabela inf_trimestral_fii_geral. | — | 2016 a 2026 |
 | `complemento` | `Complemento` | texto | Complemento. Só na tabela inf_trimestral_fii_geral. | — | 2016 a 2026 |
@@ -489,11 +489,11 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 - **Várias versões por fundo e trimestre.** O arquivo traz cada reapresentação (`versao`); para a posição vigente, escolha a maior `versao` de cada `cnpj` e `data_referencia_documento`.
 - **Datas de referência fora do fim do trimestre.** Em `inf_trimestral_fii_geral` (arquivo de 2026), 14 das 3.885 linhas têm `data_referencia_documento` diferente do último dia do trimestre (2026-01-31, 2026-03-30 e 2026-06-20); a tabela traz também `data_encerramento_trimestre`, com valores como 2026-03-01 e 2026-06-03. Confira as duas datas antes de agrupar por trimestre.
 - **Tabelas de itens repetem linhas.** As tabelas de imóveis, inquilinos e contratos têm linhas inteiramente repetidas (587 em `inf_trimestral_fii_imovel_renda_acabado_inquilino` e 210 em `..._contrato` no arquivo de 2026); remova duplicatas antes de contar.
-- **CNPJ do administrador só com dígitos; `cnpj_emissor` misto.** `cnpj_administrador` não tem máscara; `cnpj_emissor` mistura CNPJ com e sem máscara.
+- **`cnpj` e `cnpj_administrador` só com dígitos; `cnpj_emissor` misto.** `cnpj_emissor` mistura CNPJ com e sem máscara, com 13 e 12 dígitos (zero à esquerda perdido), textos como `PI não encontrado no 'De/Para PI Externo'` e `-`; fica como a fonte publica. `cep` mistura CEP de 8 e 9 dígitos (`045551-065`) e também fica como a fonte publica.
 - **Texto com espaços nas pontas.** `nome_emissor`, `cnpj_emissor`, `nome_ativo`, `nome_imovel` e `endereco` têm espaços no início ou no fim de alguns valores; aplique `trim`.
 - **Linhas repetidas.** No arquivo mais recente convertido há linhas inteiramente repetidas em: `inf_trimestral_fii_alienacao_imovel` (40), `inf_trimestral_fii_aquisicao_imovel` (13), `inf_trimestral_fii_imovel_renda_acabado_contrato` (210), `inf_trimestral_fii_imovel_renda_acabado_inquilino` (587). Remova as duplicatas antes de contar ou somar.
 - **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 219 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
-- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
+- **CNPJ, CPF e CEP só com dígitos.** `cnpj`, `cnpj_administrador` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte). `cnpj_emissor`, `cep` continuam como a fonte publica (texto, com máscara e formatos misturados, sem normalização): normalize antes de juntar.
 
 ## Exemplos
 

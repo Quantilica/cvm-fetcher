@@ -98,7 +98,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj` | `CNPJ_CIA` / `CNPJ_Companhia` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | 2010 a 2026 |
+| `cnpj` | `CNPJ_CIA` / `CNPJ_Companhia` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). | — | 2010 a 2026 |
 | `data_referencia_documento` | `DT_REFER` / `Data_Referencia` | data | Data de referência do documento. | — | 2010 a 2026 |
 | `versao` | `VERSAO` / `Versao` | inteiro | Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação. | versão do documento | 2010 a 2026 |
 | `codigo_documento` | `ID_DOC` / `ID_Documento` | texto | Código numérico do documento na CVM, que liga as tabelas de um mesmo documento. | — | 2010 a 2026 |
@@ -110,7 +110,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `complemento` | `Complemento` | texto | Complemento. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador. | — | 2010 a 2026 |
 | `bairro` | `Bairro` | texto | Bairro. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador. | — | 2010 a 2026 |
 | `nome_municipio` | `Cidade` | texto | Cidade. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador. | — | 2010 a 2026 |
-| `cep` | `CEP` | texto | CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador. | — | 2010 a 2026 |
+| `cep` | `CEP` | texto | CEP do endereço, só dígitos, com 8 posições: a CVM não completa os zeros à esquerda (um CEP que começa por 0 vem com 7 dígitos), e o conversor os repõe. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador. | — | 2010 a 2026 |
 | `ddi_telefone` | `DDI_Telefone` | texto | Código de DDI (Telefone). Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador. | — | 2010 a 2026 |
 | `ddd_telefone` | `DDD_Telefone` | texto | Código de DDD (Telefone). Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador. | — | 2010 a 2026 |
 | `telefone` | `Telefone` | texto | Telefone. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador. | — | 2010 a 2026 |
@@ -132,7 +132,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `data_inicio_atuacao_auditor` | `Data_Inicio_Atuacao_Auditor` | data | Data de início de atuação do auditor. Só na tabela fca_cia_aberta_auditor. | — | 2010 a 2026 |
 | `data_fim_atuacao_auditor` | `Data_Fim_Atuacao_Auditor` | data | Data fim de atuação do auditor. Só na tabela fca_cia_aberta_auditor. | — | 2010 a 2026 |
 | `responsavel_tecnico` | `Responsavel_Tecnico` | texto | Responsável técnico. Só na tabela fca_cia_aberta_auditor. | — | 2010 a 2026 |
-| `cpf_responsavel_tecnico` | `CPF_Responsavel_Tecnico` | texto | CPF do responsável técnico. Só na tabela fca_cia_aberta_auditor. | — | 2010 a 2026 |
+| `cpf_responsavel_tecnico` | `CPF_Responsavel_Tecnico` | texto | CPF do responsável técnico. Só dígitos, com 11 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela fca_cia_aberta_auditor. | — | 2010 a 2026 |
 | `data_inicio_atuacao_responsavel_tecnico` | `Data_Inicio_Atuacao_Responsavel_Tecnico` | data | Data de início de atuação do responsável técnico. Só na tabela fca_cia_aberta_auditor. | — | 2010 a 2026 |
 | `data_fim_atuacao_responsavel_tecnico` | `Data_Fim_Atuacao_Responsavel_Tecnico` | data | Data fim de atuação do responsável técnico. Só na tabela fca_cia_aberta_auditor. | — | 2010 a 2026 |
 | `canal_divulgacao` | `Canal_Divulgacao` | texto | Canal de Divulgação. Só na tabela fca_cia_aberta_canal_divulgacao. | — | 2010 a 2026 |
@@ -145,7 +145,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `nome_uf` | `UF` | texto | Unidade da Federação. Só na tabela fca_cia_aberta_dri. | — | 2010 a 2026 |
 | `caixa_postal` | `Caixa_Postal` | texto | Caixa Postal. Só na tabela fca_cia_aberta_endereco. | — | 2010 a 2026 |
 | `escriturador` | `Escriturador` | texto | Escriturador. Só na tabela fca_cia_aberta_escriturador. | — | 2010 a 2026 |
-| `cnpj_escriturador` | `CNPJ_Escriturador` | texto | CNPJ do Escriturador. Só na tabela fca_cia_aberta_escriturador. | — | 2010 a 2026 |
+| `cnpj_escriturador` | `CNPJ_Escriturador` | texto | CNPJ do Escriturador. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela fca_cia_aberta_escriturador. | — | 2010 a 2026 |
 | `data_nome_empresarial` | `Data_Nome_Empresarial` | data | Data do nome empresarial. Só na tabela fca_cia_aberta_geral. | — | 2010 a 2026 |
 | `nome_empresarial_anterior` | `Nome_Empresarial_Anterior` | texto | Nome anterior da empresa. Só na tabela fca_cia_aberta_geral. | — | 2010 a 2026 |
 | `data_constituicao` | `Data_Constituicao` | data | Data da constituição. Só na tabela fca_cia_aberta_geral. | — | 2010 a 2026 |
@@ -196,7 +196,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 - O FCA é reentregue com frequência: o mesmo `cnpj` pode ter várias versões no mesmo ano (`versao`); use a maior para o retrato mais recente.
 - **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`cpf_cnpj_auditor`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
 - **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 82 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
-- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
+- **CNPJ, CPF e CEP só com dígitos.** `cnpj`, `cep`, `cpf_responsavel_tecnico`, `cnpj_escriturador` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte). `cpf_cnpj_auditor`, `cpf_responsavel` continuam como a fonte publica (texto, com máscara e formatos misturados, sem normalização): normalize antes de juntar.
 
 ## Exemplos
 

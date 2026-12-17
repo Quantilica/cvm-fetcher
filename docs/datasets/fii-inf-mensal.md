@@ -163,7 +163,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj` | `CNPJ_Fundo` / `CNPJ_Fundo_Classe` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | 2016 a 2026 |
+| `cnpj` | `CNPJ_Fundo` / `CNPJ_Fundo_Classe` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). | — | 2016 a 2026 |
 | `data_referencia_documento` | `Data_Referencia` | data | Data de referência do documento. | — | 2016 a 2026 |
 | `versao` | `Versao` | inteiro | Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação. | versão do documento | 2016 a 2026 |
 | `quantidade_cotas_emitidas` | `Cotas_Emitidas` / `Quantidade_Cotas_Emitidas` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: cotas emitidas. Só nas tabelas inf_mensal_fii_complemento, inf_mensal_fii_geral. | cotas | 2016 a 2026 |
@@ -290,11 +290,11 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
 - **Várias versões por fundo e competência.** O arquivo traz cada reapresentação: em 2026, `versao` vai de 1 a 6 em `inf_mensal_fii_geral` (12.251 linhas na versão 1 e 797 na 2). Para a posição vigente, escolha a maior `versao` de cada `cnpj` e `data_referencia_documento`.
 - **Competência como primeiro dia do mês.** `data_referencia_documento` vem como `AAAA-MM-01` (a competência de outubro é 2026-10-01), não como o último dia do mês.
-- **CNPJ do administrador só com dígitos.** `cnpj_administrador` não traz máscara, enquanto `cnpj` traz; normalize antes de juntar.
+- **`cnpj_administrador` como a fonte publica.** `cnpj` sai só com dígitos; `cnpj_administrador` já vinha sem máscara, mas 7 valores são nomes de empresa (por exemplo `PLANNER CORRETORA DE`), por isso o contrato não aplica a limpeza de dígitos a ele (viraria nulo).
 - **Mudança de layout entre arquivos.** O arquivo de 2016 (não regravado) traz `cnpj` em vez de `cnpj`; `inf_mensal_fii_ativo_passivo` tem 50 colunas em 2016 e 52 em 2021 e 2026, e `inf_mensal_fii_geral` passa de 36 para 37. Coalesça as colunas ao ler vários anos.
 - **Linhas repetidas.** No arquivo mais recente convertido há linhas inteiramente repetidas em: `inf_mensal_fii_ativo_passivo` (2), `inf_mensal_fii_complemento` (2). Remova as duplicatas antes de contar ou somar.
 - **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 112 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
-- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
+- **CNPJ, CPF e CEP só com dígitos.** `cnpj` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte). `cnpj_administrador`, `cep` continuam como a fonte publica (texto, com máscara e formatos misturados, sem normalização): normalize antes de juntar.
 
 ## Exemplos
 

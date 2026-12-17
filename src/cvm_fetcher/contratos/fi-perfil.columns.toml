@@ -4,15 +4,17 @@
 
 [dataset]
 id = "fi-perfil"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
 nome = "cnpj"
 nome_na_fonte = ["CNPJ_FUNDO", "CNPJ_FUNDO_CLASSE"]
 tipo = "string"
+limpeza = "digitos"
+tamanho = 14
 chave_cruzamento = true
-descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove)."
 
 [[coluna]]
 nome = "denominacao_social"

@@ -4,7 +4,7 @@
 
 [dataset]
 id = "agente-auton-cad"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -50,8 +50,10 @@ descricao = "Nome da Pessoa Física. Só na tabela cad_agente_auton_pf."
 nome = "cnpj"
 nome_na_fonte = ["CNPJ"]
 tipo = "string"
+limpeza = "digitos"
+tamanho = 14
 chave_cruzamento = true
-descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. Só na tabela cad_agente_auton_pj."
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Só na tabela cad_agente_auton_pj."
 
 [[coluna]]
 nome = "denominacao_social"
@@ -105,7 +107,9 @@ descricao = "Sigla da unidade da federação (duas letras), como a fonte publica
 nome = "cep"
 nome_na_fonte = ["CEP"]
 tipo = "string"
-descricao = "CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só na tabela cad_agente_auton_pj."
+limpeza = "digitos"
+tamanho = 8
+descricao = "CEP do endereço, só dígitos, com 8 posições: a CVM não completa os zeros à esquerda (um CEP que começa por 0 vem com 7 dígitos), e o conversor os repõe. Só na tabela cad_agente_auton_pj."
 
 [[coluna]]
 nome = "ddd_telefone"

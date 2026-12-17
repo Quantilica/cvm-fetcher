@@ -302,7 +302,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj` | `CNPJ_CIA` / `CNPJ_Companhia` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | 2010 a 2026 |
+| `cnpj` | `CNPJ_CIA` / `CNPJ_Companhia` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). | — | 2010 a 2026 |
 | `data_referencia_documento` | `DT_REFER` / `Data_Referencia` | data | Data de referência do documento. | — | 2010 a 2026 |
 | `versao` | `VERSAO` / `Versao` | inteiro | Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação. | versão do documento | 2010 a 2026 |
 | `codigo_documento` | `ID_DOC` / `ID_Documento` | texto | Código numérico do documento na CVM, que liga as tabelas de um mesmo documento. | — | 2010 a 2026 |
@@ -412,8 +412,8 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `evento_perda_direito` | `Evento_Perda_Direito` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: evento perda direito. Só na tabela fre_cia_aberta_ativo_intangivel. | — | 2010 a 2026 |
 | `consequencia_perda_direito` | `Consequencia_Perda_Direito` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: consequencia perda direito. Só na tabela fre_cia_aberta_ativo_intangivel. | — | 2010 a 2026 |
 | `nome_auditor` | `Auditor` | texto | Nome do Auditor. Só na tabela fre_cia_aberta_auditor. | — | 2010 a 2026 |
-| `cpf_auditor` | `CPF_Auditor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cpf auditor. Só na tabela fre_cia_aberta_auditor. | — | 2010 a 2026 |
-| `cnpj_auditor` | `CNPJ_Auditor` | texto | CNPJ do Auditor. Só na tabela fre_cia_aberta_auditor. | — | 2010 a 2026 |
+| `cpf_auditor` | `CPF_Auditor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cpf auditor. Só dígitos, com 11 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela fre_cia_aberta_auditor. | — | 2010 a 2026 |
+| `cnpj_auditor` | `CNPJ_Auditor` | texto | CNPJ do Auditor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela fre_cia_aberta_auditor. | — | 2010 a 2026 |
 | `codigo_cvm_auditor` | `Codigo_CVM_Auditor` | texto | Código CVM do auditor. Só na tabela fre_cia_aberta_auditor. | — | 2010 a 2026 |
 | `tipo_origem_auditor` | `Tipo_Origem_Auditor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo origem auditor. Só na tabela fre_cia_aberta_auditor. | — | 2010 a 2026 |
 | `data_inicio_contratacao` | `Data_Inicio_Contratacao` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: data inicio contratacao. Só na tabela fre_cia_aberta_auditor. | — | 2010 a 2026 |
@@ -426,11 +426,11 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `data_inicio_responsavel_tecnico` | `Data_Inicio_Responsavel_Tecnico` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: data inicio responsavel tecnico. Só na tabela fre_cia_aberta_auditor_responsavel. | — | 2010 a 2026 |
 | `data_fim_responsavel_tecnico` | `Data_Fim_Responsavel_Tecnico` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: data fim responsavel tecnico. Só na tabela fre_cia_aberta_auditor_responsavel. | — | 2010 a 2026 |
 | `responsavel_tecnico` | `Responsavel_Tecnico` | texto | Responsável técnico. Só na tabela fre_cia_aberta_auditor_responsavel. | — | 2010 a 2026 |
-| `cpf_responsavel_tecnico` | `CPF_Responsavel_Tecnico` | texto | CPF do responsável técnico. Só na tabela fre_cia_aberta_auditor_responsavel. | — | 2010 a 2026 |
+| `cpf_responsavel_tecnico` | `CPF_Responsavel_Tecnico` | texto | CPF do responsável técnico. Só dígitos, com 11 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela fre_cia_aberta_auditor_responsavel. | — | 2010 a 2026 |
 | `logradouro` | `Logradouro` | texto | Logradouro. Só na tabela fre_cia_aberta_auditor_responsavel. | — | 2010 a 2026 |
 | `complemento` | `Complemento` | texto | Complemento. Só na tabela fre_cia_aberta_auditor_responsavel. | — | 2010 a 2026 |
 | `bairro` | `Bairro` | texto | Bairro. Só na tabela fre_cia_aberta_auditor_responsavel. | — | 2010 a 2026 |
-| `cep` | `CEP` | texto | CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só na tabela fre_cia_aberta_auditor_responsavel. | — | 2010 a 2026 |
+| `cep` | `CEP` | texto | CEP do endereço, só dígitos, com 8 posições: a CVM não completa os zeros à esquerda (um CEP que começa por 0 vem com 7 dígitos), e o conversor os repõe. Só na tabela fre_cia_aberta_auditor_responsavel. | — | 2010 a 2026 |
 | `ddi_telefone` | `DDI_Telefone` | texto | Código de DDI (Telefone). Só na tabela fre_cia_aberta_auditor_responsavel. | — | 2010 a 2026 |
 | `ddd_telefone` | `DDD_Telefone` | texto | Código de DDD (Telefone). Só na tabela fre_cia_aberta_auditor_responsavel. | — | 2010 a 2026 |
 | `telefone` | `Telefone` | texto | Telefone. Só na tabela fre_cia_aberta_auditor_responsavel. | — | 2010 a 2026 |
@@ -523,7 +523,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `quantidade_investidor_institucional` | `Quantidade_Investidor_Institucional` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade investidor institucional. Só na tabela fre_cia_aberta_outro_valor_mobiliario. | unidades | 2010 a 2026 |
 | `caracteristicas_valores_mobiliarios_divida` | `Caracteristicas_Valores_Mobiliarios_Divida` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: caracteristicas valores mobiliarios divida. Só na tabela fre_cia_aberta_outro_valor_mobiliario. | — | 2010 a 2026 |
 | `razao_social` | `Razao_Social` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: razao social. Só na tabela fre_cia_aberta_participacao_sociedade. | — | 2010 a 2026 |
-| `cnpj_sociedade` | `CNPJ_Sociedade` | texto | Cadastro Nacional de Pessoas Jurídicas. Só na tabela fre_cia_aberta_participacao_sociedade. | — | 2010 a 2026 |
+| `cnpj_sociedade` | `CNPJ_Sociedade` / `CNPJ` | texto | Cadastro Nacional de Pessoas Jurídicas. Só na tabela fre_cia_aberta_participacao_sociedade. Fica como a fonte publica (com máscara e, em poucas linhas, `NA`). | — | 2010 a 2026 |
 | `tipo_sociedade` | `Tipo_Sociedade` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo sociedade. Só na tabela fre_cia_aberta_participacao_sociedade. | — | 2010 a 2026 |
 | `descricao_atividades` | `Descricao_Atividades` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: descricao atividades. Só na tabela fre_cia_aberta_participacao_sociedade. | — | 2010 a 2026 |
 | `pais_sede` | `Pais_Sede` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: pais sede. Só na tabela fre_cia_aberta_participacao_sociedade. | — | 2010 a 2026 |
@@ -573,10 +573,10 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `participante_acordo_acionistas` | `Participante_Acordo_Acionistas` | lógico | Indica se acionista participa do acordo de acionistas. Só na tabela fre_cia_aberta_posicao_acionaria. | — | 2010 a 2026 |
 | `percentual_acoes` | `Percentual_Acoes` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: percentual acoes. Só na tabela fre_cia_aberta_posicao_acionaria_classe_acao. | % | 2010 a 2026 |
 | `nome_emissor` | `Nome_Emissor` | texto | Nome do Emissor. Só na tabela fre_cia_aberta_relacao_familiar. | — | 2010 a 2026 |
-| `cnpj_emissor` | `CNPJ_Emissor` | texto | CNPJ do emissor. Só na tabela fre_cia_aberta_relacao_familiar. | — | 2010 a 2026 |
-| `cpf_pessoa_relacionada` | `CPF_Pessoa_Relacionada` | texto | CPF da pessoa relacionada. Só na tabela fre_cia_aberta_relacao_familiar. | — | 2010 a 2026 |
+| `cnpj_emissor` | `CNPJ_Emissor` | texto | CNPJ do emissor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela fre_cia_aberta_relacao_familiar. | — | 2010 a 2026 |
+| `cpf_pessoa_relacionada` | `CPF_Pessoa_Relacionada` | texto | CPF da pessoa relacionada. Só dígitos, com 11 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela fre_cia_aberta_relacao_familiar. | — | 2010 a 2026 |
 | `nome_emissor_pessoa_relacionada` | `Nome_Emissor_Pessoa_Relacionada` | texto | Nome do emissor (Pessoa Relacionada). Só na tabela fre_cia_aberta_relacao_familiar. | — | 2010 a 2026 |
-| `cnpj_emissor_pessoa_relacionada` | `CNPJ_Emissor_Pessoa_Relacionada` | texto | Nome do emissor (Pessoa Relacionada). Só na tabela fre_cia_aberta_relacao_familiar. | — | 2010 a 2026 |
+| `cnpj_emissor_pessoa_relacionada` | `CNPJ_Emissor_Pessoa_Relacionada` | texto | Nome do emissor (Pessoa Relacionada). Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela fre_cia_aberta_relacao_familiar. | — | 2010 a 2026 |
 | `tipo_parentesco` | `Tipo_Parentesco` | texto | Tipo de parentesco. Só na tabela fre_cia_aberta_relacao_familiar. | — | 2010 a 2026 |
 | `tipo_pessoa_relacionada` | `Tipo_Pessoa_Relacionada` | texto | Tipo de Pessoa Relacionada. Só na tabela fre_cia_aberta_relacao_subordinacao. | — | 2010 a 2026 |
 | `documento_pessoa_relacionada` | `Documento_Pessoa_Relacionada` | texto | CPF/CNPJ da Pessoa Relacionada. Só na tabela fre_cia_aberta_relacao_subordinacao. | — | 2010 a 2026 |
@@ -701,7 +701,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 - O formulário tem muitas tabelas que mudam de composição entre anos; a lista de tabelas da seção Conteúdo é a dos arquivos convertidos nesta página.
 - **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou cpf (`cpf`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
 - **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 382 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
-- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
+- **CNPJ, CPF e CEP só com dígitos.** `cnpj`, `cpf_auditor`, `cnpj_auditor`, `cpf_responsavel_tecnico`, `cep`, `cnpj_emissor`, `cpf_pessoa_relacionada`, `cnpj_emissor_pessoa_relacionada` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte). `cnpj_sociedade` (tem `NA` em poucas linhas), `cpf`, `cpf_administrador`, `cpf_cnpj_acionista`, `cpf_cnpj_acionista_relacionado`, `cpf_cnpj_representante_legal` continuam como a fonte publica (texto, com máscara e formatos misturados, sem normalização): normalize antes de juntar.
 
 ## Exemplos
 
