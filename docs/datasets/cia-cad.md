@@ -13,23 +13,12 @@ dataset:
   granularidade: {espacial: "nacional (sem recorte geográfico)", temporal: "retrato do dia (cadastro vigente, sem histórico)"}
   formato_bruto: "CSV com ponto e vírgula, em arquivo CSV ou ZIP (um CSV por tabela dentro do ZIP) no espelho público da CVM"
   lake: {estado: convertido, particoes: [], chave: [], colunas: 47}
-  unidades_de_medida:
-    CEP: "código ou número de identificação (sem unidade)"
-    DDD_TEL: "código ou número de identificação (sem unidade)"
-    TEL: "código ou número de identificação (sem unidade)"
-    DDD_FAX: "código ou número de identificação (sem unidade)"
-    FAX: "código ou número de identificação (sem unidade)"
-    CEP_RESP: "código ou número de identificação (sem unidade)"
-    DDD_TEL_RESP: "código ou número de identificação (sem unidade)"
-    TEL_RESP: "código ou número de identificação (sem unidade)"
-    DDD_FAX_RESP: "código ou número de identificação (sem unidade)"
-    FAX_RESP: "código ou número de identificação (sem unidade)"
   dados_pessoais:
-    - {coluna: LOGRADOURO, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: CEP, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: EMAIL, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: LOGRADOURO_RESP, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: EMAIL_RESP, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: logradouro, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: cep, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: email, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: logradouro_responsavel, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: email_responsavel, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
   eras: []
   revisado_em: 2026-11-15
   versao_fetcher: 0.4.0
@@ -60,8 +49,8 @@ Cadastro vigente das companhias abertas registradas na CVM: situação do regist
 | Partições | — |
 | Chave | — |
 | Colunas | 47 |
-| Unidades de medida | `CEP`: código ou número de identificação (sem unidade); `DDD_TEL`: código ou número de identificação (sem unidade); `TEL`: código ou número de identificação (sem unidade); `DDD_FAX`: código ou número de identificação (sem unidade); `FAX`: código ou número de identificação (sem unidade); `CEP_RESP`: código ou número de identificação (sem unidade); `DDD_TEL_RESP`: código ou número de identificação (sem unidade); `TEL_RESP`: código ou número de identificação (sem unidade); `DDD_FAX_RESP`: código ou número de identificação (sem unidade); `FAX_RESP`: código ou número de identificação (sem unidade) |
-| Dados pessoais | `LOGRADOURO` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `CEP` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `EMAIL` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `LOGRADOURO_RESP` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `EMAIL_RESP` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
+| Unidades de medida | — |
+| Dados pessoais | `logradouro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `cep` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `email` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `logradouro_responsavel` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `email_responsavel` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
 | Eras | nenhuma |
 | Revisado em | 2026-11-15 |
 | Versão do fetcher | 0.4.0 |
@@ -80,72 +69,73 @@ Cadastro vigente das companhias abertas registradas na CVM: situação do regist
 
 ## Variáveis
 
-Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de coluna são os do arquivo, sem normalização.
+Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contrato de colunas; onde o dicionário não define a coluna, a célula diz "Sem descrição no dicionário da CVM". A coluna "Na fonte" traz o(s) cabeçalho(s) do CSV; "Tipo" é o do Parquet do lake. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `CNPJ_CIA` | `CNPJ_CIA` | texto | CNPJ da companhia | — | todo |
-| `DENOM_SOCIAL` | `DENOM_SOCIAL` | texto | Denominação Social | — | todo |
-| `DENOM_COMERC` | `DENOM_COMERC` | texto | Denominação Comercial | — | todo |
-| `DT_REG` | `DT_REG` | texto | Data de registro | — | todo |
-| `DT_CONST` | `DT_CONST` | texto | Data de constituição | — | todo |
-| `DT_CANCEL` | `DT_CANCEL` | texto | Data de cancelamento | — | todo |
-| `MOTIVO_CANCEL` | `MOTIVO_CANCEL` | texto | Motivo de cancelamento | — | todo |
-| `SIT` | `SIT` | texto | Situação | — | todo |
-| `DT_INI_SIT` | `DT_INI_SIT` | texto | Data início da situação | — | todo |
-| `CD_CVM` | `CD_CVM` | texto | Código CVM | — | todo |
-| `SETOR_ATIV` | `SETOR_ATIV` | texto | Setor de atividade | — | todo |
-| `TP_MERC` | `TP_MERC` | texto | Tipo de mercado | — | todo |
-| `CATEG_REG` | `CATEG_REG` | texto | Categoria do registro | — | todo |
-| `DT_INI_CATEG` | `DT_INI_CATEG` | texto | Data início da categoria do registro | — | todo |
-| `SIT_EMISSOR` | `SIT_EMISSOR` | texto | Descrição da situação do emissor | — | todo |
-| `DT_INI_SIT_EMISSOR` | `DT_INI_SIT_EMISSOR` | texto | Data início da situação do emissor | — | todo |
-| `CONTROLE_ACIONARIO` | `CONTROLE_ACIONARIO` | texto | Controle Acionário | — | todo |
-| `TP_ENDER` | `TP_ENDER` | texto | Tipo de endereço | — | todo |
-| `LOGRADOURO` | `LOGRADOURO` | texto | Logradouro | — | todo |
-| `COMPL` | `COMPL` | texto | Complemento de endereço | — | todo |
-| `BAIRRO` | `BAIRRO` | texto | Bairro | — | todo |
-| `MUN` | `MUN` | texto | Nome do município | — | todo |
-| `UF` | `UF` | texto | Unidade da Federação | — | todo |
-| `PAIS` | `PAIS` | texto | País | — | todo |
-| `CEP` | `CEP` | texto | CEP | código ou número de identificação (sem unidade) | todo |
-| `DDD_TEL` | `DDD_TEL` | texto | Código de DDD (Telefone) | código ou número de identificação (sem unidade) | todo |
-| `TEL` | `TEL` | texto | Telefone | código ou número de identificação (sem unidade) | todo |
-| `DDD_FAX` | `DDD_FAX` | texto | Código de DDD (FAX) | código ou número de identificação (sem unidade) | todo |
-| `FAX` | `FAX` | texto | FAX | código ou número de identificação (sem unidade) | todo |
-| `EMAIL` | `EMAIL` | texto | Endereço de e-mail | — | todo |
-| `TP_RESP` | `TP_RESP` | texto | Tipo de responsável | — | todo |
-| `RESP` | `RESP` | texto | Nome do Responsável | — | todo |
-| `DT_INI_RESP` | `DT_INI_RESP` | texto | Data início de atuação do responsável | — | todo |
-| `LOGRADOURO_RESP` | `LOGRADOURO_RESP` | texto | Logradouro do responsável | — | todo |
-| `COMPL_RESP` | `COMPL_RESP` | texto | Complemento de endereço do responsável | — | todo |
-| `BAIRRO_RESP` | `BAIRRO_RESP` | texto | Bairro do responsável | — | todo |
-| `MUN_RESP` | `MUN_RESP` | texto | Nome do município do responsável | — | todo |
-| `UF_RESP` | `UF_RESP` | texto | Unidade da Federação do responsável | — | todo |
-| `PAIS_RESP` | `PAIS_RESP` | texto | País do responsável | — | todo |
-| `CEP_RESP` | `CEP_RESP` | texto | CEP do responsável | código ou número de identificação (sem unidade) | todo |
-| `DDD_TEL_RESP` | `DDD_TEL_RESP` | texto | Código de DDD (Telefone) do responsável | código ou número de identificação (sem unidade) | todo |
-| `TEL_RESP` | `TEL_RESP` | texto | Telefone do responsável | código ou número de identificação (sem unidade) | todo |
-| `DDD_FAX_RESP` | `DDD_FAX_RESP` | texto | Código de DDD (FAX) do responsável | código ou número de identificação (sem unidade) | todo |
-| `FAX_RESP` | `FAX_RESP` | texto | FAX do responsável | código ou número de identificação (sem unidade) | todo |
-| `EMAIL_RESP` | `EMAIL_RESP` | texto | Endereço de e-mail do responsável | — | todo |
-| `CNPJ_AUDITOR` | `CNPJ_AUDITOR` | texto | CNPJ do Auditor | — | todo |
-| `AUDITOR` | `AUDITOR` | texto | Nome do Auditor | — | todo |
+| `cnpj` | `CNPJ_CIA` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | — |
+| `denominacao_social` | `DENOM_SOCIAL` | texto | Denominação Social. | — | — |
+| `denominacao_comercial` | `DENOM_COMERC` | texto | Denominação Comercial. | — | — |
+| `data_registro` | `DT_REG` | data | Data de registro. | — | — |
+| `data_constituicao` | `DT_CONST` | data | Data de constituição. | — | — |
+| `data_cancelamento` | `DT_CANCEL` | data | Data de cancelamento. | — | — |
+| `motivo_cancelamento` | `MOTIVO_CANCEL` | texto | Motivo de cancelamento. | — | — |
+| `situacao` | `SIT` | texto | Situação. | — | — |
+| `data_inicio_situacao` | `DT_INI_SIT` | data | Data início da situação. | — | — |
+| `codigo_cvm` | `CD_CVM` | texto | Código CVM. | — | — |
+| `setor_atividade` | `SETOR_ATIV` | texto | Setor de atividade. | — | — |
+| `tipo_mercado` | `TP_MERC` | texto | Tipo de mercado. | — | — |
+| `categoria_registro` | `CATEG_REG` | texto | Categoria do registro. | — | — |
+| `data_inicio_categoria` | `DT_INI_CATEG` | data | Data início da categoria do registro. | — | — |
+| `situacao_emissor` | `SIT_EMISSOR` | texto | Descrição da situação do emissor. | — | — |
+| `data_inicio_situacao_emissor` | `DT_INI_SIT_EMISSOR` | data | Data início da situação do emissor. | — | — |
+| `controle_acionario` | `CONTROLE_ACIONARIO` | texto | Controle Acionário. | — | — |
+| `tipo_endereco` | `TP_ENDER` | texto | Tipo de endereço. | — | — |
+| `logradouro` | `LOGRADOURO` | texto | Logradouro. | — | — |
+| `complemento` | `COMPL` | texto | Complemento de endereço. | — | — |
+| `bairro` | `BAIRRO` | texto | Bairro. | — | — |
+| `nome_municipio` | `MUN` | texto | Nome do município. | — | — |
+| `sigla_uf` | `UF` | texto | Sigla da unidade da federação (duas letras), como a fonte publica. | — | — |
+| `nome_pais` | `PAIS` | texto | País. | — | — |
+| `cep` | `CEP` | texto | CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). | — | — |
+| `ddd_telefone` | `DDD_TEL` | texto | Código de DDD (Telefone). | — | — |
+| `telefone` | `TEL` | texto | Telefone. | — | — |
+| `ddd_fax` | `DDD_FAX` | texto | Código de DDD (FAX). | — | — |
+| `fax` | `FAX` | texto | FAX. | — | — |
+| `email` | `EMAIL` | texto | Endereço de e-mail. | — | — |
+| `tipo_responsavel` | `TP_RESP` | texto | Tipo de responsável. | — | — |
+| `responsavel` | `RESP` | texto | Nome do Responsável. | — | — |
+| `data_inicio_responsavel` | `DT_INI_RESP` | data | Data início de atuação do responsável. | — | — |
+| `logradouro_responsavel` | `LOGRADOURO_RESP` | texto | Logradouro do responsável. | — | — |
+| `complemento_responsavel` | `COMPL_RESP` | texto | Complemento de endereço do responsável. | — | — |
+| `bairro_responsavel` | `BAIRRO_RESP` | texto | Bairro do responsável. | — | — |
+| `nome_municipio_responsavel` | `MUN_RESP` | texto | Nome do município do responsável. | — | — |
+| `sigla_uf_responsavel` | `UF_RESP` | texto | Unidade da Federação do responsável. | — | — |
+| `nome_pais_responsavel` | `PAIS_RESP` | texto | País do responsável. | — | — |
+| `cep_responsavel` | `CEP_RESP` | texto | CEP do endereço do responsável, só dígitos e sem hífen, como a fonte publica (sem completar zeros à esquerda). | — | — |
+| `ddd_telefone_responsavel` | `DDD_TEL_RESP` | texto | Código de DDD (Telefone) do responsável. | — | — |
+| `telefone_responsavel` | `TEL_RESP` | texto | Telefone do responsável. | — | — |
+| `ddd_fax_responsavel` | `DDD_FAX_RESP` | texto | Código de DDD (FAX) do responsável. | — | — |
+| `fax_responsavel` | `FAX_RESP` | texto | FAX do responsável. | — | — |
+| `email_responsavel` | `EMAIL_RESP` | texto | Endereço de e-mail do responsável. | — | — |
+| `cnpj_auditor` | `CNPJ_AUDITOR` | texto | CNPJ do Auditor. | — | — |
+| `nome_auditor` | `AUDITOR` | texto | Nome do Auditor. | — | — |
 
 ## No lake
-
-- Dataset `cvm/cia-cad`, sem partição; um arquivo Parquet por CSV (membro do ZIP).
-- O conversor lê o CSV (separador `;`, UTF-8 e, se falhar, ISO-8859-1), mantém os nomes de coluna do arquivo, deixa CNPJ, ISIN e códigos CVM como texto e **infere** os demais tipos (número ou texto): datas ficam como texto `AAAA-MM-DD`.
-- Linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
-- A partição vem do nome do arquivo (`..._AAAA` ou `..._AAAA-MM`); arquivos cujo nome traz o mês sem hífen (`..._AAAAMM`) ficam sem partição `ano`/`mes`.
+- Dataset `cvm/cia-cad`, sem partição; um arquivo Parquet por CSV (membro do ZIP), com o nome `<arquivo>__<csv>.parquet` quando o bruto é um ZIP.
+- O Parquet é tipado (`quantilica.schema_version` 2), guiado por um contrato de colunas (`contratos/cia-cad.columns.toml`, empacotado com o fetcher): nomes por extenso (`CNPJ_CIA` vira `cnpj`, `CD_CVM` vira `codigo_cvm`), datas `AAAA-MM-DD` como `date`, valores com ponto decimal como `decimal(p,s)` ou `float64`, sinalizadores `S`/`N` como `bool` e códigos (CNPJ, CEP, telefone, ISIN, código CVM) como texto, do jeito que a fonte publica. Uma coluna do CSV que o contrato não declara faz a conversão do arquivo falhar, e um valor que não converte vira nulo até 0,1% das linhas (`quantilica.cast_nulls` no rodapé).
+- O contrato tem 47 colunas.
+- O CSV é lido como texto (separador `;`, UTF-8 e, se falhar, ISO-8859-1) e linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
+- **Nomes antigos.** Até a versão 0.7.0 o lake guardava os cabeçalhos da fonte como vieram (`CNPJ_CIA`, `DT_REFER`...), com o tipo inferido de cada arquivo; a coluna "Na fonte" da tabela Variáveis traz, para cada coluna nova, o cabeçalho antigo (ou os cabeçalhos, quando a CVM mudou o nome entre eras). Os datasets só passam ao layout novo na reconstrução do lake da fonte a partir do bruto (data a registrar quando ela ocorrer).
+- O esquema de referência (`cia-cad.schema.json`) vem do Parquet tipado da conversão de amostra.
 
 ## Cuidados de uso
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
-- A CVM mantém no cadastro também as companhias com registro cancelado (`SIT` = `CANCELADA`: 1.917 de 2.680 em 2026-11-15); filtre pela situação antes de contar companhias em atividade.
+- A CVM mantém no cadastro também as companhias com registro cancelado (`situacao` = `CANCELADA`: 1.917 de 2.680 em 2026-11-15); filtre pela situação antes de contar companhias em atividade.
 - Esta tabela é o retrato do dia: não guarda histórico de mudanças de situação, setor ou auditor. Para uma série, guarde as versões do bruto.
-- **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`LOGRADOURO`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
-- **CEP, DDD, telefone e CPF são texto.** `CEP`, `DDD_TEL`, `TEL`, `DDD_FAX`, `FAX`, `CEP_RESP`, `DDD_TEL_RESP`, `TEL_RESP`, `DDD_FAX_RESP`, `FAX_RESP` saem como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. **Mudança de contrato na versão 0.7.0 do fetcher:** até a 0.6.2 essas colunas saíam com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; o build reconverte o dataset (a revisão do conversor sobe).
+- **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`logradouro`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
+- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
 
 ## Exemplos
 
@@ -155,7 +145,7 @@ Companhias abertas por situação do registro.
 import duckdb
 
 duckdb.sql("""
-    SELECT SIT, count(*) AS companhias
+    SELECT situacao, count(*) AS companhias
     FROM read_parquet('lake/cvm/cia-cad/**/*.parquet', hive_partitioning = true, union_by_name = true, filename = true)
     GROUP BY 1
     ORDER BY 2 DESC

@@ -1,3124 +1,3116 @@
 {
   "fonte": "cvm",
   "dataset": "fidc-inf-mensal",
-  "gerado_em": "2026-11-16T03:58:44+00:00",
+  "gerado_em": "2026-12-17T19:39:12+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "TP_FUNDO_CLASSE",
+      "nome": "tipo_fundo_classe",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "CNPJ_FUNDO_CLASSE",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "DENOM_SOCIAL",
+      "nome": "denominacao_social",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "DT_COMPTC",
+      "nome": "data_competencia",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "CLASSE_UNICA",
+      "nome": "classe_serie_tab_x",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "CNPJ_ADMIN",
+      "nome": "quantidade_cota_tab_x",
       "tipos": [
-        "large_string"
+        "decimal128(25, 8)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "ADMIN",
+      "nome": "valor_passivo_tab_iii",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "CLASSE",
+      "nome": "valor_pagar_tab_iii_a",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "CNPJ_CLASSE",
+      "nome": "valor_curto_prazo_tab_iii_a1",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "CONDOM",
+      "nome": "valor_longo_prazo_tab_iii_a2",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "FUNDO_EXCLUSIVO",
+      "nome": "valor_posicao_derivativos_tab_iii_b",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "COTST_INTERESSE",
+      "nome": "valor_termo_tab_iii_b1",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PRAZO_CONVERSAO_COTA",
+      "nome": "valor_opcao_tab_iii_b2",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TP_PRAZO_CONVERSAO_COTA",
+      "nome": "valor_futuro_tab_iii_b3",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PRAZO_PAGTO_RESGATE",
+      "nome": "valor_swap_pagar_tab_iii_b4",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TP_PRAZO_PAGTO_RESGATE",
+      "nome": "valor_carteira_tab_ii",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I_VL_ATIVO",
+      "nome": "valor_industrial_tab_ii_a",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I1_VL_DISP",
+      "nome": "valor_imobiliario_tab_ii_b",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2_VL_CARTEIRA",
+      "nome": "valor_comercial_tab_ii_c",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A_VL_DIRCRED_RISCO",
+      "nome": "valor_comercial_tab_ii_c1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A1_VL_CRED_VENC_AD",
+      "nome": "valor_varejo_tab_ii_c2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A2_VL_CRED_VENC_INAD",
+      "nome": "valor_arrendamento_tab_ii_c3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A21_VL_TOTAL_PARCELA_INAD",
+      "nome": "valor_servico_tab_ii_d",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A3_VL_CRED_INAD",
+      "nome": "valor_servico_tab_ii_d1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A4_VL_CRED_DIRCRED_PERFM",
+      "nome": "valor_servico_publico_tab_ii_d2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A5_VL_CRED_VENCIDO_PENDENTE",
+      "nome": "valor_servico_educacao_tab_ii_d3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A6_VL_CRED_EMP_RECUP",
+      "nome": "valor_entretenimento_tab_ii_d4",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A7_VL_CRED_RECEITA_PUBLICA",
+      "nome": "valor_agronegocio_tab_ii_e",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A8_VL_CRED_ACAO_JUDIC",
+      "nome": "valor_financeiro_tab_ii_f",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A9_VL_CRED_FATOR_RISCO",
+      "nome": "valor_credito_pessoa_tab_ii_f1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A10_VL_CRED_DIVERSO",
+      "nome": "valor_credito_pessoa_consignado_tab_ii_f2",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A11_VL_REDUCAO_RECUP",
+      "nome": "valor_credito_corp_tab_ii_f3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_CPF_CNPJ_CEDENTE_1",
+      "nome": "valor_midmarket_tab_ii_f4",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_PR_CEDENTE_1",
+      "nome": "valor_veiculo_tab_ii_f5",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_CPF_CNPJ_CEDENTE_2",
+      "nome": "valor_imobiliario_empresa_tab_ii_f6",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_PR_CEDENTE_2",
+      "nome": "valor_imobiliario_resid_tab_ii_f7",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_CPF_CNPJ_CEDENTE_3",
+      "nome": "valor_outro_tab_ii_f8",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_PR_CEDENTE_3",
+      "nome": "valor_credito_tab_ii_g",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_CPF_CNPJ_CEDENTE_4",
+      "nome": "valor_factor_tab_ii_h",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_PR_CEDENTE_4",
+      "nome": "valor_pessoa_tab_ii_h1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_CPF_CNPJ_CEDENTE_5",
+      "nome": "valor_corp_tab_ii_h2",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_PR_CEDENTE_5",
+      "nome": "valor_setor_publico_tab_ii_i",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_CPF_CNPJ_CEDENTE_6",
+      "nome": "valor_precatorios_tab_ii_i1",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_PR_CEDENTE_6",
+      "nome": "valor_tributarios_tab_ii_i2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_CPF_CNPJ_CEDENTE_7",
+      "nome": "valor_royalties_tab_ii_i3",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_PR_CEDENTE_7",
+      "nome": "valor_outro_tab_ii_i4",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_CPF_CNPJ_CEDENTE_8",
+      "nome": "valor_judicial_tab_ii_j",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_PR_CEDENTE_8",
+      "nome": "valor_marca_tab_ii_k",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_CPF_CNPJ_CEDENTE_9",
+      "nome": "valor_patrimonio_liquido_tab_iv_a",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2A12_PR_CEDENTE_9",
+      "nome": "valor_patrimonio_liquido_medio_tab_iv_b",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B_VL_DIRCRED_SEM_RISCO",
+      "nome": "taxa_desconto_compra_minimo_tab_ix_a1_1_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B1_VL_CRED_VENC_AD",
+      "nome": "taxa_desconto_compra_media_tab_ix_a1_1_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B2_VL_CRED_VENC_INAD",
+      "nome": "taxa_desconto_compra_maximo_tab_ix_a1_1_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B21_VL_TOTAL_PARCELA_INAD",
+      "nome": "taxa_desconto_venda_minimo_tab_ix_a1_2_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B3_VL_CRED_INAD",
+      "nome": "taxa_desconto_venda_media_tab_ix_a1_2_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B4_VL_CRED_DIRCRED_PERFM",
+      "nome": "taxa_desconto_venda_maximo_tab_ix_a1_2_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B5_VL_CRED_VENCIDO_PENDENTE",
+      "nome": "taxa_desconto_compra_minimo_tab_ix_a2_1_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B6_VL_CRED_EMP_RECUP",
+      "nome": "taxa_desconto_compra_media_tab_ix_a2_1_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B7_VL_CRED_RECEITA_PUBLICA",
+      "nome": "taxa_desconto_compra_maximo_tab_ix_a2_1_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B8_VL_CRED_ACAO_JUDIC",
+      "nome": "taxa_desconto_venda_minimo_tab_ix_a2_2_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B9_VL_CRED_FATOR_RISCO",
+      "nome": "taxa_desconto_venda_media_tab_ix_a2_2_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B10_VL_CRED_DIVERSO",
+      "nome": "taxa_desconto_venda_maximo_tab_ix_a2_2_3",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B11_VL_REDUCAO_RECUP",
+      "nome": "taxa_desconto_compra_minimo_tab_ix_b1_1_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_CPF_CNPJ_CEDENTE_1",
+      "nome": "taxa_desconto_compra_media_tab_ix_b1_1_2",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_PR_CEDENTE_1",
+      "nome": "taxa_desconto_compra_maximo_tab_ix_b1_1_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_CPF_CNPJ_CEDENTE_2",
+      "nome": "taxa_desconto_venda_minimo_tab_ix_b1_2_1",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_PR_CEDENTE_2",
+      "nome": "taxa_desconto_venda_media_tab_ix_b1_2_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_CPF_CNPJ_CEDENTE_3",
+      "nome": "taxa_desconto_venda_maximo_tab_ix_b1_2_3",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_PR_CEDENTE_3",
+      "nome": "taxa_desconto_compra_minimo_tab_ix_b2_1_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_CPF_CNPJ_CEDENTE_4",
+      "nome": "taxa_desconto_compra_media_tab_ix_b2_1_2",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_PR_CEDENTE_4",
+      "nome": "taxa_desconto_compra_maximo_tab_ix_b2_1_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_CPF_CNPJ_CEDENTE_5",
+      "nome": "taxa_desconto_venda_minimo_tab_ix_b2_2_1",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_PR_CEDENTE_5",
+      "nome": "taxa_desconto_venda_media_tab_ix_b2_2_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_CPF_CNPJ_CEDENTE_6",
+      "nome": "taxa_desconto_venda_maximo_tab_ix_b2_2_3",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_PR_CEDENTE_6",
+      "nome": "taxa_desconto_compra_minimo_tab_ix_c1_1_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_CPF_CNPJ_CEDENTE_7",
+      "nome": "taxa_desconto_compra_media_tab_ix_c1_1_2",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_PR_CEDENTE_7",
+      "nome": "taxa_desconto_compra_maximo_tab_ix_c1_1_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_CPF_CNPJ_CEDENTE_8",
+      "nome": "taxa_desconto_venda_minimo_tab_ix_c1_2_1",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_PR_CEDENTE_8",
+      "nome": "taxa_desconto_venda_media_tab_ix_c1_2_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_CPF_CNPJ_CEDENTE_9",
+      "nome": "taxa_desconto_venda_maximo_tab_ix_c1_2_3",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2B12_PR_CEDENTE_9",
+      "nome": "taxa_desconto_compra_minimo_tab_ix_c2_1_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2C_VL_VLMOB",
+      "nome": "taxa_desconto_compra_media_tab_ix_c2_1_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2C1_VL_DEBENTURE",
+      "nome": "taxa_desconto_compra_maximo_tab_ix_c2_1_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2C2_VL_CRI",
+      "nome": "taxa_desconto_venda_minimo_tab_ix_c2_2_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2C3_VL_NP_COMERC",
+      "nome": "taxa_desconto_venda_media_tab_ix_c2_2_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2C4_VL_LETRA_FINANC",
+      "nome": "taxa_desconto_venda_maximo_tab_ix_c2_2_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2C5_VL_COTA_FUNDO_ICVM555",
+      "nome": "taxa_desconto_compra_minimo_tab_ix_d1_1_1",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2C5_VL_COTA_FIF",
+      "nome": "taxa_desconto_compra_media_tab_ix_d1_1_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2C6_VL_OUTRO",
+      "nome": "taxa_desconto_compra_maximo_tab_ix_d1_1_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2D_VL_TITPUB_FED",
+      "nome": "taxa_desconto_venda_minimo_tab_ix_d1_2_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2E_VL_CDB",
+      "nome": "taxa_desconto_venda_media_tab_ix_d1_2_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2F_VL_OPER_COMPROM",
+      "nome": "taxa_desconto_venda_maximo_tab_ix_d1_2_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2G_VL_OUTRO_RF",
+      "nome": "taxa_desconto_compra_minimo_tab_ix_d2_1_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2H_VL_COTA_FIDC",
+      "nome": "taxa_desconto_compra_media_tab_ix_d2_1_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2I_VL_COTA_FIDC_NP",
+      "nome": "taxa_desconto_compra_maximo_tab_ix_d2_1_3",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2J_VL_CONTRATO_FUTURO",
+      "nome": "taxa_desconto_venda_minimo_tab_ix_d2_2_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2_DEBENTURE_CRI",
+      "nome": "taxa_desconto_venda_media_tab_ix_d2_2_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2_COTA_FIDC",
+      "nome": "taxa_desconto_venda_maximo_tab_ix_d2_2_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I2_VL_OUTRO_ATIVO",
+      "nome": "taxa_desconto_compra_minimo_tab_ix_e1_1_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I3_VL_POSICAO_DERIV",
+      "nome": "taxa_desconto_compra_media_tab_ix_e1_1_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I3A_VL_MERCADO_TERMO",
+      "nome": "taxa_desconto_compra_maximo_tab_ix_e1_1_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I3B_VL_MERCADO_OPCAO",
+      "nome": "taxa_desconto_venda_minimo_tab_ix_e1_2_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I3C_VL_MERCADO_FUTURO",
+      "nome": "taxa_desconto_venda_media_tab_ix_e1_2_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I3D_VL_DIFER_SWAP",
+      "nome": "taxa_desconto_venda_maximo_tab_ix_e1_2_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I3E_VL_COBERTURA",
+      "nome": "taxa_desconto_compra_minimo_tab_ix_e2_1_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I3F_VL_DEPOSITO_MARGEM",
+      "nome": "taxa_desconto_compra_media_tab_ix_e2_1_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I4_VL_OUTRO_ATIVO",
+      "nome": "taxa_desconto_compra_maximo_tab_ix_e2_1_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I4A_VL_CPRAZO",
+      "nome": "taxa_desconto_venda_minimo_tab_ix_e2_2_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_I4B_VL_LPRAZO",
+      "nome": "taxa_desconto_venda_media_tab_ix_e2_2_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_VL_CARTEIRA",
+      "nome": "taxa_desconto_venda_maximo_tab_ix_e2_2_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_A_VL_INDUST",
+      "nome": "taxa_desconto_compra_minimo_tab_ix_f1_1_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_B_VL_IMOBIL",
+      "nome": "taxa_desconto_compra_media_tab_ix_f1_1_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_C_VL_COMERC",
+      "nome": "taxa_desconto_compra_maximo_tab_ix_f1_1_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_C1_VL_COMERC",
+      "nome": "taxa_desconto_venda_minimo_tab_ix_f1_2_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_C2_VL_VAREJO",
+      "nome": "taxa_desconto_venda_media_tab_ix_f1_2_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_C3_VL_ARREND",
+      "nome": "taxa_desconto_venda_maximo_tab_ix_f1_2_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_D_VL_SERV",
+      "nome": "taxa_desconto_compra_minimo_tab_ix_f2_1_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_D1_VL_SERV",
+      "nome": "taxa_desconto_compra_media_tab_ix_f2_1_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_D2_VL_SERV_PUBLICO",
+      "nome": "taxa_desconto_compra_maximo_tab_ix_f2_1_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_D3_VL_SERV_EDUC",
+      "nome": "taxa_desconto_venda_minimo_tab_ix_f2_2_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_D4_VL_ENTRET",
+      "nome": "taxa_desconto_venda_media_tab_ix_f2_2_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_E_VL_AGRONEG",
+      "nome": "taxa_desconto_venda_maximo_tab_ix_f2_2_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_F_VL_FINANC",
+      "nome": "classe_unica",
       "tipos": [
-        "double"
+        "bool"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_F1_VL_CRED_PESSOA",
+      "nome": "cnpj_administrador",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_F2_VL_CRED_PESSOA_CONSIG",
+      "nome": "nome_administrador",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_F3_VL_CRED_CORP",
+      "nome": "classe",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_F4_VL_MIDMARKET",
+      "nome": "cnpj_classe",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_F5_VL_VEICULO",
+      "nome": "condominio",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_F6_VL_IMOBIL_EMPRESA",
+      "nome": "fundo_exclusivo",
       "tipos": [
-        "double"
+        "bool"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_F7_VL_IMOBIL_RESID",
+      "nome": "cotistas_interesse",
       "tipos": [
-        "double"
+        "bool"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_F8_VL_OUTRO",
+      "nome": "prazo_conversao_cota",
       "tipos": [
-        "double"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_G_VL_CREDITO",
+      "nome": "tipo_prazo_conversao_cota",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_H_VL_FACTOR",
+      "nome": "prazo_pagto_resgate",
       "tipos": [
-        "double"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_H1_VL_PESSOA",
+      "nome": "tipo_prazo_pagto_resgate",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_H2_VL_CORP",
+      "nome": "valor_ativo_tab_i",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_I_VL_SETOR_PUBLICO",
+      "nome": "valor_disp_tab_i1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_I1_VL_PRECAT",
+      "nome": "valor_carteira_tab_i2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_I2_VL_TRIBUT",
+      "nome": "valor_direitos_creditorios_risco_tab_i2a",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_I3_VL_ROYALTIES",
+      "nome": "valor_credito_a_vencer_adimplente_tab_i2a1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_I4_VL_OUTRO",
+      "nome": "valor_credito_a_vencer_inadimplente_tab_i2a2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_J_VL_JUDICIAL",
+      "nome": "valor_total_parcelas_inadimplentes_tab_i2a21",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_II_K_VL_MARCA",
+      "nome": "valor_credito_inadimplente_tab_i2a3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_III_VL_PASSIVO",
+      "nome": "valor_credito_direitos_creditorios_performance_tab_i2a4",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_III_A_VL_PAGAR",
+      "nome": "valor_credito_vencido_pendente_tab_i2a5",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_III_A1_VL_CPRAZO",
+      "nome": "valor_credito_emp_recuperacao_tab_i2a6",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_III_A2_VL_LPRAZO",
+      "nome": "valor_credito_receita_publica_tab_i2a7",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_III_B_VL_POSICAO_DERIV",
+      "nome": "valor_credito_acao_judic_tab_i2a8",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_III_B1_VL_TERMO",
+      "nome": "valor_credito_fator_risco_tab_i2a9",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_III_B2_VL_OPCAO",
+      "nome": "valor_credito_diverso_tab_i2a10",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_III_B3_VL_FUTURO",
+      "nome": "valor_reducao_recuperacao_tab_i2a11",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_III_B4_VL_SWAP_PAGAR",
+      "nome": "cpf_cnpj_cedente_1_tab_i2a12",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IV_A_VL_PL",
+      "nome": "percentual_cedente_1_tab_i2a12",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IV_B_VL_PL_MEDIO",
+      "nome": "cpf_cnpj_cedente_2_tab_i2a12",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_A1_1_1_COMPRA_MIN",
+      "nome": "percentual_cedente_2_tab_i2a12",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_A1_1_2_COMPRA_MEDIA",
+      "nome": "cpf_cnpj_cedente_3_tab_i2a12",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_A1_1_3_COMPRA_MAX",
+      "nome": "percentual_cedente_3_tab_i2a12",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_A1_2_1_VENDA_MIN",
+      "nome": "cpf_cnpj_cedente_4_tab_i2a12",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_A1_2_2_VENDA_MEDIA",
+      "nome": "percentual_cedente_4_tab_i2a12",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_A1_2_3_VENDA_MAX",
+      "nome": "cpf_cnpj_cedente_5_tab_i2a12",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_A2_1_1_COMPRA_MIN",
+      "nome": "percentual_cedente_5_tab_i2a12",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_A2_1_2_COMPRA_MEDIA",
+      "nome": "cpf_cnpj_cedente_6_tab_i2a12",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_A2_1_3_COMPRA_MAX",
+      "nome": "percentual_cedente_6_tab_i2a12",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_A2_2_1_VENDA_MIN",
+      "nome": "cpf_cnpj_cedente_7_tab_i2a12",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_A2_2_2_VENDA_MEDIA",
+      "nome": "percentual_cedente_7_tab_i2a12",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_A2_2_3_VENDA_MAX",
+      "nome": "cpf_cnpj_cedente_8_tab_i2a12",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_B1_1_1_COMPRA_MIN",
+      "nome": "percentual_cedente_8_tab_i2a12",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_B1_1_2_COMPRA_MEDIA",
+      "nome": "cpf_cnpj_cedente_9_tab_i2a12",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_B1_1_3_COMPRA_MAX",
+      "nome": "percentual_cedente_9_tab_i2a12",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_B1_2_1_VENDA_MIN",
+      "nome": "valor_direitos_creditorios_sem_risco_tab_i2b",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_B1_2_2_VENDA_MEDIA",
+      "nome": "valor_credito_a_vencer_adimplente_tab_i2b1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_B1_2_3_VENDA_MAX",
+      "nome": "valor_credito_a_vencer_inadimplente_tab_i2b2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_B2_1_1_COMPRA_MIN",
+      "nome": "valor_total_parcelas_inadimplentes_tab_i2b21",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_B2_1_2_COMPRA_MEDIA",
+      "nome": "valor_credito_inadimplente_tab_i2b3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_B2_1_3_COMPRA_MAX",
+      "nome": "valor_credito_direitos_creditorios_performance_tab_i2b4",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_B2_2_1_VENDA_MIN",
+      "nome": "valor_credito_vencido_pendente_tab_i2b5",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_B2_2_2_VENDA_MEDIA",
+      "nome": "valor_credito_emp_recuperacao_tab_i2b6",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_B2_2_3_VENDA_MAX",
+      "nome": "valor_credito_receita_publica_tab_i2b7",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_C1_1_1_COMPRA_MIN",
+      "nome": "valor_credito_acao_judic_tab_i2b8",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_C1_1_2_COMPRA_MEDIA",
+      "nome": "valor_credito_fator_risco_tab_i2b9",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_C1_1_3_COMPRA_MAX",
+      "nome": "valor_credito_diverso_tab_i2b10",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_C1_2_1_VENDA_MIN",
+      "nome": "valor_reducao_recuperacao_tab_i2b11",
       "tipos": [
-        "double",
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_C1_2_2_VENDA_MEDIA",
+      "nome": "cpf_cnpj_cedente_1_tab_i2b12",
       "tipos": [
-        "double",
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_C1_2_3_VENDA_MAX",
+      "nome": "percentual_cedente_1_tab_i2b12",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_C2_1_1_COMPRA_MIN",
+      "nome": "cpf_cnpj_cedente_2_tab_i2b12",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_C2_1_2_COMPRA_MEDIA",
+      "nome": "percentual_cedente_2_tab_i2b12",
       "tipos": [
-        "int64"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_C2_1_3_COMPRA_MAX",
+      "nome": "cpf_cnpj_cedente_3_tab_i2b12",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_C2_2_1_VENDA_MIN",
+      "nome": "percentual_cedente_3_tab_i2b12",
       "tipos": [
-        "int64"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_C2_2_2_VENDA_MEDIA",
+      "nome": "cpf_cnpj_cedente_4_tab_i2b12",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_C2_2_3_VENDA_MAX",
+      "nome": "percentual_cedente_4_tab_i2b12",
       "tipos": [
-        "int64"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_D1_1_1_COMPRA_MIN",
+      "nome": "cpf_cnpj_cedente_5_tab_i2b12",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_D1_1_2_COMPRA_MEDIA",
+      "nome": "percentual_cedente_5_tab_i2b12",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_D1_1_3_COMPRA_MAX",
+      "nome": "cpf_cnpj_cedente_6_tab_i2b12",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_D1_2_1_VENDA_MIN",
+      "nome": "percentual_cedente_6_tab_i2b12",
       "tipos": [
-        "double",
-        "int64"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_D1_2_2_VENDA_MEDIA",
+      "nome": "cpf_cnpj_cedente_7_tab_i2b12",
       "tipos": [
-        "double",
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_D1_2_3_VENDA_MAX",
+      "nome": "percentual_cedente_7_tab_i2b12",
       "tipos": [
-        "double",
-        "int64"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_D2_1_1_COMPRA_MIN",
+      "nome": "cpf_cnpj_cedente_8_tab_i2b12",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_D2_1_2_COMPRA_MEDIA",
+      "nome": "percentual_cedente_8_tab_i2b12",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_D2_1_3_COMPRA_MAX",
+      "nome": "cpf_cnpj_cedente_9_tab_i2b12",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_D2_2_1_VENDA_MIN",
+      "nome": "percentual_cedente_9_tab_i2b12",
       "tipos": [
-        "int64"
+        "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_D2_2_2_VENDA_MEDIA",
+      "nome": "valor_valores_mobiliarios_tab_i2c",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_D2_2_3_VENDA_MAX",
+      "nome": "valor_debenture_tab_i2c1",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_E1_1_1_COMPRA_MIN",
+      "nome": "valor_cri_tab_i2c2",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_E1_1_2_COMPRA_MEDIA",
+      "nome": "valor_nao_padronizado_comercial_tab_i2c3",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_E1_1_3_COMPRA_MAX",
+      "nome": "valor_letra_financeiro_tab_i2c4",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_E1_2_1_VENDA_MIN",
+      "nome": "valor_cota_fundo_icvm555_tab_i2c5",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_E1_2_2_VENDA_MEDIA",
+      "nome": "valor_cota_fif_tab_i2c5",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_E1_2_3_VENDA_MAX",
+      "nome": "valor_outro_tab_i2c6",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_E2_1_1_COMPRA_MIN",
+      "nome": "valor_titulo_publico_fed_tab_i2d",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_E2_1_2_COMPRA_MEDIA",
+      "nome": "valor_cdb_tab_i2e",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_E2_1_3_COMPRA_MAX",
+      "nome": "valor_operacao_comprom_tab_i2f",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_E2_2_1_VENDA_MIN",
+      "nome": "valor_outro_rf_tab_i2g",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_E2_2_2_VENDA_MEDIA",
+      "nome": "valor_cota_fidc_tab_i2h",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_E2_2_3_VENDA_MAX",
+      "nome": "valor_cota_fidc_nao_padronizado_tab_i2i",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_F1_1_1_COMPRA_MIN",
+      "nome": "valor_contrato_futuro_tab_i2j",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_F1_1_2_COMPRA_MEDIA",
+      "nome": "valor_debenture_cri_tab_i2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_F1_1_3_COMPRA_MAX",
+      "nome": "quantidade_cota_fidc_tab_i2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_F1_2_1_VENDA_MIN",
+      "nome": "valor_outro_ativo_tab_i2",
       "tipos": [
-        "double",
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_F1_2_2_VENDA_MEDIA",
+      "nome": "valor_posicao_derivativos_tab_i3",
       "tipos": [
-        "double",
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_F1_2_3_VENDA_MAX",
+      "nome": "valor_mercado_termo_tab_i3a",
       "tipos": [
-        "double",
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_F2_1_1_COMPRA_MIN",
+      "nome": "valor_mercado_opcao_tab_i3b",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_F2_1_2_COMPRA_MEDIA",
+      "nome": "valor_mercado_futuro_tab_i3c",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_F2_1_3_COMPRA_MAX",
+      "nome": "valor_difer_swap_tab_i3d",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_F2_2_1_VENDA_MIN",
+      "nome": "valor_cobertura_tab_i3e",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_F2_2_2_VENDA_MEDIA",
+      "nome": "valor_deposito_margem_tab_i3f",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_IX_F2_2_3_VENDA_MAX",
+      "nome": "valor_outro_ativo_tab_i4",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_A_VL_DIRCRED_PRAZO",
+      "nome": "valor_curto_prazo_tab_i4a",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_A1_VL_PRAZO_VENC_30",
+      "nome": "valor_longo_prazo_tab_i4b",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_A2_VL_PRAZO_VENC_60",
+      "nome": "sequencial",
       "tipos": [
-        "double"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_A3_VL_PRAZO_VENC_90",
+      "nome": "valor",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_A4_VL_PRAZO_VENC_120",
+      "nome": "quantidade_direitos_creditorios_risco_tab_vii_a1_1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_A5_VL_PRAZO_VENC_150",
+      "nome": "valor_direitos_creditorios_risco_tab_vii_a1_2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_A6_VL_PRAZO_VENC_180",
+      "nome": "quantidade_direitos_creditorios_sem_risco_tab_vii_a2_1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_A7_VL_PRAZO_VENC_360",
+      "nome": "valor_direitos_creditorios_sem_risco_tab_vii_a2_2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_A8_VL_PRAZO_VENC_720",
+      "nome": "quantidade_dircredito_a_vencer_adimplente_tab_vii_a3_1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_A9_VL_PRAZO_VENC_1080",
+      "nome": "valor_dircredito_a_vencer_adimplente_tab_vii_a3_2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_A10_VL_PRAZO_VENC_MAIOR_1080",
+      "nome": "quantidade_dircredito_a_vencer_inadimplente_tab_vii_a4_1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_B_VL_DIRCRED_INAD",
+      "nome": "valor_dircredito_a_vencer_inadimplente_tab_vii_a4_2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_B1_VL_INAD_30",
+      "nome": "quantidade_dircredito_inadimplente_tab_vii_a5_1",
       "tipos": [
-        "double"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_B2_VL_INAD_60",
+      "nome": "valor_dircredito_inadimplente_tab_vii_a5_2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_B3_VL_INAD_90",
+      "nome": "quantidade_cedente_tab_vii_b1_1",
       "tipos": [
-        "double"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_B4_VL_INAD_120",
+      "nome": "valor_cedente_tab_vii_b1_2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_B5_VL_INAD_150",
+      "nome": "valor_contabil_cedente_tab_vii_b1_3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_B6_VL_INAD_180",
+      "nome": "quantidade_prestador_tab_vii_b2_1",
       "tipos": [
-        "double"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_B7_VL_INAD_360",
+      "nome": "valor_prestador_tab_vii_b2_2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_B8_VL_INAD_720",
+      "nome": "valor_contabil_prestador_tab_vii_b2_3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_B9_VL_INAD_1080",
+      "nome": "quantidade_terceiro_tab_vii_b3_1",
       "tipos": [
-        "double"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_B10_VL_INAD_MAIOR_1080",
+      "nome": "valor_terceiro_tab_vii_b3_2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_C_VL_DIRCRED_ANTECIPADO",
+      "nome": "valor_contabil_terceiro_tab_vii_b3_3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_C1_VL_ANTECIPADO_30",
+      "nome": "quantidade_subst_tab_vii_c_1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_C2_VL_ANTECIPADO_60",
+      "nome": "valor_subst_tab_vii_c_2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_C3_VL_ANTECIPADO_90",
+      "nome": "valor_contabil_subst_tab_vii_c_3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_C4_VL_ANTECIPADO_120",
+      "nome": "quantidade_recompra_tab_vii_d_1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_C5_VL_ANTECIPADO_150",
+      "nome": "valor_recompra_tab_vii_d_2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_C6_VL_ANTECIPADO_180",
+      "nome": "valor_contabil_recompra_tab_vii_d_3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_C7_VL_ANTECIPADO_360",
+      "nome": "valor_direitos_creditorios_prazo_tab_vi_a",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_C8_VL_ANTECIPADO_720",
+      "nome": "valor_prazo_vencimento_30_tab_vi_a1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_C9_VL_ANTECIPADO_1080",
+      "nome": "valor_prazo_vencimento_60_tab_vi_a2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_V_C10_VL_ANTECIPADO_MAIOR_1080",
+      "nome": "valor_prazo_vencimento_90_tab_vi_a3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_A_VL_DIRCRED_PRAZO",
+      "nome": "valor_prazo_vencimento_120_tab_vi_a4",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_A1_VL_PRAZO_VENC_30",
+      "nome": "valor_prazo_vencimento_150_tab_vi_a5",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_A2_VL_PRAZO_VENC_60",
+      "nome": "valor_prazo_vencimento_180_tab_vi_a6",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_A3_VL_PRAZO_VENC_90",
+      "nome": "valor_prazo_vencimento_360_tab_vi_a7",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_A4_VL_PRAZO_VENC_120",
+      "nome": "valor_prazo_vencimento_720_tab_vi_a8",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_A5_VL_PRAZO_VENC_150",
+      "nome": "valor_prazo_vencimento_1080_tab_vi_a9",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_A6_VL_PRAZO_VENC_180",
+      "nome": "valor_prazo_vencimento_maior_1080_tab_vi_a10",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_A7_VL_PRAZO_VENC_360",
+      "nome": "valor_dircredito_inadimplente_tab_vi_b",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_A8_VL_PRAZO_VENC_720",
+      "nome": "valor_inadimplente_30_tab_vi_b1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_A9_VL_PRAZO_VENC_1080",
+      "nome": "valor_inadimplente_60_tab_vi_b2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_A10_VL_PRAZO_VENC_MAIOR_1080",
+      "nome": "valor_inadimplente_90_tab_vi_b3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_B_VL_DIRCRED_INAD",
+      "nome": "valor_inadimplente_120_tab_vi_b4",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_B1_VL_INAD_30",
+      "nome": "valor_inadimplente_150_tab_vi_b5",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_B2_VL_INAD_60",
+      "nome": "valor_inadimplente_180_tab_vi_b6",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_B3_VL_INAD_90",
+      "nome": "valor_inadimplente_360_tab_vi_b7",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_B4_VL_INAD_120",
+      "nome": "valor_inadimplente_720_tab_vi_b8",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_B5_VL_INAD_150",
+      "nome": "valor_inadimplente_1080_tab_vi_b9",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_B6_VL_INAD_180",
+      "nome": "valor_inadimplente_maior_1080_tab_vi_b10",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_B7_VL_INAD_360",
+      "nome": "valor_direitos_creditorios_antecipado_tab_vi_c",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_B8_VL_INAD_720",
+      "nome": "valor_antecipado_30_tab_vi_c1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_B9_VL_INAD_1080",
+      "nome": "valor_antecipado_60_tab_vi_c2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_B10_VL_INAD_MAIOR_1080",
+      "nome": "valor_antecipado_90_tab_vi_c3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_C_VL_DIRCRED_ANTECIPADO",
+      "nome": "valor_antecipado_120_tab_vi_c4",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_C1_VL_ANTECIPADO_30",
+      "nome": "valor_antecipado_150_tab_vi_c5",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_C2_VL_ANTECIPADO_60",
+      "nome": "valor_antecipado_180_tab_vi_c6",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_C3_VL_ANTECIPADO_90",
+      "nome": "valor_antecipado_360_tab_vi_c7",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_C4_VL_ANTECIPADO_120",
+      "nome": "valor_antecipado_720_tab_vi_c8",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_C5_VL_ANTECIPADO_150",
+      "nome": "valor_antecipado_1080_tab_vi_c9",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_C6_VL_ANTECIPADO_180",
+      "nome": "valor_antecipado_maior_1080_tab_vi_c10",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_C7_VL_ANTECIPADO_360",
+      "nome": "valor_direitos_creditorios_prazo_tab_v_a",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_C8_VL_ANTECIPADO_720",
+      "nome": "valor_prazo_vencimento_30_tab_v_a1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_C9_VL_ANTECIPADO_1080",
+      "nome": "valor_prazo_vencimento_60_tab_v_a2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VI_C10_VL_ANTECIPADO_MAIOR_1080",
+      "nome": "valor_prazo_vencimento_90_tab_v_a3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_A1_1_QT_DIRCRED_RISCO",
+      "nome": "valor_prazo_vencimento_120_tab_v_a4",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_A1_2_VL_DIRCRED_RISCO",
+      "nome": "valor_prazo_vencimento_150_tab_v_a5",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_A2_1_QT_DIRCRED_SEM_RISCO",
+      "nome": "valor_prazo_vencimento_180_tab_v_a6",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_A2_2_VL_DIRCRED_SEM_RISCO",
+      "nome": "valor_prazo_vencimento_360_tab_v_a7",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_A3_1_QT_DIRCRED_VENC_AD",
+      "nome": "valor_prazo_vencimento_720_tab_v_a8",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_A3_2_VL_DIRCRED_VENC_AD",
+      "nome": "valor_prazo_vencimento_1080_tab_v_a9",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_A4_1_QT_DIRCRED_VENC_INAD",
+      "nome": "valor_prazo_vencimento_maior_1080_tab_v_a10",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_A4_2_VL_DIRCRED_VENC_INAD",
+      "nome": "valor_dircredito_inadimplente_tab_v_b",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_A5_1_QT_DIRCRED_INAD",
+      "nome": "valor_inadimplente_30_tab_v_b1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_A5_2_VL_DIRCRED_INAD",
+      "nome": "valor_inadimplente_60_tab_v_b2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_B1_1_QT_CEDENTE",
+      "nome": "valor_inadimplente_90_tab_v_b3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_B1_2_VL_CEDENTE",
+      "nome": "valor_inadimplente_120_tab_v_b4",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_B1_3_VL_CONTAB_CEDENTE",
+      "nome": "valor_inadimplente_150_tab_v_b5",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_B2_1_QT_PREST",
+      "nome": "valor_inadimplente_180_tab_v_b6",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_B2_2_VL_PREST",
+      "nome": "valor_inadimplente_360_tab_v_b7",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_B2_3_VL_CONTAB_PREST",
+      "nome": "valor_inadimplente_720_tab_v_b8",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_B3_1_QT_TERCEIRO",
+      "nome": "valor_inadimplente_1080_tab_v_b9",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_B3_2_VL_TERCEIRO",
+      "nome": "valor_inadimplente_maior_1080_tab_v_b10",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_B3_3_VL_CONTAB_TERCEIRO",
+      "nome": "valor_direitos_creditorios_antecipado_tab_v_c",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_C_1_QT_SUBST",
+      "nome": "valor_antecipado_30_tab_v_c1",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_C_2_VL_SUBST",
+      "nome": "valor_antecipado_60_tab_v_c2",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_C_3_VL_CONTAB_SUBST",
+      "nome": "valor_antecipado_90_tab_v_c3",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_D_1_QT_RECOMPRA",
+      "nome": "valor_antecipado_120_tab_v_c4",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_D_2_VL_RECOMPRA",
+      "nome": "valor_antecipado_150_tab_v_c5",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_VII_D_3_VL_CONTAB_RECOMPRA",
+      "nome": "valor_antecipado_180_tab_v_c6",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "SEQUENCIAL",
+      "nome": "valor_antecipado_360_tab_v_c7",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "VALOR",
+      "nome": "valor_antecipado_720_tab_v_c8",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_PF",
+      "nome": "valor_antecipado_1080_tab_v_c9",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_PJ_NAO_FINANC",
+      "nome": "valor_antecipado_maior_1080_tab_v_c10",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_BANCO",
+      "nome": "numero_cotistas_senior_pessoa_fisica_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_CORRETORA_DISTRIB",
+      "nome": "numero_cotistas_senior_pessoa_juridica_nao_financeira_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_PJ_FINANC",
+      "nome": "numero_cotistas_senior_banco_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_INVNR",
+      "nome": "numero_cotistas_senior_corretora_distribuicao_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_EAPC",
+      "nome": "numero_cotistas_senior_pessoa_juridica_financeira_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_EFPC",
+      "nome": "numero_cotistas_senior_invnr_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_RPPS",
+      "nome": "numero_cotistas_senior_eapc_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_SEGUR",
+      "nome": "numero_cotistas_senior_efpc_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_CAPITALIZ",
+      "nome": "numero_cotistas_senior_rpps_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_COTA_FIDC",
+      "nome": "numero_cotistas_senior_seguradora_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_FII",
+      "nome": "numero_cotistas_senior_capitalizacao_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_OUTRO_FI",
+      "nome": "numero_cotistas_senior_cota_fidc_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_CLUBE",
+      "nome": "numero_cotistas_senior_fii_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SENIOR_OUTRO",
+      "nome": "numero_cotistas_senior_outro_fi_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_PF",
+      "nome": "numero_cotistas_senior_clube_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_PJ_NAO_FINANC",
+      "nome": "numero_cotistas_senior_outro_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_BANCO",
+      "nome": "numero_cotistas_subord_pessoa_fisica_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_CORRETORA_DISTRIB",
+      "nome": "numero_cotistas_subord_pessoa_juridica_nao_financeira_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_PJ_FINANC",
+      "nome": "numero_cotistas_subord_banco_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_INVNR",
+      "nome": "numero_cotistas_subord_corretora_distribuicao_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_EAPC",
+      "nome": "numero_cotistas_subord_pessoa_juridica_financeira_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_EFPC",
+      "nome": "numero_cotistas_subord_invnr_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_RPPS",
+      "nome": "numero_cotistas_subord_eapc_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_SEGUR",
+      "nome": "numero_cotistas_subord_efpc_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_CAPITALIZ",
+      "nome": "numero_cotistas_subord_rpps_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_COTA_FIDC",
+      "nome": "numero_cotistas_subord_seguradora_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_FII",
+      "nome": "numero_cotistas_subord_capitalizacao_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_OUTRO_FI",
+      "nome": "numero_cotistas_subord_cota_fidc_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_CLUBE",
+      "nome": "numero_cotistas_subord_fii_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST_SUBORD_OUTRO",
+      "nome": "numero_cotistas_subord_outro_fi_tab_x",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_CLASSE_SERIE",
+      "nome": "numero_cotistas_subord_clube_tab_x",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "ID_SUBCLASSE",
+      "nome": "numero_cotistas_subord_outro_tab_x",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_NR_COTST",
+      "nome": "codigo_subclasse",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_DEVEDOR_AA",
+      "nome": "numero_cotistas_tab_x",
       "tipos": [
-        "double"
+        "int32"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_DEVEDOR_A",
+      "nome": "valor_scr_risco_devedor_aa_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_DEVEDOR_B",
+      "nome": "valor_scr_risco_devedor_a_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_DEVEDOR_C",
+      "nome": "valor_scr_risco_devedor_b_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_DEVEDOR_D",
+      "nome": "valor_scr_risco_devedor_c_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_DEVEDOR_E",
+      "nome": "valor_scr_risco_devedor_d_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_DEVEDOR_F",
+      "nome": "valor_scr_risco_devedor_e_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_DEVEDOR_G",
+      "nome": "valor_scr_risco_devedor_f_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_DEVEDOR_H",
+      "nome": "valor_scr_risco_devedor_g_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_OPER_AA",
+      "nome": "valor_scr_risco_devedor_h_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_OPER_A",
+      "nome": "valor_scr_risco_operacao_aa_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_OPER_B",
+      "nome": "valor_scr_risco_operacao_a_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_OPER_C",
+      "nome": "valor_scr_risco_operacao_b_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_OPER_D",
+      "nome": "valor_scr_risco_operacao_c_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_OPER_E",
+      "nome": "valor_scr_risco_operacao_d_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_OPER_F",
+      "nome": "valor_scr_risco_operacao_e_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_OPER_G",
+      "nome": "valor_scr_risco_operacao_f_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_SCR_RISCO_OPER_H",
+      "nome": "valor_scr_risco_operacao_g_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_DEBITO_TRIBUT",
+      "nome": "valor_scr_risco_operacao_h_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_QT_COTA",
+      "nome": "valor_debito_tributarios_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_VL_COTA",
+      "nome": "valor_cota_tab_x",
       "tipos": [
-        "double"
+        "decimal128(21, 8)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_VL_RENTAB_MES",
+      "nome": "valor_rentabilidade_mes_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_TP_OPER",
+      "nome": "tipo_operacao_tab_x",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_VL_TOTAL",
+      "nome": "valor_total_tab_x",
       "tipos": [
-        "double"
+        "decimal128(21, 8)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_VL_LIQUIDEZ_0",
+      "nome": "valor_liquidez_0_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_VL_LIQUIDEZ_30",
+      "nome": "valor_liquidez_30_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_VL_LIQUIDEZ_60",
+      "nome": "valor_liquidez_60_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_VL_LIQUIDEZ_90",
+      "nome": "valor_liquidez_90_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_VL_LIQUIDEZ_180",
+      "nome": "valor_liquidez_180_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_VL_LIQUIDEZ_360",
+      "nome": "valor_liquidez_360_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_VL_LIQUIDEZ_MAIOR_360",
+      "nome": "valor_liquidez_maior_360_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_PR_DESEMP_ESPERADO",
+      "nome": "percentual_desempenho_esperado_tab_x",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_PR_DESEMP_REAL",
+      "nome": "percentual_desempenho_real_tab_x",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_VL_GARANTIA_DIRCRED",
+      "nome": "valor_garantia_direitos_creditorios_tab_x",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAB_X_PR_GARANTIA_DIRCRED",
+      "nome": "percentual_garantia_direitos_creditorios_tab_x",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2025-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     }
   ],
-  "arquivos": 54
+  "arquivos": 53
 }

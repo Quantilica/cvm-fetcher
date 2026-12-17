@@ -12,7 +12,7 @@ dataset:
   unidade: "um documento IPE entregue por uma companhia"
   granularidade: {espacial: "nacional (sem recorte geográfico)", temporal: "anual (ano de entrega)"}
   formato_bruto: "CSV com ponto e vírgula, em arquivo CSV ou ZIP (um CSV por tabela dentro do ZIP) no espelho público da CVM"
-  lake: {estado: convertido, particoes: [ano], chave: [], colunas: 13}
+  lake: {estado: convertido, particoes: [ano], chave: [], colunas: 14}
   dados_pessoais: nenhum
   eras: []
   revisado_em: 2026-11-15
@@ -43,7 +43,7 @@ Informações Periódicas e Eventuais (IPE): a lista dos documentos que as compa
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 13 |
+| Colunas | 14 |
 | Unidades de medida | — |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
@@ -65,37 +65,38 @@ Informações Periódicas e Eventuais (IPE): a lista dos documentos que as compa
 
 ## Variáveis
 
-Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de coluna são os do arquivo, sem normalização.
+Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contrato de colunas; onde o dicionário não define a coluna, a célula diz "Sem descrição no dicionário da CVM". A coluna "Na fonte" traz o(s) cabeçalho(s) do CSV; "Tipo" é o do Parquet do lake. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `CNPJ_Companhia` | `CNPJ_Companhia` | texto | CNPJ da companhia | — | todo |
-| `Nome_Companhia` | `Nome_Companhia` | texto | Nome da Companhia | — | todo |
-| `Codigo_CVM` | `Codigo_CVM` | texto | Código CVM | — | todo |
-| `Data_Referencia` | `Data_Referencia` | texto | Data de referência do documento | — | todo |
-| `Categoria` | `Categoria` | texto | Categoria | — | todo |
-| `Tipo` | `Tipo` | texto | Tipo | — | todo |
-| `Especie` | `Especie` | texto | Espécie | — | todo |
-| `Assunto` | `Assunto` | texto | Assunto | — | todo |
-| `Data_Entrega` | `Data_Entrega` | texto | Data de entrega/recebimento do documento | — | todo |
-| `Tipo_Apresentacao` | `Tipo_Apresentacao` | texto | Tipo de Apresentação | — | todo |
-| `Protocolo_Entrega` | `Protocolo_Entrega` | texto | Protocolo de Entrega | — | todo |
-| `Versao` | `Versao` | inteiro / texto | Versão do documento | — | todo |
-| `Link_Download` | `Link_Download` | texto | Endereço para download do documento | — | todo |
-| `ano` | — (partição) | inteiro | Ano do arquivo de origem | — | todo |
+| `cnpj` | `CNPJ_Companhia` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | 2003 a 2026 |
+| `nome_companhia` | `Nome_Companhia` | texto | Nome da Companhia. | — | 2003 a 2026 |
+| `codigo_cvm` | `Codigo_CVM` | texto | Código CVM. | — | 2003 a 2026 |
+| `data_referencia_documento` | `Data_Referencia` | data | Data de referência do documento. | — | 2003 a 2026 |
+| `categoria` | `Categoria` | texto | Categoria. | — | 2003 a 2026 |
+| `tipo` | `Tipo` | texto | Tipo. | — | 2003 a 2026 |
+| `especie` | `Especie` | texto | Espécie. | — | 2003 a 2026 |
+| `assunto` | `Assunto` | texto | Assunto. | — | 2003 a 2026 |
+| `data_entrega` | `Data_Entrega` | data | Data de entrega/recebimento do documento. | — | 2003 a 2026 |
+| `tipo_apresentacao` | `Tipo_Apresentacao` | texto | Tipo de Apresentação. | — | 2003 a 2026 |
+| `protocolo_entrega` | `Protocolo_Entrega` | texto | Protocolo de Entrega. | — | 2003 a 2026 |
+| `versao` | `Versao` | inteiro | Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação. | versão do documento | 2003 a 2026 |
+| `link_download` | `Link_Download` | texto | Endereço para download do documento. | — | 2003 a 2026 |
 
 ## No lake
-
-- Dataset `cvm/cia-ipe`, particionado por `ano`; um arquivo Parquet por CSV (membro do ZIP).
-- O conversor lê o CSV (separador `;`, UTF-8 e, se falhar, ISO-8859-1), mantém os nomes de coluna do arquivo, deixa CNPJ, ISIN e códigos CVM como texto e **infere** os demais tipos (número ou texto): datas ficam como texto `AAAA-MM-DD`.
-- Linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
-- A partição vem do nome do arquivo (`..._AAAA`).
+- Dataset `cvm/cia-ipe`, particionado por `ano`; um arquivo Parquet por CSV (membro do ZIP), com o nome `<arquivo>__<csv>.parquet` quando o bruto é um ZIP.
+- O Parquet é tipado (`quantilica.schema_version` 2), guiado por um contrato de colunas (`contratos/cia-ipe.columns.toml`, empacotado com o fetcher): nomes por extenso (`CNPJ_Companhia` vira `cnpj`, `Nome_Companhia` vira `nome_companhia`, `Codigo_CVM` vira `codigo_cvm`), datas `AAAA-MM-DD` como `date`, valores com ponto decimal como `decimal(p,s)` ou `float64`, sinalizadores `S`/`N` como `bool` e códigos (CNPJ, CEP, telefone, ISIN, código CVM) como texto, do jeito que a fonte publica. Uma coluna do CSV que o contrato não declara faz a conversão do arquivo falhar, e um valor que não converte vira nulo até 0,1% das linhas (`quantilica.cast_nulls` no rodapé).
+- O contrato tem 13 colunas.
+- O CSV é lido como texto (separador `;`, UTF-8 e, se falhar, ISO-8859-1) e linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
+- **Nomes antigos.** Até a versão 0.7.0 o lake guardava os cabeçalhos da fonte como vieram (`CNPJ_CIA`, `DT_REFER`...), com o tipo inferido de cada arquivo; a coluna "Na fonte" da tabela Variáveis traz, para cada coluna nova, o cabeçalho antigo (ou os cabeçalhos, quando a CVM mudou o nome entre eras). Os datasets só passam ao layout novo na reconstrução do lake da fonte a partir do bruto (data a registrar quando ela ocorrer).
+- A partição vem do nome do arquivo (`..._AAAA` ou `..._AAAA-MM`) e não é gravada como coluna do Parquet.
+- O esquema de referência (`cia-ipe.schema.json`) vem do Parquet tipado da conversão de amostra.
 
 ## Cuidados de uso
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
-- O arquivo traz o índice e o link do documento (`Link_Download`), não o texto dos documentos.
-- **Tipo inferido varia entre arquivos.** 1 coluna(s) (`Versao`) ficam com tipos diferentes em arquivos diferentes (por exemplo, número num arquivo e texto noutro), porque o conversor infere o tipo de cada CSV. Converta com `CAST` ao ler vários arquivos.
+- O arquivo traz o índice e o link do documento (`link_download`), não o texto dos documentos.
+- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
 
 ## Exemplos
 

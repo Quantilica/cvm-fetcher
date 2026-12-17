@@ -1,559 +1,549 @@
 {
   "fonte": "cvm",
   "dataset": "cia-fre",
-  "gerado_em": "2026-12-14T21:58:21+00:00",
+  "gerado_em": "2026-12-17T19:39:11+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "CNPJ_CIA",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "DT_REFER",
+      "nome": "data_referencia_documento",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "VERSAO",
+      "nome": "versao",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "DENOM_CIA",
+      "nome": "codigo_documento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CD_CVM",
+      "nome": "nome_companhia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CATEG_DOC",
+      "nome": "data_inicio_exercicio_social",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "ID_DOC",
+      "nome": "data_fim_exercicio_social",
       "tipos": [
-        "int64"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "DT_RECEB",
+      "nome": "orgao_administracao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "LINK_DOC",
+      "nome": "tipo_classe_acao_preferencial",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Companhia",
+      "nome": "quantidade_sem_resposta",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Referencia",
+      "nome": "valor_mobiliario",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Versao",
+      "nome": "especie_acao",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "ID_Documento",
+      "nome": "quantidade_outros",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Companhia",
+      "nome": "quantidade_acoes",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Orgao_Administracao",
+      "nome": "observacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome",
+      "nome": "posicao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CPF",
+      "nome": "data_emissao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Profissao",
+      "nome": "escala_cotacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Cargo_Eletivo_Ocupado",
+      "nome": "codigo_capital_social",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Complemento_Cargo_Eletivo_Ocupado",
+      "nome": "quantidade_acoes_ordinarias",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Eleicao",
+      "nome": "quantidade_acoes_preferenciais",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Posse",
+      "nome": "quantidade_total_acoes",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Inicio_Primeiro_Mandato",
+      "nome": "data_deliberacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Prazo_Mandato",
+      "nome": "conversibilidade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Eleito_Controlador",
+      "nome": "restricao_circulacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outro_Cargo_Funcao",
+      "nome": "descricao_restricao_circulacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Experiencia_Profissional",
+      "nome": "condicao_alteracao_direitos",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Nascimento",
+      "nome": "identificacao_valor_mobiliario",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero_Mandatos_Consecutivos",
+      "nome": "quantidade_total_membros",
       "tipos": [
-        "int64",
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Participacao_Reunioes",
+      "nome": "quantidade_membros_remunerados",
       "tipos": [
-        "double",
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
-    },
-    {
-      "nome": "Descricao_Bem_Ativo",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2023"
     },
     {
-      "nome": "Pais",
+      "nome": "quantidade_feminino",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "UF",
+      "nome": "quantidade_masculino",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Municipio",
+      "nome": "quantidade_nao_binario",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Propriedade",
+      "nome": "nao_aplicavel",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Ativo",
+      "nome": "quantidade_amarelo",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Ativo",
+      "nome": "quantidade_branco",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Duracao",
+      "nome": "quantidade_preto",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Evento_Perda_Direito",
+      "nome": "quantidade_pardo",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Consequencia_Perda_Direito",
+      "nome": "quantidade_indigena",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "ID_Auditor",
+      "nome": "local",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Auditor",
+      "nome": "codigo_cvm",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CPF_Auditor",
+      "nome": "nome_membro",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Auditor",
+      "nome": "cpf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Codigo_CVM_Auditor",
+      "nome": "profissao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Origem_Auditor",
+      "nome": "data_eleicao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Inicio_Contratacao",
+      "nome": "data_posse",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Fim_Contratacao",
+      "nome": "data_inicio_primeiro_mandato",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Inicio_Prestacao_Servico",
+      "nome": "prazo_mandato",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Servico_Contratado",
+      "nome": "outro_cargo_funcao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Remuneracao_Auditor",
+      "nome": "experiencia_profissional",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Justificativa_Substituicao",
+      "nome": "data_nascimento",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Razao_Apresentada",
+      "nome": "numero_mandatos_consecutivos",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Inicio_Responsavel_Tecnico",
+      "nome": "percentual_participacao_reunioes",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Fim_Responsavel_Tecnico",
+      "nome": "nome_pais",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Responsavel_Tecnico",
+      "nome": "nome_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "CPF_Responsavel_Tecnico",
+      "nome": "nome_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Logradouro",
+      "nome": "codigo_auditor",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Complemento",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Bairro",
+      "nome": "codigo_capital_social_aumento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Cidade",
+      "nome": "codigo_capital_social_desdobramento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Sigla_UF",
+      "nome": "data_hora_aprovacao",
       "tipos": [
-        "large_string"
+        "timestamp[us]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CEP",
+      "nome": "codigo_capital_social_reducao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "DDI_Telefone",
+      "nome": "classe_acao_preferencial",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "DDD_Telefone",
+      "nome": "condicao_conversibilidade_efeito_capital_social",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Telefone",
+      "nome": "resgatavel",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Fax",
+      "nome": "hipotese_resgate_formula_calculo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Email",
+      "nome": "outras_caracteristicas_relevantes",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "ID_Capital_Social",
+      "nome": "quantidade_acoes_preferenciais_circulacao",
       "tipos": [
         "int64"
       ],
@@ -561,23 +551,23 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Capital",
+      "nome": "percentual_acoes_preferenciais_circulacao",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Autorizacao_Aprovacao",
+      "nome": "quantidade_total_acoes_circulacao",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Capital",
+      "nome": "percentual_total_acoes_circulacao",
       "tipos": [
         "double"
       ],
@@ -585,23 +575,23 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Prazo_Integralizacao",
+      "nome": "valor",
       "tipos": [
-        "large_string"
+        "decimal128(24, 8)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acoes_Ordinarias",
+      "nome": "data_vencimento",
       "tipos": [
-        "int64"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acoes_Preferenciais",
+      "nome": "quantidade",
       "tipos": [
         "int64"
       ],
@@ -609,727 +599,719 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Total_Acoes",
+      "nome": "quantidade_pessoa_fisica",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "ID_Capital_Social_Aumento",
+      "nome": "quantidade_pessoa_juridica",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "Data_Deliberacao",
-      "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Orgao_Deliberacao_Aumento",
+      "nome": "saldo_devedor",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Emissao",
+      "nome": "codigo_sociedade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Total_Emissao",
+      "nome": "codigo_plano_recompra",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Subscricao",
+      "nome": "quantidade_adquirida",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Subscricao_Capital_Anterior",
+      "nome": "valor_preco_medio",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Fator_Cotacao",
+      "nome": "codigo_politica",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Preco_Emissao",
+      "nome": "codigo_acionista",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Criterio_Determinacao_Preco_Emissao",
+      "nome": "nome_administrador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Forma_Integralizacao",
+      "nome": "cpf_administrador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Classe_Acao_Preferencial",
+      "nome": "cargo_administrador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acoes",
+      "nome": "nome_pessoa_relacionada",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "ID_Capital_Social_Desdobramento",
+      "nome": "cargo_pessoa_relacionada",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Aprovacao",
+      "nome": "numero_membros",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Evento",
+      "nome": "numero_membros_remunerados",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acoes_Ordinarias_Antes_Aprovacao",
+      "nome": "descricao_valor_mobiliario",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acoes_Preferenciais_Antes_Aprovacao",
+      "nome": "quantidade_pcd",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Total_Acoes_Antes_Aprovacao",
+      "nome": "quantidade_nao_pcd",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acoes_Ordinarias_Depois_Aprovacao",
+      "nome": "quantidade_ate30anos",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acoes_Preferenciais_Depois_Aprovacao",
+      "nome": "quantidade_30a50anos",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Total_Acoes_Depois_Aprovacao",
+      "nome": "quantidade_acima50anos",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acoes_Antes_Aprovacao",
+      "nome": "categoria_documento",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acoes_Depois_Aprovacao",
+      "nome": "data_recebimento",
       "tipos": [
-        "int64"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2022"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "ID_Capital_Social_Reducao",
+      "nome": "link_documento",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Reducao",
+      "nome": "cargo_eletivo_ocupado",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Total_Reducao",
+      "nome": "complemento_cargo_eletivo_ocupado",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Reducao_Capital_Anterior",
+      "nome": "eleito_controlador",
       "tipos": [
-        "double"
+        "bool"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Restituido_Por_Acao",
+      "nome": "descricao_bem_ativo",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Forma_Restituicao",
+      "nome": "tipo_propriedade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Razao_Reducao",
+      "nome": "tipo_ativo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Titulo_Conversivel_Acao",
+      "nome": "descricao_ativo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Condicoes_Conversao",
+      "nome": "duracao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Especie_Acao",
+      "nome": "evento_perda_direito",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Classe_Acao_Preferencial",
+      "nome": "consequencia_perda_direito",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Tag_Along",
+      "nome": "nome_auditor",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Direito_Dividendo",
+      "nome": "cpf_auditor",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Direito_Voto",
+      "nome": "cnpj_auditor",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Conversibilidade",
+      "nome": "codigo_cvm_auditor",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Voto_Restrito",
+      "nome": "tipo_origem_auditor",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Condicao_Conversibilidade_Efeito_Capital_Social",
+      "nome": "data_inicio_contratacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direito_Reembolso_Capital",
+      "nome": "data_fim_contratacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Restricao_Circulacao",
+      "nome": "data_inicio_prestacao_servico",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Caracteristicas_Reembolso_Capital",
+      "nome": "servico_contratado",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Restricao_Circulacao",
+      "nome": "remuneracao_auditor",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resgatavel",
+      "nome": "justificativa_substituicao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Hipotese_Resgate_Formula_Calculo",
+      "nome": "razao_apresentada",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Condicao_Alteracao_Direitos",
+      "nome": "data_inicio_responsavel_tecnico",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Caracteristicas_Relevantes",
+      "nome": "data_fim_responsavel_tecnico",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acionistas_PF",
+      "nome": "responsavel_tecnico",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acionistas_PJ",
+      "nome": "cpf_responsavel_tecnico",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acionistas_Investidores_Institucionais",
+      "nome": "logradouro",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acoes_Ordinarias_Circulacao",
+      "nome": "complemento",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Acoes_Ordinarias_Circulacao",
+      "nome": "bairro",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acoes_Preferenciais_Circulacao",
+      "nome": "cep",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Acoes_Preferenciais_Circulacao",
+      "nome": "ddi_telefone",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Total_Acoes_Circulacao",
+      "nome": "ddd_telefone",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Total_Acoes_Circulacao",
+      "nome": "telefone",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Ultima_Assembleia",
+      "nome": "fax",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Sigla_Classe_Acoes_Preferenciais",
+      "nome": "email",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Classe_Acoes_Preferenciais",
+      "nome": "tipo_capital",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Inicio_Exercicio_Social",
+      "nome": "data_autorizacao_aprovacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Fim_Exercicio_Social",
+      "nome": "valor_capital",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Lucro_Liquido_Ajustado",
+      "nome": "prazo_integralizacao",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Taxa_Retorno_Patrimonio_Liquido_Emissor",
+      "nome": "orgao_deliberacao_aumento",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Lucro_Liquido_Retido",
+      "nome": "valor_total_emissao",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Dividendo_Distribuido_Lucro_Liquido_Ajustado",
+      "nome": "tipo_subscricao",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Dividendo_Distribuido_Total",
+      "nome": "valor_subscricao_capital_anterior",
       "tipos": [
-        "double"
+        "decimal128(19, 8)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Aprovacao_Retencao",
+      "nome": "fator_cotacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Classe_Acao",
+      "nome": "preco_emissao",
       "tipos": [
-        "large_string"
+        "decimal128(19, 8)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Dividendo_Distribuido",
+      "nome": "criterio_determinacao_preco_emissao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Montante",
+      "nome": "forma_integralizacao",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Pagamento_Dividendo",
+      "nome": "tipo_evento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Passivo",
+      "nome": "quantidade_acoes_ordinarias_antes_aprovacao",
       "tipos": [
-        "double"
+        "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Indice_Endividamento",
+      "nome": "quantidade_acoes_preferenciais_antes_aprovacao",
       "tipos": [
-        "double"
+        "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Indice",
+      "nome": "quantidade_total_acoes_antes_aprovacao",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Outro_Indice",
+      "nome": "quantidade_acoes_ordinarias_depois_aprovacao",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Operacao",
+      "nome": "quantidade_acoes_preferenciais_depois_aprovacao",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2016"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Operacao",
+      "nome": "quantidade_total_acoes_depois_aprovacao",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2016"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Evento_Societario",
+      "nome": "quantidade_acoes_antes_aprovacao",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2016"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Constituicao_Emissor",
+      "nome": "quantidade_acoes_depois_aprovacao",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Forma_Constituicao_Emissor",
+      "nome": "data_reducao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Sigla_Pais_Constituicao_Emissor",
+      "nome": "valor_total_reducao",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Pais_Constituicao_Emissor",
+      "nome": "valor_reducao_capital_anterior",
       "tipos": [
-        "large_string"
+        "decimal128(18, 6)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Prazo_Duracao_Emissor",
+      "nome": "valor_restituido_por_acao",
       "tipos": [
-        "large_string"
+        "decimal128(18, 8)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Registro_Emissor",
+      "nome": "forma_restituicao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Requisicao_Registro_Emissor",
+      "nome": "razao_reducao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Codigo_Conta",
+      "nome": "titulo_conversivel_acao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Conta",
+      "nome": "condicoes_conversao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor",
+      "nome": "percentual_tag_along",
       "tipos": [
         "double"
       ],
@@ -1337,589 +1319,583 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Informacao_Financeira",
+      "nome": "direito_dividendo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Moeda",
+      "nome": "direito_voto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Escala_Moeda",
+      "nome": "descricao_voto_restrito",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Comite",
+      "nome": "direito_reembolso_capital",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Outros_Comites",
+      "nome": "caracteristicas_reembolso_capital",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Cargo_Ocupado",
+      "nome": "quantidade_acionistas_pessoa_fisica",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Outro_Cargo_Ocupado",
+      "nome": "quantidade_acionistas_pessoa_juridica",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Obrigacao",
+      "nome": "quantidade_acionistas_investidores_institucionais",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Garantia",
+      "nome": "quantidade_acoes_ordinarias_circulacao",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Outras_Garantias",
+      "nome": "percentual_acoes_ordinarias_circulacao",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Divida_Inferior_1_Ano",
+      "nome": "data_ultima_assembleia",
       "tipos": [
-        "double"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Divida_1a3Anos",
+      "nome": "sigla_classe_acoes_preferenciais",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Divida_3a5Anos",
+      "nome": "classe_acoes_preferenciais",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Divida_Superior_5Anos",
+      "nome": "lucro_liquido_ajustado",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Divida_Total",
+      "nome": "taxa_retorno_patrimonio_liquido_emissor",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Observacao",
+      "nome": "lucro_liquido_retido",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Mobiliario",
+      "nome": "valor_dividendo_distribuido_lucro_liquido_ajustado",
       "tipos": [
-        "large_string"
+        "decimal128(18, 8)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Identificacao_Valor_Mobiliario",
+      "nome": "valor_dividendo_distribuido_total",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Vencimento",
+      "nome": "data_aprovacao_retencao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade",
+      "nome": "classe_acao",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Pessoa_Fisica",
+      "nome": "dividendo_distribuido",
       "tipos": [
-        "int64",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Pessoa_Juridica",
+      "nome": "valor_montante",
       "tipos": [
-        "int64",
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Investidor_Institucional",
+      "nome": "data_pagamento_dividendo",
       "tipos": [
-        "int64",
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Saldo_Devedor",
+      "nome": "valor_passivo",
       "tipos": [
-        "double",
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Caracteristicas_Valores_Mobiliarios_Divida",
+      "nome": "indice_endividamento",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "ID_Sociedade",
+      "nome": "tipo_indice",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Razao_Social",
+      "nome": "descricao_outro_indice",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ",
+      "nome": "data_operacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Sociedade",
+      "nome": "descricao_operacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Atividades",
+      "nome": "evento_societario",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pais_Sede",
+      "nome": "data_constituicao_emissor",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "UF_Sede",
+      "nome": "forma_constituicao_emissor",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Municipio_Sede",
+      "nome": "sigla_pais_constituicao_emissor",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Participacao_Emissor",
+      "nome": "pais_constituicao_emissor",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Possui_Registro_CVM",
+      "nome": "prazo_duracao_emissor",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Codigo_CVM",
+      "nome": "data_registro_emissor",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Razao_Aquisicao_Manutencao",
+      "nome": "requisicao_registro_emissor",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Valor_Mercado",
+      "nome": "codigo_conta",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Valor_Contabil",
+      "nome": "descricao_conta",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Mercado",
+      "nome": "informacao_financeira",
       "tipos": [
-        "double",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Contabil",
+      "nome": "tipo_moeda",
       "tipos": [
-        "double",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Encerramento",
+      "nome": "escala_moeda",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Variacao_Percentual_Valor_Contabil",
+      "nome": "tipo_comite",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Variacao_Percentual_Valor_Mercado",
+      "nome": "descricao_outros_comites",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Montante_Dividendos_Recebidos",
+      "nome": "cargo_ocupado",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "ID_Plano_Recompra",
+      "nome": "descricao_outro_cargo_ocupado",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Inicio_Recompra",
+      "nome": "tipo_obrigacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Fim_Recompra",
+      "nome": "tipo_garantia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Reserva_Disponivel_Recompra",
+      "nome": "descricao_outras_garantias",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Caracteristicas_Importantes",
+      "nome": "valor_divida_inferior_1_ano",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Adquirida",
+      "nome": "valor_divida_1a3anos",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Escala_Cotacao",
+      "nome": "valor_divida_3a5anos",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Prevista",
+      "nome": "valor_divida_superior_5anos",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Preco_Medio",
+      "nome": "valor_divida_total",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Previsto",
+      "nome": "quantidade_investidor_institucional",
       "tipos": [
-        "double"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Adquirido",
+      "nome": "caracteristicas_valores_mobiliarios_divida",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "ID_Politica",
+      "nome": "razao_social",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Orgao_Aprovacao",
+      "nome": "cnpj_sociedade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Principais_Caracteristicas",
+      "nome": "tipo_sociedade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Vedacao_Procedimentos_Fiscalizacao",
+      "nome": "descricao_atividades",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Cargo_Pessoa_Vinculada",
+      "nome": "pais_sede",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "ID_Acionista",
+      "nome": "sigla_uf_sede",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Acionista",
+      "nome": "nome_municipio_sede",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Pessoa_Acionista",
+      "nome": "valor_participacao_emissor",
       "tipos": [
-        "large_string"
+        "decimal128(18, 7)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CPF_CNPJ_Acionista",
+      "nome": "possui_registro_cvm",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "ID_Acionista_Relacionado",
+      "nome": "razao_aquisicao_manutencao",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Acionista_Relacionado",
+      "nome": "data_valor_mercado",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Pessoa_Acionista_Relacionado",
+      "nome": "data_valor_contabil",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CPF_CNPJ_Acionista_Relacionado",
+      "nome": "valor_mercado",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acao_Ordinaria_Circulacao",
+      "nome": "valor_contabil",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Acao_Ordinaria_Circulacao",
+      "nome": "data_encerramento",
       "tipos": [
-        "double"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acao_Preferencial_Circulacao",
+      "nome": "variacao_percentual_valor_contabil",
       "tipos": [
-        "int64"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Acao_Preferencial_Circulacao",
+      "nome": "variacao_percentual_valor_mercado",
       "tipos": [
         "double"
       ],
@@ -1927,264 +1903,263 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nacionalidade",
+      "nome": "valor_montante_dividendos_recebidos",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Residente_Exterior",
+      "nome": "data_inicio_recompra",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Representante_Legal",
+      "nome": "data_fim_recompra",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Pessoa_Representante_Legal",
+      "nome": "valor_reserva_disponivel_recompra",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CPF_CNPJ_Representante_legal",
+      "nome": "outras_caracteristicas_importantes",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Composicao_Capital_Social",
+      "nome": "quantidade_prevista",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Ultima_Alteracao",
+      "nome": "percentual_previsto",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Acionista_Controlador",
+      "nome": "percentual_adquirido",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Participante_Acordo_Acionistas",
+      "nome": "orgao_aprovacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Acoes",
+      "nome": "principais_caracteristicas",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Administrador",
+      "nome": "vedacao_procedimentos_fiscalizacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CPF_Administrador",
+      "nome": "cargo_pessoa_vinculada",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Emissor",
+      "nome": "nome_acionista",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Emissor",
+      "nome": "tipo_pessoa_acionista",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Cargo_Administrador",
+      "nome": "cpf_cnpj_acionista",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Pessoa_Relacionada",
+      "nome": "codigo_acionista_relacionado",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CPF_Pessoa_Relacionada",
+      "nome": "nome_acionista_relacionado",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Emissor_Pessoa_Relacionada",
+      "nome": "tipo_pessoa_acionista_relacionado",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Emissor_Pessoa_Relacionada",
+      "nome": "cpf_cnpj_acionista_relacionado",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Cargo_Pessoa_Relacionada",
+      "nome": "quantidade_acao_ordinaria_circulacao",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Parentesco",
+      "nome": "percentual_acao_ordinaria_circulacao",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Pessoa_Relacionada",
+      "nome": "quantidade_acao_preferencial_circulacao",
       "tipos": [
-        "large_string"
+        "int64"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Documento_Pessoa_Relacionada",
+      "nome": "percentual_acao_preferencial_circulacao",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Categoria_Pessoa_Relacionada",
+      "nome": "nacionalidade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Relacao",
+      "nome": "residente_exterior",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero_Membros",
+      "nome": "nome_representante_legal",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero_Membros_Remunerados",
+      "nome": "tipo_pessoa_representante_legal",
       "tipos": [
-        "double",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Maior_Remuneracao",
+      "nome": "cpf_cnpj_representante_legal",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Menor_Remuneracao",
+      "nome": "data_composicao_capital_social",
       "tipos": [
-        "double"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Medio_Remuneracao",
+      "nome": "data_ultima_alteracao",
       "tipos": [
-        "double"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Total_Remuneracao",
+      "nome": "acionista_controlador",
       "tipos": [
-        "double"
+        "bool"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Total_Remuneracao_Orgao",
+      "nome": "participante_acordo_acionistas",
       "tipos": [
-        "double"
+        "bool"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Salario",
+      "nome": "percentual_acoes",
       "tipos": [
         "double"
       ],
@@ -2192,952 +2167,901 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Beneficios_Diretos_Indiretos",
+      "nome": "nome_emissor",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Participacoes_Comites",
+      "nome": "cnpj_emissor",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outros_Valores_Fixos",
+      "nome": "cpf_pessoa_relacionada",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Outros_Remuneracoes_Fixas",
+      "nome": "nome_emissor_pessoa_relacionada",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Bonus",
+      "nome": "cnpj_emissor_pessoa_relacionada",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Participacao_Resultados",
+      "nome": "tipo_parentesco",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Participacao_Reunioes",
+      "nome": "tipo_pessoa_relacionada",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outros_Valores_Variaveis",
+      "nome": "documento_pessoa_relacionada",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Comissoes",
+      "nome": "categoria_pessoa_relacionada",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Outros_Remuneracoes_Variaveis",
+      "nome": "tipo_relacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pos_emprego",
+      "nome": "valor_maior_remuneracao",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Cessacao_Cargo",
+      "nome": "valor_menor_remuneracao",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Baseada_Acoes",
+      "nome": "valor_medio_remuneracao",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Responsavel",
+      "nome": "total_remuneracao",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Cargo_Responsavel",
+      "nome": "total_remuneracao_orgao",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Parte_Relacionada",
+      "nome": "valor_salario",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Pessoa",
+      "nome": "valor_beneficios_diretos_indiretos",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Documento_Parte_Relacionada",
+      "nome": "valor_participacoes_comites",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Relacao_Emissor",
+      "nome": "valor_outros_valores_fixos",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Transacao",
+      "nome": "descricao_outros_remuneracoes_fixas",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Objeto_Contrato",
+      "nome": "valor_bonus",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Montante_Envolvido",
+      "nome": "valor_participacao_resultados",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Saldo_Existente",
+      "nome": "valor_participacao_reunioes",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Montante_Interesse_Parte_Relacionada",
+      "nome": "valor_outros_valores_variaveis",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Garantia_Seguro",
+      "nome": "valor_comissoes",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Duracao_Transacao",
+      "nome": "descricao_outros_remuneracoes_variaveis",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Emprestimo_Divida",
+      "nome": "valor_posicao_emprego",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Rescisao",
+      "nome": "valor_cessacao_cargo",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Natureza_Razao_Operacao",
+      "nome": "quantidade_baseada_acoes",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Taxa_Juros",
+      "nome": "nome_responsavel",
       "tipos": [
-        "double",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Posicao_Contratual_Emissor",
+      "nome": "cargo_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Especificacao_Posicao_Contratual_Emissor",
+      "nome": "parte_relacionada",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Valor_Mobiliario",
+      "nome": "tipo_pessoa",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Inicial",
+      "nome": "documento_parte_relacionada",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Total_Inicial",
+      "nome": "relacao_emissor",
       "tipos": [
-        "double",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Preco_Medio_Inicial",
+      "nome": "data_transacao",
       "tipos": [
-        "double",
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Total_Adquirido",
+      "nome": "objeto_contrato",
       "tipos": [
-        "double",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Preco_Medio_Adquirido",
+      "nome": "montante_envolvido",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Alienada",
+      "nome": "saldo_existente",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Total_Alienado",
+      "nome": "montante_interesse_parte_relacionada",
       "tipos": [
-        "double",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Preco_Medio_Alienado",
+      "nome": "garantia_seguro",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Cancelada",
+      "nome": "duracao_transacao",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Total_Cancelado",
+      "nome": "emprestimo_divida",
       "tipos": [
-        "double",
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Preco_Medio_Cancelado",
+      "nome": "rescisao",
       "tipos": [
-        "double",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Final",
+      "nome": "natureza_razao_operacao",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Total_Final",
+      "nome": "taxa_juros",
       "tipos": [
-        "double",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Preco_Medio_Final",
+      "nome": "posicao_contratual_emissor",
       "tipos": [
-        "double",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Relacao_Valores_Mobiliarios_Circulacao",
+      "nome": "especificacao_posicao_contratual_emissor",
       "tipos": [
-        "double",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Valor_Mobiliario",
+      "nome": "quantidade_inicial",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "Data_Aquisicao",
-      "tipos": [
-        "large_string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2016"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Circulacao",
+      "nome": "valor_total_inicial",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2016"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Fim_Trimestre",
+      "nome": "valor_preco_medio_inicial",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Mercado_Valor_Mobiliario",
+      "nome": "valor_total_adquirido",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Entidade_Administradora_Mercado",
+      "nome": "valor_preco_medio_adquirido",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Outro_Valor_Mobiliario",
+      "nome": "quantidade_alienada",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Volume_Negociado",
+      "nome": "valor_total_alienado",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Maior_Cotacao",
+      "nome": "valor_preco_medio_alienado",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Menor_Cotacao",
+      "nome": "quantidade_cancelada",
       "tipos": [
-        "double"
+        "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Cotacao_Media",
+      "nome": "valor_total_cancelado",
       "tipos": [
-        "double",
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "Valor_Nominal",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Condicao_Conversibilidade",
+      "nome": "valor_preco_medio_cancelado",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Possibilidade_Resgate",
+      "nome": "quantidade_final",
       "tipos": [
-        "large_string"
+        "int64"
       ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Hipotese_Calculo_Resgate",
+      "nome": "valor_total_final",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Caracteristicas_Divida",
+      "nome": "valor_preco_medio_final",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Caracteristicas",
+      "nome": "percentual_relacao_valores_mobiliarios_circulacao",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Investidor",
+      "nome": "quantidade_valor_mobiliario",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2018",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Pais_Negociacao",
-      "tipos": [
-        "large_string"
       ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Mercado",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Administradora",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Inicio_Listagem",
+      "nome": "data_aquisicao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
-      "periodo_inicio": "2019",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual",
+      "nome": "percentual_circulacao",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2019",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Segmento",
+      "nome": "data_fim_trimestre",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
-      "periodo_inicio": "2019",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Proporcao_Certificado",
+      "nome": "mercado_valor_mobiliario",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2019",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Banco_Depositario",
+      "nome": "entidade_administradora_mercado",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2019",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Instituicao_Custodiante",
+      "nome": "descricao_outro_valor_mobiliario",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2019",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Total_Membros",
+      "nome": "valor_volume_negociado",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Membros_Remunerados",
+      "nome": "valor_maior_cotacao",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Preco_Medio_Ponderado_Aquisicao",
+      "nome": "valor_menor_cotacao",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Preco_Medio_Ponderado_Mercado",
+      "nome": "valor_cotacao_media",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Diferenca_Aquisicao_Mercado",
+      "nome": "valor_nominal",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Feminino",
+      "nome": "condicao_conversibilidade",
       "tipos": [
-        "int64"
+        "string"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Masculino",
+      "nome": "possibilidade_resgate",
       "tipos": [
-        "int64"
+        "bool"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Nao_Binario",
+      "nome": "hipotese_calculo_resgate",
       "tipos": [
-        "int64"
+        "string"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Outros",
+      "nome": "caracteristicas_divida",
       "tipos": [
-        "int64"
+        "string"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Sem_Resposta",
+      "nome": "outras_caracteristicas",
       "tipos": [
-        "int64"
+        "string"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nao_Aplicavel",
+      "nome": "quantidade_investidor",
       "tipos": [
-        "large_string"
+        "int32"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Amarelo",
+      "nome": "pais_negociacao",
       "tipos": [
-        "int64"
+        "string"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Branco",
+      "nome": "nome_mercado",
       "tipos": [
-        "int64"
+        "string"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Preto",
+      "nome": "administradora",
       "tipos": [
-        "int64"
+        "string"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Pardo",
+      "nome": "data_inicio_listagem",
       "tipos": [
-        "int64"
+        "date32[day]"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Indigena",
+      "nome": "percentual",
       "tipos": [
-        "int64"
+        "double"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_PCD",
+      "nome": "descricao_segmento",
       "tipos": [
-        "int64"
+        "string"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Nao_PCD",
+      "nome": "descricao_proporcao_certificado",
       "tipos": [
-        "int64"
+        "string"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Local",
+      "nome": "descricao_banco_depositario",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Ate30Anos",
+      "nome": "descricao_instituicao_custodiante",
       "tipos": [
-        "int64"
+        "string"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_30a50Anos",
+      "nome": "preco_medio_ponderado_aquisicao",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Acima50Anos",
+      "nome": "preco_medio_ponderado_mercado",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Codigo_Posicao",
+      "nome": "valor_diferenca_aquisicao_mercado",
       "tipos": [
-        "int64"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Posicao",
+      "nome": "codigo_posicao",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Norte",
+      "nome": "quantidade_norte",
       "tipos": [
-        "int64"
+        "int32"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Nordeste",
+      "nome": "quantidade_nordeste",
       "tipos": [
-        "int64"
+        "int32"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Centro_Oeste",
+      "nome": "quantidade_centro_oeste",
       "tipos": [
-        "int64"
+        "int32"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Sudeste",
+      "nome": "quantidade_sudeste",
       "tipos": [
-        "int64"
+        "int32"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Sul",
+      "nome": "quantidade_sul",
       "tipos": [
-        "int64"
+        "int32"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Exterior",
+      "nome": "quantidade_exterior",
       "tipos": [
-        "int64"
+        "int32"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Diluicao_Potencial",
+      "nome": "valor_diluicao_potencial",
       "tipos": [
-        "double"
+        "decimal128(18, 5)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Preco_Medio_Ponderado_Opcoes_Em_Aberto",
+      "nome": "preco_medio_ponderado_opcoes_em_aberto",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Preco_Medio_Ponderado_Opcoes_Perdidas",
+      "nome": "preco_medio_ponderado_opcoes_perdidas",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Preco_Medio_Ponderado_Opcoes_Exercidas",
+      "nome": "preco_medio_ponderado_opcoes_exercidas",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Bonus_Valor_Minimo",
+      "nome": "valor_bonus_valor_minimo",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Bonus_Valor_Maximo",
+      "nome": "valor_bonus_valor_maximo",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Bonus_Valor_Metas_Atingidas",
+      "nome": "valor_bonus_valor_metas_atingidas",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Bonus_Valor_Efetivo",
+      "nome": "valor_bonus_valor_efetivo",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Participacao_Valor_Minimo",
+      "nome": "valor_participacao_valor_minimo",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Participacao_Valor_Maximo",
+      "nome": "valor_participacao_valor_maximo",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Participacao_Valor_Metas_Atingidas",
+      "nome": "valor_participacao_valor_metas_atingidas",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Participacao_Valor_Efetivo",
+      "nome": "valor_participacao_valor_efetivo",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2023",
+      "periodo_inicio": "2010",
       "periodo_fim": "2026"
     }
   ],
-  "arquivos": 740
+  "arquivos": 124
 }

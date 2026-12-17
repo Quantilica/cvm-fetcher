@@ -1,459 +1,451 @@
 {
   "fonte": "cvm",
   "dataset": "fip-inf",
-  "gerado_em": "2026-12-14T21:56:28+00:00",
+  "gerado_em": "2026-12-17T19:39:13+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "CNPJ_FUNDO",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2023"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "DENOM_SOCIAL",
+      "nome": "denominacao_social",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "DT_COMPTC",
+      "nome": "data_competencia",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "VL_PATRIM_LIQ",
+      "nome": "valor_patrimonio_liquido",
+      "tipos": [
+        "decimal128(21, 8)"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "quantidade_cota",
+      "tipos": [
+        "decimal128(22, 10)"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_patrimonio_cota",
+      "tipos": [
+        "decimal128(26, 12)"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "entidade_investimento",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "publico_alvo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_capital_comprom",
+      "tipos": [
+        "decimal128(21, 8)"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "quantidade_cota_subscritas",
+      "tipos": [
+        "decimal128(21, 8)"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_capital_subscritas",
+      "tipos": [
+        "decimal128(21, 8)"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "quantidade_cota_integralizado",
+      "tipos": [
+        "decimal128(21, 8)"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_capital_integralizado",
+      "tipos": [
+        "decimal128(21, 8)"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_investimento_fip_cota",
+      "tipos": [
+        "decimal128(20, 8)"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subscritas_pessoa_fisica",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cota_subscritas_pessoa_fisica",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "QT_COTA",
+      "nome": "numero_cotistas_subscritas_pessoa_juridica_nao_financeira",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cota_subscritas_pessoa_juridica_nao_financeira",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "VL_PATRIM_COTA",
+      "nome": "numero_cotistas_subscritas_banco",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cota_subscritas_banco",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "NR_COTST",
+      "nome": "numero_cotistas_subscritas_corretora_distribuicao",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cota_subscritas_corretora_distribuicao",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "ENTID_INVEST",
+      "nome": "numero_cotistas_subscritas_pessoa_juridica_financeira",
       "tipos": [
-        "large_string"
+        "int32"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "PUBLICO_ALVO",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "VL_CAP_COMPROM",
+      "nome": "percentual_cota_subscritas_pessoa_juridica_financeira",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "QT_COTA_SUBSCR",
+      "nome": "numero_cotistas_subscritas_invnr",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cota_subscritas_invnr",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "VL_CAP_SUBSCR",
+      "nome": "numero_cotistas_subscritas_eapc",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cota_subscritas_eapc",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "QT_COTA_INTEGR",
+      "nome": "numero_cotistas_subscritas_efpc",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cota_subscritas_efpc",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "VL_CAP_INTEGR",
+      "nome": "numero_cotistas_subscritas_rpps",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cota_subscritas_rpps",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "VL_INVEST_FIP_COTA",
+      "nome": "numero_cotistas_subscritas_seguradora",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cota_subscritas_seguradora",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "NR_COTST_SUBSCR_PF",
+      "nome": "numero_cotistas_subscritas_capitalizacao",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cota_subscritas_capitalizacao",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "PR_COTA_SUBSCR_PF",
+      "nome": "numero_cotistas_subscritas_fii",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cota_subscritas_fii",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "NR_COTST_SUBSCR_PJ_NAO_FINANC",
+      "nome": "numero_cotistas_subscritas_fi",
+      "tipos": [
+        "int64"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cota_subscritas_fi",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "PR_COTA_SUBSCR_PJ_NAO_FINANC",
+      "nome": "numero_cotistas_subscritas_distribuicao",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cota_subscritas_distribuicao",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "NR_COTST_SUBSCR_BANCO",
+      "nome": "numero_cotistas_subscritas_outro",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cota_subscritas_outro",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "PR_COTA_SUBSCR_BANCO",
+      "nome": "numero_total_cotistas_subscritas",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_total_cota_subscritas",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "NR_COTST_SUBSCR_CORRETORA_DISTRIB",
+      "nome": "classe_cota",
       "tipos": [
-        "double"
+        "string"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "PR_COTA_SUBSCR_CORRETORA_DISTRIB",
+      "nome": "numero_cotistas_subscritas_classe",
       "tipos": [
-        "double"
+        "int64"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "NR_COTST_SUBSCR_PJ_FINANC",
+      "nome": "quantidade_cota_subscritas_classe",
       "tipos": [
-        "double"
+        "decimal128(21, 8)"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "PR_COTA_SUBSCR_PJ_FINANC",
+      "nome": "quantidade_cota_integralizado_classe",
       "tipos": [
-        "double"
+        "decimal128(21, 8)"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "NR_COTST_SUBSCR_INVNR",
+      "nome": "valor_quota_classe",
       "tipos": [
-        "double"
+        "decimal128(21, 8)"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "PR_COTA_SUBSCR_INVNR",
+      "nome": "direito_polit_classe",
       "tipos": [
-        "double"
+        "bool"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "NR_COTST_SUBSCR_EAPC",
+      "nome": "direito_economico_classe",
       "tipos": [
-        "double"
+        "bool"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     },
     {
-      "nome": "PR_COTA_SUBSCR_EAPC",
+      "nome": "tipo_fundo_classe",
       "tipos": [
-        "double"
+        "string"
       ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "NR_COTST_SUBSCR_EFPC",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "PR_COTA_SUBSCR_EFPC",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "NR_COTST_SUBSCR_RPPS",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "PR_COTA_SUBSCR_RPPS",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "NR_COTST_SUBSCR_SEGUR",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "PR_COTA_SUBSCR_SEGUR",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "NR_COTST_SUBSCR_CAPITALIZ",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "PR_COTA_SUBSCR_CAPITALIZ",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "NR_COTST_SUBSCR_FII",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "PR_COTA_SUBSCR_FII",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "NR_COTST_SUBSCR_FI",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "PR_COTA_SUBSCR_FI",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "NR_COTST_SUBSCR_DISTRIB",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "PR_COTA_SUBSCR_DISTRIB",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "NR_COTST_SUBSCR_OUTRO",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "PR_COTA_SUBSCR_OUTRO",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "NR_TOTAL_COTST_SUBSCR",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "PR_TOTAL_COTA_SUBSCR",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "CLASSE_COTA",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "NR_COTST_SUBSCR_CLASSE",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "QT_COTA_SUBSCR_CLASSE",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "QT_COTA_INTEGR_CLASSE",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "VL_QUOTA_CLASSE",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "DIREITO_POLIT_CLASSE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "DIREITO_ECON_CLASSE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "TP_FUNDO_CLASSE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "CNPJ_FUNDO_CLASSE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2026"
+      "periodo_inicio": "2015",
+      "periodo_fim": "2024"
     }
   ],
-  "arquivos": 17
+  "arquivos": 3
 }

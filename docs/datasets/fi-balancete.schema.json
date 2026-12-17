@@ -1,67 +1,59 @@
 {
   "fonte": "cvm",
   "dataset": "fi-balancete",
-  "gerado_em": "2026-11-16T03:54:15+00:00",
+  "gerado_em": "2026-12-17T19:39:11+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "CNPJ_FUNDO",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015-01",
-      "periodo_fim": "2020-12"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "DT_COMPTC",
+      "nome": "data_competencia",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2015-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PLANO_CONTA_BALCTE",
+      "nome": "plano_conta_balancete",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "CD_CONTA_BALCTE",
+      "nome": "codigo_conta_balancete",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2015-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_SALDO_BALCTE",
+      "nome": "valor_saldo_balancete",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2015-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "TP_FUNDO_CLASSE",
+      "nome": "tipo_fundo_classe",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2026-10",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "CNPJ_FUNDO_CLASSE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2026-10",
-      "periodo_fim": "2026-10"
+      "periodo_inicio": "2015-01",
+      "periodo_fim": "2026-11"
     }
   ],
   "arquivos": 3

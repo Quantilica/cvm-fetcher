@@ -12,93 +12,91 @@ dataset:
   unidade: "o informe anual de um FII (nas tabelas gerais); um item do informe (diretor, representante, ativo, prestador, processo) nas demais"
   granularidade: {espacial: "nacional (sem recorte geográfico)", temporal: "anual (arquivo por ano de referência)"}
   formato_bruto: "ZIP com um CSV por tabela (ponto e vírgula), um arquivo por período, no espelho público da CVM"
-  lake: {estado: convertido, particoes: [ano], chave: [], colunas: 177}
+  lake: {estado: convertido, particoes: [ano], chave: [], colunas: 176}
   unidades_de_medida:
-    Idade: "anos"
-    Versao: "código ou número de identificação (sem unidade)"
-    Valor_Envolvido: "moeda (R$)"
-    Valor: "moeda (R$)"
-    Percentual_Valorizacao_Desvalorizacao: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Valor_Pago_Ano_Referencia: "moeda (R$)"
-    Percentual_Patrimonio_Contabil: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Patrimonio_Valor_Mercado: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    CPF: "código ou número de identificação (sem unidade)"
-    Quantidade_Cotas_FII_Detidas: "quantidade"
-    Quantidade_Cotas_FII_Compradas: "quantidade"
-    Quantidade_Cotas_FII_Vendidas: "quantidade"
-    Numero_Cotistas_Faixa_Ate_5: "quantidade"
-    Numero_Cotas_Detidas_Faixa_Ate_5: "quantidade"
-    Percentual_Cotas_Detidas_Faixa_Ate_5: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PF_Faixa_Ate_5: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PJ_Faixa_Ate_5: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Numero_Cotistas_Faixa_5a10: "quantidade"
-    Numero_Cotas_Detidas_Faixa_5a10: "quantidade"
-    Percentual_Cotas_Detidas_Faixa_5a10: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PF_Faixa_5a10: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PJ_Faixa_5a10: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Numero_Cotistas_Faixa_10a15: "quantidade"
-    Numero_Cotas_Detidas_Faixa_10a15: "quantidade"
-    Percentual_Cotas_Detidas_Faixa_10a15: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PF_Faixa_10a15: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PJ_Faixa_10a15: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Numero_Cotistas_Faixa_15a20: "quantidade"
-    Numero_Cotas_Detidas_Faixa_15a20: "quantidade"
-    Percentual_Cotas_Detidas_Faixa_15a20: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PF_Faixa_15a20: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PJ_Faixa_15a20: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Numero_Cotistas_Faixa_20a30: "quantidade"
-    Numero_Cotas_Detidas_Faixa_20a30: "quantidade"
-    Percentual_Cotas_Detidas_Faixa_20a30: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PF_Faixa_20a30: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PJ_Faixa_20a30: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Numero_Cotistas_Faixa_30a40: "quantidade"
-    Numero_Cotas_Detidas_Faixa_30a40: "quantidade"
-    Percentual_Cotas_Detidas_Faixa_30a40: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PF_Faixa_30a40: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PJ_Faixa_30a40: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Numero_Cotistas_Faixa_40a50: "quantidade"
-    Numero_Cotas_Detidas_Faixa_40a50: "quantidade"
-    Percentual_Cotas_Detidas_Faixa_40a50: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PF_Faixa_40a50: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PJ_Faixa_40a50: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Numero_Cotistas_Faixa_Acima_50: "quantidade"
-    Numero_Cotas_Detidas_Faixa_Acima_50: "quantidade"
-    Percentual_Cotas_Detidas_Faixa_Acima_50: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PF_Faixa_Acima_50: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Detido_PJ_Faixa_Acima_50: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Quantidade_Cotas_Emitidas: "quantidade"
-    Valor_Causa: "moeda (R$)"
+    versao: "versão do documento"
+    valor_pago_ano_referencia: "R$"
+    percentual_patrimonio_contabil: "%"
+    percentual_patrimonio_valor_mercado: "%"
+    quantidade_cotas_fii_detidas: "cotas"
+    quantidade_cotas_fii_compradas: "cotas"
+    quantidade_cotas_fii_vendidas: "cotas"
+    valor_envolvido: "R$"
+    valor: "R$"
+    percentual_valorizacao_desvalorizacao: "%"
+    numero_cotistas_faixa_ate_5: "cotistas"
+    numero_cotas_detidas_faixa_ate_5: "cotas"
+    percentual_cotas_detidas_faixa_ate_5: "%"
+    percentual_detido_pessoa_fisica_faixa_ate_5: "%"
+    percentual_detido_pessoa_juridica_faixa_ate_5: "%"
+    numero_cotistas_faixa_5a10: "cotistas"
+    numero_cotas_detidas_faixa_5a10: "cotas"
+    percentual_cotas_detidas_faixa_5a10: "%"
+    percentual_detido_pessoa_fisica_faixa_5a10: "%"
+    percentual_detido_pessoa_juridica_faixa_5a10: "%"
+    numero_cotistas_faixa_10a15: "cotistas"
+    numero_cotas_detidas_faixa_10a15: "cotas"
+    percentual_cotas_detidas_faixa_10a15: "%"
+    percentual_detido_pessoa_fisica_faixa_10a15: "%"
+    percentual_detido_pessoa_juridica_faixa_10a15: "%"
+    numero_cotistas_faixa_15a20: "cotistas"
+    numero_cotas_detidas_faixa_15a20: "cotas"
+    percentual_cotas_detidas_faixa_15a20: "%"
+    percentual_detido_pessoa_fisica_faixa_15a20: "%"
+    percentual_detido_pessoa_juridica_faixa_15a20: "%"
+    numero_cotistas_faixa_20a30: "cotistas"
+    numero_cotas_detidas_faixa_20a30: "cotas"
+    percentual_cotas_detidas_faixa_20a30: "%"
+    percentual_detido_pessoa_fisica_faixa_20a30: "%"
+    percentual_detido_pessoa_juridica_faixa_20a30: "%"
+    numero_cotistas_faixa_30a40: "cotistas"
+    numero_cotas_detidas_faixa_30a40: "cotas"
+    percentual_cotas_detidas_faixa_30a40: "%"
+    percentual_detido_pessoa_fisica_faixa_30a40: "%"
+    percentual_detido_pessoa_juridica_faixa_30a40: "%"
+    numero_cotistas_faixa_40a50: "cotistas"
+    numero_cotas_detidas_faixa_40a50: "cotas"
+    percentual_cotas_detidas_faixa_40a50: "%"
+    percentual_detido_pessoa_fisica_faixa_40a50: "%"
+    percentual_detido_pessoa_juridica_faixa_40a50: "%"
+    numero_cotistas_faixa_acima_50: "cotistas"
+    numero_cotas_detidas_faixa_acima_50: "cotas"
+    percentual_cotas_detidas_faixa_acima_50: "%"
+    percentual_detido_pessoa_fisica_faixa_acima_50: "%"
+    percentual_detido_pessoa_juridica_faixa_acima_50: "%"
+    quantidade_cotas_emitidas: "cotas"
+    valor_causa: "R$"
   dados_pessoais:
-    - {coluna: Nome_Diretor_Responsavel, categoria: "nome de pessoa física (diretor, responsável ou representante)"}
-    - {coluna: Nome_Diretor_Representante, categoria: "nome de pessoa física (diretor, responsável ou representante)"}
-    - {coluna: Nome_Representante, categoria: "nome de pessoa física (diretor, responsável ou representante)"}
-    - {coluna: Endereco_Gestor, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Telefone_Gestor, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Endereco_Custodiante, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Telefone_Custodiante, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Endereco_Auditor_Independente, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Telefone_Auditor_Independente, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Endereco_Formador_Mercado, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Telefone_Formador_Mercado, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Endereco_Distribuidor_Cotas, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Telefone_Distribuidor_Cotas, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Endereco_Consultor_Especializado, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Telefone_Consultor_Especializado, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Endereco_Empresa_Locacao, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Telefone_Empresa_Locacao, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Endereco_Fisico_Documentos_Assembleia_Geral, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Endereco_Eletronico_Documentos_Assembleia_Geral, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: CPF, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Email, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Logradouro, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Complemento, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Bairro, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: CEP, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Telefone1, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Telefone2, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Telefone3, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Endereco, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Telefone, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: nome_diretor_responsavel, categoria: "nome de pessoa física (diretor, responsável ou representante)"}
+    - {coluna: nome_diretor_representante, categoria: "nome de pessoa física (diretor, responsável ou representante)"}
+    - {coluna: nome_representante, categoria: "nome de pessoa física (diretor, responsável ou representante)"}
+    - {coluna: endereco_gestor, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: telefone_gestor, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: endereco_custodiante, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: telefone_custodiante, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: endereco_auditor_independente, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: telefone_auditor_independente, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: endereco_formador_mercado, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: telefone_formador_mercado, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: endereco_distribuidor_cotas, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: telefone_distribuidor_cotas, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: endereco_consultor_especializado, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: telefone_consultor_especializado, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: endereco_empresa_locacao, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: telefone_empresa_locacao, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: endereco_fisico_documentos_assembleia_geral, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: endereco_eletronico_documentos_assembleia_geral, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: cpf, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: email, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: logradouro, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: complemento, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: bairro, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: cep, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: telefone1, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: telefone2, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: telefone3, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: endereco, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: telefone, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
   eras: []
   revisado_em: 2026-11-16
   versao_fetcher: 0.4.0
@@ -128,9 +126,9 @@ Informe anual estruturado dos Fundos de Investimento Imobiliário (FII): dados g
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 177 |
-| Unidades de medida | `Idade`: anos; `Versao`: código ou número de identificação (sem unidade); `Valor_Envolvido`: moeda (R$); `Valor`: moeda (R$); `Percentual_Valorizacao_Desvalorizacao`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Valor_Pago_Ano_Referencia`: moeda (R$); `Percentual_Patrimonio_Contabil`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Patrimonio_Valor_Mercado`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `CPF`: código ou número de identificação (sem unidade); `Quantidade_Cotas_FII_Detidas`: quantidade; `Quantidade_Cotas_FII_Compradas`: quantidade; `Quantidade_Cotas_FII_Vendidas`: quantidade; `Numero_Cotistas_Faixa_Ate_5`: quantidade; `Numero_Cotas_Detidas_Faixa_Ate_5`: quantidade; `Percentual_Cotas_Detidas_Faixa_Ate_5`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PF_Faixa_Ate_5`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PJ_Faixa_Ate_5`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Numero_Cotistas_Faixa_5a10`: quantidade; `Numero_Cotas_Detidas_Faixa_5a10`: quantidade; `Percentual_Cotas_Detidas_Faixa_5a10`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PF_Faixa_5a10`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PJ_Faixa_5a10`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Numero_Cotistas_Faixa_10a15`: quantidade; `Numero_Cotas_Detidas_Faixa_10a15`: quantidade; `Percentual_Cotas_Detidas_Faixa_10a15`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PF_Faixa_10a15`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PJ_Faixa_10a15`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Numero_Cotistas_Faixa_15a20`: quantidade; `Numero_Cotas_Detidas_Faixa_15a20`: quantidade; `Percentual_Cotas_Detidas_Faixa_15a20`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PF_Faixa_15a20`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PJ_Faixa_15a20`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Numero_Cotistas_Faixa_20a30`: quantidade; `Numero_Cotas_Detidas_Faixa_20a30`: quantidade; `Percentual_Cotas_Detidas_Faixa_20a30`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PF_Faixa_20a30`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PJ_Faixa_20a30`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Numero_Cotistas_Faixa_30a40`: quantidade; `Numero_Cotas_Detidas_Faixa_30a40`: quantidade; `Percentual_Cotas_Detidas_Faixa_30a40`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PF_Faixa_30a40`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PJ_Faixa_30a40`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Numero_Cotistas_Faixa_40a50`: quantidade; `Numero_Cotas_Detidas_Faixa_40a50`: quantidade; `Percentual_Cotas_Detidas_Faixa_40a50`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PF_Faixa_40a50`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PJ_Faixa_40a50`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Numero_Cotistas_Faixa_Acima_50`: quantidade; `Numero_Cotas_Detidas_Faixa_Acima_50`: quantidade; `Percentual_Cotas_Detidas_Faixa_Acima_50`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PF_Faixa_Acima_50`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Detido_PJ_Faixa_Acima_50`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Quantidade_Cotas_Emitidas`: quantidade; `Valor_Causa`: moeda (R$) |
-| Dados pessoais | `Nome_Diretor_Responsavel` (nome de pessoa física (diretor, responsável ou representante)); `Nome_Diretor_Representante` (nome de pessoa física (diretor, responsável ou representante)); `Nome_Representante` (nome de pessoa física (diretor, responsável ou representante)); `Endereco_Gestor` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Telefone_Gestor` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Endereco_Custodiante` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Telefone_Custodiante` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Endereco_Auditor_Independente` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Telefone_Auditor_Independente` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Endereco_Formador_Mercado` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Telefone_Formador_Mercado` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Endereco_Distribuidor_Cotas` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Telefone_Distribuidor_Cotas` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Endereco_Consultor_Especializado` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Telefone_Consultor_Especializado` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Endereco_Empresa_Locacao` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Telefone_Empresa_Locacao` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Endereco_Fisico_Documentos_Assembleia_Geral` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Endereco_Eletronico_Documentos_Assembleia_Geral` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `CPF` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Email` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Logradouro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Complemento` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Bairro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `CEP` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Telefone1` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Telefone2` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Telefone3` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Endereco` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Telefone` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
+| Colunas | 176 |
+| Unidades de medida | `versao`: versão do documento; `valor_pago_ano_referencia`: R$; `percentual_patrimonio_contabil`: %; `percentual_patrimonio_valor_mercado`: %; `quantidade_cotas_fii_detidas`: cotas; `quantidade_cotas_fii_compradas`: cotas; `quantidade_cotas_fii_vendidas`: cotas; `valor_envolvido`: R$; `valor`: R$; `percentual_valorizacao_desvalorizacao`: %; `numero_cotistas_faixa_ate_5`: cotistas; `numero_cotas_detidas_faixa_ate_5`: cotas; `percentual_cotas_detidas_faixa_ate_5`: %; `percentual_detido_pessoa_fisica_faixa_ate_5`: %; `percentual_detido_pessoa_juridica_faixa_ate_5`: %; `numero_cotistas_faixa_5a10`: cotistas; `numero_cotas_detidas_faixa_5a10`: cotas; `percentual_cotas_detidas_faixa_5a10`: %; `percentual_detido_pessoa_fisica_faixa_5a10`: %; `percentual_detido_pessoa_juridica_faixa_5a10`: %; `numero_cotistas_faixa_10a15`: cotistas; `numero_cotas_detidas_faixa_10a15`: cotas; `percentual_cotas_detidas_faixa_10a15`: %; `percentual_detido_pessoa_fisica_faixa_10a15`: %; `percentual_detido_pessoa_juridica_faixa_10a15`: %; `numero_cotistas_faixa_15a20`: cotistas; `numero_cotas_detidas_faixa_15a20`: cotas; `percentual_cotas_detidas_faixa_15a20`: %; `percentual_detido_pessoa_fisica_faixa_15a20`: %; `percentual_detido_pessoa_juridica_faixa_15a20`: %; `numero_cotistas_faixa_20a30`: cotistas; `numero_cotas_detidas_faixa_20a30`: cotas; `percentual_cotas_detidas_faixa_20a30`: %; `percentual_detido_pessoa_fisica_faixa_20a30`: %; `percentual_detido_pessoa_juridica_faixa_20a30`: %; `numero_cotistas_faixa_30a40`: cotistas; `numero_cotas_detidas_faixa_30a40`: cotas; `percentual_cotas_detidas_faixa_30a40`: %; `percentual_detido_pessoa_fisica_faixa_30a40`: %; `percentual_detido_pessoa_juridica_faixa_30a40`: %; `numero_cotistas_faixa_40a50`: cotistas; `numero_cotas_detidas_faixa_40a50`: cotas; `percentual_cotas_detidas_faixa_40a50`: %; `percentual_detido_pessoa_fisica_faixa_40a50`: %; `percentual_detido_pessoa_juridica_faixa_40a50`: %; `numero_cotistas_faixa_acima_50`: cotistas; `numero_cotas_detidas_faixa_acima_50`: cotas; `percentual_cotas_detidas_faixa_acima_50`: %; `percentual_detido_pessoa_fisica_faixa_acima_50`: %; `percentual_detido_pessoa_juridica_faixa_acima_50`: %; `quantidade_cotas_emitidas`: cotas; `valor_causa`: R$ |
+| Dados pessoais | `nome_diretor_responsavel` (nome de pessoa física (diretor, responsável ou representante)); `nome_diretor_representante` (nome de pessoa física (diretor, responsável ou representante)); `nome_representante` (nome de pessoa física (diretor, responsável ou representante)); `endereco_gestor` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone_gestor` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `endereco_custodiante` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone_custodiante` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `endereco_auditor_independente` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone_auditor_independente` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `endereco_formador_mercado` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone_formador_mercado` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `endereco_distribuidor_cotas` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone_distribuidor_cotas` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `endereco_consultor_especializado` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone_consultor_especializado` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `endereco_empresa_locacao` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone_empresa_locacao` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `endereco_fisico_documentos_assembleia_geral` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `endereco_eletronico_documentos_assembleia_geral` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `cpf` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `email` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `logradouro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `complemento` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `bairro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `cep` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone1` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone2` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone3` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `endereco` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
 | Eras | nenhuma |
 | Revisado em | 2026-11-16 |
 | Versão do fetcher | 0.4.0 |
@@ -147,7 +145,7 @@ Informe anual estruturado dos Fundos de Investimento Imobiliário (FII): dados g
 
 - Unidade de análise: o informe anual de um FII (nas tabelas gerais); um item do informe (diretor, representante, ativo, prestador, processo) nas demais.
 - Particionado por `ano`; o catálogo cobre 2016 a 2026, e conferimos as amostras 2016, 2021, 2026.
-- O arquivo de 2026 tem 416 informes em `inf_anual_fii_geral` (um por fundo, `CNPJ_Fundo_Classe` único), o de 2021 tem 660 e o de 2016 tem 260; as tabelas `ativo_*`, `processo*` e `experiencia_profissional` têm várias linhas por fundo (26.835 em `ativo_transacao`, no arquivo de 2026).
+- O arquivo de 2026 tem 416 informes em `inf_anual_fii_geral` (um por fundo, `cnpj` único), o de 2021 tem 660 e o de 2016 tem 260; as tabelas `ativo_*`, `processo*` e `experiencia_profissional` têm várias linhas por fundo (26.835 em `ativo_transacao`, no arquivo de 2026).
 - Este dataset reúne 13 tabelas (um arquivo por tabela em cada período), gravadas como arquivos Parquet separados no mesmo dataset; o nome do arquivo no lake é `<arquivo de origem>__<csv>.parquet` (ou só o nome do CSV, quando o arquivo não é ZIP):
 
 | Tabela (nome do CSV sem o período) | Colunas | Linhas no maior arquivo convertido | Chave candidata (única no arquivo mais recente convertido) | O que é |
@@ -155,221 +153,220 @@ Informe anual estruturado dos Fundos de Investimento Imobiliário (FII): dados g
 | `inf_anual_fii_ativo_adquirido` | 8 | 4.908 | não determinada | ativos adquiridos |
 | `inf_anual_fii_ativo_transacao` | 10 | 26.835 | não determinada | transações com ativos |
 | `inf_anual_fii_ativo_valor_contabil` | 8 | 8.722 | não determinada | valor contábil dos ativos |
-| `inf_anual_fii_complemento` | 53 | 660 | `CNPJ_Fundo_Classe` | gestor, custodiante, auditor, formador de mercado e demais prestadores, com CNPJ, endereço e telefone (53 colunas) |
-| `inf_anual_fii_diretor_responsavel` | 16 | 660 | `CNPJ_Fundo_Classe` | diretor responsável (nome, CPF, e-mail e cotas detidas) |
-| `inf_anual_fii_distribuicao_cotistas` | 44 | 660 | `CNPJ_Fundo_Classe` | distribuição de cotistas por faixa de cotas e por tipo de cotista |
-| `inf_anual_fii_experiencia_profissional` | 10 | 1.202 | `CNPJ_Fundo_Classe`, `Periodo` | experiência profissional do diretor |
-| `inf_anual_fii_geral` | 39 | 660 | `CNPJ_Fundo_Classe` | dados gerais do fundo e do administrador |
-| `inf_anual_fii_prestador_servico` | 8 | 86 | `CNPJ_Fundo_Classe` | prestadores de serviço |
+| `inf_anual_fii_complemento` | 53 | 660 | `cnpj` | gestor, custodiante, auditor, formador de mercado e demais prestadores, com CNPJ, endereço e telefone (53 colunas) |
+| `inf_anual_fii_diretor_responsavel` | 16 | 660 | `cnpj` | diretor responsável (nome, CPF, e-mail e cotas detidas) |
+| `inf_anual_fii_distribuicao_cotistas` | 44 | 660 | `cnpj` | distribuição de cotistas por faixa de cotas e por tipo de cotista |
+| `inf_anual_fii_experiencia_profissional` | 10 | 1.202 | `cnpj`, `periodo` | experiência profissional do diretor |
+| `inf_anual_fii_geral` | 39 | 660 | `cnpj` | dados gerais do fundo e do administrador |
+| `inf_anual_fii_prestador_servico` | 8 | 86 | `cnpj` | prestadores de serviço |
 | `inf_anual_fii_processo` | 13 | 558 | não determinada | processos judiciais e administrativos |
 | `inf_anual_fii_processo_semelhante` | 7 | 178 | não determinada | processos semelhantes |
-| `inf_anual_fii_representante_cotista` | 21 | 25 | `CNPJ_Fundo_Classe`, `CPF` | representante de cotistas (nome, CPF, e-mail) |
+| `inf_anual_fii_representante_cotista` | 21 | 25 | `cnpj`, `cpf` | representante de cotistas (nome, CPF, e-mail) |
 | `inf_anual_fii_representante_cotista_fundo` | 8 | 30 | não determinada | fundos em que o representante atua |
 
 - Não há uma chave única comum às tabelas: cada tabela tem a sua (coluna acima).
 
 ## Variáveis
 
-Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de coluna são os do arquivo, sem normalização. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem. A coluna Período mostra os períodos das amostras convertidas em que a coluna aparece (`todo` = em todos os arquivos das tabelas em que existe).
+Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contrato de colunas; onde o dicionário não define a coluna, a célula diz "Sem descrição no dicionário da CVM". A coluna "Na fonte" traz o(s) cabeçalho(s) do CSV; "Tipo" é o do Parquet do lake. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `CNPJ_Fundo` | `CNPJ_Fundo` | texto | CNPJ do fundo/classe (nome da coluna nos arquivos anteriores à adaptação à Resolução CVM 175; depois, `CNPJ_Fundo_Classe`) | — | 2016 |
-| `Data_Referencia` | `Data_Referencia` | texto | Data de referência do documento | — | todo |
-| `Versao` | `Versao` | inteiro | Versão do documento | código ou número de identificação (sem unidade) | todo |
-| `Nome_Ativo` | `Nome_Ativo` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome ativo (só em: `inf_anual_fii_ativo_adquirido`, `inf_anual_fii_ativo_valor_contabil`) | — | todo |
-| `Objetivos` | `Objetivos` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: objetivos (só em: `inf_anual_fii_ativo_adquirido`) | — | todo |
-| `Montante_Investido` | `Montante_Investido` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: montante investido (só em: `inf_anual_fii_ativo_adquirido`) | — | todo |
-| `Origem_Recursos` | `Origem_Recursos` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: origem recursos (só em: `inf_anual_fii_ativo_adquirido`) | — | todo |
-| `Ativo_Negociado` | `Ativo_Negociado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: ativo negociado (só em: `inf_anual_fii_ativo_transacao`) | — | todo |
-| `Natureza_Transacao` | `Natureza_Transacao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: natureza transacao (só em: `inf_anual_fii_ativo_transacao`) | — | todo |
-| `Data_Transacao` | `Data_Transacao` | texto | Data da transação (só em: `inf_anual_fii_ativo_transacao`) | — | todo |
-| `Valor_Envolvido` | `Valor_Envolvido` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valor envolvido (só em: `inf_anual_fii_ativo_transacao`) | moeda (R$) | todo |
-| `Data_Assembleia` | `Data_Assembleia` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: data assembleia (só em: `inf_anual_fii_ativo_transacao`) | — | todo |
-| `Contraparte` | `Contraparte` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: contraparte (só em: `inf_anual_fii_ativo_transacao`) | — | todo |
-| `Valor` | `Valor` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valor (só em: `inf_anual_fii_ativo_valor_contabil`) | moeda (R$) | todo |
-| `Valor_Justo` | `Valor_Justo` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: valor justo (só em: `inf_anual_fii_ativo_valor_contabil`) | — | todo |
-| `Percentual_Valorizacao_Desvalorizacao` | `Percentual_Valorizacao_Desvalorizacao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: percentual valorizacao desvalorizacao (só em: `inf_anual_fii_ativo_valor_contabil`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Nome_Gestor` | `Nome_Gestor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome gestor (só em: `inf_anual_fii_complemento`) | — | todo |
-| `CNPJ_Gestor` | `CNPJ_Gestor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj gestor (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Endereco_Gestor` | `Endereco_Gestor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco gestor (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Telefone_Gestor` | `Telefone_Gestor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone gestor (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Nome_Custodiante` | `Nome_Custodiante` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome custodiante (só em: `inf_anual_fii_complemento`) | — | todo |
-| `CNPJ_Custodiante` | `CNPJ_Custodiante` | texto | CNPJ do Custodiante (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Endereco_Custodiante` | `Endereco_Custodiante` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco custodiante (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Telefone_Custodiante` | `Telefone_Custodiante` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone custodiante (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Nome_Auditor_Independente` | `Nome_Auditor_Independente` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome auditor independente (só em: `inf_anual_fii_complemento`) | — | todo |
-| `CNPJ_Auditor_Independente` | `CNPJ_Auditor_Independente` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj auditor independente (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Endereco_Auditor_Independente` | `Endereco_Auditor_Independente` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco auditor independente (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Telefone_Auditor_Independente` | `Telefone_Auditor_Independente` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone auditor independente (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Nome_Formador_Mercado` | `Nome_Formador_Mercado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome formador mercado (só em: `inf_anual_fii_complemento`) | — | todo |
-| `CNPJ_Formador_Mercado` | `CNPJ_Formador_Mercado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj formador mercado (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Endereco_Formador_Mercado` | `Endereco_Formador_Mercado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco formador mercado (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Telefone_Formador_Mercado` | `Telefone_Formador_Mercado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone formador mercado (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Nome_Distribuidor_Cotas` | `Nome_Distribuidor_Cotas` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome distribuidor cotas (só em: `inf_anual_fii_complemento`) | — | todo |
-| `CNPJ_Distribuidor_Cotas` | `CNPJ_Distribuidor_Cotas` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj distribuidor cotas (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Endereco_Distribuidor_Cotas` | `Endereco_Distribuidor_Cotas` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco distribuidor cotas (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Telefone_Distribuidor_Cotas` | `Telefone_Distribuidor_Cotas` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone distribuidor cotas (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Nome_Consultor_Especializado` | `Nome_Consultor_Especializado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome consultor especializado (só em: `inf_anual_fii_complemento`) | — | todo |
-| `CNPJ_Consultor_Especializado` | `CNPJ_Consultor_Especializado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj consultor especializado (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Endereco_Consultor_Especializado` | `Endereco_Consultor_Especializado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco consultor especializado (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Telefone_Consultor_Especializado` | `Telefone_Consultor_Especializado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone consultor especializado (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Nome_Empresa_Locacao` | `Nome_Empresa_Locacao` | texto | Nome da Empresa Especializada para administrar as locações (só em: `inf_anual_fii_complemento`) | — | todo |
-| `CNPJ_Empresa_Locacao` | `CNPJ_Empresa_Locacao` | texto | CNPJ da Empresa Especializada para administrar as locações (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Endereco_Empresa_Locacao` | `Endereco_Empresa_Locacao` | texto | Endereço da Empresa Especializada para administrar as locações (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Telefone_Empresa_Locacao` | `Telefone_Empresa_Locacao` | texto | Telefone da Empresa Especializada para administrar as locações (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Programa_Investimentos_Exercicio_Seguinte` | `Programa_Investimentos_Exercicio_Seguinte` | texto | Programa de investimentos para os exercícios seguintes (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Resultado_Exercicio_Findo` | `Resultado_Exercicio_Findo` | texto | Análise do administrador sobre o resultado do fundo no exercício findo (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Conjuntura_Economica_Periodo_Findo` | `Conjuntura_Economica_Periodo_Findo` | texto | Análise do administrador sobre a conjuntura econômica do segmento do mercado imobiliário de atuação relativo ao período findo (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Perspectiva_Periodo_Seguinte` | `Perspectiva_Periodo_Seguinte` | texto | Análise do administrador sobre a perspectiva para o período seguinte com base na composição da carteira (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Criterios_Avaliacao` | `Criterios_Avaliacao` | texto | Critérios utilizados na avaliação dos ativos imobiliários do FII (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Analise_Impacto_Perda_Processos_Sigilosos` | `Analise_Impacto_Perda_Processos_Sigilosos` | texto | Análise dos impactos em caso de perda e valores envolvidos relacionados aos processos judiciais sigilosos relevantes (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Endereco_Fisico_Documentos_Assembleia_Geral` | `Endereco_Fisico_Documentos_Assembleia_Geral` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco fisico documentos assembleia geral (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Endereco_Eletronico_Documentos_Assembleia_Geral` | `Endereco_Eletronico_Documentos_Assembleia_Geral` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco eletronico documentos assembleia geral (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Meio_Comunicacao_Cotistas` | `Meio_Comunicacao_Cotistas` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: meio comunicacao cotistas (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Regras_Participacao_Cotistas_Assembleia_Geral` | `Regras_Participacao_Cotistas_Assembleia_Geral` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: regras participacao cotistas assembleia geral (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Pratica_Assembleia_Meio_Eletronico` | `Pratica_Assembleia_Meio_Eletronico` | texto | Práticas para a realização de assembleia por meio eletrônico (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Politica_Remuneracao` | `Politica_Remuneracao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: politica remuneracao (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Valor_Pago_Ano_Referencia` | `Valor_Pago_Ano_Referencia` | decimal / inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: valor pago ano referencia (só em: `inf_anual_fii_complemento`, `inf_anual_fii_representante_cotista`) | moeda (R$) | todo |
-| `Percentual_Patrimonio_Contabil` | `Percentual_Patrimonio_Contabil` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: percentual patrimonio contabil (só em: `inf_anual_fii_complemento`, `inf_anual_fii_representante_cotista`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Patrimonio_Valor_Mercado` | `Percentual_Patrimonio_Valor_Mercado` | decimal / inteiro / texto | Sem descrição no dicionário da CVM; pelo nome da coluna: percentual patrimonio valor mercado (só em: `inf_anual_fii_complemento`, `inf_anual_fii_representante_cotista`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Politica_Divulgacao_Fato_Relevante` | `Politica_Divulgacao_Fato_Relevante` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: politica divulgacao fato relevante (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Politica_Negociacao_Cotas` | `Politica_Negociacao_Cotas` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: politica negociacao cotas (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Politica_Exercicio_Direito_Voto` | `Politica_Exercicio_Direito_Voto` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: politica exercicio direito voto (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Responsaveis_Politica_Divulgacao` | `Responsaveis_Politica_Divulgacao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: responsaveis politica divulgacao (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Regras_Prazos_Chamada_Capital` | `Regras_Prazos_Chamada_Capital` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: regras prazos chamada capital (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Link_Download_Anexo` | `Link_Download_Anexo` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: link download anexo (só em: `inf_anual_fii_complemento`) | — | todo |
-| `Nome_Diretor_Responsavel` | `Nome_Diretor_Responsavel` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome diretor responsavel (só em: `inf_anual_fii_diretor_responsavel`) | — | todo |
-| `Idade` | `Idade` | inteiro / texto | Idade (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_representante_cotista`) | — | todo |
-| `CPF` | `CPF` | texto | Cadastro de Pessoas Físicas (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_representante_cotista`) | código ou número de identificação (sem unidade) | todo |
-| `Profissao` | `Profissao` | texto | Profissão (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_representante_cotista`) | — | todo |
-| `Email` | `Email` | texto | Endereço de e-mail (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_geral`, `inf_anual_fii_representante_cotista`) | — | todo |
-| `Formacao_Academica` | `Formacao_Academica` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: formacao academica (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_representante_cotista`) | — | todo |
-| `Quantidade_Cotas_FII_Detidas` | `Quantidade_Cotas_FII_Detidas` | decimal / inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade cotas fii detidas (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_representante_cotista`) | quantidade | todo |
-| `Quantidade_Cotas_FII_Compradas` | `Quantidade_Cotas_FII_Compradas` | inteiro / texto | Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade cotas fii compradas (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_representante_cotista`) | quantidade | todo |
-| `Quantidade_Cotas_FII_Vendidas` | `Quantidade_Cotas_FII_Vendidas` | decimal / inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade cotas fii vendidas (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_representante_cotista`) | quantidade | todo |
-| `Data_Inicio` | `Data_Inicio` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: data inicio (só em: `inf_anual_fii_diretor_responsavel`) | — | todo |
-| `Condenacao_Criminal` | `Condenacao_Criminal` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: condenacao criminal (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_representante_cotista`) | — | todo |
-| `Condenacao_Processo_CVM` | `Condenacao_Processo_CVM` | texto | Condenação em processo administrativo da CVM (só em: `inf_anual_fii_diretor_responsavel`, `inf_anual_fii_representante_cotista`) | — | todo |
-| `Numero_Cotistas_Faixa_Ate_5` | `Numero_Cotistas_Faixa_Ate_5` | decimal / inteiro | Número de cotistas (Faixa de distribuição: até 5% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Numero_Cotas_Detidas_Faixa_Ate_5` | `Numero_Cotas_Detidas_Faixa_Ate_5` | decimal | Número de cotas detidas (Faixa de distribuição: até 5% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Percentual_Cotas_Detidas_Faixa_Ate_5` | `Percentual_Cotas_Detidas_Faixa_Ate_5` | decimal | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: até 5% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PF_Faixa_Ate_5` | `Percentual_Detido_PF_Faixa_Ate_5` | decimal | Percentual detido por PF (Faixa de distribuição: até 5% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PJ_Faixa_Ate_5` | `Percentual_Detido_PJ_Faixa_Ate_5` | decimal | Percentual detido por PJ (Faixa de distribuição: até 5% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Numero_Cotistas_Faixa_5a10` | `Numero_Cotistas_Faixa_5a10` | decimal / inteiro | Número de cotistas (Faixa de distribuição: acima de 5% até 10% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Numero_Cotas_Detidas_Faixa_5a10` | `Numero_Cotas_Detidas_Faixa_5a10` | decimal | Número de cotas detidas (Faixa de distribuição: acima de 5% até 10% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Percentual_Cotas_Detidas_Faixa_5a10` | `Percentual_Cotas_Detidas_Faixa_5a10` | decimal | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: acima de 5% até 10% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PF_Faixa_5a10` | `Percentual_Detido_PF_Faixa_5a10` | decimal | Percentual detido por PF (Faixa de distribuição: acima de 5% até 10% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PJ_Faixa_5a10` | `Percentual_Detido_PJ_Faixa_5a10` | decimal | Percentual detido por PJ (Faixa de distribuição: acima de 5% até 10% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Numero_Cotistas_Faixa_10a15` | `Numero_Cotistas_Faixa_10a15` | inteiro | Número de cotistas (Faixa de distribuição: acima de 10% até 15% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Numero_Cotas_Detidas_Faixa_10a15` | `Numero_Cotas_Detidas_Faixa_10a15` | decimal | Número de cotas detidas (Faixa de distribuição: acima de 10% até 15% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Percentual_Cotas_Detidas_Faixa_10a15` | `Percentual_Cotas_Detidas_Faixa_10a15` | decimal | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: acima de 10% até 15% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PF_Faixa_10a15` | `Percentual_Detido_PF_Faixa_10a15` | decimal | Percentual detido por PF (Faixa de distribuição: acima de 10% até 15% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PJ_Faixa_10a15` | `Percentual_Detido_PJ_Faixa_10a15` | decimal | Percentual detido por PJ (Faixa de distribuição: acima de 10% até 15% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Numero_Cotistas_Faixa_15a20` | `Numero_Cotistas_Faixa_15a20` | inteiro | Número de cotistas (Faixa de distribuição: acima de 15% até 20% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Numero_Cotas_Detidas_Faixa_15a20` | `Numero_Cotas_Detidas_Faixa_15a20` | decimal | Número de cotas detidas (Faixa de distribuição: acima de 15% até 20% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Percentual_Cotas_Detidas_Faixa_15a20` | `Percentual_Cotas_Detidas_Faixa_15a20` | decimal | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: acima de 15% até 20% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PF_Faixa_15a20` | `Percentual_Detido_PF_Faixa_15a20` | decimal | Percentual detido por PF (Faixa de distribuição: acima de 15% até 20% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PJ_Faixa_15a20` | `Percentual_Detido_PJ_Faixa_15a20` | decimal | Percentual detido por PJ (Faixa de distribuição: acima de 15% até 20% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Numero_Cotistas_Faixa_20a30` | `Numero_Cotistas_Faixa_20a30` | decimal / inteiro | Número de cotistas (Faixa de distribuição: acima de 20% até 30% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Numero_Cotas_Detidas_Faixa_20a30` | `Numero_Cotas_Detidas_Faixa_20a30` | decimal | Número de cotas detidas (Faixa de distribuição: acima de 20% até 30% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Percentual_Cotas_Detidas_Faixa_20a30` | `Percentual_Cotas_Detidas_Faixa_20a30` | decimal | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: acima de 20% até 30% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PF_Faixa_20a30` | `Percentual_Detido_PF_Faixa_20a30` | decimal | Percentual detido por PF (Faixa de distribuição: acima de 20% até 30% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PJ_Faixa_20a30` | `Percentual_Detido_PJ_Faixa_20a30` | decimal | Percentual detido por PJ (Faixa de distribuição: acima de 20% até 30% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Numero_Cotistas_Faixa_30a40` | `Numero_Cotistas_Faixa_30a40` | inteiro | Número de cotistas (Faixa de distribuição: acima de 30% até 40% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Numero_Cotas_Detidas_Faixa_30a40` | `Numero_Cotas_Detidas_Faixa_30a40` | decimal | Número de cotas detidas (Faixa de distribuição: acima de 30% até 40% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Percentual_Cotas_Detidas_Faixa_30a40` | `Percentual_Cotas_Detidas_Faixa_30a40` | decimal | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: acima de 30% até 40% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PF_Faixa_30a40` | `Percentual_Detido_PF_Faixa_30a40` | decimal | Percentual detido por PF (Faixa de distribuição: acima de 30% até 40% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PJ_Faixa_30a40` | `Percentual_Detido_PJ_Faixa_30a40` | decimal | Percentual detido por PJ (Faixa de distribuição: acima de 30% até 40% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Numero_Cotistas_Faixa_40a50` | `Numero_Cotistas_Faixa_40a50` | inteiro | Número de cotistas (Faixa de distribuição: acima de 40% até 50% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Numero_Cotas_Detidas_Faixa_40a50` | `Numero_Cotas_Detidas_Faixa_40a50` | decimal | Número de cotas detidas (Faixa de distribuição: acima de 40% até 50% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Percentual_Cotas_Detidas_Faixa_40a50` | `Percentual_Cotas_Detidas_Faixa_40a50` | decimal | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: acima de 40% até 50% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PF_Faixa_40a50` | `Percentual_Detido_PF_Faixa_40a50` | decimal / inteiro | Percentual detido por PF (Faixa de distribuição: acima de 40% até 50% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PJ_Faixa_40a50` | `Percentual_Detido_PJ_Faixa_40a50` | decimal | Percentual detido por PJ (Faixa de distribuição: acima de 40% até 50% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Numero_Cotistas_Faixa_Acima_50` | `Numero_Cotistas_Faixa_Acima_50` | decimal / inteiro | Número de cotistas (Faixa de distribuição: acima de 50% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Numero_Cotas_Detidas_Faixa_Acima_50` | `Numero_Cotas_Detidas_Faixa_Acima_50` | decimal | Número de cotas detidas (Faixa de distribuição: acima de 50% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | quantidade | todo |
-| `Percentual_Cotas_Detidas_Faixa_Acima_50` | `Percentual_Cotas_Detidas_Faixa_Acima_50` | decimal | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: acima de 50% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PF_Faixa_Acima_50` | `Percentual_Detido_PF_Faixa_Acima_50` | decimal | Percentual detido por PF (Faixa de distribuição: acima de 50% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Detido_PJ_Faixa_Acima_50` | `Percentual_Detido_PJ_Faixa_Acima_50` | decimal | Percentual detido por PJ (Faixa de distribuição: acima de 50% das cotas) (só em: `inf_anual_fii_distribuicao_cotistas`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Nome_Diretor_Representante` | `Nome_Diretor_Representante` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome diretor representante (só em: `inf_anual_fii_experiencia_profissional`) | — | todo |
-| `Funcao` | `Funcao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: funcao (só em: `inf_anual_fii_experiencia_profissional`) | — | todo |
-| `Nome_Empresa` | `Nome_Empresa` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome empresa (só em: `inf_anual_fii_experiencia_profissional`) | — | todo |
-| `Periodo` | `Periodo` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: periodo (só em: `inf_anual_fii_experiencia_profissional`) | — | todo |
-| `Cargo_Funcao` | `Cargo_Funcao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cargo funcao (só em: `inf_anual_fii_experiencia_profissional`) | — | todo |
-| `Atividade_Principal` | `Atividade_Principal` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: atividade principal (só em: `inf_anual_fii_experiencia_profissional`) | — | todo |
-| `Data_Entrega` | `Data_Entrega` | texto | Data de entrega/recebimento do documento (só em: `inf_anual_fii_geral`) | — | todo |
-| `Nome_Fundo` | `Nome_Fundo` | texto | (nome da coluna nos arquivos anteriores à adaptação à Resolução CVM 175; depois, `Nome_Fundo_Classe`) (só em: `inf_anual_fii_geral`, `inf_anual_fii_representante_cotista_fundo`) | — | 2016 a 2021 |
-| `Data_Funcionamento` | `Data_Funcionamento` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: data funcionamento (só em: `inf_anual_fii_geral`) | — | todo |
-| `Publico_Alvo` | `Publico_Alvo` | texto | Público-alvo (só em: `inf_anual_fii_geral`) | — | todo |
-| `Codigo_ISIN` | `Codigo_ISIN` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: codigo isin (só em: `inf_anual_fii_geral`) | — | todo |
-| `Quantidade_Cotas_Emitidas` | `Quantidade_Cotas_Emitidas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade cotas emitidas (só em: `inf_anual_fii_geral`) | quantidade | todo |
-| `Fundo_Exclusivo` | `Fundo_Exclusivo` | texto | Indica se é fundo exclusivo (só em: `inf_anual_fii_geral`) | S/N | todo |
-| `Cotistas_Vinculo_Familiar` | `Cotistas_Vinculo_Familiar` | texto | Indica se os cotistas possuem vínculo familiar ou societário familiar (só em: `inf_anual_fii_geral`) | S/N | todo |
-| `Mandato` | `Mandato` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: mandato (só em: `inf_anual_fii_geral`) | — | todo |
-| `Segmento_Atuacao` | `Segmento_Atuacao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: segmento atuacao (só em: `inf_anual_fii_geral`) | — | todo |
-| `Tipo_Gestao` | `Tipo_Gestao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo gestao (só em: `inf_anual_fii_geral`) | — | todo |
-| `Prazo_Duracao` | `Prazo_Duracao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: prazo duracao (só em: `inf_anual_fii_geral`) | — | todo |
-| `Data_Prazo_Duracao` | `Data_Prazo_Duracao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: data prazo duracao (só em: `inf_anual_fii_geral`) | — | todo |
-| `Encerramento_Exercicio_Social` | `Encerramento_Exercicio_Social` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: encerramento exercicio social (só em: `inf_anual_fii_geral`) | — | todo |
-| `Mercado_Negociacao_Bolsa` | `Mercado_Negociacao_Bolsa` | texto | Indica se o mercado de negociação das cotas é Bolsa (só em: `inf_anual_fii_geral`) | S/N | todo |
-| `Mercado_Negociacao_MBO` | `Mercado_Negociacao_MBO` | texto | Indica se o mercado de negociação das cotas é MBO (só em: `inf_anual_fii_geral`) | S/N | todo |
-| `Mercado_Negociacao_MB` | `Mercado_Negociacao_MB` | texto | Indica se o mercado de negociação das cotas é MB (só em: `inf_anual_fii_geral`) | S/N | todo |
-| `Entidade_Administradora_BVMF` | `Entidade_Administradora_BVMF` | texto | Indica se a entidade administradora de mercado organizado é BVMF (só em: `inf_anual_fii_geral`) | S/N | todo |
-| `Entidade_Administradora_CETIP` | `Entidade_Administradora_CETIP` | texto | Indica se a entidade administradora de mercado organizado é CETIP (só em: `inf_anual_fii_geral`) | S/N | todo |
-| `Nome_Administrador` | `Nome_Administrador` | texto | Nome do administrador (só em: `inf_anual_fii_geral`) | — | todo |
-| `CNPJ_Administrador` | `CNPJ_Administrador` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj administrador (só em: `inf_anual_fii_geral`) | — | todo |
-| `Logradouro` | `Logradouro` | texto | Logradouro (só em: `inf_anual_fii_geral`) | — | todo |
-| `Numero` | `Numero` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: numero (só em: `inf_anual_fii_geral`) | — | todo |
-| `Complemento` | `Complemento` | texto | Complemento (só em: `inf_anual_fii_geral`) | — | todo |
-| `Bairro` | `Bairro` | texto | Bairro (só em: `inf_anual_fii_geral`) | — | todo |
-| `Cidade` | `Cidade` | texto | Cidade (só em: `inf_anual_fii_geral`) | — | todo |
-| `Estado` | `Estado` | texto | Estado (só em: `inf_anual_fii_geral`) | — | todo |
-| `CEP` | `CEP` | texto | CEP (só em: `inf_anual_fii_geral`) | — | todo |
-| `Telefone1` | `Telefone1` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone1 (só em: `inf_anual_fii_geral`) | — | todo |
-| `Telefone2` | `Telefone2` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone2 (só em: `inf_anual_fii_geral`) | — | todo |
-| `Telefone3` | `Telefone3` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone3 (só em: `inf_anual_fii_geral`) | — | todo |
-| `Site` | `Site` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: site (só em: `inf_anual_fii_geral`) | — | todo |
-| `Nome_Prestador` | `Nome_Prestador` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome prestador (só em: `inf_anual_fii_prestador_servico`) | — | todo |
-| `CNPJ_Prestador` | `CNPJ_Prestador` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj prestador (só em: `inf_anual_fii_prestador_servico`) | — | todo |
-| `Endereco` | `Endereco` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco (só em: `inf_anual_fii_prestador_servico`) | — | todo |
-| `Telefone` | `Telefone` | texto | Telefone (só em: `inf_anual_fii_prestador_servico`) | — | todo |
-| `Numero_Processo` | `Numero_Processo` | texto | Número do Processo Administrativo (só em: `inf_anual_fii_processo`, `inf_anual_fii_processo_semelhante`) | — | todo |
-| `Juizo` | `Juizo` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: juizo (só em: `inf_anual_fii_processo`) | — | todo |
-| `Instancia` | `Instancia` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: instancia (só em: `inf_anual_fii_processo`) | — | todo |
-| `Data_Instauracao` | `Data_Instauracao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: data instauracao (só em: `inf_anual_fii_processo`) | — | todo |
-| `Valor_Causa` | `Valor_Causa` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valor causa (só em: `inf_anual_fii_processo`) | moeda (R$) | todo |
-| `Partes_Processo` | `Partes_Processo` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: partes processo (só em: `inf_anual_fii_processo`) | — | todo |
-| `Chance_Perda` | `Chance_Perda` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: chance perda (só em: `inf_anual_fii_processo`) | — | todo |
-| `Principais_Fatos` | `Principais_Fatos` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: principais fatos (só em: `inf_anual_fii_processo`) | — | todo |
-| `Analise_Impacto_Perda` | `Analise_Impacto_Perda` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: analise impacto perda (só em: `inf_anual_fii_processo`) | — | todo |
-| `Valores` | `Valores` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: valores (só em: `inf_anual_fii_processo_semelhante`) | — | todo |
-| `Causa_Contingencia` | `Causa_Contingencia` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: causa contingencia (só em: `inf_anual_fii_processo_semelhante`) | — | todo |
-| `Nome_Representante` | `Nome_Representante` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome representante (só em: `inf_anual_fii_representante_cotista`, `inf_anual_fii_representante_cotista_fundo`) | — | todo |
-| `Forma_Remuneracao` | `Forma_Remuneracao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: forma remuneracao (só em: `inf_anual_fii_representante_cotista`) | — | todo |
-| `Data_Eleicao` | `Data_Eleicao` | texto | Data da eleição (só em: `inf_anual_fii_representante_cotista`, `inf_anual_fii_representante_cotista_fundo`) | — | todo |
-| `Termino_Mandato` | `Termino_Mandato` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: termino mandato (só em: `inf_anual_fii_representante_cotista`, `inf_anual_fii_representante_cotista_fundo`) | — | todo |
-| `CNPJ_Fundo_Classe` | `CNPJ_Fundo_Classe` | texto | CNPJ do fundo/classe | — | 2021 a 2026 |
-| `Tipo_Fundo_Classe` | `Tipo_Fundo_Classe` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo fundo classe (só em: `inf_anual_fii_geral`) | — | 2021 a 2026 |
-| `Nome_Fundo_Classe` | `Nome_Fundo_Classe` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome fundo classe (só em: `inf_anual_fii_geral`) | — | 2021 a 2026 |
-| `ano` | — (partição) | inteiro | Ano do arquivo de origem | — | todo |
+| `cnpj` | `CNPJ_Fundo` / `CNPJ_Fundo_Classe` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | 2016 a 2026 |
+| `data_referencia_documento` | `Data_Referencia` | data | Data de referência do documento. | — | 2016 a 2026 |
+| `versao` | `Versao` | inteiro | Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação. | versão do documento | 2016 a 2026 |
+| `email` | `Email` | texto | Endereço de e-mail. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_geral, inf_anual_fii_representante_cotista. | — | 2016 a 2026 |
+| `nome_ativo` | `Nome_Ativo` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome ativo. Só nas tabelas inf_anual_fii_ativo_adquirido, inf_anual_fii_ativo_valor_contabil. | — | 2016 a 2026 |
+| `valor_pago_ano_referencia` | `Valor_Pago_Ano_Referencia` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valor pago ano referencia. Só nas tabelas inf_anual_fii_complemento, inf_anual_fii_representante_cotista. | R$ | 2016 a 2026 |
+| `percentual_patrimonio_contabil` | `Percentual_Patrimonio_Contabil` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: percentual patrimonio contabil. Só nas tabelas inf_anual_fii_complemento, inf_anual_fii_representante_cotista. | % | 2016 a 2026 |
+| `percentual_patrimonio_valor_mercado` | `Percentual_Patrimonio_Valor_Mercado` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: percentual patrimonio valor mercado. Só nas tabelas inf_anual_fii_complemento, inf_anual_fii_representante_cotista. | % | 2016 a 2026 |
+| `idade` | `Idade` | texto | Idade. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista. | — | 2016 a 2026 |
+| `cpf` | `CPF` | texto | Cadastro de Pessoas Físicas. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista. | — | 2016 a 2026 |
+| `profissao` | `Profissao` | texto | Profissão. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista. | — | 2016 a 2026 |
+| `formacao_academica` | `Formacao_Academica` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: formacao academica. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista. | — | 2016 a 2026 |
+| `quantidade_cotas_fii_detidas` | `Quantidade_Cotas_FII_Detidas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade cotas fii detidas. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista. | cotas | 2016 a 2026 |
+| `quantidade_cotas_fii_compradas` | `Quantidade_Cotas_FII_Compradas` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade cotas fii compradas. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista. | cotas | 2016 a 2026 |
+| `quantidade_cotas_fii_vendidas` | `Quantidade_Cotas_FII_Vendidas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade cotas fii vendidas. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista. | cotas | 2016 a 2026 |
+| `condenacao_criminal` | `Condenacao_Criminal` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: condenacao criminal. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista. | — | 2016 a 2026 |
+| `condenacao_processo_cvm` | `Condenacao_Processo_CVM` | texto | Condenação em processo administrativo da CVM. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista. | — | 2016 a 2026 |
+| `nome_fundo_classe` | `Nome_Fundo` / `Nome_Fundo_Classe` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome fundo. Só nas tabelas inf_anual_fii_geral, inf_anual_fii_representante_cotista_fundo. | — | 2016 a 2026 |
+| `numero_processo` | `Numero_Processo` | texto | Número do Processo Administrativo. Só nas tabelas inf_anual_fii_processo, inf_anual_fii_processo_semelhante. | — | 2016 a 2026 |
+| `nome_representante` | `Nome_Representante` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome representante. Só nas tabelas inf_anual_fii_representante_cotista, inf_anual_fii_representante_cotista_fundo. | — | 2016 a 2026 |
+| `data_eleicao` | `Data_Eleicao` | data | Data da eleição. Só nas tabelas inf_anual_fii_representante_cotista, inf_anual_fii_representante_cotista_fundo. | — | 2016 a 2026 |
+| `termino_mandato` | `Termino_Mandato` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: termino mandato. Só nas tabelas inf_anual_fii_representante_cotista, inf_anual_fii_representante_cotista_fundo. | — | 2016 a 2026 |
+| `objetivos` | `Objetivos` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: objetivos. Só na tabela inf_anual_fii_ativo_adquirido. | — | 2016 a 2026 |
+| `montante_investido` | `Montante_Investido` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: montante investido. Só na tabela inf_anual_fii_ativo_adquirido. | — | 2016 a 2026 |
+| `origem_recursos` | `Origem_Recursos` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: origem recursos. Só na tabela inf_anual_fii_ativo_adquirido. | — | 2016 a 2026 |
+| `ativo_negociado` | `Ativo_Negociado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: ativo negociado. Só na tabela inf_anual_fii_ativo_transacao. | — | 2016 a 2026 |
+| `natureza_transacao` | `Natureza_Transacao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: natureza transacao. Só na tabela inf_anual_fii_ativo_transacao. | — | 2016 a 2026 |
+| `data_transacao` | `Data_Transacao` | data | Data da transação. Só na tabela inf_anual_fii_ativo_transacao. | — | 2016 a 2026 |
+| `valor_envolvido` | `Valor_Envolvido` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: valor envolvido. Só na tabela inf_anual_fii_ativo_transacao. | R$ | 2016 a 2026 |
+| `data_assembleia` | `Data_Assembleia` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: data assembleia. Só na tabela inf_anual_fii_ativo_transacao. | — | 2016 a 2026 |
+| `contraparte` | `Contraparte` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: contraparte. Só na tabela inf_anual_fii_ativo_transacao. | — | 2016 a 2026 |
+| `valor` | `Valor` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: valor. Só na tabela inf_anual_fii_ativo_valor_contabil. | R$ | 2016 a 2026 |
+| `valor_justo` | `Valor_Justo` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: valor justo. Só na tabela inf_anual_fii_ativo_valor_contabil. | — | 2016 a 2026 |
+| `percentual_valorizacao_desvalorizacao` | `Percentual_Valorizacao_Desvalorizacao` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: percentual valorizacao desvalorizacao. Só na tabela inf_anual_fii_ativo_valor_contabil. | % | 2016 a 2026 |
+| `nome_gestor` | `Nome_Gestor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome gestor. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `cnpj_gestor` | `CNPJ_Gestor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj gestor. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `endereco_gestor` | `Endereco_Gestor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco gestor. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `telefone_gestor` | `Telefone_Gestor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone gestor. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `nome_custodiante` | `Nome_Custodiante` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome custodiante. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `cnpj_custodiante` | `CNPJ_Custodiante` | texto | CNPJ do Custodiante. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `endereco_custodiante` | `Endereco_Custodiante` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco custodiante. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `telefone_custodiante` | `Telefone_Custodiante` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone custodiante. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `nome_auditor_independente` | `Nome_Auditor_Independente` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome auditor independente. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `cnpj_auditor_independente` | `CNPJ_Auditor_Independente` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj auditor independente. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `endereco_auditor_independente` | `Endereco_Auditor_Independente` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco auditor independente. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `telefone_auditor_independente` | `Telefone_Auditor_Independente` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone auditor independente. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `nome_formador_mercado` | `Nome_Formador_Mercado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome formador mercado. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `cnpj_formador_mercado` | `CNPJ_Formador_Mercado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj formador mercado. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `endereco_formador_mercado` | `Endereco_Formador_Mercado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco formador mercado. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `telefone_formador_mercado` | `Telefone_Formador_Mercado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone formador mercado. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `nome_distribuidor_cotas` | `Nome_Distribuidor_Cotas` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome distribuidor cotas. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `cnpj_distribuidor_cotas` | `CNPJ_Distribuidor_Cotas` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj distribuidor cotas. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `endereco_distribuidor_cotas` | `Endereco_Distribuidor_Cotas` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco distribuidor cotas. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `telefone_distribuidor_cotas` | `Telefone_Distribuidor_Cotas` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone distribuidor cotas. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `nome_consultor_especializado` | `Nome_Consultor_Especializado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome consultor especializado. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `cnpj_consultor_especializado` | `CNPJ_Consultor_Especializado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj consultor especializado. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `endereco_consultor_especializado` | `Endereco_Consultor_Especializado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco consultor especializado. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `telefone_consultor_especializado` | `Telefone_Consultor_Especializado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone consultor especializado. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `nome_empresa_locacao` | `Nome_Empresa_Locacao` | texto | Nome da Empresa Especializada para administrar as locações. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `cnpj_empresa_locacao` | `CNPJ_Empresa_Locacao` | texto | CNPJ da Empresa Especializada para administrar as locações. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `endereco_empresa_locacao` | `Endereco_Empresa_Locacao` | texto | Endereço da Empresa Especializada para administrar as locações. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `telefone_empresa_locacao` | `Telefone_Empresa_Locacao` | texto | Telefone da Empresa Especializada para administrar as locações. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `programa_investimentos_exercicio_seguinte` | `Programa_Investimentos_Exercicio_Seguinte` | texto | Programa de investimentos para os exercícios seguintes. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `resultado_exercicio_findo` | `Resultado_Exercicio_Findo` | texto | Análise do administrador sobre o resultado do fundo no exercício findo. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `conjuntura_economica_periodo_findo` | `Conjuntura_Economica_Periodo_Findo` | texto | Análise do administrador sobre a conjuntura econômica do segmento do mercado imobiliário de atuação relativo ao período findo. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `perspectiva_periodo_seguinte` | `Perspectiva_Periodo_Seguinte` | texto | Análise do administrador sobre a perspectiva para o período seguinte com base na composição da carteira. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `criterios_avaliacao` | `Criterios_Avaliacao` | texto | Critérios utilizados na avaliação dos ativos imobiliários do FII. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `analise_impacto_perda_processos_sigilosos` | `Analise_Impacto_Perda_Processos_Sigilosos` | texto | Análise dos impactos em caso de perda e valores envolvidos relacionados aos processos judiciais sigilosos relevantes. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `endereco_fisico_documentos_assembleia_geral` | `Endereco_Fisico_Documentos_Assembleia_Geral` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco fisico documentos assembleia geral. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `endereco_eletronico_documentos_assembleia_geral` | `Endereco_Eletronico_Documentos_Assembleia_Geral` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco eletronico documentos assembleia geral. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `meio_comunicacao_cotistas` | `Meio_Comunicacao_Cotistas` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: meio comunicacao cotistas. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `regras_participacao_cotistas_assembleia_geral` | `Regras_Participacao_Cotistas_Assembleia_Geral` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: regras participacao cotistas assembleia geral. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `pratica_assembleia_meio_eletronico` | `Pratica_Assembleia_Meio_Eletronico` | texto | Práticas para a realização de assembleia por meio eletrônico. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `politica_remuneracao` | `Politica_Remuneracao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: politica remuneracao. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `politica_divulgacao_fato_relevante` | `Politica_Divulgacao_Fato_Relevante` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: politica divulgacao fato relevante. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `politica_negociacao_cotas` | `Politica_Negociacao_Cotas` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: politica negociacao cotas. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `politica_exercicio_direito_voto` | `Politica_Exercicio_Direito_Voto` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: politica exercicio direito voto. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `responsaveis_politica_divulgacao` | `Responsaveis_Politica_Divulgacao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: responsaveis politica divulgacao. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `regras_prazos_chamada_capital` | `Regras_Prazos_Chamada_Capital` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: regras prazos chamada capital. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `link_download_anexo` | `Link_Download_Anexo` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: link download anexo. Só na tabela inf_anual_fii_complemento. | — | 2016 a 2026 |
+| `nome_diretor_responsavel` | `Nome_Diretor_Responsavel` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome diretor responsavel. Só na tabela inf_anual_fii_diretor_responsavel. | — | 2016 a 2026 |
+| `data_inicio` | `Data_Inicio` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: data inicio. Só na tabela inf_anual_fii_diretor_responsavel. | — | 2016 a 2026 |
+| `numero_cotistas_faixa_ate_5` | `Numero_Cotistas_Faixa_Ate_5` | decimal | Número de cotistas (Faixa de distribuição: até 5% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotistas | 2016 a 2026 |
+| `numero_cotas_detidas_faixa_ate_5` | `Numero_Cotas_Detidas_Faixa_Ate_5` | número | Número de cotas detidas (Faixa de distribuição: até 5% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotas | 2016 a 2026 |
+| `percentual_cotas_detidas_faixa_ate_5` | `Percentual_Cotas_Detidas_Faixa_Ate_5` | número | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: até 5% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_fisica_faixa_ate_5` | `Percentual_Detido_PF_Faixa_Ate_5` | número | Percentual detido por PF (Faixa de distribuição: até 5% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_juridica_faixa_ate_5` | `Percentual_Detido_PJ_Faixa_Ate_5` | número | Percentual detido por PJ (Faixa de distribuição: até 5% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `numero_cotistas_faixa_5a10` | `Numero_Cotistas_Faixa_5a10` | decimal | Número de cotistas (Faixa de distribuição: acima de 5% até 10% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotistas | 2016 a 2026 |
+| `numero_cotas_detidas_faixa_5a10` | `Numero_Cotas_Detidas_Faixa_5a10` | decimal | Número de cotas detidas (Faixa de distribuição: acima de 5% até 10% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotas | 2016 a 2026 |
+| `percentual_cotas_detidas_faixa_5a10` | `Percentual_Cotas_Detidas_Faixa_5a10` | número | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: acima de 5% até 10% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_fisica_faixa_5a10` | `Percentual_Detido_PF_Faixa_5a10` | número | Percentual detido por PF (Faixa de distribuição: acima de 5% até 10% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_juridica_faixa_5a10` | `Percentual_Detido_PJ_Faixa_5a10` | número | Percentual detido por PJ (Faixa de distribuição: acima de 5% até 10% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `numero_cotistas_faixa_10a15` | `Numero_Cotistas_Faixa_10a15` | inteiro | Número de cotistas (Faixa de distribuição: acima de 10% até 15% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotistas | 2016 a 2026 |
+| `numero_cotas_detidas_faixa_10a15` | `Numero_Cotas_Detidas_Faixa_10a15` | decimal | Número de cotas detidas (Faixa de distribuição: acima de 10% até 15% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotas | 2016 a 2026 |
+| `percentual_cotas_detidas_faixa_10a15` | `Percentual_Cotas_Detidas_Faixa_10a15` | número | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: acima de 10% até 15% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_fisica_faixa_10a15` | `Percentual_Detido_PF_Faixa_10a15` | número | Percentual detido por PF (Faixa de distribuição: acima de 10% até 15% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_juridica_faixa_10a15` | `Percentual_Detido_PJ_Faixa_10a15` | número | Percentual detido por PJ (Faixa de distribuição: acima de 10% até 15% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `numero_cotistas_faixa_15a20` | `Numero_Cotistas_Faixa_15a20` | inteiro | Número de cotistas (Faixa de distribuição: acima de 15% até 20% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotistas | 2016 a 2026 |
+| `numero_cotas_detidas_faixa_15a20` | `Numero_Cotas_Detidas_Faixa_15a20` | decimal | Número de cotas detidas (Faixa de distribuição: acima de 15% até 20% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotas | 2016 a 2026 |
+| `percentual_cotas_detidas_faixa_15a20` | `Percentual_Cotas_Detidas_Faixa_15a20` | número | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: acima de 15% até 20% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_fisica_faixa_15a20` | `Percentual_Detido_PF_Faixa_15a20` | número | Percentual detido por PF (Faixa de distribuição: acima de 15% até 20% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_juridica_faixa_15a20` | `Percentual_Detido_PJ_Faixa_15a20` | número | Percentual detido por PJ (Faixa de distribuição: acima de 15% até 20% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `numero_cotistas_faixa_20a30` | `Numero_Cotistas_Faixa_20a30` | decimal | Número de cotistas (Faixa de distribuição: acima de 20% até 30% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotistas | 2016 a 2026 |
+| `numero_cotas_detidas_faixa_20a30` | `Numero_Cotas_Detidas_Faixa_20a30` | decimal | Número de cotas detidas (Faixa de distribuição: acima de 20% até 30% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotas | 2016 a 2026 |
+| `percentual_cotas_detidas_faixa_20a30` | `Percentual_Cotas_Detidas_Faixa_20a30` | número | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: acima de 20% até 30% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_fisica_faixa_20a30` | `Percentual_Detido_PF_Faixa_20a30` | número | Percentual detido por PF (Faixa de distribuição: acima de 20% até 30% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_juridica_faixa_20a30` | `Percentual_Detido_PJ_Faixa_20a30` | número | Percentual detido por PJ (Faixa de distribuição: acima de 20% até 30% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `numero_cotistas_faixa_30a40` | `Numero_Cotistas_Faixa_30a40` | inteiro | Número de cotistas (Faixa de distribuição: acima de 30% até 40% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotistas | 2016 a 2026 |
+| `numero_cotas_detidas_faixa_30a40` | `Numero_Cotas_Detidas_Faixa_30a40` | número | Número de cotas detidas (Faixa de distribuição: acima de 30% até 40% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotas | 2016 a 2026 |
+| `percentual_cotas_detidas_faixa_30a40` | `Percentual_Cotas_Detidas_Faixa_30a40` | número | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: acima de 30% até 40% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_fisica_faixa_30a40` | `Percentual_Detido_PF_Faixa_30a40` | número | Percentual detido por PF (Faixa de distribuição: acima de 30% até 40% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_juridica_faixa_30a40` | `Percentual_Detido_PJ_Faixa_30a40` | número | Percentual detido por PJ (Faixa de distribuição: acima de 30% até 40% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `numero_cotistas_faixa_40a50` | `Numero_Cotistas_Faixa_40a50` | inteiro | Número de cotistas (Faixa de distribuição: acima de 40% até 50% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotistas | 2016 a 2026 |
+| `numero_cotas_detidas_faixa_40a50` | `Numero_Cotas_Detidas_Faixa_40a50` | número | Número de cotas detidas (Faixa de distribuição: acima de 40% até 50% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotas | 2016 a 2026 |
+| `percentual_cotas_detidas_faixa_40a50` | `Percentual_Cotas_Detidas_Faixa_40a50` | número | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: acima de 40% até 50% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_fisica_faixa_40a50` | `Percentual_Detido_PF_Faixa_40a50` | número | Percentual detido por PF (Faixa de distribuição: acima de 40% até 50% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_juridica_faixa_40a50` | `Percentual_Detido_PJ_Faixa_40a50` | número | Percentual detido por PJ (Faixa de distribuição: acima de 40% até 50% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `numero_cotistas_faixa_acima_50` | `Numero_Cotistas_Faixa_Acima_50` | decimal | Número de cotistas (Faixa de distribuição: acima de 50% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotistas | 2016 a 2026 |
+| `numero_cotas_detidas_faixa_acima_50` | `Numero_Cotas_Detidas_Faixa_Acima_50` | decimal | Número de cotas detidas (Faixa de distribuição: acima de 50% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | cotas | 2016 a 2026 |
+| `percentual_cotas_detidas_faixa_acima_50` | `Percentual_Cotas_Detidas_Faixa_Acima_50` | número | Percentual de cotas detido em relação ao total emitido (Faixa de distribuição: acima de 50% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_fisica_faixa_acima_50` | `Percentual_Detido_PF_Faixa_Acima_50` | número | Percentual detido por PF (Faixa de distribuição: acima de 50% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `percentual_detido_pessoa_juridica_faixa_acima_50` | `Percentual_Detido_PJ_Faixa_Acima_50` | número | Percentual detido por PJ (Faixa de distribuição: acima de 50% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas. | % | 2016 a 2026 |
+| `nome_diretor_representante` | `Nome_Diretor_Representante` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome diretor representante. Só na tabela inf_anual_fii_experiencia_profissional. | — | 2016 a 2026 |
+| `funcao` | `Funcao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: funcao. Só na tabela inf_anual_fii_experiencia_profissional. | — | 2016 a 2026 |
+| `nome_empresa` | `Nome_Empresa` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome empresa. Só na tabela inf_anual_fii_experiencia_profissional. | — | 2016 a 2026 |
+| `periodo` | `Periodo` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: periodo. Só na tabela inf_anual_fii_experiencia_profissional. | — | 2016 a 2026 |
+| `cargo_funcao` | `Cargo_Funcao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cargo funcao. Só na tabela inf_anual_fii_experiencia_profissional. | — | 2016 a 2026 |
+| `atividade_principal` | `Atividade_Principal` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: atividade principal. Só na tabela inf_anual_fii_experiencia_profissional. | — | 2016 a 2026 |
+| `data_entrega` | `Data_Entrega` | data | Data de entrega/recebimento do documento. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `data_funcionamento` | `Data_Funcionamento` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: data funcionamento. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `publico_alvo` | `Publico_Alvo` | texto | Público-alvo. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `codigo_isin` | `Codigo_ISIN` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: codigo isin. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `quantidade_cotas_emitidas` | `Quantidade_Cotas_Emitidas` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade cotas emitidas. Só na tabela inf_anual_fii_geral. | cotas | 2016 a 2026 |
+| `fundo_exclusivo` | `Fundo_Exclusivo` | lógico | Indica se é fundo exclusivo. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `cotistas_vinculo_familiar` | `Cotistas_Vinculo_Familiar` | lógico | Indica se os cotistas possuem vínculo familiar ou societário familiar. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `mandato` | `Mandato` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: mandato. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `segmento_atuacao` | `Segmento_Atuacao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: segmento atuacao. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `tipo_gestao` | `Tipo_Gestao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo gestao. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `prazo_duracao` | `Prazo_Duracao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: prazo duracao. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `data_prazo_duracao` | `Data_Prazo_Duracao` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: data prazo duracao. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `encerramento_exercicio_social` | `Encerramento_Exercicio_Social` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: encerramento exercicio social. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `mercado_negociacao_bolsa` | `Mercado_Negociacao_Bolsa` | lógico | Indica se o mercado de negociação das cotas é Bolsa. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `mercado_negociacao_mbo` | `Mercado_Negociacao_MBO` | lógico | Indica se o mercado de negociação das cotas é MBO. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `mercado_negociacao_mb` | `Mercado_Negociacao_MB` | lógico | Indica se o mercado de negociação das cotas é MB. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `entidade_administradora_bvmf` | `Entidade_Administradora_BVMF` | lógico | Indica se a entidade administradora de mercado organizado é BVMF. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `entidade_administradora_cetip` | `Entidade_Administradora_CETIP` | lógico | Indica se a entidade administradora de mercado organizado é CETIP. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `nome_administrador` | `Nome_Administrador` | texto | Nome do administrador. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `cnpj_administrador` | `CNPJ_Administrador` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj administrador. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `logradouro` | `Logradouro` | texto | Logradouro. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `numero` | `Numero` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: numero. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `complemento` | `Complemento` | texto | Complemento. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `bairro` | `Bairro` | texto | Bairro. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `nome_municipio` | `Cidade` | texto | Cidade. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `estado` | `Estado` | texto | Estado. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `cep` | `CEP` | texto | CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `telefone1` | `Telefone1` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone1. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `telefone2` | `Telefone2` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone2. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `telefone3` | `Telefone3` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone3. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `site` | `Site` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: site. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `tipo_fundo_classe` | `Tipo_Fundo_Classe` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `nome_prestador` | `Nome_Prestador` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome prestador. Só na tabela inf_anual_fii_prestador_servico. | — | 2016 a 2026 |
+| `cnpj_prestador` | `CNPJ_Prestador` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj prestador. Só na tabela inf_anual_fii_prestador_servico. | — | 2016 a 2026 |
+| `endereco` | `Endereco` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco. Só na tabela inf_anual_fii_prestador_servico. | — | 2016 a 2026 |
+| `telefone` | `Telefone` | texto | Telefone. Só na tabela inf_anual_fii_prestador_servico. | — | 2016 a 2026 |
+| `juizo` | `Juizo` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: juizo. Só na tabela inf_anual_fii_processo. | — | 2016 a 2026 |
+| `instancia` | `Instancia` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: instancia. Só na tabela inf_anual_fii_processo. | — | 2016 a 2026 |
+| `data_instauracao` | `Data_Instauracao` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: data instauracao. Só na tabela inf_anual_fii_processo. | — | 2016 a 2026 |
+| `valor_causa` | `Valor_Causa` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valor causa. Só na tabela inf_anual_fii_processo. | R$ | 2016 a 2026 |
+| `partes_processo` | `Partes_Processo` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: partes processo. Só na tabela inf_anual_fii_processo. | — | 2016 a 2026 |
+| `chance_perda` | `Chance_Perda` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: chance perda. Só na tabela inf_anual_fii_processo. | — | 2016 a 2026 |
+| `principais_fatos` | `Principais_Fatos` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: principais fatos. Só na tabela inf_anual_fii_processo. | — | 2016 a 2026 |
+| `analise_impacto_perda` | `Analise_Impacto_Perda` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: analise impacto perda. Só na tabela inf_anual_fii_processo. | — | 2016 a 2026 |
+| `valores` | `Valores` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: valores. Só na tabela inf_anual_fii_processo_semelhante. | — | 2016 a 2026 |
+| `causa_contingencia` | `Causa_Contingencia` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: causa contingencia. Só na tabela inf_anual_fii_processo_semelhante. | — | 2016 a 2026 |
+| `forma_remuneracao` | `Forma_Remuneracao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: forma remuneracao. Só na tabela inf_anual_fii_representante_cotista. | — | 2016 a 2026 |
 
 ## No lake
-
-- Dataset `cvm/fii-inf-anual`, particionado por `ano`; um arquivo Parquet por CSV (membro do ZIP).
-- O conversor lê o CSV (separador `;`, UTF-8 e, se falhar, ISO-8859-1), mantém os nomes de coluna do arquivo, deixa CNPJ, ISIN e códigos CVM como texto e **infere** os demais tipos (número ou texto): datas ficam como texto `AAAA-MM-DD`.
-- Linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
-- A partição vem do nome do arquivo (`..._AAAA`).
+- Dataset `cvm/fii-inf-anual`, particionado por `ano`; um arquivo Parquet por CSV (membro do ZIP), com o nome `<arquivo>__<csv>.parquet` quando o bruto é um ZIP.
+- O Parquet é tipado (`quantilica.schema_version` 2), guiado por um contrato de colunas (`contratos/fii-inf-anual.columns.toml`, empacotado com o fetcher): nomes por extenso (`CNPJ_Fundo` vira `cnpj`, `Data_Referencia` vira `data_referencia_documento`, `Versao` vira `versao`), datas `AAAA-MM-DD` como `date`, valores com ponto decimal como `decimal(p,s)` ou `float64`, sinalizadores `S`/`N` como `bool` e códigos (CNPJ, CEP, telefone, ISIN, código CVM) como texto, do jeito que a fonte publica. Uma coluna do CSV que o contrato não declara faz a conversão do arquivo falhar, e um valor que não converte vira nulo até 0,1% das linhas (`quantilica.cast_nulls` no rodapé).
+- O contrato tem 175 colunas: é a união das colunas das 13 tabelas do dataset, e o Parquet de cada tabela traz todas, com as que a tabela não tem em nulo (`quantilica.missing_columns` no rodapé). A coluna "Descrição" da tabela Variáveis diz em que tabelas ela existe.
+- O CSV é lido como texto (separador `;`, UTF-8 e, se falhar, ISO-8859-1) e linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
+- **Nomes antigos.** Até a versão 0.7.0 o lake guardava os cabeçalhos da fonte como vieram (`CNPJ_CIA`, `DT_REFER`...), com o tipo inferido de cada arquivo; a coluna "Na fonte" da tabela Variáveis traz, para cada coluna nova, o cabeçalho antigo (ou os cabeçalhos, quando a CVM mudou o nome entre eras). Os datasets só passam ao layout novo na reconstrução do lake da fonte a partir do bruto (data a registrar quando ela ocorrer).
+- A partição vem do nome do arquivo (`..._AAAA` ou `..._AAAA-MM`) e não é gravada como coluna do Parquet.
+- O esquema de referência (`fii-inf-anual.schema.json`) vem do Parquet tipado da conversão de amostra.
 
 ## Cuidados de uso
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
-- **CPF em formatos diferentes.** `CPF` em `inf_anual_fii_diretor_responsavel` (arquivo de 2026) vem com máscara em 249 valores, só com 11 dígitos em 130, com 10 dígitos em 24 e com 9 em 4 (zeros à esquerda perdidos na origem), além de poucos outros formatos; a coluna é sempre texto no lake (até a versão 0.6.2, em `inf_anual_fii_representante_cotista` ela vinha como inteiro nos arquivos de alguns anos). Normalize (`regexp_replace(CPF::VARCHAR, '\D', '', 'g')` e `lpad(..., 11, '0')`) antes de usar.
-- **CNPJ de prestadores misto.** `CNPJ_Gestor`, `CNPJ_Custodiante`, `CNPJ_Auditor_Independente` e `CNPJ_Administrador` misturam valores com e sem máscara (por exemplo, 22% com máscara e 63% só com dígitos em `CNPJ_Gestor`); normalize antes de juntar.
+- **cpf em formatos diferentes.** `cpf` em `inf_anual_fii_diretor_responsavel` (arquivo de 2026) vem com máscara em 249 valores, só com 11 dígitos em 130, com 10 dígitos em 24 e com 9 em 4 (zeros à esquerda perdidos na origem), além de poucos outros formatos; a coluna é sempre texto no lake (até a versão 0.6.2, em `inf_anual_fii_representante_cotista` ela vinha como inteiro nos arquivos de alguns anos). Normalize (`regexp_replace(cpf::VARCHAR, '\D', '', 'g')` e `lpad(..., 11, '0')`) antes de usar.
+- **CNPJ de prestadores misto.** `cnpj_gestor`, `cnpj_custodiante`, `cnpj_auditor_independente` e `cnpj_administrador` misturam valores com e sem máscara (por exemplo, 22% com máscara e 63% só com dígitos em `cnpj_gestor`); normalize antes de juntar.
 - **Tabelas de ativos com linhas repetidas.** `inf_anual_fii_ativo_transacao` (158), `ativo_valor_contabil` (32) e `ativo_adquirido` (6) têm linhas inteiramente repetidas no arquivo de 2026; remova duplicatas antes de somar.
-- **Dados pessoais.** Há nome, CPF, e-mail e telefone de diretores e representantes de cotistas, e endereço e telefone de prestadores. O fetcher e o lake preservam o que a fonte publica.
-- **Tipo inferido varia entre arquivos.** 11 coluna(s) (`Valor_Pago_Ano_Referencia`, `Percentual_Patrimonio_Valor_Mercado`, `Idade`...) ficam com tipos diferentes em arquivos diferentes (por exemplo, número num arquivo e texto noutro, ou texto quando o arquivo traz a coluna toda vazia), porque o conversor infere o tipo de cada CSV. Converta com `CAST` ao ler vários arquivos.
+- **Dados pessoais.** Há nome, cpf, e-mail e telefone de diretores e representantes de cotistas, e endereço e telefone de prestadores. O fetcher e o lake preservam o que a fonte publica.
 - **Linhas repetidas.** No arquivo mais recente convertido há linhas inteiramente repetidas em: `inf_anual_fii_ativo_adquirido` (6), `inf_anual_fii_ativo_transacao` (158), `inf_anual_fii_ativo_valor_contabil` (32). Remova as duplicatas antes de contar ou somar.
-- **CEP, DDD, telefone e CPF são texto.** `CPF` sai como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. **Mudança de contrato na versão 0.7.0 do fetcher:** até a 0.6.2 essas colunas saíam com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; o build reconverte o dataset (a revisão do conversor sobe).
+- **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 175 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
+- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
 
 ## Exemplos
 
@@ -379,7 +376,7 @@ Fundos com informe anual por ano de arquivo (a coluna do CNPJ mudou de nome entr
 import duckdb
 
 duckdb.sql("""
-    SELECT ano, count(DISTINCT coalesce(CNPJ_Fundo_Classe, CNPJ_Fundo)) AS fundos
+    SELECT ano, count(DISTINCT coalesce(cnpj, cnpj)) AS fundos
     FROM read_parquet('lake/cvm/fii-inf-anual/**/*__inf_anual_fii_geral_*.parquet', hive_partitioning = true, union_by_name = true)
     GROUP BY ALL
     ORDER BY ALL

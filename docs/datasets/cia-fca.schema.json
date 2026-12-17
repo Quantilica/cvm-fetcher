@@ -1,709 +1,667 @@
 {
   "fonte": "cvm",
   "dataset": "cia-fca",
-  "gerado_em": "2026-12-14T21:56:32+00:00",
+  "gerado_em": "2026-12-17T19:39:10+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "CNPJ_CIA",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "DT_REFER",
+      "nome": "data_referencia_documento",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "VERSAO",
+      "nome": "versao",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "DENOM_CIA",
+      "nome": "codigo_documento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CD_CVM",
+      "nome": "nome_empresarial",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CATEG_DOC",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "ID_DOC",
+      "nome": "nome_pais",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "DT_RECEB",
+      "nome": "tipo_endereco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "LINK_DOC",
+      "nome": "logradouro",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Companhia",
+      "nome": "complemento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Referencia",
+      "nome": "bairro",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Versao",
+      "nome": "nome_municipio",
       "tipos": [
-        "int64",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "ID_Documento",
+      "nome": "cep",
       "tipos": [
-        "int64",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Empresarial",
+      "nome": "ddi_telefone",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Auditor",
+      "nome": "ddd_telefone",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CPF_CNPJ_Auditor",
+      "nome": "telefone",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Codigo_CVM_Auditor",
+      "nome": "ddi_fax",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Origem_Auditor",
+      "nome": "ddd_fax",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Inicio_Atuacao_Auditor",
+      "nome": "fax",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Fim_Atuacao_Auditor",
+      "nome": "email",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Responsavel_Tecnico",
+      "nome": "codigo_cvm",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CPF_Responsavel_Tecnico",
+      "nome": "data_inicio_atuacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Inicio_Atuacao_Responsavel_Tecnico",
+      "nome": "data_fim_atuacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Fim_Atuacao_Responsavel_Tecnico",
+      "nome": "nome_companhia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Canal_Divulgacao",
+      "nome": "categoria_documento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Sigla_UF",
+      "nome": "data_recebimento",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Contato",
+      "nome": "link_documento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Inicio_Contato",
+      "nome": "nome_auditor",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Fim_Contato",
+      "nome": "cpf_cnpj_auditor",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Endereco",
+      "nome": "codigo_cvm_auditor",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Logradouro",
+      "nome": "origem_auditor",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Complemento",
+      "nome": "data_inicio_atuacao_auditor",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Bairro",
+      "nome": "data_fim_atuacao_auditor",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Cidade",
+      "nome": "responsavel_tecnico",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pais",
+      "nome": "cpf_responsavel_tecnico",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CEP",
+      "nome": "data_inicio_atuacao_responsavel_tecnico",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "DDI_Telefone",
+      "nome": "data_fim_atuacao_responsavel_tecnico",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "DDD_Telefone",
+      "nome": "canal_divulgacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Telefone",
+      "nome": "contato",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "DDI_Fax",
+      "nome": "data_inicio_contato",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "DDD_Fax",
+      "nome": "data_fim_contato",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Fax",
+      "nome": "tipo_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Email",
+      "nome": "responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Responsavel",
+      "nome": "cpf_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Responsavel",
+      "nome": "nome_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CPF_Responsavel",
+      "nome": "caixa_postal",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "UF",
+      "nome": "escriturador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Inicio_Atuacao",
+      "nome": "cnpj_escriturador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Fim_Atuacao",
+      "nome": "data_nome_empresarial",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Caixa_Postal",
+      "nome": "nome_empresarial_anterior",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Escriturador",
+      "nome": "data_constituicao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Escriturador",
+      "nome": "data_registro_cvm",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Nome_Empresarial",
+      "nome": "categoria_registro_cvm",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Empresarial_Anterior",
+      "nome": "data_categoria_registro_cvm",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Constituicao",
+      "nome": "situacao_registro_cvm",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Codigo_CVM",
+      "nome": "data_situacao_registro_cvm",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Registro_CVM",
+      "nome": "pais_origem",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Categoria_Registro_CVM",
+      "nome": "pais_custodia_valores_mobiliarios",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Categoria_Registro_CVM",
+      "nome": "setor_atividade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Situacao_Registro_CVM",
+      "nome": "descricao_atividade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Situacao_Registro_CVM",
+      "nome": "situacao_emissor",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pais_Origem",
+      "nome": "data_situacao_emissor",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pais_Custodia_Valores_Mobiliarios",
+      "nome": "especie_controle_acionario",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Setor_Atividade",
+      "nome": "data_especie_controle_acionario",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Descricao_Atividade",
+      "nome": "dia_encerramento_exercicio_social",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Situacao_Emissor",
+      "nome": "mes_encerramento_exercicio_social",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Situacao_Emissor",
+      "nome": "data_alteracao_exercicio_social",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Especie_Controle_Acionario",
+      "nome": "pagina_web",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Especie_Controle_Acionario",
+      "nome": "data_admissao_negociacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Dia_Encerramento_Exercicio_Social",
+      "nome": "valor_mobiliario",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mes_Encerramento_Exercicio_Social",
+      "nome": "sigla_classe_acao_preferencial",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Alteracao_Exercicio_Social",
+      "nome": "classe_acao_preferencial",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagina_Web",
+      "nome": "codigo_negociacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Admissao_Negociacao",
+      "nome": "composicao_bdr_unit",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Mobiliario",
+      "nome": "nome_mercado",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Sigla_Classe_Acao_Preferencial",
+      "nome": "sigla_entidade_administradora",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Classe_Acao_Preferencial",
+      "nome": "entidade_administradora",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Codigo_Negociacao",
+      "nome": "data_inicio_negociacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Composicao_BDR_Unit",
+      "nome": "data_fim_negociacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mercado",
+      "nome": "segmento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Sigla_Entidade_Administradora",
+      "nome": "data_inicio_listagem",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Entidade_Administradora",
+      "nome": "data_fim_listagem",
       "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Data_Inicio_Negociacao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Data_Fim_Negociacao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Segmento",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Data_Inicio_Listagem",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Data_Fim_Listagem",
-      "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
     }
   ],
-  "arquivos": 170
+  "arquivos": 30
 }

@@ -1,163 +1,163 @@
 {
   "fonte": "cvm",
   "dataset": "consultor-cad",
-  "gerado_em": "2026-12-14T21:56:34+00:00",
+  "gerado_em": "2026-12-17T19:39:11+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "CNPJ",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DIRETOR",
+      "nome": "data_registro",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DIRETOR_DEFAULT",
+      "nome": "data_cancelamento",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "NOME",
+      "nome": "motivo_cancelamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_REG",
+      "nome": "situacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_CANCEL",
+      "nome": "data_inicio_situacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "MOTIVO_CANCEL",
+      "nome": "site_administrador",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "SIT",
+      "nome": "nome_diretor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_INI_SIT",
+      "nome": "diretor_default",
       "tipos": [
-        "large_string"
+        "bool"
       ]
     },
     {
-      "nome": "SITE_ADMIN",
+      "nome": "nome",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DENOM_SOCIAL",
+      "nome": "denominacao_social",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DENOM_COMERC",
+      "nome": "denominacao_comercial",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CONTROLE_ACIONARIO",
+      "nome": "controle_acionario",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TP_ENDER",
+      "nome": "tipo_endereco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "LOGRADOURO",
+      "nome": "logradouro",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "COMPL",
+      "nome": "complemento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "BAIRRO",
+      "nome": "bairro",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "MUN",
+      "nome": "nome_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CEP",
+      "nome": "cep",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DDD",
+      "nome": "ddd_telefone",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TEL",
+      "nome": "telefone",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "EMAIL",
+      "nome": "email",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "RESP",
+      "nome": "responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TP_RESP",
+      "nome": "tipo_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "SOCIOS",
+      "nome": "socios",
       "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

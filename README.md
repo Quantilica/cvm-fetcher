@@ -65,13 +65,24 @@ Arquivos são gravados atomicamente em `/data/cvm/{grupo}/` com carimbo temporal
 Cada download gera um manifesto sidecar `*.manifest.json` com SHA-256, URL de
 origem e data de coleta (`DownloadManifest` de `quantilica-core`).
 
+## Lake tipado (contrato de colunas)
+
+Com o extra `analysis`, `cvm-fetcher convert` grava Parquet **tipado** (`quantilica.schema_version` 2). Cada um dos 32 datasets tem um contrato de colunas, o arquivo `contratos/<dataset_id>.columns.toml` empacotado com o fetcher, que é a fonte única de nomes e tipos: o nome da coluna no lake (por extenso, sem os prefixos crípticos da fonte: `CD_CVM` vira `codigo_cvm`, `DT_COMPTC` vira `data_competencia`, `VL_PATRIM_LIQ` vira `valor_patrimonio_liquido`), o cabeçalho (ou os cabeçalhos, quando a CVM renomeou a coluna entre eras) no CSV, o tipo, o formato da data, os marcadores que viram nulo, a descrição e a unidade que alimentam a documentação. O conversor o lê por `cvm_fetcher.lake.contrato(dataset_id)` e o aplica ao CSV lido como texto; o rodapé de cada Parquet registra `quantilica.schema_version`, `quantilica.contract.version` e a contagem de valores que viraram nulo por falha de conversão (`quantilica.cast_nulls`).
+
+- Um dataset reúne várias tabelas (um CSV por tabela dentro do ZIP). O contrato é a **união** das colunas das tabelas, e o Parquet de cada tabela traz todas: as que a tabela não tem ficam nulas e são listadas em `quantilica.missing_columns`. A descrição de cada coluna diz em que tabelas ela existe.
+- Datas viram `date` (`AAAA-MM-DD`), valores monetários e quantidades com casas decimais viram `decimal(p,s)` (o valor da fonte, sem aplicar a escala: `cia-dfp` e `cia-itr` trazem `escala_moeda` `MIL` ou `UNIDADE`), taxas e percentuais viram `float64`, sinalizadores `S`/`N` viram `bool`, e códigos e identificadores (CNPJ, CPF, CEP, telefone, ISIN, código CVM) ficam texto, **como a fonte publica**: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com dígitos em outras, e o lake não normaliza nenhum dos dois.
+- A coluna que a CVM renomeou entre eras é uma coluna só (`CNPJ_FUNDO` e `CNPJ_FUNDO_CLASSE` viram `cnpj`; `TP_FUNDO` e `TP_FUNDO_CLASSE`, `tipo_fundo_classe`).
+- Uma coluna do CSV que o contrato **não declara faz a conversão do arquivo falhar**, com o nome da coluna na mensagem: declare-a no contrato (e suba `contract_version`) antes de reconverter. Um valor que não converte vira nulo até 0,1% das linhas do arquivo e, acima disso, derruba o arquivo.
+- Mudar o contrato (versão ou conteúdo) faz o próximo `convert` reconverter os arquivos, sem `--force`. Um lake gerado por versões anteriores, em texto e com os cabeçalhos da fonte, só passa ao layout novo na reconstrução do lake a partir do bruto.
+
 ## Arquitetura
 
 O pacote base depende apenas de `quantilica-core` para extração HTTP, catálogo
 de URLs determinísticos e manifestos de proveniência (`DownloadManifest`). Com o
 extra opcional `analysis` (`quantilica-analytics` e `polars`), inclui também a
 leitura de CSV (`cvm_fetcher.reader`) e a conversão para o lake Parquet no
-layout Hive (`cvm_fetcher.lake`, registrada no entry point `quantilica.lake`).
+layout Hive (`cvm_fetcher.lake`, registrada no entry point `quantilica.lake`), guiada
+pelos contratos de colunas de `cvm_fetcher/contratos/`.
 
 ## Desenvolvimento
 

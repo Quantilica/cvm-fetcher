@@ -12,150 +12,150 @@ dataset:
   unidade: "uma demonstração financeira entregue (em `dfin_cra`) ou o informe mensal de um certificado em uma competência e versão (nas tabelas `inf_mensal_cra_*`)"
   granularidade: {espacial: "nacional (sem recorte geográfico)", temporal: "mensal (informe, `Data_Referencia` no primeiro dia do mês) e anual (demonstrações financeiras), em arquivos anuais"}
   formato_bruto: "CSV com ponto e vírgula, em arquivo CSV ou ZIP (um CSV por tabela dentro do ZIP) no espelho público da CVM"
-  lake: {estado: convertido, particoes: [ano], chave: [], colunas: 187}
+  lake: {estado: convertido, particoes: [ano], chave: [], colunas: 188}
   unidades_de_medida:
-    Versao: "código ou número de identificação (sem unidade)"
-    Ativo: "moeda (R$)"
-    Direitos_Creditorios: "moeda (R$)"
-    Creditos_A_Vencer_Sem_Parcelas_Atraso: "moeda (R$)"
-    Creditos_A_Vencer_Com_Parcelas_Atraso: "moeda (R$)"
-    Creditos_Vencidos: "moeda (R$)"
-    Reducao_Valor_Recuperacao: "moeda (R$)"
-    Caixa_Equivalentes: "moeda (R$)"
-    Caixa_Titulos_Publicos_Federais: "moeda (R$)"
-    Caixa_Cotas_Fundos: "moeda (R$)"
-    Caixa_Operacoes_Compromissadas: "moeda (R$)"
-    Caixa_Outros: "moeda (R$)"
-    Ativo_Derivativos: "moeda (R$)"
-    Ativo_Contratos_Termo: "moeda (R$)"
-    Ativo_Futuros: "moeda (R$)"
-    Ativo_Opcoes: "moeda (R$)"
-    Ativo_Swap: "moeda (R$)"
-    Outros_Ativos: "moeda (R$)"
-    Passivo: "moeda (R$)"
-    Passivo_Derivativos: "moeda (R$)"
-    Passivo_Contratos_Termo: "moeda (R$)"
-    Passivo_Futuros: "moeda (R$)"
-    Passivo_Opcoes: "moeda (R$)"
-    Passivo_Swap: "moeda (R$)"
-    Valor_Atualizado_Emissao: "moeda (R$)"
-    Reducao_Valor_Emissao: "moeda (R$)"
-    Outros_Passivos: "moeda (R$)"
-    Companhia_Securitizadora_Emissora: "moeda (R$)"
-    Percentual: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Numero_Serie: "código ou número de identificação (sem unidade)"
-    Valor_Total_Integralizado: "moeda (R$)"
-    Quantidade_Certificados: "quantidade"
-    Valor_Certificados: "moeda (R$)"
-    Rendimentos: "moeda (R$)"
-    Amortizacoes: "moeda (R$)"
-    Rentabilidade: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Indice_Subordinacao_Minimo: "índice (sem unidade)"
-    Indice_Subordinacao_Data_Base: "índice (sem unidade)"
-    Mercado_Termo_Juros: "moeda (R$)"
-    Mercado_Termo_Commodities_Agricolas: "moeda (R$)"
-    Mercado_Termo_Cambio: "moeda (R$)"
-    Mercado_Termo_Outros: "moeda (R$)"
-    Futuros_Juros: "moeda (R$)"
-    Futuros_Commodities_Agricolas: "moeda (R$)"
-    Futuros_Cambio: "moeda (R$)"
-    Futuros_Outros: "moeda (R$)"
-    Opcoes_Juros: "moeda (R$)"
-    Opcoes_Commodities_Agricolas: "moeda (R$)"
-    Opcoes_Cambio: "moeda (R$)"
-    Opcoes_Outros: "moeda (R$)"
-    Swap_Juros: "moeda (R$)"
-    Swap_Commodities_Agricolas: "moeda (R$)"
-    Swap_Cambio: "moeda (R$)"
-    Swap_Outros: "moeda (R$)"
-    Pagamento_Despesas: "moeda (R$)"
-    Pagamento_Despesas_Ate30Dias: "moeda (R$)"
-    Pagamento_Despesas_31a60Dias: "moeda (R$)"
-    Pagamento_Despesas_61a90Dias: "moeda (R$)"
-    Pagamento_Despesas_91a120Dias: "moeda (R$)"
-    Pagamento_Despesas_121a150Dias: "moeda (R$)"
-    Pagamento_Despesas_151a180Dias: "moeda (R$)"
-    Pagamento_Despesas_181a360Dias: "moeda (R$)"
-    Pagamento_Despesas_Acima361Dias: "moeda (R$)"
-    Pagamento_Investidores: "moeda (R$)"
-    Pagamento_Investidores_Ate30Dias: "moeda (R$)"
-    Pagamento_Investidores_31a60Dias: "moeda (R$)"
-    Pagamento_Investidores_61a90Dias: "moeda (R$)"
-    Pagamento_Investidores_91a120Dias: "moeda (R$)"
-    Pagamento_Investidores_121a150Dias: "moeda (R$)"
-    Pagamento_Investidores_151a180Dias: "moeda (R$)"
-    Pagamento_Investidores_181a360Dias: "moeda (R$)"
-    Pagamento_Investidores_Acima361Dias: "moeda (R$)"
-    Parcelas_Atraso: "quantidade (parcelas)"
-    Direitos_Creditorios_Receber: "moeda (R$)"
-    Direitos_Creditorios_Receber_Producao: "moeda (R$)"
-    Direitos_Creditorios_Receber_Comercializacao: "moeda (R$)"
-    Direitos_Creditorios_Receber_Beneficiamento: "moeda (R$)"
-    Direitos_Creditorios_Receber_Industrializacao: "moeda (R$)"
-    Direitos_Creditorios_Receber_Producao_Insumos: "moeda (R$)"
-    Direitos_Creditorios_Receber_Comercializacao_Insumos: "moeda (R$)"
-    Direitos_Creditorios_Receber_Beneficiamento_Insumos: "moeda (R$)"
-    Direitos_Creditorios_Receber_Industrializacao_Insumos: "moeda (R$)"
-    Direitos_Creditorios_Receber_Producao_Maquinas: "moeda (R$)"
-    Direitos_Creditorios_Receber_Comercializacao_Maquinas: "moeda (R$)"
-    Direitos_Creditorios_Receber_Beneficiamento_Maquinas: "moeda (R$)"
-    Direitos_Creditorios_Receber_Industrializacao_Maquinas: "moeda (R$)"
-    A_Vencer: "moeda (R$)"
-    A_Vencer_Ate30Dias: "moeda (R$)"
-    A_Vencer_31a60Dias: "moeda (R$)"
-    A_Vencer_61a90Dias: "moeda (R$)"
-    A_Vencer_91a120Dias: "moeda (R$)"
-    A_Vencer_121a150Dias: "moeda (R$)"
-    A_Vencer_151a180Dias: "moeda (R$)"
-    A_Vencer_181a360Dias: "moeda (R$)"
-    A_Vencer_Acima361Dias: "moeda (R$)"
-    Nao_Pagos: "moeda (R$)"
-    Nao_Pagos_Ate30Dias: "moeda (R$)"
-    Nao_Pagos_31a60Dias: "moeda (R$)"
-    Nao_Pagos_61a90Dias: "moeda (R$)"
-    Nao_Pagos_91a120Dias: "moeda (R$)"
-    Nao_Pagos_121a150Dias: "moeda (R$)"
-    Nao_Pagos_151a180Dias: "moeda (R$)"
-    Nao_Pagos_181a360Dias: "moeda (R$)"
-    Nao_Pagos_Acima361Dias: "moeda (R$)"
-    Pre_Pagamentos: "moeda (R$)"
-    Pre_Pagamento_Lastro: "moeda (R$)"
-    Dividas_Emissor_Securitizadora: "moeda (R$)"
-    Percentual_Coobrigacao_Cedentes: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Outras_Garantias: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Garantias_Exceto_Coobrigacao: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Relacao_Total_Emissao: "moeda (R$)"
-    Maior_Devedor: "moeda (R$)"
-    Cinco_Maiores_Devedores: "moeda (R$)"
-    Dez_Maiores_Devedores: "moeda (R$)"
-    Vinte_Maiores_Devedores: "moeda (R$)"
-    Maior_Cedente: "moeda (R$)"
-    Cinco_Maiores_Cedentes: "moeda (R$)"
-    Dez_Maiores_Cedentes: "moeda (R$)"
-    Vinte_Maiores_Cedentes: "moeda (R$)"
-    Recebimentos_Direitos_Creditorios: "moeda (R$)"
-    Pagamentos_Despesas: "moeda (R$)"
-    Pagamentos_Classe_Senior: "moeda (R$)"
-    Pagamentos_Classe_Senior_Amortizacao_Principal: "moeda (R$)"
-    Pagamentos_Classe_Senior_Juros: "moeda (R$)"
-    Pagamentos_Classe_Subordinada_Mezanino: "moeda (R$)"
-    Pagamentos_Classe_Subordinada_Mezanino_Amortizacao_Principal: "moeda (R$)"
-    Pagamentos_Classe_Subordinada_Mezanino_Juros: "moeda (R$)"
-    Pagamentos_Classe_Subordinada_Junior: "moeda (R$)"
-    Pagamentos_Classe_Subordinada_Junior_Amortizacao_Principal: "moeda (R$)"
-    Pagamentos_Classe_Subordinada_Junior_Juros: "moeda (R$)"
-    Recebimentos_Alienacao_Caixa: "moeda (R$)"
-    Aquisicao_Caixa: "moeda (R$)"
-    Aquisicao_Novos_Direitos_Creditorios: "moeda (R$)"
-    Outros_Recebimentos: "moeda (R$)"
-    Outros_Pagamentos: "moeda (R$)"
-    Variacao_Liquida_Caixa: "moeda (R$)"
-    Numero_Emissao: "código ou número de identificação (sem unidade)"
-    Quantidade_Series: "quantidade"
-    Retentor_Risco: "moeda (R$)"
-    Patrimonio_Liquido_Emissao: "moeda (R$)"
+    versao: "versão do documento"
+    valor_ativo: "R$"
+    valor_direitos_creditorios: "R$"
+    valor_creditos_a_vencer_sem_parcelas_atraso: "R$"
+    valor_creditos_a_vencer_com_parcelas_atraso: "R$"
+    valor_creditos_vencidos: "R$"
+    valor_reducao_valor_recuperacao: "R$"
+    valor_caixa_equivalentes: "R$"
+    valor_caixa_titulos_publicos_federais: "R$"
+    quantidade_caixa_cotas_fundos: "cotas"
+    valor_caixa_operacoes_compromissadas: "R$"
+    valor_caixa_outros: "R$"
+    valor_ativo_derivativos: "R$"
+    valor_ativo_contratos_termo: "R$"
+    valor_ativo_futuros: "R$"
+    valor_ativo_opcoes: "R$"
+    valor_ativo_swap: "R$"
+    valor_outros_ativos: "R$"
+    valor_passivo: "R$"
+    valor_passivo_derivativos: "R$"
+    valor_passivo_contratos_termo: "R$"
+    valor_passivo_futuros: "R$"
+    valor_passivo_opcoes: "R$"
+    valor_passivo_swap: "R$"
+    valor_atualizado_emissao: "R$"
+    valor_reducao_valor_emissao: "R$"
+    valor_outros_passivos: "R$"
+    valor_companhia_securitizadora_emissora: "R$"
+    percentual: "%"
+    numero_serie: "séries"
+    valor_total_integralizado: "R$"
+    quantidade_certificados: "unidades"
+    valor_certificados: "R$"
+    valor_rendimentos: "R$"
+    valor_amortizacoes: "R$"
+    rentabilidade: "sem unidade definida pela fonte"
+    indice_subordinacao_minimo: "sem unidade definida pela fonte"
+    indice_subordinacao_data_base: "sem unidade definida pela fonte"
+    valor_mercado_termo_juros: "R$"
+    valor_mercado_termo_commodities_agricolas: "R$"
+    valor_mercado_termo_cambio: "R$"
+    valor_mercado_termo_outros: "R$"
+    valor_futuros_juros: "R$"
+    valor_futuros_commodities_agricolas: "R$"
+    valor_futuros_cambio: "R$"
+    valor_futuros_outros: "R$"
+    valor_opcoes_juros: "R$"
+    valor_opcoes_commodities_agricolas: "R$"
+    valor_opcoes_cambio: "R$"
+    valor_opcoes_outros: "R$"
+    valor_swap_juros: "R$"
+    valor_swap_commodities_agricolas: "R$"
+    valor_swap_cambio: "R$"
+    valor_swap_outros: "R$"
+    valor_pagamento_despesas: "R$"
+    valor_pagamento_despesas_ate30dias: "R$"
+    valor_pagamento_despesas_31a60dias: "R$"
+    valor_pagamento_despesas_61a90dias: "R$"
+    valor_pagamento_despesas_91a120dias: "R$"
+    valor_pagamento_despesas_121a150dias: "R$"
+    valor_pagamento_despesas_151a180dias: "R$"
+    valor_pagamento_despesas_181a360dias: "R$"
+    valor_pagamento_despesas_acima361dias: "R$"
+    valor_pagamento_investidores: "R$"
+    valor_pagamento_investidores_ate30dias: "R$"
+    valor_pagamento_investidores_31a60dias: "R$"
+    valor_pagamento_investidores_61a90dias: "R$"
+    valor_pagamento_investidores_91a120dias: "R$"
+    valor_pagamento_investidores_121a150dias: "R$"
+    valor_pagamento_investidores_151a180dias: "R$"
+    valor_pagamento_investidores_181a360dias: "R$"
+    valor_pagamento_investidores_acima361dias: "R$"
+    valor_parcelas_atraso: "R$"
+    valor_direitos_creditorios_receber: "R$"
+    valor_direitos_creditorios_receber_producao: "R$"
+    valor_direitos_creditorios_receber_comercializacao: "R$"
+    valor_direitos_creditorios_receber_beneficiamento: "R$"
+    valor_direitos_creditorios_receber_industrializacao: "R$"
+    valor_direitos_creditorios_receber_producao_insumos: "R$"
+    valor_direitos_creditorios_receber_comercializacao_insumos: "R$"
+    valor_direitos_creditorios_receber_beneficiamento_insumos: "R$"
+    valor_direitos_creditorios_receber_industrializacao_insumos: "R$"
+    valor_direitos_creditorios_receber_producao_maquinas: "R$"
+    valor_direitos_creditorios_receber_comercializacao_maquinas: "R$"
+    valor_direitos_creditorios_receber_beneficiamento_maquinas: "R$"
+    valor_direitos_creditorios_receber_industrializacao_maquinas: "R$"
+    valor_a_vencer: "R$"
+    valor_a_vencer_ate30dias: "R$"
+    valor_a_vencer_31a60dias: "R$"
+    valor_a_vencer_61a90dias: "R$"
+    valor_a_vencer_91a120dias: "R$"
+    valor_a_vencer_121a150dias: "R$"
+    valor_a_vencer_151a180dias: "R$"
+    valor_a_vencer_181a360dias: "R$"
+    valor_a_vencer_acima361dias: "R$"
+    valor_nao_pagos: "R$"
+    valor_nao_pagos_ate30dias: "R$"
+    valor_nao_pagos_31a60dias: "R$"
+    valor_nao_pagos_61a90dias: "R$"
+    valor_nao_pagos_91a120dias: "R$"
+    valor_nao_pagos_121a150dias: "R$"
+    valor_nao_pagos_151a180dias: "R$"
+    valor_nao_pagos_181a360dias: "R$"
+    valor_nao_pagos_acima361dias: "R$"
+    valor_pre_pagamentos: "R$"
+    valor_pre_pagamento_lastro: "R$"
+    valor_dividas_emissor_securitizadora: "R$"
+    percentual_coobrigacao_cedentes: "%"
+    percentual_outras_garantias: "%"
+    percentual_garantias_exceto_coobrigacao: "%"
+    valor_relacao_total_emissao: "R$"
+    valor_maior_devedor: "R$"
+    valor_cinco_maiores_devedores: "R$"
+    valor_dez_maiores_devedores: "R$"
+    valor_vinte_maiores_devedores: "R$"
+    valor_maior_cedente: "R$"
+    valor_cinco_maiores_cedentes: "R$"
+    valor_dez_maiores_cedentes: "R$"
+    valor_vinte_maiores_cedentes: "R$"
+    valor_recebimentos_direitos_creditorios: "R$"
+    valor_pagamentos_despesas: "R$"
+    valor_pagamentos_senior: "R$"
+    valor_pagamentos_senior_amortizacao_principal: "R$"
+    valor_pagamentos_senior_juros: "R$"
+    valor_pagamentos_subordinada_mezanino: "R$"
+    valor_pagamentos_subordinada_mezanino_amortizacao_principal: "R$"
+    valor_pagamentos_subordinada_mezanino_juros: "R$"
+    valor_pagamentos_subordinada_junior: "R$"
+    valor_pagamentos_subordinada_junior_amortizacao_principal: "R$"
+    valor_pagamentos_subordinada_junior_juros: "R$"
+    valor_recebimentos_alienacao_caixa: "R$"
+    valor_aquisicao_caixa: "R$"
+    valor_aquisicao_novos_direitos_creditorios: "R$"
+    valor_outros_recebimentos: "R$"
+    valor_outros_pagamentos: "R$"
+    variacao_liquida_caixa: "sem unidade definida pela fonte"
+    numero_emissao: "unidades"
+    quantidade_series: "séries"
+    valor_retentor_risco: "R$"
+    valor_patrimonio_liquido_emissao: "R$"
   dados_pessoais:
-    - {coluna: CNPJ, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: cnpj, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
   eras: []
   revisado_em: 2026-11-16
   versao_fetcher: 0.4.0
@@ -185,9 +185,9 @@ Securitização de Certificados de Recebíveis do Agronegócio (CRA): as demonst
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 187 |
-| Unidades de medida | `Versao`: código ou número de identificação (sem unidade); `Ativo`: moeda (R$); `Direitos_Creditorios`: moeda (R$); `Creditos_A_Vencer_Sem_Parcelas_Atraso`: moeda (R$); `Creditos_A_Vencer_Com_Parcelas_Atraso`: moeda (R$); `Creditos_Vencidos`: moeda (R$); `Reducao_Valor_Recuperacao`: moeda (R$); `Caixa_Equivalentes`: moeda (R$); `Caixa_Titulos_Publicos_Federais`: moeda (R$); `Caixa_Cotas_Fundos`: moeda (R$); `Caixa_Operacoes_Compromissadas`: moeda (R$); `Caixa_Outros`: moeda (R$); `Ativo_Derivativos`: moeda (R$); `Ativo_Contratos_Termo`: moeda (R$); `Ativo_Futuros`: moeda (R$); `Ativo_Opcoes`: moeda (R$); `Ativo_Swap`: moeda (R$); `Outros_Ativos`: moeda (R$); `Passivo`: moeda (R$); `Passivo_Derivativos`: moeda (R$); `Passivo_Contratos_Termo`: moeda (R$); `Passivo_Futuros`: moeda (R$); `Passivo_Opcoes`: moeda (R$); `Passivo_Swap`: moeda (R$); `Valor_Atualizado_Emissao`: moeda (R$); `Reducao_Valor_Emissao`: moeda (R$); `Outros_Passivos`: moeda (R$); `Companhia_Securitizadora_Emissora`: moeda (R$); `Percentual`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Numero_Serie`: código ou número de identificação (sem unidade); `Valor_Total_Integralizado`: moeda (R$); `Quantidade_Certificados`: quantidade; `Valor_Certificados`: moeda (R$); `Rendimentos`: moeda (R$); `Amortizacoes`: moeda (R$); `Rentabilidade`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Indice_Subordinacao_Minimo`: índice (sem unidade); `Indice_Subordinacao_Data_Base`: índice (sem unidade); `Mercado_Termo_Juros`: moeda (R$); `Mercado_Termo_Commodities_Agricolas`: moeda (R$); `Mercado_Termo_Cambio`: moeda (R$); `Mercado_Termo_Outros`: moeda (R$); `Futuros_Juros`: moeda (R$); `Futuros_Commodities_Agricolas`: moeda (R$); `Futuros_Cambio`: moeda (R$); `Futuros_Outros`: moeda (R$); `Opcoes_Juros`: moeda (R$); `Opcoes_Commodities_Agricolas`: moeda (R$); `Opcoes_Cambio`: moeda (R$); `Opcoes_Outros`: moeda (R$); `Swap_Juros`: moeda (R$); `Swap_Commodities_Agricolas`: moeda (R$); `Swap_Cambio`: moeda (R$); `Swap_Outros`: moeda (R$); `Pagamento_Despesas`: moeda (R$); `Pagamento_Despesas_Ate30Dias`: moeda (R$); `Pagamento_Despesas_31a60Dias`: moeda (R$); `Pagamento_Despesas_61a90Dias`: moeda (R$); `Pagamento_Despesas_91a120Dias`: moeda (R$); `Pagamento_Despesas_121a150Dias`: moeda (R$); `Pagamento_Despesas_151a180Dias`: moeda (R$); `Pagamento_Despesas_181a360Dias`: moeda (R$); `Pagamento_Despesas_Acima361Dias`: moeda (R$); `Pagamento_Investidores`: moeda (R$); `Pagamento_Investidores_Ate30Dias`: moeda (R$); `Pagamento_Investidores_31a60Dias`: moeda (R$); `Pagamento_Investidores_61a90Dias`: moeda (R$); `Pagamento_Investidores_91a120Dias`: moeda (R$); `Pagamento_Investidores_121a150Dias`: moeda (R$); `Pagamento_Investidores_151a180Dias`: moeda (R$); `Pagamento_Investidores_181a360Dias`: moeda (R$); `Pagamento_Investidores_Acima361Dias`: moeda (R$); `Parcelas_Atraso`: quantidade (parcelas); `Direitos_Creditorios_Receber`: moeda (R$); `Direitos_Creditorios_Receber_Producao`: moeda (R$); `Direitos_Creditorios_Receber_Comercializacao`: moeda (R$); `Direitos_Creditorios_Receber_Beneficiamento`: moeda (R$); `Direitos_Creditorios_Receber_Industrializacao`: moeda (R$); `Direitos_Creditorios_Receber_Producao_Insumos`: moeda (R$); `Direitos_Creditorios_Receber_Comercializacao_Insumos`: moeda (R$); `Direitos_Creditorios_Receber_Beneficiamento_Insumos`: moeda (R$); `Direitos_Creditorios_Receber_Industrializacao_Insumos`: moeda (R$); `Direitos_Creditorios_Receber_Producao_Maquinas`: moeda (R$); `Direitos_Creditorios_Receber_Comercializacao_Maquinas`: moeda (R$); `Direitos_Creditorios_Receber_Beneficiamento_Maquinas`: moeda (R$); `Direitos_Creditorios_Receber_Industrializacao_Maquinas`: moeda (R$); `A_Vencer`: moeda (R$); `A_Vencer_Ate30Dias`: moeda (R$); `A_Vencer_31a60Dias`: moeda (R$); `A_Vencer_61a90Dias`: moeda (R$); `A_Vencer_91a120Dias`: moeda (R$); `A_Vencer_121a150Dias`: moeda (R$); `A_Vencer_151a180Dias`: moeda (R$); `A_Vencer_181a360Dias`: moeda (R$); `A_Vencer_Acima361Dias`: moeda (R$); `Nao_Pagos`: moeda (R$); `Nao_Pagos_Ate30Dias`: moeda (R$); `Nao_Pagos_31a60Dias`: moeda (R$); `Nao_Pagos_61a90Dias`: moeda (R$); `Nao_Pagos_91a120Dias`: moeda (R$); `Nao_Pagos_121a150Dias`: moeda (R$); `Nao_Pagos_151a180Dias`: moeda (R$); `Nao_Pagos_181a360Dias`: moeda (R$); `Nao_Pagos_Acima361Dias`: moeda (R$); `Pre_Pagamentos`: moeda (R$); `Pre_Pagamento_Lastro`: moeda (R$); `Dividas_Emissor_Securitizadora`: moeda (R$); `Percentual_Coobrigacao_Cedentes`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Outras_Garantias`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Garantias_Exceto_Coobrigacao`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Relacao_Total_Emissao`: moeda (R$); `Maior_Devedor`: moeda (R$); `Cinco_Maiores_Devedores`: moeda (R$); `Dez_Maiores_Devedores`: moeda (R$); `Vinte_Maiores_Devedores`: moeda (R$); `Maior_Cedente`: moeda (R$); `Cinco_Maiores_Cedentes`: moeda (R$); `Dez_Maiores_Cedentes`: moeda (R$); `Vinte_Maiores_Cedentes`: moeda (R$); `Recebimentos_Direitos_Creditorios`: moeda (R$); `Pagamentos_Despesas`: moeda (R$); `Pagamentos_Classe_Senior`: moeda (R$); `Pagamentos_Classe_Senior_Amortizacao_Principal`: moeda (R$); `Pagamentos_Classe_Senior_Juros`: moeda (R$); `Pagamentos_Classe_Subordinada_Mezanino`: moeda (R$); `Pagamentos_Classe_Subordinada_Mezanino_Amortizacao_Principal`: moeda (R$); `Pagamentos_Classe_Subordinada_Mezanino_Juros`: moeda (R$); `Pagamentos_Classe_Subordinada_Junior`: moeda (R$); `Pagamentos_Classe_Subordinada_Junior_Amortizacao_Principal`: moeda (R$); `Pagamentos_Classe_Subordinada_Junior_Juros`: moeda (R$); `Recebimentos_Alienacao_Caixa`: moeda (R$); `Aquisicao_Caixa`: moeda (R$); `Aquisicao_Novos_Direitos_Creditorios`: moeda (R$); `Outros_Recebimentos`: moeda (R$); `Outros_Pagamentos`: moeda (R$); `Variacao_Liquida_Caixa`: moeda (R$); `Numero_Emissao`: código ou número de identificação (sem unidade); `Quantidade_Series`: quantidade; `Retentor_Risco`: moeda (R$); `Patrimonio_Liquido_Emissao`: moeda (R$) |
-| Dados pessoais | `CNPJ` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
+| Colunas | 188 |
+| Unidades de medida | `versao`: versão do documento; `valor_ativo`: R$; `valor_direitos_creditorios`: R$; `valor_creditos_a_vencer_sem_parcelas_atraso`: R$; `valor_creditos_a_vencer_com_parcelas_atraso`: R$; `valor_creditos_vencidos`: R$; `valor_reducao_valor_recuperacao`: R$; `valor_caixa_equivalentes`: R$; `valor_caixa_titulos_publicos_federais`: R$; `quantidade_caixa_cotas_fundos`: cotas; `valor_caixa_operacoes_compromissadas`: R$; `valor_caixa_outros`: R$; `valor_ativo_derivativos`: R$; `valor_ativo_contratos_termo`: R$; `valor_ativo_futuros`: R$; `valor_ativo_opcoes`: R$; `valor_ativo_swap`: R$; `valor_outros_ativos`: R$; `valor_passivo`: R$; `valor_passivo_derivativos`: R$; `valor_passivo_contratos_termo`: R$; `valor_passivo_futuros`: R$; `valor_passivo_opcoes`: R$; `valor_passivo_swap`: R$; `valor_atualizado_emissao`: R$; `valor_reducao_valor_emissao`: R$; `valor_outros_passivos`: R$; `valor_companhia_securitizadora_emissora`: R$; `percentual`: %; `numero_serie`: séries; `valor_total_integralizado`: R$; `quantidade_certificados`: unidades; `valor_certificados`: R$; `valor_rendimentos`: R$; `valor_amortizacoes`: R$; `rentabilidade`: sem unidade definida pela fonte; `indice_subordinacao_minimo`: sem unidade definida pela fonte; `indice_subordinacao_data_base`: sem unidade definida pela fonte; `valor_mercado_termo_juros`: R$; `valor_mercado_termo_commodities_agricolas`: R$; `valor_mercado_termo_cambio`: R$; `valor_mercado_termo_outros`: R$; `valor_futuros_juros`: R$; `valor_futuros_commodities_agricolas`: R$; `valor_futuros_cambio`: R$; `valor_futuros_outros`: R$; `valor_opcoes_juros`: R$; `valor_opcoes_commodities_agricolas`: R$; `valor_opcoes_cambio`: R$; `valor_opcoes_outros`: R$; `valor_swap_juros`: R$; `valor_swap_commodities_agricolas`: R$; `valor_swap_cambio`: R$; `valor_swap_outros`: R$; `valor_pagamento_despesas`: R$; `valor_pagamento_despesas_ate30dias`: R$; `valor_pagamento_despesas_31a60dias`: R$; `valor_pagamento_despesas_61a90dias`: R$; `valor_pagamento_despesas_91a120dias`: R$; `valor_pagamento_despesas_121a150dias`: R$; `valor_pagamento_despesas_151a180dias`: R$; `valor_pagamento_despesas_181a360dias`: R$; `valor_pagamento_despesas_acima361dias`: R$; `valor_pagamento_investidores`: R$; `valor_pagamento_investidores_ate30dias`: R$; `valor_pagamento_investidores_31a60dias`: R$; `valor_pagamento_investidores_61a90dias`: R$; `valor_pagamento_investidores_91a120dias`: R$; `valor_pagamento_investidores_121a150dias`: R$; `valor_pagamento_investidores_151a180dias`: R$; `valor_pagamento_investidores_181a360dias`: R$; `valor_pagamento_investidores_acima361dias`: R$; `valor_parcelas_atraso`: R$; `valor_direitos_creditorios_receber`: R$; `valor_direitos_creditorios_receber_producao`: R$; `valor_direitos_creditorios_receber_comercializacao`: R$; `valor_direitos_creditorios_receber_beneficiamento`: R$; `valor_direitos_creditorios_receber_industrializacao`: R$; `valor_direitos_creditorios_receber_producao_insumos`: R$; `valor_direitos_creditorios_receber_comercializacao_insumos`: R$; `valor_direitos_creditorios_receber_beneficiamento_insumos`: R$; `valor_direitos_creditorios_receber_industrializacao_insumos`: R$; `valor_direitos_creditorios_receber_producao_maquinas`: R$; `valor_direitos_creditorios_receber_comercializacao_maquinas`: R$; `valor_direitos_creditorios_receber_beneficiamento_maquinas`: R$; `valor_direitos_creditorios_receber_industrializacao_maquinas`: R$; `valor_a_vencer`: R$; `valor_a_vencer_ate30dias`: R$; `valor_a_vencer_31a60dias`: R$; `valor_a_vencer_61a90dias`: R$; `valor_a_vencer_91a120dias`: R$; `valor_a_vencer_121a150dias`: R$; `valor_a_vencer_151a180dias`: R$; `valor_a_vencer_181a360dias`: R$; `valor_a_vencer_acima361dias`: R$; `valor_nao_pagos`: R$; `valor_nao_pagos_ate30dias`: R$; `valor_nao_pagos_31a60dias`: R$; `valor_nao_pagos_61a90dias`: R$; `valor_nao_pagos_91a120dias`: R$; `valor_nao_pagos_121a150dias`: R$; `valor_nao_pagos_151a180dias`: R$; `valor_nao_pagos_181a360dias`: R$; `valor_nao_pagos_acima361dias`: R$; `valor_pre_pagamentos`: R$; `valor_pre_pagamento_lastro`: R$; `valor_dividas_emissor_securitizadora`: R$; `percentual_coobrigacao_cedentes`: %; `percentual_outras_garantias`: %; `percentual_garantias_exceto_coobrigacao`: %; `valor_relacao_total_emissao`: R$; `valor_maior_devedor`: R$; `valor_cinco_maiores_devedores`: R$; `valor_dez_maiores_devedores`: R$; `valor_vinte_maiores_devedores`: R$; `valor_maior_cedente`: R$; `valor_cinco_maiores_cedentes`: R$; `valor_dez_maiores_cedentes`: R$; `valor_vinte_maiores_cedentes`: R$; `valor_recebimentos_direitos_creditorios`: R$; `valor_pagamentos_despesas`: R$; `valor_pagamentos_senior`: R$; `valor_pagamentos_senior_amortizacao_principal`: R$; `valor_pagamentos_senior_juros`: R$; `valor_pagamentos_subordinada_mezanino`: R$; `valor_pagamentos_subordinada_mezanino_amortizacao_principal`: R$; `valor_pagamentos_subordinada_mezanino_juros`: R$; `valor_pagamentos_subordinada_junior`: R$; `valor_pagamentos_subordinada_junior_amortizacao_principal`: R$; `valor_pagamentos_subordinada_junior_juros`: R$; `valor_recebimentos_alienacao_caixa`: R$; `valor_aquisicao_caixa`: R$; `valor_aquisicao_novos_direitos_creditorios`: R$; `valor_outros_recebimentos`: R$; `valor_outros_pagamentos`: R$; `variacao_liquida_caixa`: sem unidade definida pela fonte; `numero_emissao`: unidades; `quantidade_series`: séries; `valor_retentor_risco`: R$; `valor_patrimonio_liquido_emissao`: R$ |
+| Dados pessoais | `cnpj` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
 | Eras | nenhuma |
 | Revisado em | 2026-11-16 |
 | Versão do fetcher | 0.4.0 |
@@ -204,234 +204,236 @@ Securitização de Certificados de Recebíveis do Agronegócio (CRA): as demonst
 
 - Unidade de análise: uma demonstração financeira entregue (em `dfin_cra`) ou o informe mensal de um certificado em uma competência e versão (nas tabelas `inf_mensal_cra_*`).
 - Particionado por `ano`; o catálogo cobre 2019 a 2026, e conferimos as amostras 2019, 2026.
-- O informe mensal de 2026 tem 5.942 linhas em `inf_mensal_cra_geral` (754 certificados, competências 2026-01 a 2026-09) e o de 2019 tem 580 (2019-09 a 2019-12): a série mensal começa em 2019-09. `Versao` vai de 1 a 4 em 2026 (4.856 linhas na versão 1 e 1.055 na 2).
-- `dfin_cra` tem 384 demonstrações em 2026 e 137 em 2019; `Codigo_Identificacao_Certificado`, `Data_Referencia` e `Versao` identificam cada demonstração.
+- O informe mensal de 2026 tem 5.942 linhas em `inf_mensal_cra_geral` (754 certificados, competências 2026-01 a 2026-09) e o de 2019 tem 580 (2019-09 a 2019-12): a série mensal começa em 2019-09. `versao` vai de 1 a 4 em 2026 (4.856 linhas na versão 1 e 1.055 na 2).
+- `dfin_cra` tem 384 demonstrações em 2026 e 137 em 2019; `codigo_identificacao_certificado`, `data_referencia_documento` e `versao` identificam cada demonstração.
 - Este dataset reúne 9 tabelas (um arquivo por tabela em cada período), gravadas como arquivos Parquet separados no mesmo dataset; o nome do arquivo no lake é `<arquivo de origem>__<csv>.parquet` (ou só o nome do CSV, quando o arquivo não é ZIP):
 
 | Tabela (nome do CSV sem o período) | Colunas | Linhas no maior arquivo convertido | Chave candidata (única no arquivo mais recente convertido) | O que é |
 |---|---|---|---|---|
-| `dfin_cra` | 9 | 384 | `Codigo_Identificacao_Certificado`, `Data_Referencia`, `Versao` | o índice das demonstrações financeiras: emissora, certificado, data, versão, parecer do auditor e link do documento |
-| `inf_mensal_cra_ativo_passivo` | 31 | 5.942 | `Codigo_Identificacao_Certificado`, `Data_Referencia`, `Versao` | ativo e passivo da emissão |
+| `dfin_cra` | 9 | 384 | `codigo_identificacao_certificado`, `data_referencia_documento`, `versao` | o índice das demonstrações financeiras: emissora, certificado, data, versão, parecer do auditor e link do documento |
+| `inf_mensal_cra_ativo_passivo` | 31 | 5.942 | `codigo_identificacao_certificado`, `data_referencia_documento`, `versao` | ativo e passivo da emissão |
 | `inf_mensal_cra_cedente_devedor` | 7 | 10.933 | não determinada | cedentes e devedores dos direitos creditórios, com o percentual de cada um |
-| `inf_mensal_cra_classe` | 23 | 10.858 | `Codigo_Identificacao_Certificado`, `Data_Referencia`, `Codigo_CETIP`, `Quantidade_Certificados` | classes e séries do certificado, com quantidade, valor e taxas |
-| `inf_mensal_cra_derivativos` | 20 | 5.942 | `Codigo_Identificacao_Certificado`, `Data_Referencia`, `Versao` | operações com derivativos |
-| `inf_mensal_cra_desembolso` | 22 | 5.942 | `Codigo_Identificacao_Certificado`, `Data_Referencia`, `Versao` | pagamentos previstos por faixa de prazo |
-| `inf_mensal_cra_direitos_creditorios` | 56 | 5.942 | `Codigo_Identificacao_Certificado`, `Data_Referencia`, `Versao` | os direitos creditórios vinculados, por tipo e faixa de vencimento |
-| `inf_mensal_cra_fluxo_caixa` | 21 | 5.942 | `Codigo_Identificacao_Certificado`, `Data_Referencia`, `Versao` | recebimentos e pagamentos do mês, por classe |
-| `inf_mensal_cra_geral` | 31 | 5.942 | `Codigo_Identificacao_Certificado`, `Data_Referencia`, `Versao` | dados gerais da emissão e do certificado (emissora, agente fiduciário, custodiante, séries) |
+| `inf_mensal_cra_classe` | 23 | 10.858 | `codigo_identificacao_certificado`, `data_referencia_documento`, `codigo_cetip`, `quantidade_certificados` | classes e séries do certificado, com quantidade, valor e taxas |
+| `inf_mensal_cra_derivativos` | 20 | 5.942 | `codigo_identificacao_certificado`, `data_referencia_documento`, `versao` | operações com derivativos |
+| `inf_mensal_cra_desembolso` | 22 | 5.942 | `codigo_identificacao_certificado`, `data_referencia_documento`, `versao` | pagamentos previstos por faixa de prazo |
+| `inf_mensal_cra_direitos_creditorios` | 56 | 5.942 | `codigo_identificacao_certificado`, `data_referencia_documento`, `versao` | os direitos creditórios vinculados, por tipo e faixa de vencimento |
+| `inf_mensal_cra_fluxo_caixa` | 21 | 5.942 | `codigo_identificacao_certificado`, `data_referencia_documento`, `versao` | recebimentos e pagamentos do mês, por classe |
+| `inf_mensal_cra_geral` | 31 | 5.942 | `codigo_identificacao_certificado`, `data_referencia_documento`, `versao` | dados gerais da emissão e do certificado (emissora, agente fiduciário, custodiante, séries) |
 
 - Não há uma chave única comum às tabelas: cada tabela tem a sua (coluna acima).
 
 ## Variáveis
 
-Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de coluna são os do arquivo, sem normalização. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem. A coluna Período mostra os períodos das amostras convertidas em que a coluna aparece (`todo` = em todos os arquivos das tabelas em que existe).
+Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contrato de colunas; onde o dicionário não define a coluna, a célula diz "Sem descrição no dicionário da CVM". A coluna "Na fonte" traz o(s) cabeçalho(s) do CSV; "Tipo" é o do Parquet do lake. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `CNPJ_Emissora` | `CNPJ_Emissora` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj emissora | — | todo |
-| `Nome_Emissora` | `Nome_Emissora` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome emissora (só em: `dfin_cra`) | — | todo |
-| `Data_Referencia` | `Data_Referencia` | texto | Data de referência do documento | — | todo |
-| `Versao` | `Versao` | inteiro | Versão do documento | código ou número de identificação (sem unidade) | todo |
-| `Data_Entrega` | `Data_Entrega` | texto | Data de entrega/recebimento do documento (só em: `dfin_cra`, `inf_mensal_cra_geral`) | — | todo |
-| `Nome_Certificado` | `Nome_Certificado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome certificado (só em: `dfin_cra`) | — | todo |
-| `Codigo_Identificacao_Certificado` | `Codigo_Identificacao_Certificado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: codigo identificacao certificado | — | todo |
-| `Link_Download` | `Link_Download` | texto | Endereço para download do documento (só em: `dfin_cra`) | — | todo |
-| `Parecer_Auditor` | `Parecer_Auditor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: parecer auditor (só em: `dfin_cra`) | — | todo |
-| `Ativo` | `Ativo` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: ativo (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Direitos_Creditorios` | `Direitos_Creditorios` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Creditos_A_Vencer_Sem_Parcelas_Atraso` | `Creditos_A_Vencer_Sem_Parcelas_Atraso` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: creditos a vencer sem parcelas atraso (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Creditos_A_Vencer_Com_Parcelas_Atraso` | `Creditos_A_Vencer_Com_Parcelas_Atraso` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: creditos a vencer com parcelas atraso (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Creditos_Vencidos` | `Creditos_Vencidos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: creditos vencidos (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Reducao_Valor_Recuperacao` | `Reducao_Valor_Recuperacao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: reducao valor recuperacao (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Caixa_Equivalentes` | `Caixa_Equivalentes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: caixa equivalentes (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Caixa_Titulos_Publicos_Federais` | `Caixa_Titulos_Publicos_Federais` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: caixa titulos publicos federais (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Caixa_Cotas_Fundos` | `Caixa_Cotas_Fundos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: caixa cotas fundos (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Caixa_Operacoes_Compromissadas` | `Caixa_Operacoes_Compromissadas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: caixa operacoes compromissadas (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Caixa_Outros` | `Caixa_Outros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: caixa outros (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Ativo_Derivativos` | `Ativo_Derivativos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: ativo derivativos (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Ativo_Contratos_Termo` | `Ativo_Contratos_Termo` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: ativo contratos termo (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Ativo_Futuros` | `Ativo_Futuros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: ativo futuros (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Ativo_Opcoes` | `Ativo_Opcoes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: ativo opcoes (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Ativo_Swap` | `Ativo_Swap` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: ativo swap (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Outros_Ativos` | `Outros_Ativos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros ativos (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Passivo` | `Passivo` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: passivo (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Passivo_Derivativos` | `Passivo_Derivativos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: passivo derivativos (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Passivo_Contratos_Termo` | `Passivo_Contratos_Termo` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: passivo contratos termo (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Passivo_Futuros` | `Passivo_Futuros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: passivo futuros (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Passivo_Opcoes` | `Passivo_Opcoes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: passivo opcoes (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Passivo_Swap` | `Passivo_Swap` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: passivo swap (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Valor_Atualizado_Emissao` | `Valor_Atualizado_Emissao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valor atualizado emissao (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Reducao_Valor_Emissao` | `Reducao_Valor_Emissao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: reducao valor emissao (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Outros_Passivos` | `Outros_Passivos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros passivos (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Companhia_Securitizadora_Emissora` | `Companhia_Securitizadora_Emissora` | decimal / texto | Sem descrição no dicionário da CVM; pelo nome da coluna: companhia securitizadora emissora (só em: `inf_mensal_cra_ativo_passivo`) | moeda (R$) | todo |
-| `Tipo` | `Tipo` | texto | Tipo (só em: `inf_mensal_cra_cedente_devedor`) | — | todo |
-| `CNPJ` | `CNPJ` | texto | Cadastro Nacional de Pessoas Jurídicas (só em: `inf_mensal_cra_cedente_devedor`) | — | todo |
-| `Percentual` | `Percentual` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: percentual (só em: `inf_mensal_cra_cedente_devedor`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Classe` | `Classe` | texto | Classe (só em: `inf_mensal_cra_classe`) | — | todo |
-| `Numero_Serie` | `Numero_Serie` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero serie (só em: `inf_mensal_cra_classe`) | código ou número de identificação (sem unidade) | todo |
-| `Tipo_Oferta` | `Tipo_Oferta` | texto | Tipo da Oferta: se primária, secundária ou mista (só em: `inf_mensal_cra_classe`) | — | todo |
-| `Codigo_CETIP` | `Codigo_CETIP` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: codigo cetip (só em: `inf_mensal_cra_classe`) | — | todo |
-| `Codigo_ISIN` | `Codigo_ISIN` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: codigo isin (só em: `inf_mensal_cra_classe`) | — | todo |
-| `Data_Vencimento` | `Data_Vencimento` | texto | Data de Vencimento (só em: `inf_mensal_cra_classe`) | — | todo |
-| `Situacao` | `Situacao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: situacao (só em: `inf_mensal_cra_classe`) | — | todo |
-| `Valor_Total_Integralizado` | `Valor_Total_Integralizado` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valor total integralizado (só em: `inf_mensal_cra_classe`) | moeda (R$) | todo |
-| `Taxa_Juros` | `Taxa_Juros` | texto | Taxa de juros (só em: `inf_mensal_cra_classe`) | — | todo |
-| `Pagamento_Periodicidade` | `Pagamento_Periodicidade` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento periodicidade (só em: `inf_mensal_cra_classe`) | — | todo |
-| `Pagamento_Mes_Base` | `Pagamento_Mes_Base` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento mes base (só em: `inf_mensal_cra_classe`) | — | todo |
-| `Quantidade_Certificados` | `Quantidade_Certificados` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade certificados (só em: `inf_mensal_cra_classe`) | quantidade | todo |
-| `Valor_Certificados` | `Valor_Certificados` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valor certificados (só em: `inf_mensal_cra_classe`) | moeda (R$) | todo |
-| `Rendimentos` | `Rendimentos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: rendimentos (só em: `inf_mensal_cra_classe`) | moeda (R$) | todo |
-| `Amortizacoes` | `Amortizacoes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: amortizacoes (só em: `inf_mensal_cra_classe`) | moeda (R$) | todo |
-| `Rentabilidade` | `Rentabilidade` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: rentabilidade (só em: `inf_mensal_cra_classe`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Classificacao_Risco_Atual` | `Classificacao_Risco_Atual` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: classificacao risco atual (só em: `inf_mensal_cra_classe`) | — | todo |
-| `Indice_Subordinacao_Minimo` | `Indice_Subordinacao_Minimo` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: indice subordinacao minimo (só em: `inf_mensal_cra_classe`) | índice (sem unidade) | todo |
-| `Indice_Subordinacao_Data_Base` | `Indice_Subordinacao_Data_Base` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: indice subordinacao data base (só em: `inf_mensal_cra_classe`) | índice (sem unidade) | todo |
-| `Mercado_Termo_Juros` | `Mercado_Termo_Juros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: mercado termo juros (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Mercado_Termo_Commodities_Agricolas` | `Mercado_Termo_Commodities_Agricolas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: mercado termo commodities agricolas (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Mercado_Termo_Cambio` | `Mercado_Termo_Cambio` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: mercado termo cambio (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Mercado_Termo_Outros` | `Mercado_Termo_Outros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: mercado termo outros (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Futuros_Juros` | `Futuros_Juros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: futuros juros (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Futuros_Commodities_Agricolas` | `Futuros_Commodities_Agricolas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: futuros commodities agricolas (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Futuros_Cambio` | `Futuros_Cambio` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: futuros cambio (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Futuros_Outros` | `Futuros_Outros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: futuros outros (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Opcoes_Juros` | `Opcoes_Juros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: opcoes juros (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Opcoes_Commodities_Agricolas` | `Opcoes_Commodities_Agricolas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: opcoes commodities agricolas (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Opcoes_Cambio` | `Opcoes_Cambio` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: opcoes cambio (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Opcoes_Outros` | `Opcoes_Outros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: opcoes outros (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Swap_Juros` | `Swap_Juros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: swap juros (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Swap_Commodities_Agricolas` | `Swap_Commodities_Agricolas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: swap commodities agricolas (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Swap_Cambio` | `Swap_Cambio` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: swap cambio (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Swap_Outros` | `Swap_Outros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: swap outros (só em: `inf_mensal_cra_derivativos`) | moeda (R$) | todo |
-| `Pagamento_Despesas` | `Pagamento_Despesas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Despesas_Ate30Dias` | `Pagamento_Despesas_Ate30Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas ate30dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Despesas_31a60Dias` | `Pagamento_Despesas_31a60Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas 31a60dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Despesas_61a90Dias` | `Pagamento_Despesas_61a90Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas 61a90dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Despesas_91a120Dias` | `Pagamento_Despesas_91a120Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas 91a120dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Despesas_121a150Dias` | `Pagamento_Despesas_121a150Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas 121a150dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Despesas_151a180Dias` | `Pagamento_Despesas_151a180Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas 151a180dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Despesas_181a360Dias` | `Pagamento_Despesas_181a360Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas 181a360dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Despesas_Acima361Dias` | `Pagamento_Despesas_Acima361Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas acima361dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Investidores` | `Pagamento_Investidores` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Investidores_Ate30Dias` | `Pagamento_Investidores_Ate30Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores ate30dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Investidores_31a60Dias` | `Pagamento_Investidores_31a60Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores 31a60dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Investidores_61a90Dias` | `Pagamento_Investidores_61a90Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores 61a90dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Investidores_91a120Dias` | `Pagamento_Investidores_91a120Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores 91a120dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Investidores_121a150Dias` | `Pagamento_Investidores_121a150Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores 121a150dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Investidores_151a180Dias` | `Pagamento_Investidores_151a180Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores 151a180dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Investidores_181a360Dias` | `Pagamento_Investidores_181a360Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores 181a360dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Pagamento_Investidores_Acima361Dias` | `Pagamento_Investidores_Acima361Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores acima361dias (só em: `inf_mensal_cra_desembolso`) | moeda (R$) | todo |
-| `Parcelas_Atraso` | `Parcelas_Atraso` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: parcelas atraso (só em: `inf_mensal_cra_direitos_creditorios`) | quantidade (parcelas) | todo |
-| `Direitos_Creditorios_Receber` | `Direitos_Creditorios_Receber` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Direitos_Creditorios_Receber_Producao` | `Direitos_Creditorios_Receber_Producao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber producao (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Direitos_Creditorios_Receber_Comercializacao` | `Direitos_Creditorios_Receber_Comercializacao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber comercializacao (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Direitos_Creditorios_Receber_Beneficiamento` | `Direitos_Creditorios_Receber_Beneficiamento` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber beneficiamento (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Direitos_Creditorios_Receber_Industrializacao` | `Direitos_Creditorios_Receber_Industrializacao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber industrializacao (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Direitos_Creditorios_Receber_Producao_Insumos` | `Direitos_Creditorios_Receber_Producao_Insumos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber producao insumos (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Direitos_Creditorios_Receber_Comercializacao_Insumos` | `Direitos_Creditorios_Receber_Comercializacao_Insumos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber comercializacao insumos (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Direitos_Creditorios_Receber_Beneficiamento_Insumos` | `Direitos_Creditorios_Receber_Beneficiamento_Insumos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber beneficiamento insumos (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Direitos_Creditorios_Receber_Industrializacao_Insumos` | `Direitos_Creditorios_Receber_Industrializacao_Insumos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber industrializacao insumos (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Direitos_Creditorios_Receber_Producao_Maquinas` | `Direitos_Creditorios_Receber_Producao_Maquinas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber producao maquinas (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Direitos_Creditorios_Receber_Comercializacao_Maquinas` | `Direitos_Creditorios_Receber_Comercializacao_Maquinas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber comercializacao maquinas (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Direitos_Creditorios_Receber_Beneficiamento_Maquinas` | `Direitos_Creditorios_Receber_Beneficiamento_Maquinas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber beneficiamento maquinas (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Direitos_Creditorios_Receber_Industrializacao_Maquinas` | `Direitos_Creditorios_Receber_Industrializacao_Maquinas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber industrializacao maquinas (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Concentracao` | `Concentracao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: concentracao (só em: `inf_mensal_cra_direitos_creditorios`) | — | todo |
-| `A_Vencer` | `A_Vencer` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `A_Vencer_Ate30Dias` | `A_Vencer_Ate30Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer ate30dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `A_Vencer_31a60Dias` | `A_Vencer_31a60Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer 31a60dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `A_Vencer_61a90Dias` | `A_Vencer_61a90Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer 61a90dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `A_Vencer_91a120Dias` | `A_Vencer_91a120Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer 91a120dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `A_Vencer_121a150Dias` | `A_Vencer_121a150Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer 121a150dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `A_Vencer_151a180Dias` | `A_Vencer_151a180Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer 151a180dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `A_Vencer_181a360Dias` | `A_Vencer_181a360Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer 181a360dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `A_Vencer_Acima361Dias` | `A_Vencer_Acima361Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer acima361dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Nao_Pagos` | `Nao_Pagos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Nao_Pagos_Ate30Dias` | `Nao_Pagos_Ate30Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos ate30dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Nao_Pagos_31a60Dias` | `Nao_Pagos_31a60Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos 31a60dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Nao_Pagos_61a90Dias` | `Nao_Pagos_61a90Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos 61a90dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Nao_Pagos_91a120Dias` | `Nao_Pagos_91a120Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos 91a120dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Nao_Pagos_121a150Dias` | `Nao_Pagos_121a150Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos 121a150dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Nao_Pagos_151a180Dias` | `Nao_Pagos_151a180Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos 151a180dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Nao_Pagos_181a360Dias` | `Nao_Pagos_181a360Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos 181a360dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Nao_Pagos_Acima361Dias` | `Nao_Pagos_Acima361Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos acima361dias (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Pre_Pagamentos` | `Pre_Pagamentos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pre pagamentos (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Pre_Pagamento_Lastro` | `Pre_Pagamento_Lastro` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pre pagamento lastro (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Pre_Pagamento_Impacto` | `Pre_Pagamento_Impacto` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: pre pagamento impacto (só em: `inf_mensal_cra_direitos_creditorios`) | — | todo |
-| `Dividas_Emissor_Securitizadora` | `Dividas_Emissor_Securitizadora` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: dividas emissor securitizadora (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Percentual_Coobrigacao_Cedentes` | `Percentual_Coobrigacao_Cedentes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: percentual coobrigacao cedentes (só em: `inf_mensal_cra_direitos_creditorios`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Outras_Garantias` | `Percentual_Outras_Garantias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: percentual outras garantias (só em: `inf_mensal_cra_direitos_creditorios`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Garantias_Exceto_Coobrigacao` | `Percentual_Garantias_Exceto_Coobrigacao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: percentual garantias exceto coobrigacao (só em: `inf_mensal_cra_direitos_creditorios`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Periodicidade_Avaliacao_Garantias` | `Periodicidade_Avaliacao_Garantias` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: periodicidade avaliacao garantias (só em: `inf_mensal_cra_direitos_creditorios`) | — | todo |
-| `Duration_Carteira` | `Duration_Carteira` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: duration carteira (só em: `inf_mensal_cra_direitos_creditorios`) | — | todo |
-| `Relacao_Total_Emissao` | `Relacao_Total_Emissao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: relacao total emissao (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Outras_Consideracoes` | `Outras_Consideracoes` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: outras consideracoes (só em: `inf_mensal_cra_direitos_creditorios`) | — | todo |
-| `Maior_Devedor` | `Maior_Devedor` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: maior devedor (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Cinco_Maiores_Devedores` | `Cinco_Maiores_Devedores` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: cinco maiores devedores (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Dez_Maiores_Devedores` | `Dez_Maiores_Devedores` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: dez maiores devedores (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Vinte_Maiores_Devedores` | `Vinte_Maiores_Devedores` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: vinte maiores devedores (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Maior_Cedente` | `Maior_Cedente` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: maior cedente (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Cinco_Maiores_Cedentes` | `Cinco_Maiores_Cedentes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: cinco maiores cedentes (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Dez_Maiores_Cedentes` | `Dez_Maiores_Cedentes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: dez maiores cedentes (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Vinte_Maiores_Cedentes` | `Vinte_Maiores_Cedentes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: vinte maiores cedentes (só em: `inf_mensal_cra_direitos_creditorios`) | moeda (R$) | todo |
-| `Recebimentos_Direitos_Creditorios` | `Recebimentos_Direitos_Creditorios` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: recebimentos direitos creditorios (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Pagamentos_Despesas` | `Pagamentos_Despesas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos despesas (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Pagamentos_Classe_Senior` | `Pagamentos_Classe_Senior` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe senior (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Pagamentos_Classe_Senior_Amortizacao_Principal` | `Pagamentos_Classe_Senior_Amortizacao_Principal` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe senior amortizacao principal (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Pagamentos_Classe_Senior_Juros` | `Pagamentos_Classe_Senior_Juros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe senior juros (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Pagamentos_Classe_Subordinada_Mezanino` | `Pagamentos_Classe_Subordinada_Mezanino` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe subordinada mezanino (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Pagamentos_Classe_Subordinada_Mezanino_Amortizacao_Principal` | `Pagamentos_Classe_Subordinada_Mezanino_Amortizacao_Principal` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe subordinada mezanino amortizacao principal (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Pagamentos_Classe_Subordinada_Mezanino_Juros` | `Pagamentos_Classe_Subordinada_Mezanino_Juros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe subordinada mezanino juros (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Pagamentos_Classe_Subordinada_Junior` | `Pagamentos_Classe_Subordinada_Junior` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe subordinada junior (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Pagamentos_Classe_Subordinada_Junior_Amortizacao_Principal` | `Pagamentos_Classe_Subordinada_Junior_Amortizacao_Principal` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe subordinada junior amortizacao principal (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Pagamentos_Classe_Subordinada_Junior_Juros` | `Pagamentos_Classe_Subordinada_Junior_Juros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe subordinada junior juros (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Recebimentos_Alienacao_Caixa` | `Recebimentos_Alienacao_Caixa` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: recebimentos alienacao caixa (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Aquisicao_Caixa` | `Aquisicao_Caixa` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: aquisicao caixa (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Aquisicao_Novos_Direitos_Creditorios` | `Aquisicao_Novos_Direitos_Creditorios` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: aquisicao novos direitos creditorios (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Outros_Recebimentos` | `Outros_Recebimentos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros recebimentos (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Outros_Pagamentos` | `Outros_Pagamentos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros pagamentos (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Variacao_Liquida_Caixa` | `Variacao_Liquida_Caixa` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: variacao liquida caixa (só em: `inf_mensal_cra_fluxo_caixa`) | moeda (R$) | todo |
-| `Companhia_Emissora` | `Companhia_Emissora` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: companhia emissora (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Agente_Fiduciario` | `Agente_Fiduciario` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: agente fiduciario (só em: `inf_mensal_cra_geral`) | — | todo |
-| `CNPJ_Agente_Fiduciario` | `CNPJ_Agente_Fiduciario` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj agente fiduciario (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Custodiante` | `Custodiante` | texto | Nome do Custodiante (só em: `inf_mensal_cra_geral`) | — | todo |
-| `CNPJ_Custodiante` | `CNPJ_Custodiante` | texto | CNPJ do Custodiante (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Instituicao_Regime_Fiduciario` | `Instituicao_Regime_Fiduciario` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: instituicao regime fiduciario (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Revolvencia` | `Revolvencia` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: revolvencia (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Numero_Emissao` | `Numero_Emissao` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero emissao (só em: `inf_mensal_cra_geral`) | código ou número de identificação (sem unidade) | todo |
-| `Nome_Emissao` | `Nome_Emissao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome emissao (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Quantidade_Series` | `Quantidade_Series` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade series (só em: `inf_mensal_cra_geral`) | quantidade | todo |
-| `Data_Emissao` | `Data_Emissao` | texto | Data de Emissão (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Tipo_Lastro` | `Tipo_Lastro` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo lastro (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Detalhamento_Lastro` | `Detalhamento_Lastro` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: detalhamento lastro (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Sobrecolateralizacao` | `Sobrecolateralizacao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: sobrecolateralizacao (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Outras_Caracteristicas_Emissao` | `Outras_Caracteristicas_Emissao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: outras caracteristicas emissao (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Cadeia_Producao` | `Cadeia_Producao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cadeia producao (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Tipo_Segmento` | `Tipo_Segmento` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo segmento (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Especificacao_Tipo_Segmento` | `Especificacao_Tipo_Segmento` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: especificacao tipo segmento (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Tipo_Retencao_Risco` | `Tipo_Retencao_Risco` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo retencao risco (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Retentor_Risco` | `Retentor_Risco` | inteiro / texto | Sem descrição no dicionário da CVM; pelo nome da coluna: retentor risco (só em: `inf_mensal_cra_geral`) | moeda (R$) | todo |
-| `Agencia_Classificadora` | `Agencia_Classificadora` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: agencia classificadora (só em: `inf_mensal_cra_geral`) | — | todo |
-| `CNPJ_Agencia_Classificadora` | `CNPJ_Agencia_Classificadora` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj agencia classificadora (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Data_Ultima_Classificacao` | `Data_Ultima_Classificacao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: data ultima classificacao (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Recomposicao_Indice` | `Recomposicao_Indice` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: recomposicao indice (só em: `inf_mensal_cra_geral`) | — | todo |
-| `Patrimonio_Liquido_Emissao` | `Patrimonio_Liquido_Emissao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: patrimonio liquido emissao (só em: `inf_mensal_cra_geral`) | moeda (R$) | todo |
-| `Desempenho_Emissao` | `Desempenho_Emissao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: desempenho emissao (só em: `inf_mensal_cra_geral`) | — | todo |
-| `ano` | — (partição) | inteiro | Ano do arquivo de origem | — | todo |
+| `cnpj_emissora` | `CNPJ_Emissora` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj emissora. | — | 2019 a 2026 |
+| `data_referencia_documento` | `Data_Referencia` | data | Data de referência do documento. | — | 2019 a 2026 |
+| `versao` | `Versao` | inteiro | Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação. | versão do documento | 2019 a 2026 |
+| `codigo_identificacao_certificado` | `Codigo_Identificacao_Certificado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: codigo identificacao certificado. | — | 2019 a 2026 |
+| `data_entrega` | `Data_Entrega` | data | Data de entrega/recebimento do documento. Só nas tabelas dfin_cra, inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `nome_emissora` | `Nome_Emissora` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome emissora. Só na tabela dfin_cra. | — | 2019 a 2026 |
+| `nome_certificado` | `Nome_Certificado` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome certificado. Só na tabela dfin_cra. | — | 2019 a 2026 |
+| `link_download` | `Link_Download` | texto | Endereço para download do documento. Só na tabela dfin_cra. | — | 2019 a 2026 |
+| `parecer_auditor` | `Parecer_Auditor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: parecer auditor. Só na tabela dfin_cra. | — | 2019 a 2026 |
+| `valor_ativo` | `Ativo` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: ativo. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_direitos_creditorios` | `Direitos_Creditorios` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_creditos_a_vencer_sem_parcelas_atraso` | `Creditos_A_Vencer_Sem_Parcelas_Atraso` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: creditos a vencer sem parcelas atraso. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_creditos_a_vencer_com_parcelas_atraso` | `Creditos_A_Vencer_Com_Parcelas_Atraso` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: creditos a vencer com parcelas atraso. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_creditos_vencidos` | `Creditos_Vencidos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: creditos vencidos. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_reducao_valor_recuperacao` | `Reducao_Valor_Recuperacao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: reducao valor recuperacao. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_caixa_equivalentes` | `Caixa_Equivalentes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: caixa equivalentes. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_caixa_titulos_publicos_federais` | `Caixa_Titulos_Publicos_Federais` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: caixa titulos publicos federais. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `quantidade_caixa_cotas_fundos` | `Caixa_Cotas_Fundos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: caixa cotas fundos. Só na tabela inf_mensal_cra_ativo_passivo. | cotas | 2019 a 2026 |
+| `valor_caixa_operacoes_compromissadas` | `Caixa_Operacoes_Compromissadas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: caixa operacoes compromissadas. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_caixa_outros` | `Caixa_Outros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: caixa outros. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_ativo_derivativos` | `Ativo_Derivativos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: ativo derivativos. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_ativo_contratos_termo` | `Ativo_Contratos_Termo` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: ativo contratos termo. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_ativo_futuros` | `Ativo_Futuros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: ativo futuros. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_ativo_opcoes` | `Ativo_Opcoes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: ativo opcoes. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_ativo_swap` | `Ativo_Swap` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: ativo swap. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_outros_ativos` | `Outros_Ativos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros ativos. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_passivo` | `Passivo` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: passivo. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_passivo_derivativos` | `Passivo_Derivativos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: passivo derivativos. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_passivo_contratos_termo` | `Passivo_Contratos_Termo` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: passivo contratos termo. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_passivo_futuros` | `Passivo_Futuros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: passivo futuros. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_passivo_opcoes` | `Passivo_Opcoes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: passivo opcoes. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_passivo_swap` | `Passivo_Swap` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: passivo swap. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_atualizado_emissao` | `Valor_Atualizado_Emissao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valor atualizado emissao. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_reducao_valor_emissao` | `Reducao_Valor_Emissao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: reducao valor emissao. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_outros_passivos` | `Outros_Passivos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros passivos. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `valor_companhia_securitizadora_emissora` | `Companhia_Securitizadora_Emissora` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: companhia securitizadora emissora. Só na tabela inf_mensal_cra_ativo_passivo. | R$ | 2019 a 2026 |
+| `tipo` | `Tipo` | texto | Tipo. Só na tabela inf_mensal_cra_cedente_devedor. | — | 2019 a 2026 |
+| `cnpj` | `CNPJ` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. Só na tabela inf_mensal_cra_cedente_devedor. | — | 2019 a 2026 |
+| `percentual` | `Percentual` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: percentual. Só na tabela inf_mensal_cra_cedente_devedor. | % | 2019 a 2026 |
+| `classe` | `Classe` | texto | Classe. Só na tabela inf_mensal_cra_classe. | — | 2019 a 2026 |
+| `numero_serie` | `Numero_Serie` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero serie. Só na tabela inf_mensal_cra_classe. | séries | 2019 a 2026 |
+| `tipo_oferta` | `Tipo_Oferta` | texto | Tipo da Oferta: se primária, secundária ou mista. Só na tabela inf_mensal_cra_classe. | — | 2019 a 2026 |
+| `codigo_cetip` | `Codigo_CETIP` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: codigo cetip. Só na tabela inf_mensal_cra_classe. | — | 2019 a 2026 |
+| `codigo_isin` | `Codigo_ISIN` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: codigo isin. Só na tabela inf_mensal_cra_classe. | — | 2019 a 2026 |
+| `data_vencimento` | `Data_Vencimento` | data | Data de Vencimento. Só na tabela inf_mensal_cra_classe. | — | 2019 a 2026 |
+| `situacao` | `Situacao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: situacao. Só na tabela inf_mensal_cra_classe. | — | 2019 a 2026 |
+| `valor_total_integralizado` | `Valor_Total_Integralizado` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valor total integralizado. Só na tabela inf_mensal_cra_classe. | R$ | 2019 a 2026 |
+| `taxa_juros` | `Taxa_Juros` | texto | Taxa de juros. Só na tabela inf_mensal_cra_classe. | — | 2019 a 2026 |
+| `pagamento_periodicidade` | `Pagamento_Periodicidade` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento periodicidade. Só na tabela inf_mensal_cra_classe. | — | 2019 a 2026 |
+| `pagamento_mes_base` | `Pagamento_Mes_Base` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento mes base. Só na tabela inf_mensal_cra_classe. | — | 2019 a 2026 |
+| `quantidade_certificados` | `Quantidade_Certificados` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade certificados. Só na tabela inf_mensal_cra_classe. | unidades | 2019 a 2026 |
+| `valor_certificados` | `Valor_Certificados` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valor certificados. Só na tabela inf_mensal_cra_classe. | R$ | 2019 a 2026 |
+| `valor_rendimentos` | `Rendimentos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: rendimentos. Só na tabela inf_mensal_cra_classe. | R$ | 2019 a 2026 |
+| `valor_amortizacoes` | `Amortizacoes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: amortizacoes. Só na tabela inf_mensal_cra_classe. | R$ | 2019 a 2026 |
+| `rentabilidade` | `Rentabilidade` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: rentabilidade. Só na tabela inf_mensal_cra_classe. | sem unidade definida pela fonte | 2019 a 2026 |
+| `classificacao_risco_atualizacao` | `Classificacao_Risco_Atual` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: classificacao risco atual. Só na tabela inf_mensal_cra_classe. | — | 2019 a 2026 |
+| `indice_subordinacao_minimo` | `Indice_Subordinacao_Minimo` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: indice subordinacao minimo. Só na tabela inf_mensal_cra_classe. | sem unidade definida pela fonte | 2019 a 2026 |
+| `indice_subordinacao_data_base` | `Indice_Subordinacao_Data_Base` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: indice subordinacao data base. Só na tabela inf_mensal_cra_classe. | sem unidade definida pela fonte | 2019 a 2026 |
+| `valor_mercado_termo_juros` | `Mercado_Termo_Juros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: mercado termo juros. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_mercado_termo_commodities_agricolas` | `Mercado_Termo_Commodities_Agricolas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: mercado termo commodities agricolas. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_mercado_termo_cambio` | `Mercado_Termo_Cambio` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: mercado termo cambio. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_mercado_termo_outros` | `Mercado_Termo_Outros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: mercado termo outros. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_futuros_juros` | `Futuros_Juros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: futuros juros. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_futuros_commodities_agricolas` | `Futuros_Commodities_Agricolas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: futuros commodities agricolas. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_futuros_cambio` | `Futuros_Cambio` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: futuros cambio. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_futuros_outros` | `Futuros_Outros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: futuros outros. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_opcoes_juros` | `Opcoes_Juros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: opcoes juros. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_opcoes_commodities_agricolas` | `Opcoes_Commodities_Agricolas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: opcoes commodities agricolas. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_opcoes_cambio` | `Opcoes_Cambio` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: opcoes cambio. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_opcoes_outros` | `Opcoes_Outros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: opcoes outros. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_swap_juros` | `Swap_Juros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: swap juros. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_swap_commodities_agricolas` | `Swap_Commodities_Agricolas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: swap commodities agricolas. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_swap_cambio` | `Swap_Cambio` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: swap cambio. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_swap_outros` | `Swap_Outros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: swap outros. Só na tabela inf_mensal_cra_derivativos. | R$ | 2019 a 2026 |
+| `valor_pagamento_despesas` | `Pagamento_Despesas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_despesas_ate30dias` | `Pagamento_Despesas_Ate30Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas ate30dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_despesas_31a60dias` | `Pagamento_Despesas_31a60Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas 31a60dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_despesas_61a90dias` | `Pagamento_Despesas_61a90Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas 61a90dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_despesas_91a120dias` | `Pagamento_Despesas_91a120Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas 91a120dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_despesas_121a150dias` | `Pagamento_Despesas_121a150Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas 121a150dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_despesas_151a180dias` | `Pagamento_Despesas_151a180Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas 151a180dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_despesas_181a360dias` | `Pagamento_Despesas_181a360Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas 181a360dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_despesas_acima361dias` | `Pagamento_Despesas_Acima361Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento despesas acima361dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_investidores` | `Pagamento_Investidores` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_investidores_ate30dias` | `Pagamento_Investidores_Ate30Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores ate30dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_investidores_31a60dias` | `Pagamento_Investidores_31a60Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores 31a60dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_investidores_61a90dias` | `Pagamento_Investidores_61a90Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores 61a90dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_investidores_91a120dias` | `Pagamento_Investidores_91a120Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores 91a120dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_investidores_121a150dias` | `Pagamento_Investidores_121a150Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores 121a150dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_investidores_151a180dias` | `Pagamento_Investidores_151a180Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores 151a180dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_investidores_181a360dias` | `Pagamento_Investidores_181a360Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores 181a360dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_pagamento_investidores_acima361dias` | `Pagamento_Investidores_Acima361Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamento investidores acima361dias. Só na tabela inf_mensal_cra_desembolso. | R$ | 2019 a 2026 |
+| `valor_parcelas_atraso` | `Parcelas_Atraso` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: parcelas atraso. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_direitos_creditorios_receber` | `Direitos_Creditorios_Receber` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_direitos_creditorios_receber_producao` | `Direitos_Creditorios_Receber_Producao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber producao. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_direitos_creditorios_receber_comercializacao` | `Direitos_Creditorios_Receber_Comercializacao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber comercializacao. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_direitos_creditorios_receber_beneficiamento` | `Direitos_Creditorios_Receber_Beneficiamento` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber beneficiamento. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_direitos_creditorios_receber_industrializacao` | `Direitos_Creditorios_Receber_Industrializacao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber industrializacao. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_direitos_creditorios_receber_producao_insumos` | `Direitos_Creditorios_Receber_Producao_Insumos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber producao insumos. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_direitos_creditorios_receber_comercializacao_insumos` | `Direitos_Creditorios_Receber_Comercializacao_Insumos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber comercializacao insumos. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_direitos_creditorios_receber_beneficiamento_insumos` | `Direitos_Creditorios_Receber_Beneficiamento_Insumos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber beneficiamento insumos. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_direitos_creditorios_receber_industrializacao_insumos` | `Direitos_Creditorios_Receber_Industrializacao_Insumos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber industrializacao insumos. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_direitos_creditorios_receber_producao_maquinas` | `Direitos_Creditorios_Receber_Producao_Maquinas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber producao maquinas. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_direitos_creditorios_receber_comercializacao_maquinas` | `Direitos_Creditorios_Receber_Comercializacao_Maquinas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber comercializacao maquinas. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_direitos_creditorios_receber_beneficiamento_maquinas` | `Direitos_Creditorios_Receber_Beneficiamento_Maquinas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber beneficiamento maquinas. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_direitos_creditorios_receber_industrializacao_maquinas` | `Direitos_Creditorios_Receber_Industrializacao_Maquinas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos creditorios receber industrializacao maquinas. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `concentracao` | `Concentracao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: concentracao. Só na tabela inf_mensal_cra_direitos_creditorios. | — | 2019 a 2026 |
+| `valor_a_vencer` | `A_Vencer` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_a_vencer_ate30dias` | `A_Vencer_Ate30Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer ate30dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_a_vencer_31a60dias` | `A_Vencer_31a60Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer 31a60dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_a_vencer_61a90dias` | `A_Vencer_61a90Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer 61a90dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_a_vencer_91a120dias` | `A_Vencer_91a120Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer 91a120dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_a_vencer_121a150dias` | `A_Vencer_121a150Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer 121a150dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_a_vencer_151a180dias` | `A_Vencer_151a180Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer 151a180dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_a_vencer_181a360dias` | `A_Vencer_181a360Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer 181a360dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_a_vencer_acima361dias` | `A_Vencer_Acima361Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: a vencer acima361dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_nao_pagos` | `Nao_Pagos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_nao_pagos_ate30dias` | `Nao_Pagos_Ate30Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos ate30dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_nao_pagos_31a60dias` | `Nao_Pagos_31a60Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos 31a60dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_nao_pagos_61a90dias` | `Nao_Pagos_61a90Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos 61a90dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_nao_pagos_91a120dias` | `Nao_Pagos_91a120Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos 91a120dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_nao_pagos_121a150dias` | `Nao_Pagos_121a150Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos 121a150dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_nao_pagos_151a180dias` | `Nao_Pagos_151a180Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos 151a180dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_nao_pagos_181a360dias` | `Nao_Pagos_181a360Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos 181a360dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_nao_pagos_acima361dias` | `Nao_Pagos_Acima361Dias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: nao pagos acima361dias. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_pre_pagamentos` | `Pre_Pagamentos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pre pagamentos. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_pre_pagamento_lastro` | `Pre_Pagamento_Lastro` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pre pagamento lastro. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `pre_pagamento_impacto` | `Pre_Pagamento_Impacto` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: pre pagamento impacto. Só na tabela inf_mensal_cra_direitos_creditorios. | — | 2019 a 2026 |
+| `valor_dividas_emissor_securitizadora` | `Dividas_Emissor_Securitizadora` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: dividas emissor securitizadora. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `percentual_coobrigacao_cedentes` | `Percentual_Coobrigacao_Cedentes` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: percentual coobrigacao cedentes. Só na tabela inf_mensal_cra_direitos_creditorios. | % | 2019 a 2026 |
+| `percentual_outras_garantias` | `Percentual_Outras_Garantias` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: percentual outras garantias. Só na tabela inf_mensal_cra_direitos_creditorios. | % | 2019 a 2026 |
+| `percentual_garantias_exceto_coobrigacao` | `Percentual_Garantias_Exceto_Coobrigacao` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: percentual garantias exceto coobrigacao. Só na tabela inf_mensal_cra_direitos_creditorios. | % | 2019 a 2026 |
+| `periodicidade_avaliacao_garantias` | `Periodicidade_Avaliacao_Garantias` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: periodicidade avaliacao garantias. Só na tabela inf_mensal_cra_direitos_creditorios. | — | 2019 a 2026 |
+| `duration_carteira` | `Duration_Carteira` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: duration carteira. Só na tabela inf_mensal_cra_direitos_creditorios. | — | 2019 a 2026 |
+| `valor_relacao_total_emissao` | `Relacao_Total_Emissao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: relacao total emissao. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `outras_consideracoes` | `Outras_Consideracoes` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: outras consideracoes. Só na tabela inf_mensal_cra_direitos_creditorios. | — | 2019 a 2026 |
+| `valor_maior_devedor` | `Maior_Devedor` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: maior devedor. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_cinco_maiores_devedores` | `Cinco_Maiores_Devedores` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: cinco maiores devedores. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_dez_maiores_devedores` | `Dez_Maiores_Devedores` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: dez maiores devedores. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_vinte_maiores_devedores` | `Vinte_Maiores_Devedores` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: vinte maiores devedores. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_maior_cedente` | `Maior_Cedente` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: maior cedente. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_cinco_maiores_cedentes` | `Cinco_Maiores_Cedentes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: cinco maiores cedentes. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_dez_maiores_cedentes` | `Dez_Maiores_Cedentes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: dez maiores cedentes. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_vinte_maiores_cedentes` | `Vinte_Maiores_Cedentes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: vinte maiores cedentes. Só na tabela inf_mensal_cra_direitos_creditorios. | R$ | 2019 a 2026 |
+| `valor_recebimentos_direitos_creditorios` | `Recebimentos_Direitos_Creditorios` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: recebimentos direitos creditorios. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `valor_pagamentos_despesas` | `Pagamentos_Despesas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos despesas. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `valor_pagamentos_senior` | `Pagamentos_Classe_Senior` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe senior. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `valor_pagamentos_senior_amortizacao_principal` | `Pagamentos_Classe_Senior_Amortizacao_Principal` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe senior amortizacao principal. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `valor_pagamentos_senior_juros` | `Pagamentos_Classe_Senior_Juros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe senior juros. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `valor_pagamentos_subordinada_mezanino` | `Pagamentos_Classe_Subordinada_Mezanino` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe subordinada mezanino. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `valor_pagamentos_subordinada_mezanino_amortizacao_principal` | `Pagamentos_Classe_Subordinada_Mezanino_Amortizacao_Principal` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe subordinada mezanino amortizacao principal. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `valor_pagamentos_subordinada_mezanino_juros` | `Pagamentos_Classe_Subordinada_Mezanino_Juros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe subordinada mezanino juros. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `valor_pagamentos_subordinada_junior` | `Pagamentos_Classe_Subordinada_Junior` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe subordinada junior. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `valor_pagamentos_subordinada_junior_amortizacao_principal` | `Pagamentos_Classe_Subordinada_Junior_Amortizacao_Principal` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe subordinada junior amortizacao principal. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `valor_pagamentos_subordinada_junior_juros` | `Pagamentos_Classe_Subordinada_Junior_Juros` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: pagamentos classe subordinada junior juros. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `valor_recebimentos_alienacao_caixa` | `Recebimentos_Alienacao_Caixa` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: recebimentos alienacao caixa. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `valor_aquisicao_caixa` | `Aquisicao_Caixa` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: aquisicao caixa. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `valor_aquisicao_novos_direitos_creditorios` | `Aquisicao_Novos_Direitos_Creditorios` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: aquisicao novos direitos creditorios. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `valor_outros_recebimentos` | `Outros_Recebimentos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros recebimentos. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `valor_outros_pagamentos` | `Outros_Pagamentos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros pagamentos. Só na tabela inf_mensal_cra_fluxo_caixa. | R$ | 2019 a 2026 |
+| `variacao_liquida_caixa` | `Variacao_Liquida_Caixa` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: variacao liquida caixa. Só na tabela inf_mensal_cra_fluxo_caixa. | sem unidade definida pela fonte | 2019 a 2026 |
+| `companhia_emissora` | `Companhia_Emissora` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: companhia emissora. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `agente_fiduciario` | `Agente_Fiduciario` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: agente fiduciario. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `cnpj_agente_fiduciario` | `CNPJ_Agente_Fiduciario` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj agente fiduciario. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `nome_custodiante` | `Custodiante` | texto | Nome do Custodiante. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `cnpj_custodiante` | `CNPJ_Custodiante` | texto | CNPJ do Custodiante. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `instituicao_regime_fiduciario` | `Instituicao_Regime_Fiduciario` | lógico | Sem descrição no dicionário da CVM; pelo nome da coluna: instituicao regime fiduciario. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `revolvencia` | `Revolvencia` | lógico | Sem descrição no dicionário da CVM; pelo nome da coluna: revolvencia. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `numero_emissao` | `Numero_Emissao` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero emissao. Só na tabela inf_mensal_cra_geral. | unidades | 2019 a 2026 |
+| `nome_emissao` | `Nome_Emissao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome emissao. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `quantidade_series` | `Quantidade_Series` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade series. Só na tabela inf_mensal_cra_geral. | séries | 2019 a 2026 |
+| `data_emissao` | `Data_Emissao` | data | Data de Emissão. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `tipo_lastro` | `Tipo_Lastro` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo lastro. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `detalhamento_lastro` | `Detalhamento_Lastro` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: detalhamento lastro. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `sobrecolateralizacao` | `Sobrecolateralizacao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: sobrecolateralizacao. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `outras_caracteristicas_emissao` | `Outras_Caracteristicas_Emissao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: outras caracteristicas emissao. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `cadeia_producao` | `Cadeia_Producao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cadeia producao. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `tipo_segmento` | `Tipo_Segmento` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo segmento. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `especificacao_tipo_segmento` | `Especificacao_Tipo_Segmento` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: especificacao tipo segmento. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `tipo_retencao_risco` | `Tipo_Retencao_Risco` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo retencao risco. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `valor_retentor_risco` | `Retentor_Risco` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: retentor risco. Só na tabela inf_mensal_cra_geral. | R$ | 2019 a 2026 |
+| `agencia_classificadora` | `Agencia_Classificadora` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: agencia classificadora. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `cnpj_agencia_classificadora` | `CNPJ_Agencia_Classificadora` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj agencia classificadora. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `data_ultima_classificacao` | `Data_Ultima_Classificacao` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: data ultima classificacao. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `recomposicao_indice` | `Recomposicao_Indice` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: recomposicao indice. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
+| `valor_patrimonio_liquido_emissao` | `Patrimonio_Liquido_Emissao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: patrimonio liquido emissao. Só na tabela inf_mensal_cra_geral. | R$ | 2019 a 2026 |
+| `desempenho_emissao` | `Desempenho_Emissao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: desempenho emissao. Só na tabela inf_mensal_cra_geral. | — | 2019 a 2026 |
 
 ## No lake
-
-- Dataset `cvm/securit-cra`, particionado por `ano`; um arquivo Parquet por CSV (membro do ZIP).
-- O conversor lê o CSV (separador `;`, UTF-8 e, se falhar, ISO-8859-1), mantém os nomes de coluna do arquivo, deixa CNPJ, ISIN e códigos CVM como texto e **infere** os demais tipos (número ou texto): datas ficam como texto `AAAA-MM-DD`.
-- Linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
-- A partição vem do nome do arquivo (`..._AAAA`).
+- Dataset `cvm/securit-cra`, particionado por `ano`; um arquivo Parquet por CSV (membro do ZIP), com o nome `<arquivo>__<csv>.parquet` quando o bruto é um ZIP.
+- O Parquet é tipado (`quantilica.schema_version` 2), guiado por um contrato de colunas (`contratos/securit-cra.columns.toml`, empacotado com o fetcher): nomes por extenso (`CNPJ_Emissora` vira `cnpj_emissora`, `Data_Referencia` vira `data_referencia_documento`, `Versao` vira `versao`), datas `AAAA-MM-DD` como `date`, valores com ponto decimal como `decimal(p,s)` ou `float64`, sinalizadores `S`/`N` como `bool` e códigos (CNPJ, CEP, telefone, ISIN, código CVM) como texto, do jeito que a fonte publica. Uma coluna do CSV que o contrato não declara faz a conversão do arquivo falhar, e um valor que não converte vira nulo até 0,1% das linhas (`quantilica.cast_nulls` no rodapé).
+- O contrato tem 187 colunas: é a união das colunas das 9 tabelas do dataset, e o Parquet de cada tabela traz todas, com as que a tabela não tem em nulo (`quantilica.missing_columns` no rodapé). A coluna "Descrição" da tabela Variáveis diz em que tabelas ela existe.
+- O CSV é lido como texto (separador `;`, UTF-8 e, se falhar, ISO-8859-1) e linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
+- **Nomes antigos.** Até a versão 0.7.0 o lake guardava os cabeçalhos da fonte como vieram (`CNPJ_CIA`, `DT_REFER`...), com o tipo inferido de cada arquivo; a coluna "Na fonte" da tabela Variáveis traz, para cada coluna nova, o cabeçalho antigo (ou os cabeçalhos, quando a CVM mudou o nome entre eras). Os datasets só passam ao layout novo na reconstrução do lake da fonte a partir do bruto (data a registrar quando ela ocorrer).
+- A partição vem do nome do arquivo (`..._AAAA` ou `..._AAAA-MM`) e não é gravada como coluna do Parquet.
+- O esquema de referência (`securit-cra.schema.json`) vem do Parquet tipado da conversão de amostra.
 
 ## Cuidados de uso
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
-- **Várias versões por certificado e competência.** O arquivo traz cada reapresentação (`Versao`); para a posição vigente, escolha a maior `Versao` de cada `Codigo_Identificacao_Certificado` e `Data_Referencia`. A chave com `Versao` é única na maioria das tabelas.
-- **`CNPJ` de cedentes e devedores não é só CNPJ.** Em `inf_mensal_cra_cedente_devedor` (arquivo de 2026), de 10.933 linhas, 5.948 têm 14 dígitos, 275 têm 11 (CPF), 1.106 têm 1 dígito (valor de preenchimento) e 99 vêm vazias; a coluna traz espaços nas pontas em alguns valores. Valide o tamanho antes de tratar como CNPJ.
-- **`CNPJ_Emissora` com máscara.** Nas demais colunas de CNPJ (`CNPJ_Agente_Fiduciario`, `CNPJ_Custodiante`) o formato varia; normalize antes de juntar.
-- **Competência como primeiro dia do mês.** `Data_Referencia` vem como `AAAA-MM-01` nos informes mensais.
-- **Tipo inferido varia entre arquivos.** 2 coluna(s) (`Companhia_Securitizadora_Emissora`, `Retentor_Risco`) ficam com tipos diferentes em arquivos diferentes (por exemplo, número num arquivo e texto noutro, ou texto quando o arquivo traz a coluna toda vazia), porque o conversor infere o tipo de cada CSV. Converta com `CAST` ao ler vários arquivos.
+- **Várias versões por certificado e competência.** O arquivo traz cada reapresentação (`versao`); para a posição vigente, escolha a maior `versao` de cada `codigo_identificacao_certificado` e `data_referencia_documento`. A chave com `versao` é única na maioria das tabelas.
+- **`cnpj` de cedentes e devedores não é só cnpj.** Em `inf_mensal_cra_cedente_devedor` (arquivo de 2026), de 10.933 linhas, 5.948 têm 14 dígitos, 275 têm 11 (CPF), 1.106 têm 1 dígito (valor de preenchimento) e 99 vêm vazias; a coluna traz espaços nas pontas em alguns valores. Valide o tamanho antes de tratar como cnpj.
+- **`cnpj_emissora` com máscara.** Nas demais colunas de cnpj (`cnpj_agente_fiduciario`, `cnpj_custodiante`) o formato varia; normalize antes de juntar.
+- **Competência como primeiro dia do mês.** `data_referencia_documento` vem como `AAAA-MM-01` nos informes mensais.
+- **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 187 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
+- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
 
 ## Exemplos
 
@@ -441,7 +443,7 @@ Certificados distintos informados por mês em 2026.
 import duckdb
 
 duckdb.sql("""
-    SELECT Data_Referencia, count(DISTINCT Codigo_Identificacao_Certificado) AS certificados
+    SELECT data_referencia_documento, count(DISTINCT codigo_identificacao_certificado) AS certificados
     FROM read_parquet('lake/cvm/securit-cra/ano=2026/*__inf_mensal_cra_geral_2026.parquet')
     GROUP BY 1
     ORDER BY 1

@@ -14,24 +14,19 @@ dataset:
   formato_bruto: "ZIP com um CSV por tabela (ponto e vírgula), no espelho público da CVM"
   lake: {estado: convertido, particoes: [], chave: [], colunas: 32}
   unidades_de_medida:
-    VL_PATRIM_LIQ: "moeda (R$)"
-    CEP: "código ou número de identificação (sem unidade)"
-    DDD_TEL: "código ou número de identificação (sem unidade)"
-    TEL: "código ou número de identificação (sem unidade)"
-    DDD_FAX: "código ou número de identificação (sem unidade)"
-    FAX: "código ou número de identificação (sem unidade)"
+    valor_patrimonio_liquido: "R$"
   dados_pessoais:
-    - {coluna: LOGRADOURO, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: COMPL, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: BAIRRO, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: CEP, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: DDD_TEL, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: TEL, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: DDD_FAX, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: FAX, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: EMAIL, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: RESP, categoria: "nome de pessoa física (diretor, responsável ou representante)"}
-    - {coluna: EMAIL_RESP, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: logradouro, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: complemento, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: bairro, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: cep, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: ddd_telefone, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: telefone, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: ddd_fax, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: fax, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: email, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: responsavel, categoria: "nome de pessoa física (diretor, responsável ou representante)"}
+    - {coluna: email_responsavel, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
   eras: []
   revisado_em: 2026-11-16
   versao_fetcher: 0.4.0
@@ -62,8 +57,8 @@ Cadastro dos participantes intermediários registrados na CVM (bancos, corretora
 | Partições | — |
 | Chave | — |
 | Colunas | 32 |
-| Unidades de medida | `VL_PATRIM_LIQ`: moeda (R$); `CEP`: código ou número de identificação (sem unidade); `DDD_TEL`: código ou número de identificação (sem unidade); `TEL`: código ou número de identificação (sem unidade); `DDD_FAX`: código ou número de identificação (sem unidade); `FAX`: código ou número de identificação (sem unidade) |
-| Dados pessoais | `LOGRADOURO` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `COMPL` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `BAIRRO` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `CEP` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `DDD_TEL` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `TEL` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `DDD_FAX` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `FAX` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `EMAIL` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `RESP` (nome de pessoa física (diretor, responsável ou representante)); `EMAIL_RESP` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
+| Unidades de medida | `valor_patrimonio_liquido`: R$ |
+| Dados pessoais | `logradouro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `complemento` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `bairro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `cep` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `ddd_telefone` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `ddd_fax` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `fax` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `email` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `responsavel` (nome de pessoa física (diretor, responsável ou representante)); `email_responsavel` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
 | Eras | nenhuma |
 | Revisado em | 2026-11-16 |
 | Versão do fetcher | 0.4.0 |
@@ -79,68 +74,71 @@ Cadastro dos participantes intermediários registrados na CVM (bancos, corretora
 ## Conteúdo
 
 - Unidade de análise: um participante intermediário (na tabela de cadastro) ou um responsável de um participante (na tabela de responsáveis).
-- O cadastro traz 2.354 participantes no arquivo convertido: 1.846 com situação `CANCELADA`, 507 `EM FUNCIONAMENTO NORMAL` e 1 em `LIQUIDAÇÃO EXTRAJUDICIAL`. O tipo de participante (`TP_PARTIC`) tem 12 valores, entre eles distribuidoras (690), cooperativas de crédito (481), corretoras (375) e custodiantes de valores mobiliários (297).
+- O cadastro traz 2.354 participantes no arquivo convertido: 1.846 com situação `CANCELADA`, 507 `EM FUNCIONAMENTO NORMAL` e 1 em `LIQUIDAÇÃO EXTRAJUDICIAL`. O tipo de participante (`tipo_participacao`) tem 12 valores, entre eles distribuidoras (690), cooperativas de crédito (481), corretoras (375) e custodiantes de valores mobiliários (297).
 - Este dataset reúne 2 tabelas (um arquivo por tabela em cada período), gravadas como arquivos Parquet separados no mesmo dataset; o nome do arquivo no lake é `<arquivo de origem>__<csv>.parquet` (ou só o nome do CSV, quando o arquivo não é ZIP):
 
 | Tabela (nome do CSV sem o período) | Colunas | Linhas no maior arquivo convertido | Chave candidata (única no arquivo mais recente convertido) | O que é |
 |---|---|---|---|---|
-| `cad_intermed` | 28 | 2.354 | `CNPJ`, `DT_INI_SIT`, `CD_CVM` | o cadastro de cada participante, com situação, endereço e patrimônio líquido |
+| `cad_intermed` | 28 | 2.354 | `cnpj`, `data_inicio_situacao`, `codigo_cvm` | o cadastro de cada participante, com situação, endereço e patrimônio líquido |
 | `cad_intermed_resp` | 8 | 5.581 | não determinada | os responsáveis indicados por participante (diretores e contatos), um por linha |
 
 - Não há uma chave única comum às tabelas: cada tabela tem a sua (coluna acima).
 
 ## Variáveis
 
-Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de coluna são os do arquivo, sem normalização. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem. A coluna Período mostra os períodos das amostras convertidas em que a coluna aparece (`todo` = em todos os arquivos das tabelas em que existe).
+Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contrato de colunas; onde o dicionário não define a coluna, a célula diz "Sem descrição no dicionário da CVM". A coluna "Na fonte" traz o(s) cabeçalho(s) do CSV; "Tipo" é o do Parquet do lake. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `TP_PARTIC` | `TP_PARTIC` | texto | Tipo de participante | — | todo |
-| `CNPJ` | `CNPJ` | texto | Cadastro Nacional de Pessoas Jurídicas | — | todo |
-| `DENOM_SOCIAL` | `DENOM_SOCIAL` | texto | Denominação Social | — | todo |
-| `DENOM_COMERC` | `DENOM_COMERC` | texto | Denominação Comercial (só em: `cad_intermed`) | — | todo |
-| `DT_REG` | `DT_REG` | texto | Data de registro | — | todo |
-| `DT_CANCEL` | `DT_CANCEL` | texto | Data de cancelamento (só em: `cad_intermed`) | — | todo |
-| `MOTIVO_CANCEL` | `MOTIVO_CANCEL` | texto | Motivo de cancelamento (só em: `cad_intermed`) | — | todo |
-| `SIT` | `SIT` | texto | Situação (só em: `cad_intermed`) | — | todo |
-| `DT_INI_SIT` | `DT_INI_SIT` | texto | Data início da situação (só em: `cad_intermed`) | — | todo |
-| `CD_CVM` | `CD_CVM` | texto | Código CVM (só em: `cad_intermed`) | — | todo |
-| `SETOR_ATIV` | `SETOR_ATIV` | texto | Setor de atividade (só em: `cad_intermed`) | — | todo |
-| `CONTROLE_ACIONARIO` | `CONTROLE_ACIONARIO` | texto | Controle Acionário (só em: `cad_intermed`) | — | todo |
-| `VL_PATRIM_LIQ` | `VL_PATRIM_LIQ` | decimal | Valor do patrimônio líquido (só em: `cad_intermed`) | moeda (R$) | todo |
-| `DT_PATRIM_LIQ` | `DT_PATRIM_LIQ` | texto | Data do patrimônio líquido (só em: `cad_intermed`) | — | todo |
-| `TP_ENDER` | `TP_ENDER` | texto | Tipo de endereço (só em: `cad_intermed`) | — | todo |
-| `LOGRADOURO` | `LOGRADOURO` | texto | Logradouro (só em: `cad_intermed`) | — | todo |
-| `COMPL` | `COMPL` | texto | Complemento de endereço (só em: `cad_intermed`) | — | todo |
-| `BAIRRO` | `BAIRRO` | texto | Bairro (só em: `cad_intermed`) | — | todo |
-| `MUN` | `MUN` | texto | Nome do município (só em: `cad_intermed`) | — | todo |
-| `UF` | `UF` | texto | Unidade da Federação (só em: `cad_intermed`) | — | todo |
-| `PAIS` | `PAIS` | texto | País (só em: `cad_intermed`) | — | todo |
-| `CEP` | `CEP` | texto | CEP (só em: `cad_intermed`) | código ou número de identificação (sem unidade) | todo |
-| `DDD_TEL` | `DDD_TEL` | texto | Código de DDD (Telefone) (só em: `cad_intermed`) | código ou número de identificação (sem unidade) | todo |
-| `TEL` | `TEL` | texto | Telefone (só em: `cad_intermed`) | código ou número de identificação (sem unidade) | todo |
-| `DDD_FAX` | `DDD_FAX` | texto | Código de DDD (FAX) (só em: `cad_intermed`) | código ou número de identificação (sem unidade) | todo |
-| `FAX` | `FAX` | texto | FAX (só em: `cad_intermed`) | código ou número de identificação (sem unidade) | todo |
-| `EMAIL` | `EMAIL` | texto | Endereço de e-mail (só em: `cad_intermed`) | — | todo |
-| `SITE_WEB` | `SITE_WEB` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: site web (só em: `cad_intermed`) | — | todo |
-| `TP_RESP` | `TP_RESP` | texto | Tipo de responsável (só em: `cad_intermed_resp`) | — | todo |
-| `RESP` | `RESP` | texto | Nome do Responsável (só em: `cad_intermed_resp`) | — | todo |
-| `DT_INI_RESP` | `DT_INI_RESP` | texto | Data início de atuação do responsável (só em: `cad_intermed_resp`) | — | todo |
-| `EMAIL_RESP` | `EMAIL_RESP` | texto | Endereço de e-mail do responsável (só em: `cad_intermed_resp`) | — | todo |
+| `tipo_participacao` | `TP_PARTIC` | texto | Tipo de participante. | — | — |
+| `cnpj` | `CNPJ` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | — |
+| `denominacao_social` | `DENOM_SOCIAL` | texto | Denominação Social. | — | — |
+| `data_registro` | `DT_REG` | data | Data de registro. | — | — |
+| `denominacao_comercial` | `DENOM_COMERC` | texto | Denominação Comercial. Só na tabela cad_intermed. | — | — |
+| `data_cancelamento` | `DT_CANCEL` | data | Data de cancelamento. Só na tabela cad_intermed. | — | — |
+| `motivo_cancelamento` | `MOTIVO_CANCEL` | texto | Motivo de cancelamento. Só na tabela cad_intermed. | — | — |
+| `situacao` | `SIT` | texto | Situação. Só na tabela cad_intermed. | — | — |
+| `data_inicio_situacao` | `DT_INI_SIT` | data | Data início da situação. Só na tabela cad_intermed. | — | — |
+| `codigo_cvm` | `CD_CVM` | texto | Código CVM. Só na tabela cad_intermed. | — | — |
+| `setor_atividade` | `SETOR_ATIV` | texto | Setor de atividade. Só na tabela cad_intermed. | — | — |
+| `controle_acionario` | `CONTROLE_ACIONARIO` | texto | Controle Acionário. Só na tabela cad_intermed. | — | — |
+| `valor_patrimonio_liquido` | `VL_PATRIM_LIQ` | decimal | Valor do patrimônio líquido. Só na tabela cad_intermed. | R$ | — |
+| `data_patrimonio_liquido` | `DT_PATRIM_LIQ` | data | Data do patrimônio líquido. Só na tabela cad_intermed. | — | — |
+| `tipo_endereco` | `TP_ENDER` | texto | Tipo de endereço. Só na tabela cad_intermed. | — | — |
+| `logradouro` | `LOGRADOURO` | texto | Logradouro. Só na tabela cad_intermed. | — | — |
+| `complemento` | `COMPL` | texto | Complemento de endereço. Só na tabela cad_intermed. | — | — |
+| `bairro` | `BAIRRO` | texto | Bairro. Só na tabela cad_intermed. | — | — |
+| `nome_municipio` | `MUN` | texto | Nome do município. Só na tabela cad_intermed. | — | — |
+| `sigla_uf` | `UF` | texto | Sigla da unidade da federação (duas letras), como a fonte publica. Só na tabela cad_intermed. | — | — |
+| `nome_pais` | `PAIS` | texto | País. Só na tabela cad_intermed. | — | — |
+| `cep` | `CEP` | texto | CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só na tabela cad_intermed. | — | — |
+| `ddd_telefone` | `DDD_TEL` | texto | Código de DDD (Telefone). Só na tabela cad_intermed. | — | — |
+| `telefone` | `TEL` | texto | Telefone. Só na tabela cad_intermed. | — | — |
+| `ddd_fax` | `DDD_FAX` | texto | Código de DDD (FAX). Só na tabela cad_intermed. | — | — |
+| `fax` | `FAX` | texto | FAX. Só na tabela cad_intermed. | — | — |
+| `email` | `EMAIL` | texto | Endereço de e-mail. Só na tabela cad_intermed. | — | — |
+| `site_web` | `SITE_WEB` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: site web. Só na tabela cad_intermed. | — | — |
+| `tipo_responsavel` | `TP_RESP` | texto | Tipo de responsável. Só na tabela cad_intermed_resp. | — | — |
+| `responsavel` | `RESP` | texto | Nome do Responsável. Só na tabela cad_intermed_resp. | — | — |
+| `data_inicio_responsavel` | `DT_INI_RESP` | data | Data início de atuação do responsável. Só na tabela cad_intermed_resp. | — | — |
+| `email_responsavel` | `EMAIL_RESP` | texto | Endereço de e-mail do responsável. Só na tabela cad_intermed_resp. | — | — |
 
 ## No lake
-
-- Dataset `cvm/intermed-cad`, sem partição; um arquivo Parquet por CSV (membro do ZIP).
-- O conversor lê o CSV (separador `;`, UTF-8 e, se falhar, ISO-8859-1), mantém os nomes de coluna do arquivo, deixa CNPJ, ISIN e códigos CVM como texto e **infere** os demais tipos (número ou texto): datas ficam como texto `AAAA-MM-DD`.
-- Linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
+- Dataset `cvm/intermed-cad`, sem partição; um arquivo Parquet por CSV (membro do ZIP), com o nome `<arquivo>__<csv>.parquet` quando o bruto é um ZIP.
+- O Parquet é tipado (`quantilica.schema_version` 2), guiado por um contrato de colunas (`contratos/intermed-cad.columns.toml`, empacotado com o fetcher): nomes por extenso (`VL_PATRIM_LIQ` vira `valor_patrimonio_liquido`, `CD_CVM` vira `codigo_cvm`), datas `AAAA-MM-DD` como `date`, valores com ponto decimal como `decimal(p,s)` ou `float64`, sinalizadores `S`/`N` como `bool` e códigos (CNPJ, CEP, telefone, ISIN, código CVM) como texto, do jeito que a fonte publica. Uma coluna do CSV que o contrato não declara faz a conversão do arquivo falhar, e um valor que não converte vira nulo até 0,1% das linhas (`quantilica.cast_nulls` no rodapé).
+- O contrato tem 32 colunas: é a união das colunas das 2 tabelas do dataset, e o Parquet de cada tabela traz todas, com as que a tabela não tem em nulo (`quantilica.missing_columns` no rodapé). A coluna "Descrição" da tabela Variáveis diz em que tabelas ela existe.
+- O CSV é lido como texto (separador `;`, UTF-8 e, se falhar, ISO-8859-1) e linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
+- **Nomes antigos.** Até a versão 0.7.0 o lake guardava os cabeçalhos da fonte como vieram (`CNPJ_CIA`, `DT_REFER`...), com o tipo inferido de cada arquivo; a coluna "Na fonte" da tabela Variáveis traz, para cada coluna nova, o cabeçalho antigo (ou os cabeçalhos, quando a CVM mudou o nome entre eras). Os datasets só passam ao layout novo na reconstrução do lake da fonte a partir do bruto (data a registrar quando ela ocorrer).
+- O esquema de referência (`intermed-cad.schema.json`) vem do Parquet tipado da conversão de amostra.
 
 ## Cuidados de uso
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
-- **Cadastro com cancelados.** A maior parte das linhas é de participantes cancelados; filtre `SIT = 'EM FUNCIONAMENTO NORMAL'` para o conjunto ativo. O arquivo é o retrato do último dia útil: o histórico de situação só existe nas cópias que você guardar.
-- **Responsáveis.** A tabela `cad_intermed_resp` repete `TP_PARTIC`, `CNPJ` e `DENOM_SOCIAL` do participante em cada linha e tem uma linha por responsável; `TP_RESP` é nulo em 1.787 das 5.581 linhas (contatos sem tipo informado).
-- **Dados de contato e identificação.** O cadastro traz endereço, telefone, e-mail e nome de responsáveis (`RESP`, `EMAIL_RESP`); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
-- **CEP, DDD, telefone e CPF são texto.** `CEP`, `DDD_TEL`, `TEL`, `DDD_FAX`, `FAX` saem como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. Na fonte há CEP de 8 dígitos publicado com 7 (por exemplo, `4551010`), que o lake preserva como veio. **Mudança de contrato na versão 0.7.0 do fetcher:** até a 0.6.2 essas colunas saíam com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; o build reconverte o dataset (a revisão do conversor sobe).
+- **Cadastro com cancelados.** A maior parte das linhas é de participantes cancelados; filtre `situacao = 'EM FUNCIONAMENTO NORMAL'` para o conjunto ativo. O arquivo é o retrato do último dia útil: o histórico de situação só existe nas cópias que você guardar.
+- **Responsáveis.** A tabela `cad_intermed_resp` repete `tipo_participacao`, `cnpj` e `denominacao_social` do participante em cada linha e tem uma linha por responsável; `tipo_responsavel` é nulo em 1.787 das 5.581 linhas (contatos sem tipo informado).
+- **Dados de contato e identificação.** O cadastro traz endereço, telefone, e-mail e nome de responsáveis (`responsavel`, `email_responsavel`); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
+- **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 32 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
+- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
 
 ## Exemplos
 
@@ -150,9 +148,9 @@ Participantes ativos por tipo.
 import duckdb
 
 duckdb.sql("""
-    SELECT TP_PARTIC, count(*) AS participantes
+    SELECT tipo_participacao, count(*) AS participantes
     FROM read_parquet('lake/cvm/intermed-cad/cad_intermed__cad_intermed.parquet')
-    WHERE SIT = 'EM FUNCIONAMENTO NORMAL'
+    WHERE situacao = 'EM FUNCIONAMENTO NORMAL'
     GROUP BY 1
     ORDER BY 2 DESC
 """).show()

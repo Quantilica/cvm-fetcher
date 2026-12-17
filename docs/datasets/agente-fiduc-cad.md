@@ -13,13 +13,9 @@ dataset:
   granularidade: {espacial: "nacional (sem recorte geográfico)", temporal: "retrato do dia (cadastro vigente, sem histórico)"}
   formato_bruto: "CSV com ponto e vírgula, em arquivo CSV ou ZIP (um CSV por tabela dentro do ZIP) no espelho público da CVM"
   lake: {estado: convertido, particoes: [], chave: [], colunas: 16}
-  unidades_de_medida:
-    CEP: "código ou número de identificação (sem unidade)"
-    DDD_TEL: "código ou número de identificação (sem unidade)"
-    TEL: "código ou número de identificação (sem unidade)"
   dados_pessoais:
-    - {coluna: LOGRADOURO, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: CEP, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: logradouro, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: cep, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
   eras: []
   revisado_em: 2026-11-15
   versao_fetcher: 0.4.0
@@ -50,8 +46,8 @@ Cadastro dos agentes fiduciários registrados na CVM (Resolução CVM 17), em du
 | Partições | — |
 | Chave | — |
 | Colunas | 16 |
-| Unidades de medida | `CEP`: código ou número de identificação (sem unidade); `DDD_TEL`: código ou número de identificação (sem unidade); `TEL`: código ou número de identificação (sem unidade) |
-| Dados pessoais | `LOGRADOURO` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `CEP` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
+| Unidades de medida | — |
+| Dados pessoais | `logradouro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `cep` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
 | Eras | nenhuma |
 | Revisado em | 2026-11-15 |
 | Versão do fetcher | 0.4.0 |
@@ -71,45 +67,47 @@ Cadastro dos agentes fiduciários registrados na CVM (Resolução CVM 17), em du
 | Tabela (nome do CSV sem o ano) | Colunas | Linhas no maior arquivo convertido | Chave candidata (única no maior arquivo) |
 |---|---|---|---|
 | `cad_agente_fiduc_pf` | 5 | 47 | não determinada |
-| `cad_agente_fiduc_pj` | 15 | 71 | `CNPJ`, `DT_REG` |
+| `cad_agente_fiduc_pj` | 15 | 71 | `cnpj`, `data_registro` |
 
 - Não há uma chave única comum às tabelas: cada tabela tem a sua (coluna acima). Os arquivos de uma mesma competência ligam-se por identificador do documento ou do fundo (veja as colunas de cada tabela).
 
 ## Variáveis
 
-Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de coluna são os do arquivo, sem normalização. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem.
+Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contrato de colunas; onde o dicionário não define a coluna, a célula diz "Sem descrição no dicionário da CVM". A coluna "Na fonte" traz o(s) cabeçalho(s) do CSV; "Tipo" é o do Parquet do lake. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `AGENTE_FIDUC` | `AGENTE_FIDUC` | texto | Nome do Agente Fiduciário (só em: `cad_agente_fiduc_pf`) | — | todo |
-| `DT_REG` | `DT_REG` | texto | Data de registro | — | todo |
-| `DT_CANCEL` | `DT_CANCEL` | texto | Data de cancelamento | — | todo |
-| `SIT` | `SIT` | texto | Situação | — | todo |
-| `DT_INI_SIT` | `DT_INI_SIT` | texto | Data início da situação | — | todo |
-| `CNPJ` | `CNPJ` | texto | Cadastro Nacional de Pessoas Jurídicas (só em: `cad_agente_fiduc_pj`) | — | todo |
-| `DENOM_SOCIAL` | `DENOM_SOCIAL` | texto | Denominação Social (só em: `cad_agente_fiduc_pj`) | — | todo |
-| `LOGRADOURO` | `LOGRADOURO` | texto | Logradouro (só em: `cad_agente_fiduc_pj`) | — | todo |
-| `COMPL` | `COMPL` | texto | Complemento de endereço (só em: `cad_agente_fiduc_pj`) | — | todo |
-| `BAIRRO` | `BAIRRO` | texto | Bairro (só em: `cad_agente_fiduc_pj`) | — | todo |
-| `MUN` | `MUN` | texto | Nome do município (só em: `cad_agente_fiduc_pj`) | — | todo |
-| `UF` | `UF` | texto | Unidade da Federação (só em: `cad_agente_fiduc_pj`) | — | todo |
-| `PAIS` | `PAIS` | texto | País (só em: `cad_agente_fiduc_pj`) | — | todo |
-| `CEP` | `CEP` | texto | CEP (só em: `cad_agente_fiduc_pj`) | código ou número de identificação (sem unidade) | todo |
-| `DDD_TEL` | `DDD_TEL` | texto | Código de DDD (Telefone) (só em: `cad_agente_fiduc_pj`) | código ou número de identificação (sem unidade) | todo |
-| `TEL` | `TEL` | texto | Telefone (só em: `cad_agente_fiduc_pj`) | código ou número de identificação (sem unidade) | todo |
+| `data_registro` | `DT_REG` | data | Data de registro. | — | — |
+| `data_cancelamento` | `DT_CANCEL` | data | Data de cancelamento. | — | — |
+| `situacao` | `SIT` | texto | Situação. | — | — |
+| `data_inicio_situacao` | `DT_INI_SIT` | data | Data início da situação. | — | — |
+| `nome_agente_fiduc` | `AGENTE_FIDUC` | texto | Nome do Agente Fiduciário. Só na tabela cad_agente_fiduc_pf. | — | — |
+| `cnpj` | `CNPJ` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. Só na tabela cad_agente_fiduc_pj. | — | — |
+| `denominacao_social` | `DENOM_SOCIAL` | texto | Denominação Social. Só na tabela cad_agente_fiduc_pj. | — | — |
+| `logradouro` | `LOGRADOURO` | texto | Logradouro. Só na tabela cad_agente_fiduc_pj. | — | — |
+| `complemento` | `COMPL` | texto | Complemento de endereço. Só na tabela cad_agente_fiduc_pj. | — | — |
+| `bairro` | `BAIRRO` | texto | Bairro. Só na tabela cad_agente_fiduc_pj. | — | — |
+| `nome_municipio` | `MUN` | texto | Nome do município. Só na tabela cad_agente_fiduc_pj. | — | — |
+| `sigla_uf` | `UF` | texto | Sigla da unidade da federação (duas letras), como a fonte publica. Só na tabela cad_agente_fiduc_pj. | — | — |
+| `nome_pais` | `PAIS` | texto | País. Só na tabela cad_agente_fiduc_pj. | — | — |
+| `cep` | `CEP` | texto | CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só na tabela cad_agente_fiduc_pj. | — | — |
+| `ddd_telefone` | `DDD_TEL` | texto | Código de DDD (Telefone). Só na tabela cad_agente_fiduc_pj. | — | — |
+| `telefone` | `TEL` | texto | Telefone. Só na tabela cad_agente_fiduc_pj. | — | — |
 
 ## No lake
-
-- Dataset `cvm/agente-fiduc-cad`, sem partição; um arquivo Parquet por CSV (membro do ZIP).
-- O conversor lê o CSV (separador `;`, UTF-8 e, se falhar, ISO-8859-1), mantém os nomes de coluna do arquivo, deixa CNPJ, ISIN e códigos CVM como texto e **infere** os demais tipos (número ou texto): datas ficam como texto `AAAA-MM-DD`.
-- Linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
-- A partição vem do nome do arquivo (`..._AAAA` ou `..._AAAA-MM`); arquivos cujo nome traz o mês sem hífen (`..._AAAAMM`) ficam sem partição `ano`/`mes`.
+- Dataset `cvm/agente-fiduc-cad`, sem partição; um arquivo Parquet por CSV (membro do ZIP), com o nome `<arquivo>__<csv>.parquet` quando o bruto é um ZIP.
+- O Parquet é tipado (`quantilica.schema_version` 2), guiado por um contrato de colunas (`contratos/agente-fiduc-cad.columns.toml`, empacotado com o fetcher): nomes por extenso (`DT_REG` vira `data_registro`, `DT_CANCEL` vira `data_cancelamento`, `SIT` vira `situacao`), datas `AAAA-MM-DD` como `date`, valores com ponto decimal como `decimal(p,s)` ou `float64`, sinalizadores `S`/`N` como `bool` e códigos (CNPJ, CEP, telefone, ISIN, código CVM) como texto, do jeito que a fonte publica. Uma coluna do CSV que o contrato não declara faz a conversão do arquivo falhar, e um valor que não converte vira nulo até 0,1% das linhas (`quantilica.cast_nulls` no rodapé).
+- O contrato tem 16 colunas: é a união das colunas das 2 tabelas do dataset, e o Parquet de cada tabela traz todas, com as que a tabela não tem em nulo (`quantilica.missing_columns` no rodapé). A coluna "Descrição" da tabela Variáveis diz em que tabelas ela existe.
+- O CSV é lido como texto (separador `;`, UTF-8 e, se falhar, ISO-8859-1) e linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
+- **Nomes antigos.** Até a versão 0.7.0 o lake guardava os cabeçalhos da fonte como vieram (`CNPJ_CIA`, `DT_REFER`...), com o tipo inferido de cada arquivo; a coluna "Na fonte" da tabela Variáveis traz, para cada coluna nova, o cabeçalho antigo (ou os cabeçalhos, quando a CVM mudou o nome entre eras). Os datasets só passam ao layout novo na reconstrução do lake da fonte a partir do bruto (data a registrar quando ela ocorrer).
+- O esquema de referência (`agente-fiduc-cad.schema.json`) vem do Parquet tipado da conversão de amostra.
 
 ## Cuidados de uso
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
-- **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`LOGRADOURO`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
-- **CEP, DDD, telefone e CPF são texto.** `CEP`, `DDD_TEL`, `TEL` saem como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. **Mudança de contrato na versão 0.7.0 do fetcher:** até a 0.6.2 essas colunas saíam com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; o build reconverte o dataset (a revisão do conversor sobe).
+- **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`logradouro`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
+- **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 16 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
+- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
 
 ## Exemplos
 

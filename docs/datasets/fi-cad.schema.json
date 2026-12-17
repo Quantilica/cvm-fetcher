@@ -1,739 +1,535 @@
 {
   "fonte": "cvm",
   "dataset": "fi-cad",
-  "gerado_em": "2026-11-16T03:54:15+00:00",
+  "gerado_em": "2026-12-17T19:39:11+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "TP_FUNDO",
+      "nome": "data_registro",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "CNPJ_FUNDO",
+      "nome": "cnpj_fundo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DENOM_SOCIAL",
+      "nome": "denominacao_social",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_REG",
+      "nome": "situacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_CONST",
+      "nome": "data_inicio_situacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "CD_CVM",
+      "nome": "data_constituicao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_CANCEL",
+      "nome": "codigo_cvm",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "SIT",
+      "nome": "forma_condominio",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_INI_SIT",
+      "nome": "fundo_exclusivo",
       "tipos": [
-        "large_string"
+        "bool"
       ]
     },
     {
-      "nome": "DT_INI_ATIV",
+      "nome": "publico_alvo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_INI_EXERC",
+      "nome": "data_inicio_exercicio_social",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_FIM_EXERC",
+      "nome": "data_fim_exercicio_social",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "CLASSE",
+      "nome": "tributacao_longo_prazo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_INI_CLASSE",
+      "nome": "valor_patrimonio_liquido",
       "tipos": [
-        "large_string"
+        "decimal128(18, 2)"
       ]
     },
     {
-      "nome": "RENTAB_FUNDO",
+      "nome": "data_patrimonio_liquido",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "CONDOM",
+      "nome": "nome_diretor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "FUNDO_COTAS",
+      "nome": "cnpj_administrador",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "FUNDO_EXCLUSIVO",
+      "nome": "nome_administrador",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TRIB_LPRAZO",
+      "nome": "tipo_pessoa_gestor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PUBLICO_ALVO",
+      "nome": "cpf_cnpj_gestor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ENTID_INVEST",
+      "nome": "nome_gestor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TAXA_PERFM",
+      "nome": "cnpj_auditor",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "nome_auditor",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "cnpj_custodiante",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "nome_custodiante",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "cnpj_controlador",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "nome_controlador",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_fundo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_cancelamento",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "classe",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_inicio_classe",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "rentabilidade_fundo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "fundo_cotas",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "entidade_investimento",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "taxa_performance",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "INF_TAXA_PERFM",
+      "nome": "informacao_taxa_performance",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TAXA_ADM",
-      "tipos": [
-        "double"
-      ]
-    },
-    {
-      "nome": "INF_TAXA_ADM",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "VL_PATRIM_LIQ",
+      "nome": "taxa_administracao",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "DT_PATRIM_LIQ",
+      "nome": "informacao_taxa_administracao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DIRETOR",
+      "nome": "permitido_aplicacao_cem_por_cento_exterior",
       "tipos": [
-        "large_string"
+        "bool"
       ]
     },
     {
-      "nome": "CNPJ_ADMIN",
+      "nome": "classificacao_anbima",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ADMIN",
+      "nome": "codigo_registro_fundo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PF_PJ_GESTOR",
+      "nome": "codigo_registro_classe",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CPF_CNPJ_GESTOR",
+      "nome": "data_inicio",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "GESTOR",
+      "nome": "data_inicio_atividade",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "CNPJ_AUDITOR",
+      "nome": "data_inicio_administrador",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "AUDITOR",
+      "nome": "data_fim_administrador",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "CNPJ_CUSTODIANTE",
+      "nome": "data_inicio_auditor",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "CUSTODIANTE",
+      "nome": "data_fim_auditor",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "CNPJ_CONTROLADOR",
+      "nome": "data_fim_classe",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "CONTROLADOR",
+      "nome": "data_inicio_condominio",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "INVEST_CEMPR_EXTER",
+      "nome": "data_fim_condominio",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "CLASSE_ANBIMA",
+      "nome": "data_inicio_controlador",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_INI_ADMIN",
+      "nome": "data_fim_controlador",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_FIM_ADMIN",
+      "nome": "data_inicio_custodiante",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_INI_AUDITOR",
+      "nome": "data_fim_custodiante",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_FIM_AUDITOR",
+      "nome": "denominacao_comercial",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_FIM_CLASSE",
+      "nome": "data_inicio_denominacao_comercial",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_INI_CONDOM",
+      "nome": "data_fim_denominacao_comercial",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_FIM_CONDOM",
+      "nome": "data_inicio_denominacao_social",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_INI_CONTROLADOR",
+      "nome": "data_fim_denominacao_social",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_FIM_CONTROLADOR",
+      "nome": "data_inicio_diretor",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_INI_CUSTODIANTE",
+      "nome": "data_fim_diretor",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_FIM_CUSTODIANTE",
+      "nome": "data_inicio_fundo_exclusivo",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DENOM_COMERC",
+      "nome": "data_fim_fundo_exclusivo",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_INI_DENOM_COMERC",
+      "nome": "data_inicio_fundo_cotas",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_FIM_DENOM_COMERC",
+      "nome": "data_fim_fundo_cotas",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_INI_DENOM_SOCIAL",
+      "nome": "data_inicio_gestor",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_FIM_DENOM_SOCIAL",
+      "nome": "data_fim_gestor",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_INI_DIRETOR",
+      "nome": "data_inicio_publico_alvo",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_FIM_DIRETOR",
+      "nome": "data_fim_publico_alvo",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_INI_ST_EXCLUSIVO",
+      "nome": "data_inicio_rentabilidade",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_FIM_ST_EXCLUSIVO",
+      "nome": "data_fim_rentabilidade",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_INI_ST_COTAS",
+      "nome": "data_fim_situacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_FIM_ST_COTAS",
+      "nome": "data_inicio_taxa_administracao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_INI_GESTOR",
+      "nome": "data_inicio_taxa_performance",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_FIM_GESTOR",
+      "nome": "data_inicio_tributacao_longo_prazo",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_INI_PUBLICO_ALVO",
+      "nome": "data_fim_tributacao_longo_prazo",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_FIM_PUBLICO_ALVO",
+      "nome": "cnpj_classe",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_INI_RENTAB",
+      "nome": "tipo_classe",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_FIM_RENTAB",
+      "nome": "classificacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_FIM_SIT",
+      "nome": "indicador_desempenho",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_INI_TAXA_ADM",
+      "nome": "classe_cotas",
       "tipos": [
-        "large_string"
+        "bool"
       ]
     },
     {
-      "nome": "VL_TAXA_PERFM",
+      "nome": "classe_esg",
       "tipos": [
-        "double"
+        "bool"
       ]
     },
     {
-      "nome": "DS_TAXA_PERFM",
+      "nome": "data_adaptacao_rcvm175",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_INI_TAXA_PERFM",
+      "nome": "codigo_subclasse",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_INI_ST_TRIB_LPRAZO",
+      "nome": "previdenciario",
       "tipos": [
-        "large_string"
+        "bool"
       ]
     },
     {
-      "nome": "DT_FIM_ST_TRIB_LPRAZO",
+      "nome": "exclusivo_inr",
       "tipos": [
-        "large_string"
+        "bool"
       ]
     },
     {
-      "nome": "ID_Registro_Fundo",
+      "nome": "exclusivo_previdencia_complementar",
       "tipos": [
-        "int64"
-      ]
-    },
-    {
-      "nome": "ID_Registro_Classe",
-      "tipos": [
-        "int64"
-      ]
-    },
-    {
-      "nome": "CNPJ_Classe",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Codigo_CVM",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Data_Registro",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Data_Constituicao",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Data_Inicio",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Tipo_Classe",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Denominacao_Social",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Situacao",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Data_Inicio_Situacao",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Classificacao",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Indicador_Desempenho",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Classe_Cotas",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Classificacao_Anbima",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Tributacao_Longo_Prazo",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Entidade_Investimento",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Permitido_Aplicacao_CemPorCento_Exterior",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Classe_ESG",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Forma_Condominio",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Exclusivo",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Publico_Alvo",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Patrimonio_Liquido",
-      "tipos": [
-        "double"
-      ]
-    },
-    {
-      "nome": "Data_Patrimonio_Liquido",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "CNPJ_Auditor",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Auditor",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "CNPJ_Custodiante",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Custodiante",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "CNPJ_Controlador",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Controlador",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "CNPJ_Fundo",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Tipo_Fundo",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Data_Cancelamento",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Data_Adaptacao_RCVM175",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Data_Inicio_Exercicio_Social",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Data_Fim_Exercicio_Social",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Diretor",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "CNPJ_Administrador",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Administrador",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Tipo_Pessoa_Gestor",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "CPF_CNPJ_Gestor",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Gestor",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "ID_Subclasse",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Previdenciario",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Exclusivo_INR",
-      "tipos": [
-        "large_string"
-      ]
-    },
-    {
-      "nome": "Exclusivo_Previdencia_Complementar",
-      "tipos": [
-        "large_string"
+        "bool"
       ]
     }
   ],

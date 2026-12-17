@@ -13,15 +13,11 @@ dataset:
   granularidade: {espacial: "nacional (sem recorte geográfico)", temporal: "retrato do dia (cadastro vigente, sem histórico)"}
   formato_bruto: "CSV com ponto e vírgula, em arquivo CSV ou ZIP (um CSV por tabela dentro do ZIP) no espelho público da CVM"
   lake: {estado: convertido, particoes: [], chave: [], colunas: 26}
-  unidades_de_medida:
-    CEP: "código ou número de identificação (sem unidade)"
-    DDD: "código ou número de identificação (sem unidade)"
-    TEL: "código ou número de identificação (sem unidade)"
   dados_pessoais:
-    - {coluna: LOGRADOURO, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: CEP, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: DDD, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: EMAIL, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: logradouro, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: cep, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: ddd_telefone, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: email, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
   eras: []
   revisado_em: 2026-11-15
   versao_fetcher: 0.4.0
@@ -52,8 +48,8 @@ Cadastro dos consultores de valores mobiliários registrados na CVM: pessoas fí
 | Partições | — |
 | Chave | — |
 | Colunas | 26 |
-| Unidades de medida | `CEP`: código ou número de identificação (sem unidade); `DDD`: código ou número de identificação (sem unidade); `TEL`: código ou número de identificação (sem unidade) |
-| Dados pessoais | `LOGRADOURO` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `CEP` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `DDD` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `EMAIL` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
+| Unidades de medida | — |
+| Dados pessoais | `logradouro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `cep` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `ddd_telefone` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `email` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
 | Eras | nenhuma |
 | Revisado em | 2026-11-15 |
 | Versão do fetcher | 0.4.0 |
@@ -73,8 +69,8 @@ Cadastro dos consultores de valores mobiliários registrados na CVM: pessoas fí
 | Tabela (nome do CSV sem o ano) | Colunas | Linhas no maior arquivo convertido | Chave candidata (única no maior arquivo) |
 |---|---|---|---|
 | `cad_consultor_vlmob_diretor` | 3 | 788 | não determinada |
-| `cad_consultor_vlmob_pf` | 7 | 3.993 | `NOME`, `DT_CANCEL` |
-| `cad_consultor_vlmob_pj` | 20 | 1.095 | `CNPJ`, `DENOM_SOCIAL`, `DT_CANCEL` |
+| `cad_consultor_vlmob_pf` | 7 | 3.993 | `nome`, `data_cancelamento` |
+| `cad_consultor_vlmob_pj` | 20 | 1.095 | `cnpj`, `denominacao_social`, `data_cancelamento` |
 | `cad_consultor_vlmob_resp` | 3 | 1.682 | não determinada |
 | `cad_consultor_vlmob_socios` | 2 | 2.037 | não determinada |
 
@@ -82,49 +78,51 @@ Cadastro dos consultores de valores mobiliários registrados na CVM: pessoas fí
 
 ## Variáveis
 
-Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de coluna são os do arquivo, sem normalização. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem.
+Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contrato de colunas; onde o dicionário não define a coluna, a célula diz "Sem descrição no dicionário da CVM". A coluna "Na fonte" traz o(s) cabeçalho(s) do CSV; "Tipo" é o do Parquet do lake. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `CNPJ` | `CNPJ` | texto | Cadastro Nacional de Pessoas Jurídicas (só em: `cad_consultor_vlmob_diretor`, `cad_consultor_vlmob_pj`, `cad_consultor_vlmob_resp`, `cad_consultor_vlmob_socios`) | — | todo |
-| `DIRETOR` | `DIRETOR` | texto | Nome do Diretor Responsável (só em: `cad_consultor_vlmob_diretor`) | — | todo |
-| `DIRETOR_DEFAULT` | `DIRETOR_DEFAULT` | texto | Indica se o diretor é padrão (só em: `cad_consultor_vlmob_diretor`) | S/N | todo |
-| `NOME` | `NOME` | texto | Nome da Pessoa Física (só em: `cad_consultor_vlmob_pf`) | — | todo |
-| `DT_REG` | `DT_REG` | texto | Data de registro (só em: `cad_consultor_vlmob_pf`, `cad_consultor_vlmob_pj`) | — | todo |
-| `DT_CANCEL` | `DT_CANCEL` | texto | Data de cancelamento (só em: `cad_consultor_vlmob_pf`, `cad_consultor_vlmob_pj`) | — | todo |
-| `MOTIVO_CANCEL` | `MOTIVO_CANCEL` | texto | Motivo de cancelamento (só em: `cad_consultor_vlmob_pf`, `cad_consultor_vlmob_pj`) | — | todo |
-| `SIT` | `SIT` | texto | Situação (só em: `cad_consultor_vlmob_pf`, `cad_consultor_vlmob_pj`) | — | todo |
-| `DT_INI_SIT` | `DT_INI_SIT` | texto | Data início da situação (só em: `cad_consultor_vlmob_pf`, `cad_consultor_vlmob_pj`) | — | todo |
-| `SITE_ADMIN` | `SITE_ADMIN` | texto | Site do administrador (só em: `cad_consultor_vlmob_pf`, `cad_consultor_vlmob_pj`) | — | todo |
-| `DENOM_SOCIAL` | `DENOM_SOCIAL` | texto | Denominação Social (só em: `cad_consultor_vlmob_pj`) | — | todo |
-| `DENOM_COMERC` | `DENOM_COMERC` | texto | Denominação Comercial (só em: `cad_consultor_vlmob_pj`) | — | todo |
-| `CONTROLE_ACIONARIO` | `CONTROLE_ACIONARIO` | texto | Controle Acionário (só em: `cad_consultor_vlmob_pj`) | — | todo |
-| `TP_ENDER` | `TP_ENDER` | texto | Tipo de endereço (só em: `cad_consultor_vlmob_pj`) | — | todo |
-| `LOGRADOURO` | `LOGRADOURO` | texto | Logradouro (só em: `cad_consultor_vlmob_pj`) | — | todo |
-| `COMPL` | `COMPL` | texto | Complemento de endereço (só em: `cad_consultor_vlmob_pj`) | — | todo |
-| `BAIRRO` | `BAIRRO` | texto | Bairro (só em: `cad_consultor_vlmob_pj`) | — | todo |
-| `MUN` | `MUN` | texto | Nome do município (só em: `cad_consultor_vlmob_pj`) | — | todo |
-| `UF` | `UF` | texto | Unidade da Federação (só em: `cad_consultor_vlmob_pj`) | — | todo |
-| `CEP` | `CEP` | texto | CEP (só em: `cad_consultor_vlmob_pj`) | código ou número de identificação (sem unidade) | todo |
-| `DDD` | `DDD` | texto | Código DDD (só em: `cad_consultor_vlmob_pj`) | código ou número de identificação (sem unidade) | todo |
-| `TEL` | `TEL` | texto | Telefone (só em: `cad_consultor_vlmob_pj`) | código ou número de identificação (sem unidade) | todo |
-| `EMAIL` | `EMAIL` | texto | Endereço de e-mail (só em: `cad_consultor_vlmob_pj`) | — | todo |
-| `RESP` | `RESP` | texto | Nome do Responsável (só em: `cad_consultor_vlmob_resp`) | — | todo |
-| `TP_RESP` | `TP_RESP` | texto | Tipo de responsável (só em: `cad_consultor_vlmob_resp`) | — | todo |
-| `SOCIOS` | `SOCIOS` | texto | Domínio : (só em: `cad_consultor_vlmob_socios`) | — | todo |
+| `cnpj` | `CNPJ` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. Só nas tabelas cad_consultor_vlmob_diretor, cad_consultor_vlmob_pj, cad_consultor_vlmob_resp, cad_consultor_vlmob_socios. | — | — |
+| `data_registro` | `DT_REG` | data | Data de registro. Só nas tabelas cad_consultor_vlmob_pf, cad_consultor_vlmob_pj. | — | — |
+| `data_cancelamento` | `DT_CANCEL` | data | Data de cancelamento. Só nas tabelas cad_consultor_vlmob_pf, cad_consultor_vlmob_pj. | — | — |
+| `motivo_cancelamento` | `MOTIVO_CANCEL` | texto | Motivo de cancelamento. Só nas tabelas cad_consultor_vlmob_pf, cad_consultor_vlmob_pj. | — | — |
+| `situacao` | `SIT` | texto | Situação. Só nas tabelas cad_consultor_vlmob_pf, cad_consultor_vlmob_pj. | — | — |
+| `data_inicio_situacao` | `DT_INI_SIT` | data | Data início da situação. Só nas tabelas cad_consultor_vlmob_pf, cad_consultor_vlmob_pj. | — | — |
+| `site_administrador` | `SITE_ADMIN` | texto | Site do administrador. Só nas tabelas cad_consultor_vlmob_pf, cad_consultor_vlmob_pj. | — | — |
+| `nome_diretor` | `DIRETOR` | texto | Nome do Diretor Responsável. Só na tabela cad_consultor_vlmob_diretor. | — | — |
+| `diretor_default` | `DIRETOR_DEFAULT` | lógico | Indica se o diretor é padrão. Só na tabela cad_consultor_vlmob_diretor. | — | — |
+| `nome` | `NOME` | texto | Nome da Pessoa Física. Só na tabela cad_consultor_vlmob_pf. | — | — |
+| `denominacao_social` | `DENOM_SOCIAL` | texto | Denominação Social. Só na tabela cad_consultor_vlmob_pj. | — | — |
+| `denominacao_comercial` | `DENOM_COMERC` | texto | Denominação Comercial. Só na tabela cad_consultor_vlmob_pj. | — | — |
+| `controle_acionario` | `CONTROLE_ACIONARIO` | texto | Controle Acionário. Só na tabela cad_consultor_vlmob_pj. | — | — |
+| `tipo_endereco` | `TP_ENDER` | texto | Tipo de endereço. Só na tabela cad_consultor_vlmob_pj. | — | — |
+| `logradouro` | `LOGRADOURO` | texto | Logradouro. Só na tabela cad_consultor_vlmob_pj. | — | — |
+| `complemento` | `COMPL` | texto | Complemento de endereço. Só na tabela cad_consultor_vlmob_pj. | — | — |
+| `bairro` | `BAIRRO` | texto | Bairro. Só na tabela cad_consultor_vlmob_pj. | — | — |
+| `nome_municipio` | `MUN` | texto | Nome do município. Só na tabela cad_consultor_vlmob_pj. | — | — |
+| `sigla_uf` | `UF` | texto | Sigla da unidade da federação (duas letras), como a fonte publica. Só na tabela cad_consultor_vlmob_pj. | — | — |
+| `cep` | `CEP` | texto | CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só na tabela cad_consultor_vlmob_pj. | — | — |
+| `ddd_telefone` | `DDD` | texto | Código DDD. Só na tabela cad_consultor_vlmob_pj. | — | — |
+| `telefone` | `TEL` | texto | Telefone. Só na tabela cad_consultor_vlmob_pj. | — | — |
+| `email` | `EMAIL` | texto | Endereço de e-mail. Só na tabela cad_consultor_vlmob_pj. | — | — |
+| `responsavel` | `RESP` | texto | Nome do Responsável. Só na tabela cad_consultor_vlmob_resp. | — | — |
+| `tipo_responsavel` | `TP_RESP` | texto | Tipo de responsável. Só na tabela cad_consultor_vlmob_resp. | — | — |
+| `socios` | `SOCIOS` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: socios. Só na tabela cad_consultor_vlmob_socios. | — | — |
 
 ## No lake
-
-- Dataset `cvm/consultor-cad`, sem partição; um arquivo Parquet por CSV (membro do ZIP).
-- O conversor lê o CSV (separador `;`, UTF-8 e, se falhar, ISO-8859-1), mantém os nomes de coluna do arquivo, deixa CNPJ, ISIN e códigos CVM como texto e **infere** os demais tipos (número ou texto): datas ficam como texto `AAAA-MM-DD`.
-- Linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
-- A partição vem do nome do arquivo (`..._AAAA` ou `..._AAAA-MM`); arquivos cujo nome traz o mês sem hífen (`..._AAAAMM`) ficam sem partição `ano`/`mes`.
+- Dataset `cvm/consultor-cad`, sem partição; um arquivo Parquet por CSV (membro do ZIP), com o nome `<arquivo>__<csv>.parquet` quando o bruto é um ZIP.
+- O Parquet é tipado (`quantilica.schema_version` 2), guiado por um contrato de colunas (`contratos/consultor-cad.columns.toml`, empacotado com o fetcher): nomes por extenso (`CNPJ` vira `cnpj`, `DT_REG` vira `data_registro`, `DT_CANCEL` vira `data_cancelamento`), datas `AAAA-MM-DD` como `date`, valores com ponto decimal como `decimal(p,s)` ou `float64`, sinalizadores `S`/`N` como `bool` e códigos (CNPJ, CEP, telefone, ISIN, código CVM) como texto, do jeito que a fonte publica. Uma coluna do CSV que o contrato não declara faz a conversão do arquivo falhar, e um valor que não converte vira nulo até 0,1% das linhas (`quantilica.cast_nulls` no rodapé).
+- O contrato tem 26 colunas: é a união das colunas das 5 tabelas do dataset, e o Parquet de cada tabela traz todas, com as que a tabela não tem em nulo (`quantilica.missing_columns` no rodapé). A coluna "Descrição" da tabela Variáveis diz em que tabelas ela existe.
+- O CSV é lido como texto (separador `;`, UTF-8 e, se falhar, ISO-8859-1) e linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
+- **Nomes antigos.** Até a versão 0.7.0 o lake guardava os cabeçalhos da fonte como vieram (`CNPJ_CIA`, `DT_REFER`...), com o tipo inferido de cada arquivo; a coluna "Na fonte" da tabela Variáveis traz, para cada coluna nova, o cabeçalho antigo (ou os cabeçalhos, quando a CVM mudou o nome entre eras). Os datasets só passam ao layout novo na reconstrução do lake da fonte a partir do bruto (data a registrar quando ela ocorrer).
+- O esquema de referência (`consultor-cad.schema.json`) vem do Parquet tipado da conversão de amostra.
 
 ## Cuidados de uso
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
-- **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`LOGRADOURO`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
-- **CEP, DDD, telefone e CPF são texto.** `CEP`, `DDD`, `TEL` saem como texto, do jeito que a fonte publica, sem preencher zeros que ela não traz. **Mudança de contrato na versão 0.7.0 do fetcher:** até a 0.6.2 essas colunas saíam com o tipo inferido de cada arquivo (inteiro, em geral) e sem os zeros à esquerda; o build reconverte o dataset (a revisão do conversor sobe).
+- **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`logradouro`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
+- **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 26 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
+- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
 
 ## Exemplos
 

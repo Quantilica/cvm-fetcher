@@ -1,289 +1,289 @@
 {
   "fonte": "cvm",
   "dataset": "cia-cad",
-  "gerado_em": "2026-12-14T21:56:34+00:00",
+  "gerado_em": "2026-12-17T19:39:10+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "CNPJ_CIA",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DENOM_SOCIAL",
+      "nome": "denominacao_social",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DENOM_COMERC",
+      "nome": "denominacao_comercial",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_REG",
+      "nome": "data_registro",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_CONST",
+      "nome": "data_constituicao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "DT_CANCEL",
+      "nome": "data_cancelamento",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "MOTIVO_CANCEL",
+      "nome": "motivo_cancelamento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "SIT",
+      "nome": "situacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_INI_SIT",
+      "nome": "data_inicio_situacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "CD_CVM",
+      "nome": "codigo_cvm",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "SETOR_ATIV",
+      "nome": "setor_atividade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TP_MERC",
+      "nome": "tipo_mercado",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CATEG_REG",
+      "nome": "categoria_registro",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_INI_CATEG",
+      "nome": "data_inicio_categoria",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "SIT_EMISSOR",
+      "nome": "situacao_emissor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_INI_SIT_EMISSOR",
+      "nome": "data_inicio_situacao_emissor",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "CONTROLE_ACIONARIO",
+      "nome": "controle_acionario",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TP_ENDER",
+      "nome": "tipo_endereco",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "LOGRADOURO",
+      "nome": "logradouro",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "COMPL",
+      "nome": "complemento",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "BAIRRO",
+      "nome": "bairro",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "MUN",
+      "nome": "nome_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PAIS",
+      "nome": "nome_pais",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CEP",
+      "nome": "cep",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DDD_TEL",
+      "nome": "ddd_telefone",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TEL",
+      "nome": "telefone",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DDD_FAX",
+      "nome": "ddd_fax",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "FAX",
+      "nome": "fax",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "EMAIL",
+      "nome": "email",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TP_RESP",
+      "nome": "tipo_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "RESP",
+      "nome": "responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DT_INI_RESP",
+      "nome": "data_inicio_responsavel",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "LOGRADOURO_RESP",
+      "nome": "logradouro_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "COMPL_RESP",
+      "nome": "complemento_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "BAIRRO_RESP",
+      "nome": "bairro_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "MUN_RESP",
+      "nome": "nome_municipio_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "UF_RESP",
+      "nome": "sigla_uf_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "PAIS_RESP",
+      "nome": "nome_pais_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CEP_RESP",
+      "nome": "cep_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DDD_TEL_RESP",
+      "nome": "ddd_telefone_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "TEL_RESP",
+      "nome": "telefone_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "DDD_FAX_RESP",
+      "nome": "ddd_fax_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "FAX_RESP",
+      "nome": "fax_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "EMAIL_RESP",
+      "nome": "email_responsavel",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "CNPJ_AUDITOR",
+      "nome": "cnpj_auditor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "AUDITOR",
+      "nome": "nome_auditor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

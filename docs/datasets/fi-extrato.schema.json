@@ -1,117 +1,117 @@
 {
   "fonte": "cvm",
   "dataset": "fi-extrato",
-  "gerado_em": "2026-11-16T03:54:15+00:00",
+  "gerado_em": "2026-12-17T19:39:11+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "CNPJ_FUNDO",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
-      "periodo_fim": "2015"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "DENOM_SOCIAL",
+      "nome": "denominacao_social",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "DT_COMPTC",
+      "nome": "data_competencia",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CONDOM",
+      "nome": "condominio",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "NEGOC_MERC",
+      "nome": "negociacao_mercado",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "MERCADO",
+      "nome": "nome_mercado",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "TP_PRAZO",
+      "nome": "tipo_prazo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "PRAZO",
+      "nome": "prazo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "PUBLICO_ALVO",
+      "nome": "publico_alvo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "REG_ANBIMA",
+      "nome": "registro_anbima",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CLASSE_ANBIMA",
+      "nome": "classe_anbima",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "DISTRIB",
+      "nome": "distribuicao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "POLIT_INVEST",
+      "nome": "polit_investimento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "APLIC_MAX_FUNDO_LIGADO",
+      "nome": "percentual_aplicacao_maximo_fundo_ligado",
       "tipos": [
         "double"
       ],
@@ -119,120 +119,119 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "RESULT_CART_INCORP_PL",
+      "nome": "resultado_carteira_incorporacao_patrimonio_liquido",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "FUNDO_COTAS",
+      "nome": "fundo_cotas",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "FUNDO_ESPELHO",
+      "nome": "fundo_espelho",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "APLIC_MIN",
+      "nome": "valor_aplicacao_minimo",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "ATUALIZ_DIARIA_COTA",
+      "nome": "atualizacao_diaria_cota",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "PRAZO_ATUALIZ_COTA",
+      "nome": "prazo_atualizacao_cota",
       "tipos": [
-        "int64",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "COTA_EMISSAO",
+      "nome": "cota_emissao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "COTA_PL",
+      "nome": "cota_patrimonio_liquido",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "QT_DIA_CONVERSAO_COTA",
+      "nome": "quantidade_dia_conversao_cota",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "QT_DIA_PAGTO_COTA",
+      "nome": "quantidade_dia_pagto_cota",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "QT_DIA_RESGATE_COTAS",
+      "nome": "quantidade_dia_resgate_cotas",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "QT_DIA_PAGTO_RESGATE",
+      "nome": "quantidade_dia_pagto_resgate",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "TP_DIA_PAGTO_RESGATE",
+      "nome": "tipo_dia_pagto_resgate",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "TAXA_SAIDA_PAGTO_RESGATE",
+      "nome": "taxa_saida_pagto_resgate",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "TAXA_ADM",
+      "nome": "taxa_administracao",
       "tipos": [
         "double"
       ],
@@ -240,7 +239,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "TAXA_CUSTODIA_MAX",
+      "nome": "taxa_custodia_maximo",
       "tipos": [
         "double"
       ],
@@ -248,15 +247,15 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "EXISTE_TAXA_PERFM",
+      "nome": "existe_taxa_performance",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "TAXA_PERFM",
+      "nome": "taxa_performance",
       "tipos": [
         "double"
       ],
@@ -264,15 +263,15 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PARAM_TAXA_PERFM",
+      "nome": "parametro_taxa_performance",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_INDICE_REFER_TAXA_PERFM",
+      "nome": "percentual_indice_referencia_taxa_performance",
       "tipos": [
         "double"
       ],
@@ -280,39 +279,39 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "VL_CUPOM",
+      "nome": "valor_cupom",
       "tipos": [
-        "double"
+        "decimal128(18, 6)"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CALC_TAXA_PERFM",
+      "nome": "calculo_taxa_performance",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "INF_TAXA_PERFM",
+      "nome": "informacao_taxa_performance",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "EXISTE_TAXA_INGRESSO",
+      "nome": "existe_taxa_ingresso",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "TAXA_INGRESSO_REAL",
+      "nome": "taxa_ingresso_real",
       "tipos": [
         "double"
       ],
@@ -320,7 +319,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "TAXA_INGRESSO_PR",
+      "nome": "taxa_ingresso_pr",
       "tipos": [
         "double"
       ],
@@ -328,15 +327,15 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "EXISTE_TAXA_SAIDA",
+      "nome": "existe_taxa_saida",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "TAXA_SAIDA_REAL",
+      "nome": "taxa_saida_real",
       "tipos": [
         "double"
       ],
@@ -344,7 +343,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "TAXA_SAIDA_PR",
+      "nome": "taxa_saida_pr",
       "tipos": [
         "double"
       ],
@@ -352,31 +351,31 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "OPER_DERIV",
+      "nome": "operacao_derivativos",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "FINALIDADE_OPER_DERIV",
+      "nome": "finalidade_operacao_derivativos",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "OPER_VL_SUPERIOR_PL",
+      "nome": "operacao_vl_superior_patrimonio_liquido",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "FATOR_OPER_VL_SUPERIOR_PL",
+      "nome": "fator_operacao_vl_superior_patrimonio_liquido",
       "tipos": [
         "double"
       ],
@@ -384,47 +383,47 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "CONTRAP_LIGADO",
+      "nome": "contraparte_ligado",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "INVEST_EXTERIOR",
+      "nome": "investimento_exterior",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "APLIC_MAX_ATIVO_EXTERIOR",
+      "nome": "valor_aplicacao_maximo_ativo_exterior",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "ATIVO_CRED_PRIV",
+      "nome": "ativo_credito_privado",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "APLIC_MAX_ATIVO_CRED_PRIV",
+      "nome": "valor_aplicacao_maximo_ativo_credito_privado",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_INSTITUICAO_FINANC_MIN",
+      "nome": "percentual_instituicao_financeira_minimo",
       "tipos": [
         "double"
       ],
@@ -432,7 +431,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_INSTITUICAO_FINANC_MAX",
+      "nome": "percentual_instituicao_financeira_maximo",
       "tipos": [
         "double"
       ],
@@ -440,7 +439,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_CIA_MIN",
+      "nome": "percentual_cia_minimo",
       "tipos": [
         "double"
       ],
@@ -448,7 +447,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_CIA_MAX",
+      "nome": "percentual_cia_maximo",
       "tipos": [
         "double"
       ],
@@ -456,7 +455,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_FI_MIN",
+      "nome": "percentual_fi_minimo",
       "tipos": [
         "double"
       ],
@@ -464,7 +463,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_FI_MAX",
+      "nome": "percentual_fi_maximo",
       "tipos": [
         "double"
       ],
@@ -472,7 +471,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_UNIAO_MIN",
+      "nome": "percentual_uniao_minimo",
       "tipos": [
         "double"
       ],
@@ -480,7 +479,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_UNIAO_MAX",
+      "nome": "percentual_uniao_maximo",
       "tipos": [
         "double"
       ],
@@ -488,7 +487,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_ADMIN_GESTOR_MIN",
+      "nome": "percentual_administrador_gestor_minimo",
       "tipos": [
         "double"
       ],
@@ -496,7 +495,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_ADMIN_GESTOR_MAX",
+      "nome": "percentual_administrador_gestor_maximo",
       "tipos": [
         "double"
       ],
@@ -504,7 +503,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_EMISSOR_OUTRO_MIN",
+      "nome": "percentual_emissor_outro_minimo",
       "tipos": [
         "double"
       ],
@@ -512,7 +511,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_EMISSOR_OUTRO_MAX",
+      "nome": "percentual_emissor_outro_maximo",
       "tipos": [
         "double"
       ],
@@ -520,7 +519,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FI_MIN",
+      "nome": "percentual_cota_fi_minimo",
       "tipos": [
         "double"
       ],
@@ -528,7 +527,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FI_MAX",
+      "nome": "percentual_cota_fi_maximo",
       "tipos": [
         "double"
       ],
@@ -536,7 +535,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FIC_MIN",
+      "nome": "percentual_cota_fic_minimo",
       "tipos": [
         "double"
       ],
@@ -544,7 +543,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FIC_MAX",
+      "nome": "percentual_cota_fic_maximo",
       "tipos": [
         "double"
       ],
@@ -552,7 +551,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FI_QUALIF_MIN",
+      "nome": "percentual_cota_fi_qualificado_minimo",
       "tipos": [
         "double"
       ],
@@ -560,7 +559,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FI_QUALIF_MAX",
+      "nome": "percentual_cota_fi_qualificado_maximo",
       "tipos": [
         "double"
       ],
@@ -568,7 +567,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FIC_QUALIF_MIN",
+      "nome": "percentual_cota_fic_qualificado_minimo",
       "tipos": [
         "double"
       ],
@@ -576,7 +575,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FIC_QUALIF_MAX",
+      "nome": "percentual_cota_fic_qualificado_maximo",
       "tipos": [
         "double"
       ],
@@ -584,7 +583,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FI_PROF_MIN",
+      "nome": "percentual_cota_fi_profissional_minimo",
       "tipos": [
         "double"
       ],
@@ -592,7 +591,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FI_PROF_MAX",
+      "nome": "percentual_cota_fi_profissional_maximo",
       "tipos": [
         "double"
       ],
@@ -600,7 +599,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FIC_PROF_MIN",
+      "nome": "percentual_cota_fic_profissional_minimo",
       "tipos": [
         "double"
       ],
@@ -608,7 +607,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FIC_PROF_MAX",
+      "nome": "percentual_cota_fic_profissional_maximo",
       "tipos": [
         "double"
       ],
@@ -616,7 +615,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FII_MIN",
+      "nome": "percentual_cota_fii_minimo",
       "tipos": [
         "double"
       ],
@@ -624,7 +623,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FII_MAX",
+      "nome": "percentual_cota_fii_maximo",
       "tipos": [
         "double"
       ],
@@ -632,7 +631,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FIDC_MIN",
+      "nome": "percentual_cota_fidc_minimo",
       "tipos": [
         "double"
       ],
@@ -640,7 +639,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FIDC_MAX",
+      "nome": "percentual_cota_fidc_maximo",
       "tipos": [
         "double"
       ],
@@ -648,7 +647,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FICFIDC_MIN",
+      "nome": "percentual_cota_fic_fidc_minimo",
       "tipos": [
         "double"
       ],
@@ -656,7 +655,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FICFIDC_MAX",
+      "nome": "percentual_cota_fic_fidc_maximo",
       "tipos": [
         "double"
       ],
@@ -664,7 +663,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FIDC_NP_MIN",
+      "nome": "percentual_cota_fidc_nao_padronizado_minimo",
       "tipos": [
         "double"
       ],
@@ -672,7 +671,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FIDC_NP_MAX",
+      "nome": "percentual_cota_fidc_nao_padronizado_maximo",
       "tipos": [
         "double"
       ],
@@ -680,7 +679,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FICFIDC_NP_MIN",
+      "nome": "percentual_cota_fic_fidc_nao_padronizado_minimo",
       "tipos": [
         "double"
       ],
@@ -688,7 +687,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FICFIDC_NP_MAX",
+      "nome": "percentual_cota_fic_fidc_nao_padronizado_maximo",
       "tipos": [
         "double"
       ],
@@ -696,7 +695,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_ETF_MIN",
+      "nome": "percentual_cota_etf_minimo",
       "tipos": [
         "double"
       ],
@@ -704,7 +703,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_ETF_MAX",
+      "nome": "percentual_cota_etf_maximo",
       "tipos": [
         "double"
       ],
@@ -712,7 +711,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_CRI_MIN",
+      "nome": "percentual_cri_minimo",
       "tipos": [
         "double"
       ],
@@ -720,7 +719,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_CRI_MAX",
+      "nome": "percentual_cri_maximo",
       "tipos": [
         "double"
       ],
@@ -728,7 +727,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_TITPUB_MIN",
+      "nome": "percentual_titulo_publico_minimo",
       "tipos": [
         "double"
       ],
@@ -736,7 +735,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_TITPUB_MAX",
+      "nome": "percentual_titulo_publico_maximo",
       "tipos": [
         "double"
       ],
@@ -744,7 +743,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_OURO_MIN",
+      "nome": "percentual_ouro_minimo",
       "tipos": [
         "double"
       ],
@@ -752,7 +751,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_OURO_MAX",
+      "nome": "percentual_ouro_maximo",
       "tipos": [
         "double"
       ],
@@ -760,7 +759,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_TIT_INSTITUICAO_FINANC_BACEN_MIN",
+      "nome": "percentual_titulo_instituicao_financeira_bacen_minimo",
       "tipos": [
         "double"
       ],
@@ -768,7 +767,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_TIT_INSTITUICAO_FINANC_BACEN_MAX",
+      "nome": "percentual_titulo_instituicao_financeira_bacen_maximo",
       "tipos": [
         "double"
       ],
@@ -776,7 +775,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_VLMOB_MIN",
+      "nome": "percentual_valores_mobiliarios_minimo",
       "tipos": [
         "double"
       ],
@@ -784,7 +783,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_VLMOB_MAX",
+      "nome": "percentual_valores_mobiliarios_maximo",
       "tipos": [
         "double"
       ],
@@ -792,7 +791,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_ACAO_MIN",
+      "nome": "percentual_acao_minimo",
       "tipos": [
         "double"
       ],
@@ -800,7 +799,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_ACAO_MAX",
+      "nome": "percentual_acao_maximo",
       "tipos": [
         "double"
       ],
@@ -808,7 +807,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_DEBENTURE_MIN",
+      "nome": "percentual_debenture_minimo",
       "tipos": [
         "double"
       ],
@@ -816,7 +815,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_DEBENTURE_MAX",
+      "nome": "percentual_debenture_maximo",
       "tipos": [
         "double"
       ],
@@ -824,7 +823,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_NP_MIN",
+      "nome": "percentual_nao_padronizado_minimo",
       "tipos": [
         "double"
       ],
@@ -832,7 +831,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_NP_MAX",
+      "nome": "percentual_nao_padronizado_maximo",
       "tipos": [
         "double"
       ],
@@ -840,7 +839,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COMPROM_MIN",
+      "nome": "percentual_comprom_minimo",
       "tipos": [
         "double"
       ],
@@ -848,7 +847,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COMPROM_MAX",
+      "nome": "percentual_comprom_maximo",
       "tipos": [
         "double"
       ],
@@ -856,7 +855,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_DERIV_MIN",
+      "nome": "percentual_derivativos_minimo",
       "tipos": [
         "double"
       ],
@@ -864,7 +863,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_DERIV_MAX",
+      "nome": "percentual_derivativos_maximo",
       "tipos": [
         "double"
       ],
@@ -872,7 +871,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_ATIVO_OUTRO_MIN",
+      "nome": "percentual_ativo_outro_minimo",
       "tipos": [
         "double"
       ],
@@ -880,7 +879,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_ATIVO_OUTRO_MAX",
+      "nome": "percentual_ativo_outro_maximo",
       "tipos": [
         "double"
       ],
@@ -888,7 +887,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FMIEE_MIN",
+      "nome": "percentual_cota_fmiee_minimo",
       "tipos": [
         "double"
       ],
@@ -896,7 +895,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FMIEE_MAX",
+      "nome": "percentual_cota_fmiee_maximo",
       "tipos": [
         "double"
       ],
@@ -904,7 +903,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FIP_MIN",
+      "nome": "percentual_cota_fip_minimo",
       "tipos": [
         "double"
       ],
@@ -912,7 +911,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FIP_MAX",
+      "nome": "percentual_cota_fip_maximo",
       "tipos": [
         "double"
       ],
@@ -920,7 +919,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FICFIP_MIN",
+      "nome": "percentual_cota_fic_fip_minimo",
       "tipos": [
         "double"
       ],
@@ -928,7 +927,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "PR_COTA_FICFIP_MAX",
+      "nome": "percentual_cota_fic_fip_maximo",
       "tipos": [
         "double"
       ],
@@ -936,19 +935,11 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "TP_FUNDO_CLASSE",
+      "nome": "tipo_fundo_classe",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "CNPJ_FUNDO_CLASSE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2015",
       "periodo_fim": "2026"
     }
   ],

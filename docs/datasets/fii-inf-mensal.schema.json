@@ -1,45 +1,37 @@
 {
   "fonte": "cvm",
   "dataset": "fii-inf-mensal",
-  "gerado_em": "2026-11-16T03:58:45+00:00",
+  "gerado_em": "2026-12-17T19:39:12+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "CNPJ_Fundo",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "Data_Referencia",
-      "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Versao",
+      "nome": "data_referencia_documento",
       "tipos": [
-        "int64"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Total_Necessidades_Liquidez",
+      "nome": "versao",
       "tipos": [
-        "double"
+        "int32"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Disponibilidades",
+      "nome": "quantidade_cotas_emitidas",
       "tipos": [
         "double"
       ],
@@ -47,7 +39,303 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Titulos_Publicos",
+      "nome": "total_necessidades_liquidez",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_disponibilidades",
+      "tipos": [
+        "decimal128(18, 3)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_titulos_publicos",
+      "tipos": [
+        "decimal128(18, 3)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_titulos_privados",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_fundos_renda_fixa",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "total_investido",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_direitos_bens_imoveis",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_terrenos",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_imoveis_renda_acabados",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_imoveis_renda_construcao",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_imoveis_venda_acabados",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_imoveis_venda_construcao",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_outros_direitos_reais",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "quantidade_acoes",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_debentures",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_bonus_subscricao",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_certificados_deposito_valores_mobiliarios",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_cedulas_debentures",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "quantidade_fundo_acoes",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_fip",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_fii",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_fdic",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "quantidade_outras_cotas_fi",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_notas_promissorias",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "quantidade_acoes_sociedades_atividades_fii",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "quantidade_cotas_sociedades_atividades_fii",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "cepac",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_cri",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_letras_hipotecarias",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_lci",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_letras_imobiliarias_garantidas",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_outros_valores_mobliarios",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_valores_receber",
+      "tipos": [
+        "decimal128(18, 3)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_contas_receber_aluguel",
+      "tipos": [
+        "decimal128(18, 3)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_contas_receber_venda_imoveis",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_outros_valores_receber",
+      "tipos": [
+        "decimal128(21, 10)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_rendimentos_distribuir",
+      "tipos": [
+        "decimal128(18, 3)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "taxa_administracao_pagar",
       "tipos": [
         "double"
       ],
@@ -55,7 +343,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Titulos_Privados",
+      "nome": "taxa_performance_pagar",
       "tipos": [
         "double"
       ],
@@ -63,7 +351,239 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Fundos_Renda_Fixa",
+      "nome": "valor_obrigacoes_aquisicao_imoveis",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_adiantamento_venda_imoveis",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_adiantamento_alugueis",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_obrigacoes_securitizacao_recebiveis",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_instrumentos_financeiros_derivativos",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_provisoes_contigencias",
+      "tipos": [
+        "decimal128(18, 3)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_outros_valores_pagar",
+      "tipos": [
+        "decimal128(21, 10)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "total_passivo",
+      "tipos": [
+        "decimal128(18, 4)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_cri_cra",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_lci_lca",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "data_informacao_numero_cotistas",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "total_numero_cotistas",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_pessoa_fisica",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_pessoa_juridica_nao_financeira",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_banco_comercial",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_corretora_distribuidora",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_outras_pessoas_juridicas_financeira",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_investidores_nao_residentes",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_entidade_aberta_previdencia_complementar",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_entidade_fechada_previdencia_complementar",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_regime_proprio_previdencia_servidores_publicos",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_sociedade_seguradora_resseguradora",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_sociedade_capitalizacao_arrendamento_mercantil",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_fii",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_outros_fundos",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_distribuidores_fundo",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_outros_tipos",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_ativo",
+      "tipos": [
+        "decimal128(18, 3)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_patrimonio_liquido",
+      "tipos": [
+        "decimal128(18, 4)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_patrimonial_cotas",
       "tipos": [
         "double"
       ],
@@ -71,7 +591,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Total_Investido",
+      "nome": "percentual_despesas_taxa_administracao",
       "tipos": [
         "double"
       ],
@@ -79,7 +599,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direitos_Bens_Imoveis",
+      "nome": "percentual_despesas_agente_custodiante",
       "tipos": [
         "double"
       ],
@@ -87,7 +607,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Terrenos",
+      "nome": "percentual_rentabilidade_efetiva_mes",
       "tipos": [
         "double"
       ],
@@ -95,7 +615,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Imoveis_Renda_Acabados",
+      "nome": "percentual_rentabilidade_patrimonial_mes",
       "tipos": [
         "double"
       ],
@@ -103,7 +623,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Imoveis_Renda_Construcao",
+      "nome": "percentual_dividend_yield_mes",
       "tipos": [
         "double"
       ],
@@ -111,7 +631,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Imoveis_Venda_Acabados",
+      "nome": "percentual_amortizacao_cotas_mes",
       "tipos": [
         "double"
       ],
@@ -119,823 +639,267 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Imoveis_Venda_Construcao",
+      "nome": "data_entrega",
       "tipos": [
-        "double"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outros_Direitos_Reais",
+      "nome": "nome_fundo_classe",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Acoes",
+      "nome": "data_funcionamento",
       "tipos": [
-        "double"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Debentures",
+      "nome": "publico_alvo",
       "tipos": [
-        "double",
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Bonus_Subscricao",
+      "nome": "codigo_isin",
       "tipos": [
-        "double",
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Certificados_Deposito_Valores_Mobiliarios",
+      "nome": "fundo_exclusivo",
       "tipos": [
-        "double",
-        "int64"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Cedulas_Debentures",
+      "nome": "cotistas_vinculo_familiar",
       "tipos": [
-        "double",
-        "int64",
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Fundo_Acoes",
+      "nome": "mandato",
       "tipos": [
-        "double",
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "FIP",
+      "nome": "segmento_atuacao",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "FII",
+      "nome": "tipo_gestao",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "FDIC",
+      "nome": "prazo_duracao",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Cotas_FI",
+      "nome": "data_prazo_duracao",
       "tipos": [
-        "double"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Notas_Promissorias",
+      "nome": "encerramento_exercicio_social",
       "tipos": [
-        "double",
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Acoes_Sociedades_Atividades_FII",
+      "nome": "mercado_negociacao_bolsa",
       "tipos": [
-        "double"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Cotas_Sociedades_Atividades_FII",
+      "nome": "mercado_negociacao_mbo",
       "tipos": [
-        "double"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CEPAC",
+      "nome": "mercado_negociacao_mb",
       "tipos": [
-        "double"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CRI",
+      "nome": "entidade_administradora_bvmf",
       "tipos": [
-        "double",
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Letras_Hipotecarias",
+      "nome": "entidade_administradora_cetip",
       "tipos": [
-        "int64"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "LCI",
+      "nome": "nome_administrador",
       "tipos": [
-        "double",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "LIG",
+      "nome": "cnpj_administrador",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outros_Valores_Mobliarios",
+      "nome": "logradouro",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valores_Receber",
+      "nome": "numero_logradouro",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Contas_Receber_Aluguel",
+      "nome": "complemento",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Contas_Receber_Venda_Imoveis",
+      "nome": "bairro",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outros_Valores_Receber",
+      "nome": "nome_municipio",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Rendimentos_Distribuir",
+      "nome": "sigla_uf",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Taxa_Administracao_Pagar",
+      "nome": "cep",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Taxa_Performance_Pagar",
+      "nome": "telefone1",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Obrigacoes_Aquisicao_Imoveis",
+      "nome": "telefone2",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Adiantamento_Venda_Imoveis",
+      "nome": "telefone3",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Adiantamento_Alugueis",
+      "nome": "site",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Obrigacoes_Securitizacao_Recebiveis",
+      "nome": "email",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Instrumentos_Financeiros_Derivativos",
+      "nome": "tipo_fundo_classe",
       "tipos": [
-        "double",
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Provisoes_Contigencias",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Outros_Valores_Pagar",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Total_Passivo",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Data_Informacao_Numero_Cotistas",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Total_Numero_Cotistas",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_Pessoa_Fisica",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_Pessoa_Juridica_Nao_Financeira",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_Banco_Comercial",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_Corretora_Distribuidora",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_Outras_Pessoas_Juridicas_Financeira",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_Investidores_Nao_Residentes",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_Entidade_Aberta_Previdencia_Complementar",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_Entidade_Fechada_Previdência_Complementar",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_Regime_Proprio_Previdencia_Servidores_Publicos",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_Sociedade_Seguradora_Resseguradora",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_Sociedade_Capitalizacao_Arrendamento_Mercantil",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_FII",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_Outros_Fundos",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_Distribuidores_Fundo",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_Outros_Tipos",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Valor_Ativo",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Patrimonio_Liquido",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Cotas_Emitidas",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Valor_Patrimonial_Cotas",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Percentual_Despesas_Taxa_Administracao",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Percentual_Despesas_Agente_Custodiante",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Percentual_Rentabilidade_Efetiva_Mes",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Percentual_Rentabilidade_Patrimonial_Mes",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Percentual_Dividend_Yield_Mes",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Percentual_Amortizacao_Cotas_Mes",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Data_Entrega",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Nome_Fundo",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "Data_Funcionamento",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Publico_Alvo",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Codigo_ISIN",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Quantidade_Cotas_Emitidas",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Fundo_Exclusivo",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Cotistas_Vinculo_Familiar",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Mandato",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Segmento_Atuacao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Tipo_Gestao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Prazo_Duracao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Data_Prazo_Duracao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Encerramento_Exercicio_Social",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Mercado_Negociacao_Bolsa",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Mercado_Negociacao_MBO",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Mercado_Negociacao_MB",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Entidade_Administradora_BVMF",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Entidade_Administradora_CETIP",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Nome_Administrador",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "CNPJ_Administrador",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Logradouro",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Complemento",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Bairro",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Cidade",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Estado",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "CEP",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Telefone1",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Telefone2",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Telefone3",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Site",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Email",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "CNPJ_Fundo_Classe",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "CRI_CRA",
-      "tipos": [
-        "double",
-        "large_string"
-      ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "LCI_LCA",
-      "tipos": [
-        "double",
-        "large_string"
-      ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Tipo_Fundo_Classe",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Nome_Fundo_Classe",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2021",
       "periodo_fim": "2026"
     }
   ],

@@ -1,143 +1,102 @@
 {
   "fonte": "cvm",
   "dataset": "fi-lamina",
-  "gerado_em": "2026-12-14T22:00:23+00:00",
+  "gerado_em": "2026-12-17T19:39:11+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "CNPJ_FUNDO",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2023-10"
-    },
-    {
-      "nome": "DENOM_SOCIAL",
-      "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "DT_COMPTC",
+      "nome": "denominacao_social",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "NM_FANTASIA",
+      "nome": "data_competencia",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "ENDER_ELETRONICO",
+      "nome": "tipo_fundo_classe",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "PUBLICO_ALVO",
+      "nome": "codigo_subclasse",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "RESTR_INVEST",
+      "nome": "nome_fantasia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "OBJETIVO",
+      "nome": "endereco_eletronico",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "POLIT_INVEST",
+      "nome": "publico_alvo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_ATIVO_EXTERIOR",
+      "nome": "restricao_investimento",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_ATIVO_CRED_PRIV",
+      "nome": "objetivo",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_ALAVANC",
+      "nome": "polit_investimento",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_ATIVO_EMISSOR",
-      "tipos": [
-        "double",
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "DERIV_PROTECAO_CARTEIRA",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "RISCO_PERDA",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "RISCO_PERDA_NEGATIVO",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "PR_PL_APLIC_MAX_FUNDO_UNICO",
+      "nome": "percentual_patrimonio_liquido_ativo_exterior",
       "tipos": [
         "double"
       ],
@@ -145,7 +104,7 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "INVEST_INICIAL_MIN",
+      "nome": "percentual_patrimonio_liquido_ativo_credito_privado",
       "tipos": [
         "double"
       ],
@@ -153,7 +112,7 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "INVEST_ADIC",
+      "nome": "percentual_patrimonio_liquido_alavancagem",
       "tipos": [
         "double"
       ],
@@ -161,7 +120,7 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "RESGATE_MIN",
+      "nome": "percentual_ativo_emissor",
       "tipos": [
         "double"
       ],
@@ -169,95 +128,31 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "HORA_APLIC_RESGATE",
+      "nome": "derivativos_protecao_carteira",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_MIN_PERMAN",
+      "nome": "risco_perda",
       "tipos": [
-        "double"
+        "bool"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "QT_DIA_CAREN",
+      "nome": "risco_perda_negativo",
       "tipos": [
-        "int64"
+        "bool"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "CONDIC_CAREN",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "CONVERSAO_COTA_COMPRA",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "QT_DIA_CONVERSAO_COTA_COMPRA",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "CONVERSAO_COTA_CANC",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "QT_DIA_CONVERSAO_COTA_RESGATE",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "TP_DIA_PAGTO_RESGATE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "QT_DIA_PAGTO_RESGATE",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "TP_TAXA_ADM",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "TAXA_ADM",
+      "nome": "percentual_patrimonio_liquido_aplicacao_maximo_fundo_unico",
       "tipos": [
         "double"
       ],
@@ -265,7 +160,119 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAXA_ADM_MIN",
+      "nome": "valor_investimento_inicial_minimo",
+      "tipos": [
+        "decimal128(21, 4)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_investimento_adicional",
+      "tipos": [
+        "decimal128(21, 4)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_resgate_minimo",
+      "tipos": [
+        "decimal128(20, 4)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "horario_aplicacao_resgate",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_minimo_permanente",
+      "tipos": [
+        "decimal128(18, 4)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "quantidade_dia_carencia",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "condicao_carencia",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "conversao_cota_compra",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "quantidade_dia_conversao_cota_compra",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "conversao_cota_cancelamento",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "quantidade_dia_conversao_cota_resgate",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "tipo_dia_pagto_resgate",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "quantidade_dia_pagto_resgate",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "tipo_taxa_administracao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "taxa_administracao",
       "tipos": [
         "double"
       ],
@@ -273,7 +280,7 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAXA_ADM_MAX",
+      "nome": "taxa_administracao_minimo",
       "tipos": [
         "double"
       ],
@@ -281,15 +288,7 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAXA_ADM_OBS",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "TAXA_ENTR",
+      "nome": "taxa_administracao_maximo",
       "tipos": [
         "double"
       ],
@@ -297,23 +296,15 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "CONDIC_ENTR",
+      "nome": "taxa_administracao_observacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "QT_DIA_SAIDA",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "TAXA_SAIDA",
+      "nome": "taxa_entrada",
       "tipos": [
         "double"
       ],
@@ -321,23 +312,23 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "CONDIC_SAIDA",
+      "nome": "condicao_entrada",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "TAXA_PERFM",
+      "nome": "quantidade_dia_saida",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_DESPESA",
+      "nome": "taxa_saida",
       "tipos": [
         "double"
       ],
@@ -345,31 +336,23 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "DT_INI_DESPESA",
+      "nome": "condicao_saida",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "DT_FIM_DESPESA",
+      "nome": "taxa_performance",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "ENDER_ELETRONICO_DESPESA",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "VL_PATRIM_LIQ",
+      "nome": "percentual_patrimonio_liquido_despesa",
       "tipos": [
         "double"
       ],
@@ -377,15 +360,47 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "CLASSE_RISCO_ADMIN",
+      "nome": "data_inicio_despesa",
       "tipos": [
-        "int64"
+        "date32[day]"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_RENTAB_FUNDO_5ANO",
+      "nome": "data_fim_despesa",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "endereco_eletronico_despesa",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_patrimonio_liquido",
+      "tipos": [
+        "decimal128(19, 6)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "classe_risco_administrador",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "percentual_rentabilidade_fundo_5ano",
       "tipos": [
         "double"
       ],
@@ -393,15 +408,15 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "INDICE_REFER",
+      "nome": "indice_referencia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_VARIACAO_INDICE_REFER_5ANO",
+      "nome": "percentual_variacao_indice_referencia_5ano",
       "tipos": [
         "double"
       ],
@@ -409,39 +424,39 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "QT_ANO_PERDA",
+      "nome": "quantidade_ano_perda",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "DT_INI_ATIV_5ANO",
+      "nome": "data_inicio_atividade_5ano",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "ANO_SEM_RENTAB",
+      "nome": "ano_sem_rentabilidade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "CALC_RENTAB_FUNDO_GATILHO",
+      "nome": "calculo_rentabilidade_fundo_gatilho",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_VARIACAO_PERFM",
+      "nome": "percentual_variacao_performance",
       "tipos": [
         "double"
       ],
@@ -449,48 +464,183 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "CALC_RENTAB_FUNDO",
+      "nome": "calculo_rentabilidade_fundo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "RENTAB_GATILHO",
+      "nome": "rentabilidade_gatilho",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "DS_RENTAB_GATILHO",
+      "nome": "descricao_rentabilidade_gatilho",
       "tipos": [
-        "int64",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "ANO_EXEMPLO",
+      "nome": "ano_exemplo",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "ANO_ANTER_EXEMPLO",
+      "nome": "ano_anterior_exemplo",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_RESGATE_EXEMPLO",
+      "nome": "valor_resgate_exemplo",
+      "tipos": [
+        "decimal128(18, 6)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_imposto_exemplo",
+      "tipos": [
+        "decimal128(18, 6)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_taxa_entrada_exemplo",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_taxa_saida_exemplo",
+      "tipos": [
+        "decimal128(18, 4)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_ajuste_performance_exemplo",
+      "tipos": [
+        "decimal128(18, 6)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_despesa_exemplo",
+      "tipos": [
+        "decimal128(18, 6)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_despesa_3ano",
+      "tipos": [
+        "decimal128(18, 6)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_despesa_5ano",
+      "tipos": [
+        "decimal128(18, 6)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_retorno_3ano",
+      "tipos": [
+        "decimal128(18, 6)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_retorno_5ano",
+      "tipos": [
+        "decimal128(18, 6)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "remuneracao_distribuicao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "distribuicao_gestor_unico",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "conflito_venda",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "telefone_sac",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "endereco_eletronico_reclamacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "informacao_sac",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "tipo_ativo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "percentual_patrimonio_liquido_ativo",
       "tipos": [
         "double"
       ],
@@ -498,7 +648,15 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_IMPOSTO_EXEMPLO",
+      "nome": "ano_rentabilidade",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "percentual_rentabilidade_ano",
       "tipos": [
         "double"
       ],
@@ -506,7 +664,7 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_TAXA_ENTR_EXEMPLO",
+      "nome": "percentual_variacao_indice_referencia_ano",
       "tipos": [
         "double"
       ],
@@ -514,7 +672,7 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_TAXA_SAIDA_EXEMPLO",
+      "nome": "percentual_performance_indice_referencia_ano",
       "tipos": [
         "double"
       ],
@@ -522,7 +680,23 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_AJUSTE_PERFM_EXEMPLO",
+      "nome": "rentabilidade_ano_observacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "mes_rentabilidade",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "percentual_rentabilidade_mes",
       "tipos": [
         "double"
       ],
@@ -530,7 +704,7 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_DESPESA_EXEMPLO",
+      "nome": "percentual_variacao_indice_referencia_mes",
       "tipos": [
         "double"
       ],
@@ -538,7 +712,7 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_DESPESA_3ANO",
+      "nome": "percentual_performance_indice_referencia_mes",
       "tipos": [
         "double"
       ],
@@ -546,197 +720,13 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_DESPESA_5ANO",
+      "nome": "rentabilidade_mes_observacao",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "VL_RETORNO_3ANO",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "VL_RETORNO_5ANO",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "REMUN_DISTRIB",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "DISTRIB_GESTOR_UNICO",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "CONFLITO_VENDA",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "TEL_SAC",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "ENDER_ELETRONICO_RECLAMACAO",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "INF_SAC",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "TP_ATIVO",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "PR_PL_ATIVO",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "ANO_RENTAB",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "PR_RENTAB_ANO",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "PR_VARIACAO_INDICE_REFER_ANO",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "PR_PERFM_INDICE_REFER_ANO",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "RENTAB_ANO_OBS",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "MES_RENTAB",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "PR_RENTAB_MES",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "PR_VARIACAO_INDICE_REFER_MES",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "PR_PERFM_INDICE_REFER_MES",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "RENTAB_MES_OBS",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "TP_FUNDO_CLASSE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023-11",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "CNPJ_FUNDO_CLASSE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023-11",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "ID_SUBCLASSE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023-11",
       "periodo_fim": "2026-11"
     }
   ],
-  "arquivos": 380
+  "arquivos": 12
 }

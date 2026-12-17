@@ -1,107 +1,91 @@
 {
   "fonte": "cvm",
   "dataset": "fi-inf-diario",
-  "gerado_em": "2026-11-16T03:54:15+00:00",
+  "gerado_em": "2026-12-17T19:39:11+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "TP_FUNDO",
+      "nome": "tipo_fundo_classe",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
-      "periodo_fim": "2021-01"
+      "periodo_fim": "2026-12"
     },
     {
-      "nome": "CNPJ_FUNDO",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2021-01",
-      "periodo_fim": "2021-01"
+      "periodo_fim": "2026-12"
     },
     {
-      "nome": "DT_COMPTC",
+      "nome": "data_competencia",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2021-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-12"
     },
     {
-      "nome": "VL_TOTAL",
+      "nome": "valor_total",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2021-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-12"
     },
     {
-      "nome": "VL_QUOTA",
+      "nome": "valor_quota",
       "tipos": [
-        "double"
+        "decimal128(25, 12)"
       ],
       "periodo_inicio": "2021-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-12"
     },
     {
-      "nome": "VL_PATRIM_LIQ",
+      "nome": "valor_patrimonio_liquido",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2021-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-12"
     },
     {
-      "nome": "CAPTC_DIA",
+      "nome": "valor_captacao_dia",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2021-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-12"
     },
     {
-      "nome": "RESG_DIA",
+      "nome": "valor_resgate_dia",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2021-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-12"
     },
     {
-      "nome": "NR_COTST",
+      "nome": "numero_cotistas",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2021-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-12"
     },
     {
-      "nome": "TP_FUNDO_CLASSE",
+      "nome": "codigo_subclasse",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2023-12",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "CNPJ_FUNDO_CLASSE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023-12",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "ID_SUBCLASSE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023-12",
-      "periodo_fim": "2026-10"
+      "periodo_inicio": "2021-01",
+      "periodo_fim": "2026-12"
     }
   ],
   "arquivos": 3

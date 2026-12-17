@@ -1,318 +1,317 @@
 {
   "fonte": "cvm",
   "dataset": "securit-cra",
-  "gerado_em": "2026-11-16T04:00:19+00:00",
+  "gerado_em": "2026-12-17T19:39:13+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "CNPJ_Emissora",
+      "nome": "cnpj_emissora",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Emissora",
+      "nome": "data_referencia_documento",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Referencia",
+      "nome": "versao",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Versao",
+      "nome": "codigo_identificacao_certificado",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Entrega",
+      "nome": "data_entrega",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Certificado",
+      "nome": "nome_emissora",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Codigo_Identificacao_Certificado",
+      "nome": "nome_certificado",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Link_Download",
+      "nome": "link_download",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Parecer_Auditor",
+      "nome": "parecer_auditor",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ativo",
+      "nome": "valor_ativo",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direitos_Creditorios",
+      "nome": "valor_direitos_creditorios",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Creditos_A_Vencer_Sem_Parcelas_Atraso",
+      "nome": "valor_creditos_a_vencer_sem_parcelas_atraso",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Creditos_A_Vencer_Com_Parcelas_Atraso",
+      "nome": "valor_creditos_a_vencer_com_parcelas_atraso",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Creditos_Vencidos",
+      "nome": "valor_creditos_vencidos",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Reducao_Valor_Recuperacao",
+      "nome": "valor_reducao_valor_recuperacao",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Caixa_Equivalentes",
+      "nome": "valor_caixa_equivalentes",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Caixa_Titulos_Publicos_Federais",
+      "nome": "valor_caixa_titulos_publicos_federais",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Caixa_Cotas_Fundos",
+      "nome": "quantidade_caixa_cotas_fundos",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Caixa_Operacoes_Compromissadas",
+      "nome": "valor_caixa_operacoes_compromissadas",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Caixa_Outros",
+      "nome": "valor_caixa_outros",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ativo_Derivativos",
+      "nome": "valor_ativo_derivativos",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ativo_Contratos_Termo",
+      "nome": "valor_ativo_contratos_termo",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ativo_Futuros",
+      "nome": "valor_ativo_futuros",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ativo_Opcoes",
+      "nome": "valor_ativo_opcoes",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ativo_Swap",
+      "nome": "valor_ativo_swap",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outros_Ativos",
+      "nome": "valor_outros_ativos",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Passivo",
+      "nome": "valor_passivo",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Passivo_Derivativos",
+      "nome": "valor_passivo_derivativos",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Passivo_Contratos_Termo",
+      "nome": "valor_passivo_contratos_termo",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Passivo_Futuros",
+      "nome": "valor_passivo_futuros",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Passivo_Opcoes",
+      "nome": "valor_passivo_opcoes",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Passivo_Swap",
+      "nome": "valor_passivo_swap",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Atualizado_Emissao",
+      "nome": "valor_atualizado_emissao",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Reducao_Valor_Emissao",
+      "nome": "valor_reducao_valor_emissao",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outros_Passivos",
+      "nome": "valor_outros_passivos",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Companhia_Securitizadora_Emissora",
+      "nome": "valor_companhia_securitizadora_emissora",
       "tipos": [
-        "double",
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo",
+      "nome": "tipo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual",
+      "nome": "percentual",
       "tipos": [
         "double"
       ],
@@ -320,127 +319,127 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Classe",
+      "nome": "classe",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero_Serie",
+      "nome": "numero_serie",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Oferta",
+      "nome": "tipo_oferta",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Codigo_CETIP",
+      "nome": "codigo_cetip",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Codigo_ISIN",
+      "nome": "codigo_isin",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Vencimento",
+      "nome": "data_vencimento",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Situacao",
+      "nome": "situacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Total_Integralizado",
+      "nome": "valor_total_integralizado",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Taxa_Juros",
+      "nome": "taxa_juros",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Periodicidade",
+      "nome": "pagamento_periodicidade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Mes_Base",
+      "nome": "pagamento_mes_base",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Certificados",
+      "nome": "quantidade_certificados",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Certificados",
+      "nome": "valor_certificados",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Rendimentos",
+      "nome": "valor_rendimentos",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Amortizacoes",
+      "nome": "valor_amortizacoes",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Rentabilidade",
+      "nome": "rentabilidade",
       "tipos": [
         "double"
       ],
@@ -448,15 +447,15 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Classificacao_Risco_Atual",
+      "nome": "classificacao_risco_atualizacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Indice_Subordinacao_Minimo",
+      "nome": "indice_subordinacao_minimo",
       "tipos": [
         "double"
       ],
@@ -464,7 +463,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Indice_Subordinacao_Data_Base",
+      "nome": "indice_subordinacao_data_base",
       "tipos": [
         "double"
       ],
@@ -472,575 +471,575 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mercado_Termo_Juros",
+      "nome": "valor_mercado_termo_juros",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mercado_Termo_Commodities_Agricolas",
+      "nome": "valor_mercado_termo_commodities_agricolas",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mercado_Termo_Cambio",
+      "nome": "valor_mercado_termo_cambio",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mercado_Termo_Outros",
+      "nome": "valor_mercado_termo_outros",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Futuros_Juros",
+      "nome": "valor_futuros_juros",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Futuros_Commodities_Agricolas",
+      "nome": "valor_futuros_commodities_agricolas",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Futuros_Cambio",
+      "nome": "valor_futuros_cambio",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Futuros_Outros",
+      "nome": "valor_futuros_outros",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Opcoes_Juros",
+      "nome": "valor_opcoes_juros",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Opcoes_Commodities_Agricolas",
+      "nome": "valor_opcoes_commodities_agricolas",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Opcoes_Cambio",
+      "nome": "valor_opcoes_cambio",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Opcoes_Outros",
+      "nome": "valor_opcoes_outros",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Swap_Juros",
+      "nome": "valor_swap_juros",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Swap_Commodities_Agricolas",
+      "nome": "valor_swap_commodities_agricolas",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Swap_Cambio",
+      "nome": "valor_swap_cambio",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Swap_Outros",
+      "nome": "valor_swap_outros",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Despesas",
+      "nome": "valor_pagamento_despesas",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Despesas_Ate30Dias",
+      "nome": "valor_pagamento_despesas_ate30dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Despesas_31a60Dias",
+      "nome": "valor_pagamento_despesas_31a60dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Despesas_61a90Dias",
+      "nome": "valor_pagamento_despesas_61a90dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Despesas_91a120Dias",
+      "nome": "valor_pagamento_despesas_91a120dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Despesas_121a150Dias",
+      "nome": "valor_pagamento_despesas_121a150dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Despesas_151a180Dias",
+      "nome": "valor_pagamento_despesas_151a180dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Despesas_181a360Dias",
+      "nome": "valor_pagamento_despesas_181a360dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Despesas_Acima361Dias",
+      "nome": "valor_pagamento_despesas_acima361dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Investidores",
+      "nome": "valor_pagamento_investidores",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Investidores_Ate30Dias",
+      "nome": "valor_pagamento_investidores_ate30dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Investidores_31a60Dias",
+      "nome": "valor_pagamento_investidores_31a60dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Investidores_61a90Dias",
+      "nome": "valor_pagamento_investidores_61a90dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Investidores_91a120Dias",
+      "nome": "valor_pagamento_investidores_91a120dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Investidores_121a150Dias",
+      "nome": "valor_pagamento_investidores_121a150dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Investidores_151a180Dias",
+      "nome": "valor_pagamento_investidores_151a180dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Investidores_181a360Dias",
+      "nome": "valor_pagamento_investidores_181a360dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamento_Investidores_Acima361Dias",
+      "nome": "valor_pagamento_investidores_acima361dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Parcelas_Atraso",
+      "nome": "valor_parcelas_atraso",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direitos_Creditorios_Receber",
+      "nome": "valor_direitos_creditorios_receber",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direitos_Creditorios_Receber_Producao",
+      "nome": "valor_direitos_creditorios_receber_producao",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direitos_Creditorios_Receber_Comercializacao",
+      "nome": "valor_direitos_creditorios_receber_comercializacao",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direitos_Creditorios_Receber_Beneficiamento",
+      "nome": "valor_direitos_creditorios_receber_beneficiamento",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direitos_Creditorios_Receber_Industrializacao",
+      "nome": "valor_direitos_creditorios_receber_industrializacao",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direitos_Creditorios_Receber_Producao_Insumos",
+      "nome": "valor_direitos_creditorios_receber_producao_insumos",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direitos_Creditorios_Receber_Comercializacao_Insumos",
+      "nome": "valor_direitos_creditorios_receber_comercializacao_insumos",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direitos_Creditorios_Receber_Beneficiamento_Insumos",
+      "nome": "valor_direitos_creditorios_receber_beneficiamento_insumos",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direitos_Creditorios_Receber_Industrializacao_Insumos",
+      "nome": "valor_direitos_creditorios_receber_industrializacao_insumos",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direitos_Creditorios_Receber_Producao_Maquinas",
+      "nome": "valor_direitos_creditorios_receber_producao_maquinas",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direitos_Creditorios_Receber_Comercializacao_Maquinas",
+      "nome": "valor_direitos_creditorios_receber_comercializacao_maquinas",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direitos_Creditorios_Receber_Beneficiamento_Maquinas",
+      "nome": "valor_direitos_creditorios_receber_beneficiamento_maquinas",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Direitos_Creditorios_Receber_Industrializacao_Maquinas",
+      "nome": "valor_direitos_creditorios_receber_industrializacao_maquinas",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Concentracao",
+      "nome": "concentracao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "A_Vencer",
+      "nome": "valor_a_vencer",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "A_Vencer_Ate30Dias",
+      "nome": "valor_a_vencer_ate30dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "A_Vencer_31a60Dias",
+      "nome": "valor_a_vencer_31a60dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "A_Vencer_61a90Dias",
+      "nome": "valor_a_vencer_61a90dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "A_Vencer_91a120Dias",
+      "nome": "valor_a_vencer_91a120dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "A_Vencer_121a150Dias",
+      "nome": "valor_a_vencer_121a150dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "A_Vencer_151a180Dias",
+      "nome": "valor_a_vencer_151a180dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "A_Vencer_181a360Dias",
+      "nome": "valor_a_vencer_181a360dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "A_Vencer_Acima361Dias",
+      "nome": "valor_a_vencer_acima361dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nao_Pagos",
+      "nome": "valor_nao_pagos",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nao_Pagos_Ate30Dias",
+      "nome": "valor_nao_pagos_ate30dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nao_Pagos_31a60Dias",
+      "nome": "valor_nao_pagos_31a60dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nao_Pagos_61a90Dias",
+      "nome": "valor_nao_pagos_61a90dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nao_Pagos_91a120Dias",
+      "nome": "valor_nao_pagos_91a120dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nao_Pagos_121a150Dias",
+      "nome": "valor_nao_pagos_121a150dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nao_Pagos_151a180Dias",
+      "nome": "valor_nao_pagos_151a180dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nao_Pagos_181a360Dias",
+      "nome": "valor_nao_pagos_181a360dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nao_Pagos_Acima361Dias",
+      "nome": "valor_nao_pagos_acima361dias",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pre_Pagamentos",
+      "nome": "valor_pre_pagamentos",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pre_Pagamento_Lastro",
+      "nome": "valor_pre_pagamento_lastro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pre_Pagamento_Impacto",
+      "nome": "pre_pagamento_impacto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Dividas_Emissor_Securitizadora",
+      "nome": "valor_dividas_emissor_securitizadora",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Coobrigacao_Cedentes",
+      "nome": "percentual_coobrigacao_cedentes",
       "tipos": [
         "double"
       ],
@@ -1048,7 +1047,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Outras_Garantias",
+      "nome": "percentual_outras_garantias",
       "tipos": [
         "double"
       ],
@@ -1056,7 +1055,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Garantias_Exceto_Coobrigacao",
+      "nome": "percentual_garantias_exceto_coobrigacao",
       "tipos": [
         "double"
       ],
@@ -1064,231 +1063,231 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Periodicidade_Avaliacao_Garantias",
+      "nome": "periodicidade_avaliacao_garantias",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Duration_Carteira",
+      "nome": "duration_carteira",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Relacao_Total_Emissao",
+      "nome": "valor_relacao_total_emissao",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Consideracoes",
+      "nome": "outras_consideracoes",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Maior_Devedor",
+      "nome": "valor_maior_devedor",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Cinco_Maiores_Devedores",
+      "nome": "valor_cinco_maiores_devedores",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Dez_Maiores_Devedores",
+      "nome": "valor_dez_maiores_devedores",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Vinte_Maiores_Devedores",
+      "nome": "valor_vinte_maiores_devedores",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Maior_Cedente",
+      "nome": "valor_maior_cedente",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Cinco_Maiores_Cedentes",
+      "nome": "valor_cinco_maiores_cedentes",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Dez_Maiores_Cedentes",
+      "nome": "valor_dez_maiores_cedentes",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Vinte_Maiores_Cedentes",
+      "nome": "valor_vinte_maiores_cedentes",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Recebimentos_Direitos_Creditorios",
+      "nome": "valor_recebimentos_direitos_creditorios",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamentos_Despesas",
+      "nome": "valor_pagamentos_despesas",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamentos_Classe_Senior",
+      "nome": "valor_pagamentos_senior",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamentos_Classe_Senior_Amortizacao_Principal",
+      "nome": "valor_pagamentos_senior_amortizacao_principal",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamentos_Classe_Senior_Juros",
+      "nome": "valor_pagamentos_senior_juros",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamentos_Classe_Subordinada_Mezanino",
+      "nome": "valor_pagamentos_subordinada_mezanino",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamentos_Classe_Subordinada_Mezanino_Amortizacao_Principal",
+      "nome": "valor_pagamentos_subordinada_mezanino_amortizacao_principal",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamentos_Classe_Subordinada_Mezanino_Juros",
+      "nome": "valor_pagamentos_subordinada_mezanino_juros",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamentos_Classe_Subordinada_Junior",
+      "nome": "valor_pagamentos_subordinada_junior",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamentos_Classe_Subordinada_Junior_Amortizacao_Principal",
+      "nome": "valor_pagamentos_subordinada_junior_amortizacao_principal",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pagamentos_Classe_Subordinada_Junior_Juros",
+      "nome": "valor_pagamentos_subordinada_junior_juros",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Recebimentos_Alienacao_Caixa",
+      "nome": "valor_recebimentos_alienacao_caixa",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Aquisicao_Caixa",
+      "nome": "valor_aquisicao_caixa",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Aquisicao_Novos_Direitos_Creditorios",
+      "nome": "valor_aquisicao_novos_direitos_creditorios",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outros_Recebimentos",
+      "nome": "valor_outros_recebimentos",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outros_Pagamentos",
+      "nome": "valor_outros_pagamentos",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Variacao_Liquida_Caixa",
+      "nome": "variacao_liquida_caixa",
       "tipos": [
         "double"
       ],
@@ -1296,214 +1295,213 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Companhia_Emissora",
+      "nome": "companhia_emissora",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Agente_Fiduciario",
+      "nome": "agente_fiduciario",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Agente_Fiduciario",
+      "nome": "cnpj_agente_fiduciario",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Custodiante",
+      "nome": "nome_custodiante",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Custodiante",
+      "nome": "cnpj_custodiante",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Instituicao_Regime_Fiduciario",
+      "nome": "instituicao_regime_fiduciario",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Revolvencia",
+      "nome": "revolvencia",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero_Emissao",
+      "nome": "numero_emissao",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Emissao",
+      "nome": "nome_emissao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Series",
+      "nome": "quantidade_series",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Emissao",
+      "nome": "data_emissao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Lastro",
+      "nome": "tipo_lastro",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Detalhamento_Lastro",
+      "nome": "detalhamento_lastro",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Sobrecolateralizacao",
+      "nome": "sobrecolateralizacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Caracteristicas_Emissao",
+      "nome": "outras_caracteristicas_emissao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Cadeia_Producao",
+      "nome": "cadeia_producao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Segmento",
+      "nome": "tipo_segmento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Especificacao_Tipo_Segmento",
+      "nome": "especificacao_tipo_segmento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Retencao_Risco",
+      "nome": "tipo_retencao_risco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Retentor_Risco",
+      "nome": "valor_retentor_risco",
       "tipos": [
-        "int64",
-        "large_string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Agencia_Classificadora",
+      "nome": "agencia_classificadora",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Agencia_Classificadora",
+      "nome": "cnpj_agencia_classificadora",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Ultima_Classificacao",
+      "nome": "data_ultima_classificacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Recomposicao_Indice",
+      "nome": "recomposicao_indice",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Patrimonio_Liquido_Emissao",
+      "nome": "valor_patrimonio_liquido_emissao",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Desempenho_Emissao",
+      "nome": "desempenho_emissao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019",
       "periodo_fim": "2026"
     }
   ],
-  "arquivos": 18
+  "arquivos": 17
 }

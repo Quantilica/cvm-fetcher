@@ -1,155 +1,155 @@
 {
   "fonte": "cvm",
   "dataset": "cia-cgvn",
-  "gerado_em": "2026-11-16T00:42:54+00:00",
+  "gerado_em": "2026-12-17T19:39:10+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "CNPJ_Companhia",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Referencia",
+      "nome": "data_referencia_documento",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Versao",
+      "nome": "versao",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Empresarial",
+      "nome": "nome_empresarial",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "ID_Documento",
+      "nome": "codigo_documento",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Codigo_CVM",
+      "nome": "codigo_cvm",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Categoria",
+      "nome": "categoria",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Entrega",
+      "nome": "data_entrega",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Link_Download",
+      "nome": "link_download",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Inicio_Exercicio_Social",
+      "nome": "data_inicio_exercicio_social",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Fim_Exercicio_Social",
+      "nome": "data_fim_exercicio_social",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Motivo_Reapresentacao",
+      "nome": "motivo_reapresentacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "ID_Item",
+      "nome": "codigo_item",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Capitulo",
+      "nome": "capitulo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Principio",
+      "nome": "principio",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pratica_Recomendada",
+      "nome": "pratica_recomendada",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Pratica_Adotada",
+      "nome": "pratica_adotada",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Explicacao",
+      "nome": "explicacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2018",
       "periodo_fim": "2026"
     }
   ],
-  "arquivos": 12
+  "arquivos": 6
 }

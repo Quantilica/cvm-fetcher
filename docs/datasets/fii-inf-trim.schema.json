@@ -1,85 +1,77 @@
 {
   "fonte": "cvm",
   "dataset": "fii-inf-trim",
-  "gerado_em": "2026-11-16T03:58:45+00:00",
+  "gerado_em": "2026-12-17T19:39:12+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "CNPJ_Fundo",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "Data_Referencia",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Versao",
+      "nome": "data_referencia_documento",
       "tipos": [
-        "int64"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Imovel",
+      "nome": "versao",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Endereco",
+      "nome": "endereco",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Alienacao",
+      "nome": "area",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Area",
+      "nome": "outras_caracteristicas_relevantes",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero_Unidades",
+      "nome": "nome_imovel",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Caracteristicas_Relevantes",
+      "nome": "numero_unidades",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Imovel_Total_Investido",
+      "nome": "percentual_imovel_total_investido",
       "tipos": [
         "double"
       ],
@@ -87,7 +79,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Imovel_PL",
+      "nome": "percentual_terreno_total_investido",
       "tipos": [
         "double"
       ],
@@ -95,7 +87,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Terreno_Total_Investido",
+      "nome": "percentual_terreno_patrimonio_liquido",
       "tipos": [
         "double"
       ],
@@ -103,137 +95,135 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Terreno_PL",
+      "nome": "nome_ativo",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Categoria",
+      "nome": "data_alienacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo",
+      "nome": "valor",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Emissor",
+      "nome": "caracteristicas_contratuais",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Emissor",
+      "nome": "classe",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Emissao",
+      "nome": "percentual_receitas_fii",
       "tipos": [
-        "int64",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Serie",
+      "nome": "nome_endereco_imovel",
       "tipos": [
-        "int64",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Codigo_Acao",
+      "nome": "percentual_imovel_patrimonio_liquido",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Ativo",
+      "nome": "categoria",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Vencimento",
+      "nome": "tipo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade",
+      "nome": "nome_emissor",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor",
+      "nome": "cnpj_emissor",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Garantido_Relativo",
+      "nome": "emissao",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Garantidor",
+      "nome": "serie",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Principais_Caracteristicas_Garantia",
+      "nome": "codigo_acao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Valor_Total_Faixa_Ate_3Meses",
+      "nome": "data_vencimento",
       "tipos": [
-        "double"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Receita_FII_Faixa_Ate_3Meses",
+      "nome": "quantidade",
       "tipos": [
         "double"
       ],
@@ -241,7 +231,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Valor_Total_Faixa_3a6Meses",
+      "nome": "percentual_garantido_relativo",
       "tipos": [
         "double"
       ],
@@ -249,23 +239,23 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Receita_FII_Faixa_3a6Meses",
+      "nome": "garantidor",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Valor_Total_Faixa_6a9Meses",
+      "nome": "principais_caracteristicas_garantia",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Receita_FII_Faixa_6a9Meses",
+      "nome": "percentual_vencimento_valor_total_faixa_ate_3meses",
       "tipos": [
         "double"
       ],
@@ -273,7 +263,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Valor_Total_Faixa_9a12Meses",
+      "nome": "percentual_vencimento_receita_fii_faixa_ate_3meses",
       "tipos": [
         "double"
       ],
@@ -281,7 +271,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Receita_FII_Faixa_9a12Meses",
+      "nome": "percentual_vencimento_valor_total_faixa_3a6meses",
       "tipos": [
         "double"
       ],
@@ -289,7 +279,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Valor_Total_Faixa_12a15Meses",
+      "nome": "percentual_vencimento_receita_fii_faixa_3a6meses",
       "tipos": [
         "double"
       ],
@@ -297,7 +287,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Receita_FII_Faixa_12a15Meses",
+      "nome": "percentual_vencimento_valor_total_faixa_6a9meses",
       "tipos": [
         "double"
       ],
@@ -305,7 +295,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Valor_Total_Faixa_15a18Meses",
+      "nome": "percentual_vencimento_receita_fii_faixa_6a9meses",
       "tipos": [
         "double"
       ],
@@ -313,7 +303,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Receita_FII_Faixa_15a18Meses",
+      "nome": "percentual_vencimento_valor_total_faixa_9a12meses",
       "tipos": [
         "double"
       ],
@@ -321,7 +311,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Valor_Total_Faixa_18a21Meses",
+      "nome": "percentual_vencimento_receita_fii_faixa_9a12meses",
       "tipos": [
         "double"
       ],
@@ -329,7 +319,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Receita_FII_Faixa_18a21Meses",
+      "nome": "percentual_vencimento_valor_total_faixa_12a15meses",
       "tipos": [
         "double"
       ],
@@ -337,7 +327,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Valor_Total_Faixa_21a24Meses",
+      "nome": "percentual_vencimento_receita_fii_faixa_12a15meses",
       "tipos": [
         "double"
       ],
@@ -345,7 +335,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Receita_FII_Faixa_21a24Meses",
+      "nome": "percentual_vencimento_valor_total_faixa_15a18meses",
       "tipos": [
         "double"
       ],
@@ -353,7 +343,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Valor_Total_Faixa_24a27Meses",
+      "nome": "percentual_vencimento_receita_fii_faixa_15a18meses",
       "tipos": [
         "double"
       ],
@@ -361,7 +351,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Receita_FII_Faixa_24a27Meses",
+      "nome": "percentual_vencimento_valor_total_faixa_18a21meses",
       "tipos": [
         "double"
       ],
@@ -369,7 +359,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Valor_Total_Faixa_27a30Meses",
+      "nome": "percentual_vencimento_receita_fii_faixa_18a21meses",
       "tipos": [
         "double"
       ],
@@ -377,7 +367,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Receita_FII_Faixa_27a30Meses",
+      "nome": "percentual_vencimento_valor_total_faixa_21a24meses",
       "tipos": [
         "double"
       ],
@@ -385,7 +375,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Valor_Total_Faixa_30a33Meses",
+      "nome": "percentual_vencimento_receita_fii_faixa_21a24meses",
       "tipos": [
         "double"
       ],
@@ -393,7 +383,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Receita_FII_Faixa_30a33Meses",
+      "nome": "percentual_vencimento_valor_total_faixa_24a27meses",
       "tipos": [
         "double"
       ],
@@ -401,7 +391,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Valor_Total_Faixa_33a36Meses",
+      "nome": "percentual_vencimento_receita_fii_faixa_24a27meses",
       "tipos": [
         "double"
       ],
@@ -409,7 +399,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Receita_FII_Faixa_33a36Meses",
+      "nome": "percentual_vencimento_valor_total_faixa_27a30meses",
       "tipos": [
         "double"
       ],
@@ -417,7 +407,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Valor_Total_Faixa_Acima_36Meses",
+      "nome": "percentual_vencimento_receita_fii_faixa_27a30meses",
       "tipos": [
         "double"
       ],
@@ -425,7 +415,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Receita_FII_Faixa_Acima_36Meses",
+      "nome": "percentual_vencimento_valor_total_faixa_30a33meses",
       "tipos": [
         "double"
       ],
@@ -433,7 +423,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Valor_Total_Faixa_Indeterminado",
+      "nome": "percentual_vencimento_receita_fii_faixa_30a33meses",
       "tipos": [
         "double"
       ],
@@ -441,7 +431,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vencimento_Receita_FII_Faixa_Indeterminado",
+      "nome": "percentual_vencimento_valor_total_faixa_33a36meses",
       "tipos": [
         "double"
       ],
@@ -449,7 +439,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Indexador_Valor_Total_IGPM",
+      "nome": "percentual_vencimento_receita_fii_faixa_33a36meses",
       "tipos": [
         "double"
       ],
@@ -457,7 +447,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Indexador_Receita_FII_IGPM",
+      "nome": "percentual_vencimento_valor_total_faixa_acima_36meses",
       "tipos": [
         "double"
       ],
@@ -465,7 +455,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Indexador_Valor_Total_INPC",
+      "nome": "percentual_vencimento_receita_fii_faixa_acima_36meses",
       "tipos": [
         "double"
       ],
@@ -473,7 +463,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Indexador_Receita_FII_INPC",
+      "nome": "percentual_vencimento_valor_total_faixa_indeterminado",
       "tipos": [
         "double"
       ],
@@ -481,7 +471,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Indexador_Valor_Total_IPCA",
+      "nome": "percentual_vencimento_receita_fii_faixa_indeterminado",
       "tipos": [
         "double"
       ],
@@ -489,7 +479,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Indexador_Receita_FII_IPCA",
+      "nome": "percentual_indexador_valor_total_igpm",
       "tipos": [
         "double"
       ],
@@ -497,7 +487,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Indexador_Valor_Total_INCC",
+      "nome": "percentual_indexador_receita_fii_igpm",
       "tipos": [
         "double"
       ],
@@ -505,7 +495,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Indexador_Receita_FII_INCC",
+      "nome": "percentual_indexador_valor_total_inpc",
       "tipos": [
         "double"
       ],
@@ -513,407 +503,407 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Caracteristicas_Contratuais",
+      "nome": "percentual_indexador_receita_fii_inpc",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Politica_Contratacao_Seguro_Imovel_Renda_Acabado",
+      "nome": "percentual_indexador_valor_total_ipca",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Politica_Contratacao_Seguro_Imovel_Renda_Construcao",
+      "nome": "percentual_indexador_receita_fii_ipca",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Politica_Contratacao_Seguro_Imovel_Venda_Acabado",
+      "nome": "percentual_indexador_valor_total_incc",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Politica_Contratacao_Seguro_Imovel_Venda_Construcao",
+      "nome": "percentual_indexador_receita_fii_incc",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ativo_Liquidez_Valor_Disponibilidades",
+      "nome": "politica_contratacao_seguro_imovel_renda_acabado",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ativo_Liquidez_Valor_Titulos_Publicos",
+      "nome": "politica_contratacao_seguro_imovel_renda_construcao",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ativo_Liquidez_Valor_Titulos_Privados",
+      "nome": "politica_contratacao_seguro_imovel_venda_acabado",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ativo_Liquidez_Valor_Fundos_Renda_Fixa",
+      "nome": "politica_contratacao_seguro_imovel_venda_construcao",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Principais_Caracteristicas",
+      "nome": "valor_ativo_liquidez_valor_disponibilidades",
       "tipos": [
-        "large_string"
+        "decimal128(22, 12)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Entrega",
+      "nome": "valor_ativo_liquidez_valor_titulos_publicos",
       "tipos": [
-        "large_string"
+        "decimal128(19, 8)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Fundo",
+      "nome": "valor_ativo_liquidez_valor_titulos_privados",
       "tipos": [
-        "large_string"
+        "decimal128(19, 8)"
       ],
       "periodo_inicio": "2016",
-      "periodo_fim": "2016"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Funcionamento",
+      "nome": "valor_ativo_liquidez_valor_fundos_renda_fixa",
       "tipos": [
-        "large_string"
+        "decimal128(20, 9)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Publico_Alvo",
+      "nome": "principais_caracteristicas",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Codigo_ISIN",
+      "nome": "data_entrega",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Quantidade_Cotas_Emitidas",
+      "nome": "nome_fundo_classe",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Fundo_Exclusivo",
+      "nome": "data_funcionamento",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Fundo_Nao_Listado_Exclusivo",
+      "nome": "publico_alvo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Cotistas_Vinculo_Familiar",
+      "nome": "codigo_isin",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mandato",
+      "nome": "quantidade_cotas_emitidas",
       "tipos": [
-        "large_string"
+        "decimal128(26, 10)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Segmento_Atuacao",
+      "nome": "fundo_exclusivo",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Gestao",
+      "nome": "fundo_nao_listado_exclusivo",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Prazo_Duracao",
+      "nome": "cotistas_vinculo_familiar",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Prazo_Duracao",
+      "nome": "mandato",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Encerramento_Exercicio_Social",
+      "nome": "segmento_atuacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mercado_Negociacao_Bolsa",
+      "nome": "tipo_gestao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mercado_Negociacao_MBO",
+      "nome": "prazo_duracao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mercado_Negociacao_MB",
+      "nome": "data_prazo_duracao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Entidade_Administradora_BVMF",
+      "nome": "encerramento_exercicio_social",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Entidade_Administradora_CETIP",
+      "nome": "mercado_negociacao_bolsa",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Administrador",
+      "nome": "mercado_negociacao_mbo",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Administrador",
+      "nome": "mercado_negociacao_mb",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Logradouro",
+      "nome": "entidade_administradora_bvmf",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero",
+      "nome": "entidade_administradora_cetip",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Complemento",
+      "nome": "nome_administrador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Bairro",
+      "nome": "cnpj_administrador",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Cidade",
+      "nome": "logradouro",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Estado",
+      "nome": "numero",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CEP",
+      "nome": "complemento",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Telefone1",
+      "nome": "bairro",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Telefone2",
+      "nome": "nome_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Telefone3",
+      "nome": "estado",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Site",
+      "nome": "cep",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Email",
+      "nome": "telefone1",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Encerramento_Trimestre",
+      "nome": "telefone2",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Classe",
+      "nome": "telefone3",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vacancia",
+      "nome": "site",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Inadimplencia",
+      "nome": "email",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Receitas_FII",
+      "nome": "data_encerramento_trimestre",
       "tipos": [
-        "double"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Locado",
+      "nome": "tipo_fundo_classe",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Vendido",
+      "nome": "percentual_vacancia",
       "tipos": [
         "double"
       ],
@@ -921,7 +911,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Conclusao_Obras_Realizado",
+      "nome": "percentual_inadimplencia",
       "tipos": [
         "double"
       ],
@@ -929,7 +919,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Conclusao_Obras_Previsto",
+      "nome": "percentual_locado",
       "tipos": [
         "double"
       ],
@@ -937,7 +927,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Custo_Construcao_Realizado",
+      "nome": "percentual_vendido",
       "tipos": [
         "double"
       ],
@@ -945,7 +935,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Custo_Construcao_Previsto",
+      "nome": "percentual_conclusao_obras_realizado",
       "tipos": [
         "double"
       ],
@@ -953,55 +943,55 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Endereco_Imovel",
+      "nome": "percentual_conclusao_obras_previsto",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Justificativa_Evolucao_Inferior_Previsto",
+      "nome": "custo_construcao_realizado",
       "tipos": [
-        "large_string"
+        "decimal128(20, 8)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Justificativa_Custo_Superior_Previsto",
+      "nome": "custo_construcao_previsto",
       "tipos": [
-        "large_string"
+        "decimal128(20, 8)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Setor_Atuacao",
+      "nome": "justificativa_evolucao_inferior_previsto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Receita_Imovel",
+      "nome": "justificativa_custo_superior_previsto",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mes_Referencia",
+      "nome": "setor_atuacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Rentabilidade_Efetiva_Mes",
+      "nome": "percentual_receita_imovel",
       "tipos": [
         "double"
       ],
@@ -1009,15 +999,15 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Rentabilidade_Auferida_Ausencia_Garantia",
+      "nome": "descricao_mes_referencia",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Receita_Venda_Estoque_Contabil",
+      "nome": "percentual_rentabilidade_efetiva_mes",
       "tipos": [
         "double"
       ],
@@ -1025,7 +1015,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Receita_Venda_Estoque_Financeiro",
+      "nome": "percentual_rentabilidade_auferida_ausencia_garantia",
       "tipos": [
         "double"
       ],
@@ -1033,296 +1023,295 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Custo_Estoque_Contabil",
+      "nome": "receita_venda_estoque_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Custo_Estoque_Financeiro",
+      "nome": "receita_venda_estoque_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 7)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ajuste_Realizacao_Estoque_Contabil",
+      "nome": "custo_estoque_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ajuste_Realizacao_Estoque_Financeiro",
+      "nome": "custo_estoque_financeiro",
       "tipos": [
-        "double",
-        "int64"
+        "decimal128(18, 7)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Receitas_Despesas_Estoque_Contabil",
+      "nome": "valor_ajuste_realizacao_estoque_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Receitas_Despesas_Estoque_Financeiro",
+      "nome": "valor_ajuste_realizacao_estoque_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Liquido_Estoque_Contabil",
+      "nome": "valor_outras_receitas_despesas_estoque_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Liquido_Estoque_Financeiro",
+      "nome": "valor_outras_receitas_despesas_estoque_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Receita_Aluguel_Investimento_Contabil",
+      "nome": "valor_resultado_liquido_estoque_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Receita_Aluguel_Investimento_Financeiro",
+      "nome": "valor_resultado_liquido_estoque_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Manutencao_Investimento_Contabil",
+      "nome": "receita_aluguel_investimento_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Manutencao_Investimento_Financeiro",
+      "nome": "receita_aluguel_investimento_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 7)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Receita_Venda_Investimento_Contabil",
+      "nome": "despesa_manutencao_investimento_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Receita_Venda_Investimento_Financeiro",
+      "nome": "despesa_manutencao_investimento_financeiro",
       "tipos": [
-        "double"
+        "decimal128(19, 10)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Custo_Investimento_Contabil",
+      "nome": "receita_venda_investimento_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Custo_Investimento_Financeiro",
+      "nome": "receita_venda_investimento_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ajuste_Justo_Investimento_Contabil",
+      "nome": "custo_investimento_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ajuste_Justo_Investimento_Financeiro",
+      "nome": "custo_investimento_financeiro",
       "tipos": [
-        "double"
+        "decimal128(19, 9)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Receitas_Despesas_Investimento_Contabil",
+      "nome": "valor_ajuste_justo_investimento_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Receitas_Despesas_Investimento_Financeiro",
+      "nome": "valor_ajuste_justo_investimento_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Liquido_Renda_Contabil",
+      "nome": "valor_outras_receitas_despesas_investimento_contabil",
       "tipos": [
-        "double"
+        "decimal128(20, 10)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Liquido_Renda_Investimento_Financeiro",
+      "nome": "valor_outras_receitas_despesas_investimento_financeiro",
       "tipos": [
-        "double"
+        "decimal128(20, 10)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Receita_Juros_TVM_Contabil",
+      "nome": "valor_resultado_liquido_renda_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Receita_Juros_TVM_Financeiro",
+      "nome": "valor_resultado_liquido_renda_investimento_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 3)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ajuste_Justo_TVM_Contabil",
+      "nome": "receita_juros_tvm_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ajuste_Justo_TVM_Financeiro",
+      "nome": "receita_juros_tvm_financeiro",
       "tipos": [
-        "double"
+        "decimal128(21, 9)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Venda_TVM_Contabil",
+      "nome": "valor_ajuste_justo_tvm_contabil",
       "tipos": [
-        "double"
+        "decimal128(21, 9)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Venda_TVM_Financeiro",
+      "nome": "valor_ajuste_justo_tvm_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Receitas_Despesas_TVM_Contabil",
+      "nome": "valor_resultado_venda_tvm_contabil",
       "tipos": [
-        "double"
+        "decimal128(19, 9)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Receitas_Despesas_TVM_Financeiro",
+      "nome": "valor_resultado_venda_tvm_financeiro",
       "tipos": [
-        "double"
+        "decimal128(19, 9)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Liquido_TVM_Contabil",
+      "nome": "valor_outras_receitas_despesas_tvm_contabil",
       "tipos": [
-        "double"
+        "decimal128(20, 9)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Liquido_TVM_Financeiro",
+      "nome": "valor_outras_receitas_despesas_tvm_financeiro",
       "tipos": [
-        "double"
+        "decimal128(20, 9)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Liquido_Total_Contabil",
+      "nome": "valor_resultado_liquido_tvm_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Liquido_Total_Financeiro",
+      "nome": "valor_resultado_liquido_tvm_financeiro",
       "tipos": [
-        "double"
+        "decimal128(20, 8)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Receita_Juros_Aplicacao_Contabil",
+      "nome": "valor_resultado_liquido_total_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Receita_Juros_Aplicacao_Financeiro",
+      "nome": "valor_resultado_liquido_total_financeiro",
       "tipos": [
-        "double"
+        "decimal128(20, 8)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ajuste_Justo_Aplicacao_Contabil",
+      "nome": "receita_juros_aplicacao_contabil",
       "tipos": [
         "double"
       ],
@@ -1330,7 +1319,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ajuste_Justo_Aplicacao_Financeiro",
+      "nome": "receita_juros_aplicacao_financeiro",
       "tipos": [
         "double"
       ],
@@ -1338,7 +1327,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Venda_Aplicacao_Contabil",
+      "nome": "valor_ajuste_justo_aplicacao_contabil",
       "tipos": [
         "double"
       ],
@@ -1346,7 +1335,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Venda_Aplicacao_Financeiro",
+      "nome": "valor_ajuste_justo_aplicacao_financeiro",
       "tipos": [
         "double"
       ],
@@ -1354,7 +1343,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Receitas_Despesas_Aplicacao_Contabil",
+      "nome": "valor_resultado_venda_aplicacao_contabil",
       "tipos": [
         "double"
       ],
@@ -1362,15 +1351,15 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Receitas_Despesas_Aplicacao_Financeiro",
+      "nome": "valor_resultado_venda_aplicacao_financeiro",
       "tipos": [
-        "double"
+        "decimal128(21, 12)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Liquido_Recurso_Liquidez_Contabil",
+      "nome": "valor_outras_receitas_despesas_aplicacao_contabil",
       "tipos": [
         "double"
       ],
@@ -1378,7 +1367,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Liquido_Recurso_Liquidez_Financeiro",
+      "nome": "valor_outras_receitas_despesas_aplicacao_financeiro",
       "tipos": [
         "double"
       ],
@@ -1386,41 +1375,39 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Liquido_Derivativos_Contabil",
+      "nome": "valor_resultado_liquido_recurso_liquidez_contabil",
       "tipos": [
-        "double",
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Liquido_Derivativos_Financeiro",
+      "nome": "valor_resultado_liquido_recurso_liquidez_financeiro",
       "tipos": [
-        "double",
-        "int64"
+        "decimal128(20, 10)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Taxa_Administracao_Contabil",
+      "nome": "valor_resultado_liquido_derivativos_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Taxa_Administracao_Financeiro",
+      "nome": "valor_resultado_liquido_derivativos_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Taxa_Desempenho_Contabil",
+      "nome": "taxa_administracao_contabil",
       "tipos": [
         "double"
       ],
@@ -1428,7 +1415,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Taxa_Desempenho_Financeiro",
+      "nome": "taxa_administracao_financeiro",
       "tipos": [
         "double"
       ],
@@ -1436,7 +1423,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Consultoria_Especializada_Contabil",
+      "nome": "taxa_desempenho_contabil",
       "tipos": [
         "double"
       ],
@@ -1444,7 +1431,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Consultoria_Especializada_Financeiro",
+      "nome": "taxa_desempenho_financeiro",
       "tipos": [
         "double"
       ],
@@ -1452,107 +1439,103 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Empresa_Especializada_Contabil",
+      "nome": "despesa_consultoria_especializada_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Empresa_Especializada_Financeiro",
+      "nome": "despesa_consultoria_especializada_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Formador_Mercado_Contabil",
+      "nome": "despesa_empresa_especializada_contabil",
       "tipos": [
-        "double",
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Formador_Mercado_Financeiro",
+      "nome": "despesa_empresa_especializada_financeiro",
       "tipos": [
-        "double",
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Custodia_Contabil",
+      "nome": "despesa_formador_mercado_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Custodia_Financeiro",
+      "nome": "despesa_formador_mercado_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Auditoria_Independente_Contabil",
+      "nome": "despesa_custodia_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Auditoria_Independente_Financeiro",
+      "nome": "despesa_custodia_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 6)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Representantes_Cotistas_Contabil",
+      "nome": "despesa_auditoria_independente_contabil",
       "tipos": [
-        "double",
-        "int64"
+        "decimal128(18, 3)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Representantes_Cotistas_Financeiro",
+      "nome": "despesa_auditoria_independente_financeiro",
       "tipos": [
-        "double",
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Taxa_Imposto_Contribuicao_Contabil",
+      "nome": "despesa_representantes_cotistas_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Taxa_Imposto_Contribuicao_Financeiro",
+      "nome": "despesa_representantes_cotistas_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Comissoes_Emolumentos_Contabil",
+      "nome": "taxa_imposto_contribuicao_contabil",
       "tipos": [
         "double"
       ],
@@ -1560,7 +1543,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Comissoes_Emolumentos_Financeiro",
+      "nome": "taxa_imposto_contribuicao_financeiro",
       "tipos": [
         "double"
       ],
@@ -1568,73 +1551,71 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Honorarios_Defesas_Contabil",
+      "nome": "despesa_comissoes_emolumentos_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Honorarios_Defesas_Financeiro",
+      "nome": "despesa_comissoes_emolumentos_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Contratos_Seguros_Contabil",
+      "nome": "despesa_honorarios_defesas_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Contratos_Seguros_Financeiro",
+      "nome": "despesa_honorarios_defesas_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Avaliacoes_Contabil",
+      "nome": "despesa_contratos_seguros_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Avaliacoes_Financeiro",
+      "nome": "despesa_contratos_seguros_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Taxa_Ingresso_Saida_Cotista_Contabil",
+      "nome": "despesa_avaliacoes_contabil",
       "tipos": [
-        "double",
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Taxa_Ingresso_Saida_Cotista_Financeiro",
+      "nome": "despesa_avaliacoes_financeiro",
       "tipos": [
-        "double",
-        "int64"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Registro_Cartorio_Contabil",
+      "nome": "taxa_ingresso_saida_cotista_contabil",
       "tipos": [
         "double"
       ],
@@ -1642,7 +1623,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Despesa_Registro_Cartorio_Financeiro",
+      "nome": "taxa_ingresso_saida_cotista_financeiro",
       "tipos": [
         "double"
       ],
@@ -1650,139 +1631,131 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Receitas_Depesas_Contabil",
+      "nome": "despesa_registro_cartorio_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Outras_Receitas_Depesas_Financeiro",
+      "nome": "despesa_registro_cartorio_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Total_Receitas_Despesas_Contabil",
+      "nome": "valor_outras_receitas_depesas_contabil",
       "tipos": [
-        "double"
+        "decimal128(23, 12)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Total_Receitas_Despesas_Financeiro",
+      "nome": "valor_outras_receitas_depesas_financeiro",
       "tipos": [
-        "double"
+        "decimal128(23, 11)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Trimestral_Liquido_Contabil",
+      "nome": "total_receitas_despesas_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 3)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Trimestral_Liquido_Financeiro",
+      "nome": "total_receitas_despesas_financeiro",
       "tipos": [
-        "double"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Financeiro_Liquido_Acumulado",
+      "nome": "valor_resultado_trimestral_liquido_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 3)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Resultado_Financeiro_Liquido_Acumulado_95",
+      "nome": "valor_resultado_trimestral_liquido_financeiro",
       "tipos": [
-        "double"
+        "decimal128(22, 11)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Parcela_Rendimento_Retido",
+      "nome": "valor_resultado_financeiro_liquido_acumulado",
       "tipos": [
-        "large_string"
+        "decimal128(20, 10)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Lucro_Contabil",
+      "nome": "valor_resultado_financeiro_liquido_acumulado_95",
       "tipos": [
-        "double"
+        "decimal128(18, 4)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Rendimentos_Declarados",
+      "nome": "parcela_rendimento_retido",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Rendimentos_Pagos_Antecipadamente",
+      "nome": "lucro_contabil",
       "tipos": [
-        "double"
+        "decimal128(18, 4)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Rendimento_Liquido_Pagar",
+      "nome": "valor_rendimentos_declarados",
       "tipos": [
-        "double"
+        "decimal128(19, 9)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Resultado_Financeiro_Liquido_Declarado",
+      "nome": "valor_rendimentos_pagos_antecipadamente",
       "tipos": [
-        "double"
+        "decimal128(18, 4)"
       ],
       "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "CNPJ_Fundo_Classe",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2021",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Fundo_Classe",
+      "nome": "valor_rendimento_liquido_pagar",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Fundo_Classe",
+      "nome": "percentual_resultado_financeiro_liquido_declarado",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2016",
       "periodo_fim": "2026"
     }
   ],

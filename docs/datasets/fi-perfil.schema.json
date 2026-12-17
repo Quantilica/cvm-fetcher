@@ -1,875 +1,867 @@
 {
   "fonte": "cvm",
   "dataset": "fi-perfil",
-  "gerado_em": "2026-11-16T03:54:15+00:00",
+  "gerado_em": "2026-12-17T19:39:11+00:00",
   "particoes": [
     "ano",
     "mes"
   ],
   "colunas": [
     {
-      "nome": "CNPJ_FUNDO",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2022-12"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "DENOM_SOCIAL",
+      "nome": "denominacao_social",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "DT_COMPTC",
+      "nome": "data_competencia",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "VERSAO",
+      "nome": "versao",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_PF_PB",
+      "nome": "numero_cotistas_pessoa_fisica_pb",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_PF_VAREJO",
+      "nome": "numero_cotistas_pessoa_fisica_varejo",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_PJ_NAO_FINANC_PB",
+      "nome": "numero_cotistas_pessoa_juridica_nao_financeira_pb",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_PJ_NAO_FINANC_VAREJO",
+      "nome": "numero_cotistas_pessoa_juridica_nao_financeira_varejo",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_BANCO",
+      "nome": "numero_cotistas_banco",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_CORRETORA_DISTRIB",
+      "nome": "numero_cotistas_corretora_distribuicao",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_PJ_FINANC",
+      "nome": "numero_cotistas_pessoa_juridica_financeira",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_INVNR",
+      "nome": "numero_cotistas_invnr",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_EAPC",
+      "nome": "numero_cotistas_eapc",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_EFPC",
+      "nome": "numero_cotistas_efpc",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_RPPS",
+      "nome": "numero_cotistas_rpps",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_SEGUR",
+      "nome": "numero_cotistas_seguradora",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_CAPITALIZ",
+      "nome": "numero_cotistas_capitalizacao",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_FI_CLUBE",
+      "nome": "numero_cotistas_fi_clube",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_DISTRIB",
+      "nome": "numero_cotistas_distribuicao",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "NR_COTST_OUTRO",
+      "nome": "numero_cotistas_outro",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_COTST_PF_PB",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PR_PL_COTST_PF_VAREJO",
+      "nome": "percentual_pl_cotistas_pessoa_fisica_pb",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_COTST_PJ_NAO_FINANC_PB",
+      "nome": "percentual_pl_cotistas_pessoa_fisica_varejo",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_COTST_PJ_NAO_FINANC_VAREJO",
+      "nome": "percentual_pl_cotistas_pessoa_juridica_nao_financeira_pb",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_COTST_BANCO",
+      "nome": "percentual_pl_cotistas_pessoa_juridica_nao_financeira_varejo",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_COTST_CORRETORA_DISTRIB",
+      "nome": "percentual_pl_cotistas_banco",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_COTST_PJ_FINANC",
+      "nome": "percentual_pl_cotistas_corretora_distribuicao",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_COTST_INVNR",
+      "nome": "percentual_pl_cotistas_pessoa_juridica_financeira",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_COTST_EAPC",
+      "nome": "percentual_pl_cotistas_invnr",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_COTST_EFPC",
+      "nome": "percentual_pl_cotistas_eapc",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_COTST_RPPS",
+      "nome": "percentual_pl_cotistas_efpc",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_COTST_SEGUR",
+      "nome": "percentual_pl_cotistas_rpps",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_COTST_CAPITALIZ",
+      "nome": "percentual_pl_cotistas_seguradora",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_COTST_FI_CLUBE",
+      "nome": "percentual_pl_cotistas_capitalizacao",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_COTST_DISTRIB",
+      "nome": "percentual_pl_cotistas_fi_clube",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_PL_COTST_OUTRO",
+      "nome": "percentual_pl_cotistas_distribuicao",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "VOTO_ADMIN_ASSEMB",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "JUSTIF_VOTO_ADMIN_ASSEMB",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PR_VAR_CARTEIRA",
+      "nome": "percentual_pl_cotistas_outro",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "MOD_VAR",
+      "nome": "voto_administrador_assembleia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PRAZO_CARTEIRA_TITULO",
+      "nome": "justificativa_voto_administrador_assembleia",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "DELIB_ASSEMB",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "VL_CONTRATO_COMPRA_DOLAR",
+      "nome": "percentual_var_carteira",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_CONTRATO_VENDA_DOLAR",
+      "nome": "modalidade_var",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "prazo_carteira_titulo",
+      "tipos": [
+        "decimal128(18, 4)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "deliberacao_assembleia",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_contrato_compra_dolar",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_contrato_venda_dolar",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "percentual_variacao_diaria_cota",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_VARIACAO_DIARIA_COTA",
+      "nome": "fpr",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "cenario_fpr_ibovespa",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "cenario_fpr_juros",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "cenario_fpr_cupom",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "cenario_fpr_dolar",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "cenario_fpr_outro",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "percentual_variacao_diaria_cota_estresse",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "FPR",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "CENARIO_FPR_IBOVESPA",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "CENARIO_FPR_JUROS",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "CENARIO_FPR_CUPOM",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "CENARIO_FPR_DOLAR",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "CENARIO_FPR_OUTRO",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PR_VARIACAO_DIARIA_COTA_ESTRESSE",
+      "nome": "percentual_variacao_diaria_patrimonio_liquido_taxa_anual",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_VARIACAO_DIARIA_PL_TAXA_ANUAL",
+      "nome": "percentual_variacao_diaria_patrimonio_liquido_taxa_cambio",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_VARIACAO_DIARIA_PL_TAXA_CAMBIO",
+      "nome": "percentual_variacao_diaria_patrimonio_liquido_ibovespa",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_VARIACAO_DIARIA_PL_IBOVESPA",
+      "nome": "fator_risco_outro",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "percentual_variacao_diaria_outro",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "FATOR_RISCO_OUTRO",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PR_VARIACAO_DIARIA_OUTRO",
+      "nome": "percentual_colateral_derivativos",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PR_COLATERAL_DERIV",
+      "nome": "fator_risco_nocional",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_fator_risco_nocional_long_ibovespa",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_fator_risco_nocional_long_juros",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_fator_risco_nocional_long_cupom",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_fator_risco_nocional_long_dolar",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_fator_risco_nocional_long_outro",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_fator_risco_nocional_short_ibovespa",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_fator_risco_nocional_short_juros",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_fator_risco_nocional_short_cupom",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_fator_risco_nocional_short_dolar",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_fator_risco_nocional_short_outro",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "tipo_pessoa_comitente_1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "cpf_cnpj_comitente_1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "comitente_ligado_1",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "percentual_comitente_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "FATOR_RISCO_NOCIONAL",
+      "nome": "tipo_pessoa_comitente_2",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_FATOR_RISCO_NOCIONAL_LONG_IBOVESPA",
+      "nome": "cpf_cnpj_comitente_2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "comitente_ligado_2",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "percentual_comitente_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_FATOR_RISCO_NOCIONAL_LONG_JUROS",
+      "nome": "tipo_pessoa_comitente_3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "cpf_cnpj_comitente_3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "comitente_ligado_3",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "percentual_comitente_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_FATOR_RISCO_NOCIONAL_LONG_CUPOM",
+      "nome": "percentual_ativo_emissor_ligado",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_FATOR_RISCO_NOCIONAL_LONG_DOLAR",
+      "nome": "tipo_pessoa_emissor_1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "cpf_cnpj_emissor_1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "emissor_ligado_1",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "percentual_emissor_1",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_FATOR_RISCO_NOCIONAL_LONG_OUTRO",
+      "nome": "tipo_pessoa_emissor_2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "cpf_cnpj_emissor_2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "emissor_ligado_2",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "percentual_emissor_2",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_FATOR_RISCO_NOCIONAL_SHORT_IBOVESPA",
+      "nome": "tipo_pessoa_emissor_3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "cpf_cnpj_emissor_3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "emissor_ligado_3",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "percentual_emissor_3",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_FATOR_RISCO_NOCIONAL_SHORT_JUROS",
+      "nome": "percentual_ativo_credito_privado",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_FATOR_RISCO_NOCIONAL_SHORT_CUPOM",
+      "nome": "vedacao_taxa_performance",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "data_cota_taxa_performance",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_cota_taxa_performance",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_direito_distribuicao",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "numero_cotistas_entidade_previd_complemento",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "percentual_cotistas_entidade_previd_complemento",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_FATOR_RISCO_NOCIONAL_SHORT_DOLAR",
+      "nome": "percentual_patrimonio_liquido_maior_cotistas",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "VL_FATOR_RISCO_NOCIONAL_SHORT_OUTRO",
+      "nome": "numero_dias_cinquenta_por_cento",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "numero_dias_cem_por_cento",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "situacao_liquidez",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "percentual_patrimonio_liquido_convertido_caixa",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     },
     {
-      "nome": "PF_PJ_COMITENTE_1",
+      "nome": "tipo_fundo_classe",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "CPF_CNPJ_COMITENTE_1",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "COMITENTE_LIGADO_1",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PR_COMITENTE_1",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PF_PJ_COMITENTE_2",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "CPF_CNPJ_COMITENTE_2",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "COMITENTE_LIGADO_2",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PR_COMITENTE_2",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PF_PJ_COMITENTE_3",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "CPF_CNPJ_COMITENTE_3",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "COMITENTE_LIGADO_3",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PR_COMITENTE_3",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PR_ATIVO_EMISSOR_LIGADO",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PF_PJ_EMISSOR_1",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "CPF_CNPJ_EMISSOR_1",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "EMISSOR_LIGADO_1",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PR_EMISSOR_1",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PF_PJ_EMISSOR_2",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "CPF_CNPJ_EMISSOR_2",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "EMISSOR_LIGADO_2",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PR_EMISSOR_2",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PF_PJ_EMISSOR_3",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "CPF_CNPJ_EMISSOR_3",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "EMISSOR_LIGADO_3",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PR_EMISSOR_3",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PR_ATIVO_CRED_PRIV",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "VEDAC_TAXA_PERFM",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "DT_COTA_TAXA_PERFM",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "VL_COTA_TAXA_PERFM",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "VL_DIREITO_DISTRIB",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "NR_COTST_ENTID_PREVID_COMPL",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PR_COTST_ENTID_PREVID_COMPL",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PR_PATRIM_LIQ_MAIOR_COTST",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "NR_DIA_CINQU_PERC",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "NR_DIA_CEM_PERC",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "ST_LIQDEZ",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "PR_PATRIM_LIQ_CONVTD_CAIXA",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "TP_FUNDO_CLASSE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2026-10",
-      "periodo_fim": "2026-10"
-    },
-    {
-      "nome": "CNPJ_FUNDO_CLASSE",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2026-10",
-      "periodo_fim": "2026-10"
+      "periodo_fim": "2026-11"
     }
   ],
   "arquivos": 3

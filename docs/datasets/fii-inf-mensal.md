@@ -12,94 +12,92 @@ dataset:
   unidade: "o informe mensal de um FII em uma competência e versão"
   granularidade: {espacial: "nacional (sem recorte geográfico)", temporal: "mensal (competência, `Data_Referencia`), em arquivos anuais"}
   formato_bruto: "ZIP com um CSV por tabela (ponto e vírgula), um arquivo por período, no espelho público da CVM"
-  lake: {estado: convertido, particoes: [ano], chave: [], colunas: 115}
+  lake: {estado: convertido, particoes: [ano], chave: [], colunas: 113}
   unidades_de_medida:
-    Versao: "código ou número de identificação (sem unidade)"
-    Total_Necessidades_Liquidez: "moeda (R$)"
-    Disponibilidades: "moeda (R$)"
-    Titulos_Publicos: "moeda (R$)"
-    Titulos_Privados: "moeda (R$)"
-    Fundos_Renda_Fixa: "moeda (R$)"
-    Total_Investido: "moeda (R$)"
-    Direitos_Bens_Imoveis: "moeda (R$)"
-    Terrenos: "moeda (R$)"
-    Imoveis_Renda_Acabados: "moeda (R$)"
-    Imoveis_Renda_Construcao: "moeda (R$)"
-    Imoveis_Venda_Acabados: "moeda (R$)"
-    Imoveis_Venda_Construcao: "moeda (R$)"
-    Outros_Direitos_Reais: "moeda (R$)"
-    Acoes: "moeda (R$)"
-    Debentures: "moeda (R$)"
-    Bonus_Subscricao: "moeda (R$)"
-    Certificados_Deposito_Valores_Mobiliarios: "moeda (R$)"
-    Cedulas_Debentures: "moeda (R$)"
-    Fundo_Acoes: "moeda (R$)"
-    FIP: "moeda (R$)"
-    FII: "moeda (R$)"
-    FDIC: "moeda (R$)"
-    Outras_Cotas_FI: "moeda (R$)"
-    Notas_Promissorias: "moeda (R$)"
-    Acoes_Sociedades_Atividades_FII: "moeda (R$)"
-    Cotas_Sociedades_Atividades_FII: "moeda (R$)"
-    CEPAC: "moeda (R$)"
-    CRI: "moeda (R$)"
-    Letras_Hipotecarias: "moeda (R$)"
-    LCI: "moeda (R$)"
-    LIG: "moeda (R$)"
-    Outros_Valores_Mobliarios: "moeda (R$)"
-    Valores_Receber: "moeda (R$)"
-    Contas_Receber_Aluguel: "moeda (R$)"
-    Contas_Receber_Venda_Imoveis: "moeda (R$)"
-    Outros_Valores_Receber: "moeda (R$)"
-    Rendimentos_Distribuir: "moeda (R$)"
-    Taxa_Administracao_Pagar: "moeda (R$)"
-    Taxa_Performance_Pagar: "moeda (R$)"
-    Obrigacoes_Aquisicao_Imoveis: "moeda (R$)"
-    Adiantamento_Venda_Imoveis: "moeda (R$)"
-    Adiantamento_Alugueis: "moeda (R$)"
-    Obrigacoes_Securitizacao_Recebiveis: "moeda (R$)"
-    Instrumentos_Financeiros_Derivativos: "moeda (R$)"
-    Provisoes_Contigencias: "moeda (R$)"
-    Outros_Valores_Pagar: "moeda (R$)"
-    Total_Passivo: "moeda (R$)"
-    Total_Numero_Cotistas: "quantidade"
-    Numero_Cotistas_Pessoa_Fisica: "quantidade"
-    Numero_Cotistas_Pessoa_Juridica_Nao_Financeira: "quantidade"
-    Numero_Cotistas_Banco_Comercial: "quantidade"
-    Numero_Cotistas_Corretora_Distribuidora: "quantidade"
-    Numero_Cotistas_Outras_Pessoas_Juridicas_Financeira: "quantidade"
-    Numero_Cotistas_Investidores_Nao_Residentes: "quantidade"
-    Numero_Cotistas_Entidade_Aberta_Previdencia_Complementar: "quantidade"
-    Numero_Cotistas_Entidade_Fechada_Previdência_Complementar: "quantidade"
-    Numero_Cotistas_Regime_Proprio_Previdencia_Servidores_Publicos: "quantidade"
-    Numero_Cotistas_Sociedade_Seguradora_Resseguradora: "quantidade"
-    Numero_Cotistas_Sociedade_Capitalizacao_Arrendamento_Mercantil: "quantidade"
-    Numero_Cotistas_FII: "quantidade"
-    Numero_Cotistas_Outros_Fundos: "quantidade"
-    Numero_Cotistas_Distribuidores_Fundo: "quantidade"
-    Numero_Cotistas_Outros_Tipos: "quantidade"
-    Valor_Ativo: "moeda (R$)"
-    Patrimonio_Liquido: "moeda (R$)"
-    Cotas_Emitidas: "quantidade (cotas)"
-    Valor_Patrimonial_Cotas: "moeda (R$)"
-    Percentual_Despesas_Taxa_Administracao: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Despesas_Agente_Custodiante: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Rentabilidade_Efetiva_Mes: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Rentabilidade_Patrimonial_Mes: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Dividend_Yield_Mes: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Percentual_Amortizacao_Cotas_Mes: "percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras)"
-    Quantidade_Cotas_Emitidas: "quantidade"
-    CRI_CRA: "moeda (R$)"
-    LCI_LCA: "moeda (R$)"
+    versao: "versão do documento"
+    quantidade_cotas_emitidas: "cotas"
+    total_necessidades_liquidez: "R$"
+    valor_disponibilidades: "R$"
+    valor_titulos_publicos: "R$"
+    valor_titulos_privados: "R$"
+    valor_fundos_renda_fixa: "R$"
+    total_investido: "R$"
+    valor_direitos_bens_imoveis: "R$"
+    valor_terrenos: "R$"
+    valor_imoveis_renda_acabados: "R$"
+    valor_imoveis_renda_construcao: "R$"
+    valor_imoveis_venda_acabados: "R$"
+    valor_imoveis_venda_construcao: "R$"
+    valor_outros_direitos_reais: "R$"
+    quantidade_acoes: "ações"
+    valor_debentures: "R$"
+    valor_bonus_subscricao: "R$"
+    valor_certificados_deposito_valores_mobiliarios: "R$"
+    valor_cedulas_debentures: "R$"
+    quantidade_fundo_acoes: "ações"
+    valor_fip: "R$"
+    valor_fii: "R$"
+    valor_fdic: "R$"
+    quantidade_outras_cotas_fi: "cotas"
+    valor_notas_promissorias: "R$"
+    quantidade_acoes_sociedades_atividades_fii: "ações"
+    quantidade_cotas_sociedades_atividades_fii: "cotas"
+    valor_cri: "R$"
+    valor_letras_hipotecarias: "R$"
+    valor_lci: "R$"
+    valor_letras_imobiliarias_garantidas: "R$"
+    valor_outros_valores_mobliarios: "R$"
+    valor_valores_receber: "R$"
+    valor_contas_receber_aluguel: "R$"
+    valor_contas_receber_venda_imoveis: "R$"
+    valor_outros_valores_receber: "R$"
+    valor_rendimentos_distribuir: "R$"
+    taxa_administracao_pagar: "%"
+    taxa_performance_pagar: "%"
+    valor_obrigacoes_aquisicao_imoveis: "R$"
+    valor_adiantamento_venda_imoveis: "R$"
+    valor_adiantamento_alugueis: "R$"
+    valor_obrigacoes_securitizacao_recebiveis: "R$"
+    valor_instrumentos_financeiros_derivativos: "R$"
+    valor_provisoes_contigencias: "R$"
+    valor_outros_valores_pagar: "R$"
+    total_passivo: "R$"
+    valor_cri_cra: "R$"
+    valor_lci_lca: "R$"
+    total_numero_cotistas: "R$"
+    numero_cotistas_pessoa_fisica: "cotistas"
+    numero_cotistas_pessoa_juridica_nao_financeira: "cotistas"
+    numero_cotistas_banco_comercial: "cotistas"
+    numero_cotistas_corretora_distribuidora: "cotistas"
+    numero_cotistas_outras_pessoas_juridicas_financeira: "cotistas"
+    numero_cotistas_investidores_nao_residentes: "cotistas"
+    numero_cotistas_entidade_aberta_previdencia_complementar: "cotistas"
+    numero_cotistas_entidade_fechada_previdencia_complementar: "cotistas"
+    numero_cotistas_regime_proprio_previdencia_servidores_publicos: "cotistas"
+    numero_cotistas_sociedade_seguradora_resseguradora: "cotistas"
+    numero_cotistas_sociedade_capitalizacao_arrendamento_mercantil: "cotistas"
+    numero_cotistas_fii: "cotistas"
+    numero_cotistas_outros_fundos: "cotistas"
+    numero_cotistas_distribuidores_fundo: "cotistas"
+    numero_cotistas_outros_tipos: "cotistas"
+    valor_ativo: "R$"
+    valor_patrimonio_liquido: "R$"
+    valor_patrimonial_cotas: "R$"
+    percentual_despesas_taxa_administracao: "%"
+    percentual_despesas_agente_custodiante: "%"
+    percentual_rentabilidade_efetiva_mes: "%"
+    percentual_rentabilidade_patrimonial_mes: "%"
+    percentual_dividend_yield_mes: "%"
+    percentual_amortizacao_cotas_mes: "%"
   dados_pessoais:
-    - {coluna: Logradouro, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Complemento, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Bairro, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: CEP, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Telefone1, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Telefone2, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Telefone3, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-    - {coluna: Email, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: logradouro, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: complemento, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: bairro, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: cep, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: telefone1, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: telefone2, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: telefone3, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
+    - {coluna: email, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
   eras: []
   revisado_em: 2026-11-16
   versao_fetcher: 0.4.0
@@ -129,9 +127,9 @@ Informe mensal estruturado dos Fundos de Investimento Imobiliário (FII): dados 
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 115 |
-| Unidades de medida | `Versao`: código ou número de identificação (sem unidade); `Total_Necessidades_Liquidez`: moeda (R$); `Disponibilidades`: moeda (R$); `Titulos_Publicos`: moeda (R$); `Titulos_Privados`: moeda (R$); `Fundos_Renda_Fixa`: moeda (R$); `Total_Investido`: moeda (R$); `Direitos_Bens_Imoveis`: moeda (R$); `Terrenos`: moeda (R$); `Imoveis_Renda_Acabados`: moeda (R$); `Imoveis_Renda_Construcao`: moeda (R$); `Imoveis_Venda_Acabados`: moeda (R$); `Imoveis_Venda_Construcao`: moeda (R$); `Outros_Direitos_Reais`: moeda (R$); `Acoes`: moeda (R$); `Debentures`: moeda (R$); `Bonus_Subscricao`: moeda (R$); `Certificados_Deposito_Valores_Mobiliarios`: moeda (R$); `Cedulas_Debentures`: moeda (R$); `Fundo_Acoes`: moeda (R$); `FIP`: moeda (R$); `FII`: moeda (R$); `FDIC`: moeda (R$); `Outras_Cotas_FI`: moeda (R$); `Notas_Promissorias`: moeda (R$); `Acoes_Sociedades_Atividades_FII`: moeda (R$); `Cotas_Sociedades_Atividades_FII`: moeda (R$); `CEPAC`: moeda (R$); `CRI`: moeda (R$); `Letras_Hipotecarias`: moeda (R$); `LCI`: moeda (R$); `LIG`: moeda (R$); `Outros_Valores_Mobliarios`: moeda (R$); `Valores_Receber`: moeda (R$); `Contas_Receber_Aluguel`: moeda (R$); `Contas_Receber_Venda_Imoveis`: moeda (R$); `Outros_Valores_Receber`: moeda (R$); `Rendimentos_Distribuir`: moeda (R$); `Taxa_Administracao_Pagar`: moeda (R$); `Taxa_Performance_Pagar`: moeda (R$); `Obrigacoes_Aquisicao_Imoveis`: moeda (R$); `Adiantamento_Venda_Imoveis`: moeda (R$); `Adiantamento_Alugueis`: moeda (R$); `Obrigacoes_Securitizacao_Recebiveis`: moeda (R$); `Instrumentos_Financeiros_Derivativos`: moeda (R$); `Provisoes_Contigencias`: moeda (R$); `Outros_Valores_Pagar`: moeda (R$); `Total_Passivo`: moeda (R$); `Total_Numero_Cotistas`: quantidade; `Numero_Cotistas_Pessoa_Fisica`: quantidade; `Numero_Cotistas_Pessoa_Juridica_Nao_Financeira`: quantidade; `Numero_Cotistas_Banco_Comercial`: quantidade; `Numero_Cotistas_Corretora_Distribuidora`: quantidade; `Numero_Cotistas_Outras_Pessoas_Juridicas_Financeira`: quantidade; `Numero_Cotistas_Investidores_Nao_Residentes`: quantidade; `Numero_Cotistas_Entidade_Aberta_Previdencia_Complementar`: quantidade; `Numero_Cotistas_Entidade_Fechada_Previdência_Complementar`: quantidade; `Numero_Cotistas_Regime_Proprio_Previdencia_Servidores_Publicos`: quantidade; `Numero_Cotistas_Sociedade_Seguradora_Resseguradora`: quantidade; `Numero_Cotistas_Sociedade_Capitalizacao_Arrendamento_Mercantil`: quantidade; `Numero_Cotistas_FII`: quantidade; `Numero_Cotistas_Outros_Fundos`: quantidade; `Numero_Cotistas_Distribuidores_Fundo`: quantidade; `Numero_Cotistas_Outros_Tipos`: quantidade; `Valor_Ativo`: moeda (R$); `Patrimonio_Liquido`: moeda (R$); `Cotas_Emitidas`: quantidade (cotas); `Valor_Patrimonial_Cotas`: moeda (R$); `Percentual_Despesas_Taxa_Administracao`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Despesas_Agente_Custodiante`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Rentabilidade_Efetiva_Mes`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Rentabilidade_Patrimonial_Mes`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Dividend_Yield_Mes`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Percentual_Amortizacao_Cotas_Mes`: percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras); `Quantidade_Cotas_Emitidas`: quantidade; `CRI_CRA`: moeda (R$); `LCI_LCA`: moeda (R$) |
-| Dados pessoais | `Logradouro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Complemento` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Bairro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `CEP` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Telefone1` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Telefone2` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Telefone3` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `Email` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
+| Colunas | 113 |
+| Unidades de medida | `versao`: versão do documento; `quantidade_cotas_emitidas`: cotas; `total_necessidades_liquidez`: R$; `valor_disponibilidades`: R$; `valor_titulos_publicos`: R$; `valor_titulos_privados`: R$; `valor_fundos_renda_fixa`: R$; `total_investido`: R$; `valor_direitos_bens_imoveis`: R$; `valor_terrenos`: R$; `valor_imoveis_renda_acabados`: R$; `valor_imoveis_renda_construcao`: R$; `valor_imoveis_venda_acabados`: R$; `valor_imoveis_venda_construcao`: R$; `valor_outros_direitos_reais`: R$; `quantidade_acoes`: ações; `valor_debentures`: R$; `valor_bonus_subscricao`: R$; `valor_certificados_deposito_valores_mobiliarios`: R$; `valor_cedulas_debentures`: R$; `quantidade_fundo_acoes`: ações; `valor_fip`: R$; `valor_fii`: R$; `valor_fdic`: R$; `quantidade_outras_cotas_fi`: cotas; `valor_notas_promissorias`: R$; `quantidade_acoes_sociedades_atividades_fii`: ações; `quantidade_cotas_sociedades_atividades_fii`: cotas; `valor_cri`: R$; `valor_letras_hipotecarias`: R$; `valor_lci`: R$; `valor_letras_imobiliarias_garantidas`: R$; `valor_outros_valores_mobliarios`: R$; `valor_valores_receber`: R$; `valor_contas_receber_aluguel`: R$; `valor_contas_receber_venda_imoveis`: R$; `valor_outros_valores_receber`: R$; `valor_rendimentos_distribuir`: R$; `taxa_administracao_pagar`: %; `taxa_performance_pagar`: %; `valor_obrigacoes_aquisicao_imoveis`: R$; `valor_adiantamento_venda_imoveis`: R$; `valor_adiantamento_alugueis`: R$; `valor_obrigacoes_securitizacao_recebiveis`: R$; `valor_instrumentos_financeiros_derivativos`: R$; `valor_provisoes_contigencias`: R$; `valor_outros_valores_pagar`: R$; `total_passivo`: R$; `valor_cri_cra`: R$; `valor_lci_lca`: R$; `total_numero_cotistas`: R$; `numero_cotistas_pessoa_fisica`: cotistas; `numero_cotistas_pessoa_juridica_nao_financeira`: cotistas; `numero_cotistas_banco_comercial`: cotistas; `numero_cotistas_corretora_distribuidora`: cotistas; `numero_cotistas_outras_pessoas_juridicas_financeira`: cotistas; `numero_cotistas_investidores_nao_residentes`: cotistas; `numero_cotistas_entidade_aberta_previdencia_complementar`: cotistas; `numero_cotistas_entidade_fechada_previdencia_complementar`: cotistas; `numero_cotistas_regime_proprio_previdencia_servidores_publicos`: cotistas; `numero_cotistas_sociedade_seguradora_resseguradora`: cotistas; `numero_cotistas_sociedade_capitalizacao_arrendamento_mercantil`: cotistas; `numero_cotistas_fii`: cotistas; `numero_cotistas_outros_fundos`: cotistas; `numero_cotistas_distribuidores_fundo`: cotistas; `numero_cotistas_outros_tipos`: cotistas; `valor_ativo`: R$; `valor_patrimonio_liquido`: R$; `valor_patrimonial_cotas`: R$; `percentual_despesas_taxa_administracao`: %; `percentual_despesas_agente_custodiante`: %; `percentual_rentabilidade_efetiva_mes`: %; `percentual_rentabilidade_patrimonial_mes`: %; `percentual_dividend_yield_mes`: %; `percentual_amortizacao_cotas_mes`: % |
+| Dados pessoais | `logradouro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `complemento` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `bairro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `cep` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone1` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone2` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone3` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `email` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
 | Eras | nenhuma |
 | Revisado em | 2026-11-16 |
 | Versão do fetcher | 0.4.0 |
@@ -148,7 +146,7 @@ Informe mensal estruturado dos Fundos de Investimento Imobiliário (FII): dados 
 
 - Unidade de análise: o informe mensal de um FII em uma competência e versão.
 - Particionado por `ano`; o catálogo cobre 2016 a 2026, e conferimos as amostras 2016, 2021, 2026.
-- O arquivo de 2026 tem 13.103 linhas em cada tabela, 1.446 fundos e competências de 2026-01 a 2026-10 (`Data_Referencia` de 2026-01-01 a 2026-10-01). Os arquivos de 2016 e 2021 têm 368 e 7.568 linhas.
+- O arquivo de 2026 tem 13.103 linhas em cada tabela, 1.446 fundos e competências de 2026-01 a 2026-10 (`data_referencia_documento` de 2026-01-01 a 2026-10-01). Os arquivos de 2016 e 2021 têm 368 e 7.568 linhas.
 - Este dataset reúne 3 tabelas (um arquivo por tabela em cada período), gravadas como arquivos Parquet separados no mesmo dataset; o nome do arquivo no lake é `<arquivo de origem>__<csv>.parquet` (ou só o nome do CSV, quando o arquivo não é ZIP):
 
 | Tabela (nome do CSV sem o período) | Colunas | Linhas no maior arquivo convertido | Chave candidata (única no arquivo mais recente convertido) | O que é |
@@ -161,143 +159,142 @@ Informe mensal estruturado dos Fundos de Investimento Imobiliário (FII): dados 
 
 ## Variáveis
 
-Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de coluna são os do arquivo, sem normalização. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem. A coluna Período mostra os períodos das amostras convertidas em que a coluna aparece (`todo` = em todos os arquivos das tabelas em que existe).
+Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contrato de colunas; onde o dicionário não define a coluna, a célula diz "Sem descrição no dicionário da CVM". A coluna "Na fonte" traz o(s) cabeçalho(s) do CSV; "Tipo" é o do Parquet do lake. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `CNPJ_Fundo` | `CNPJ_Fundo` | texto | CNPJ do fundo/classe (nome da coluna nos arquivos anteriores à adaptação à Resolução CVM 175; depois, `CNPJ_Fundo_Classe`) | — | 2016 |
-| `Data_Referencia` | `Data_Referencia` | texto | Data de referência do documento | — | todo |
-| `Versao` | `Versao` | inteiro | Versão do documento | código ou número de identificação (sem unidade) | todo |
-| `Total_Necessidades_Liquidez` | `Total_Necessidades_Liquidez` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: total necessidades liquidez (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Disponibilidades` | `Disponibilidades` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: disponibilidades (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Titulos_Publicos` | `Titulos_Publicos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: titulos publicos (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Titulos_Privados` | `Titulos_Privados` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: titulos privados (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Fundos_Renda_Fixa` | `Fundos_Renda_Fixa` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: fundos renda fixa (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Total_Investido` | `Total_Investido` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: total investido (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Direitos_Bens_Imoveis` | `Direitos_Bens_Imoveis` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos bens imoveis (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Terrenos` | `Terrenos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: terrenos (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Imoveis_Renda_Acabados` | `Imoveis_Renda_Acabados` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: imoveis renda acabados (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Imoveis_Renda_Construcao` | `Imoveis_Renda_Construcao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: imoveis renda construcao (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Imoveis_Venda_Acabados` | `Imoveis_Venda_Acabados` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: imoveis venda acabados (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Imoveis_Venda_Construcao` | `Imoveis_Venda_Construcao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: imoveis venda construcao (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Outros_Direitos_Reais` | `Outros_Direitos_Reais` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros direitos reais (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Acoes` | `Acoes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: acoes (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Debentures` | `Debentures` | decimal / inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: debentures (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Bonus_Subscricao` | `Bonus_Subscricao` | decimal / inteiro | Bônus de Subscrição, seus cupons, direitos, recibos de subscrição e certificados de desdobramentos (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Certificados_Deposito_Valores_Mobiliarios` | `Certificados_Deposito_Valores_Mobiliarios` | decimal / inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: certificados deposito valores mobiliarios (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Cedulas_Debentures` | `Cedulas_Debentures` | decimal / inteiro / texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cedulas debentures (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Fundo_Acoes` | `Fundo_Acoes` | decimal / inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: fundo acoes (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `FIP` | `FIP` | decimal | Fundo de Investimento em Participações (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `FII` | `FII` | decimal | Fundo de Investimento Imobiliário (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `FDIC` | `FDIC` | decimal | Fundo de Investimento em Direitos Creditórios (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Outras_Cotas_FI` | `Outras_Cotas_FI` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outras cotas fi (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Notas_Promissorias` | `Notas_Promissorias` | decimal / inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: notas promissorias (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Acoes_Sociedades_Atividades_FII` | `Acoes_Sociedades_Atividades_FII` | decimal | Ações de Sociedades cujo único propósito se enquadra entre as atividades permitidas aos FII (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Cotas_Sociedades_Atividades_FII` | `Cotas_Sociedades_Atividades_FII` | decimal | Cotas de Sociedades que se enquadre entre as atividades permitidas aos FII (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `CEPAC` | `CEPAC` | decimal | Certificados de Potencial Adicional de Construção (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `CRI` | `CRI` | decimal / texto | Certificado de Recebíveis Imobiliários (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Letras_Hipotecarias` | `Letras_Hipotecarias` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: letras hipotecarias (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `LCI` | `LCI` | decimal / texto | Letras de Crédito Imobiliário (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `LIG` | `LIG` | inteiro | Letra Imobiliária Garantida (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Outros_Valores_Mobliarios` | `Outros_Valores_Mobliarios` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros valores mobliarios (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Valores_Receber` | `Valores_Receber` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valores receber (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Contas_Receber_Aluguel` | `Contas_Receber_Aluguel` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: contas receber aluguel (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Contas_Receber_Venda_Imoveis` | `Contas_Receber_Venda_Imoveis` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: contas receber venda imoveis (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Outros_Valores_Receber` | `Outros_Valores_Receber` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros valores receber (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Rendimentos_Distribuir` | `Rendimentos_Distribuir` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: rendimentos distribuir (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Taxa_Administracao_Pagar` | `Taxa_Administracao_Pagar` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: taxa administracao pagar (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Taxa_Performance_Pagar` | `Taxa_Performance_Pagar` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: taxa performance pagar (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Obrigacoes_Aquisicao_Imoveis` | `Obrigacoes_Aquisicao_Imoveis` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: obrigacoes aquisicao imoveis (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Adiantamento_Venda_Imoveis` | `Adiantamento_Venda_Imoveis` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: adiantamento venda imoveis (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Adiantamento_Alugueis` | `Adiantamento_Alugueis` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: adiantamento alugueis (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Obrigacoes_Securitizacao_Recebiveis` | `Obrigacoes_Securitizacao_Recebiveis` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: obrigacoes securitizacao recebiveis (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Instrumentos_Financeiros_Derivativos` | `Instrumentos_Financeiros_Derivativos` | decimal / inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: instrumentos financeiros derivativos (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Provisoes_Contigencias` | `Provisoes_Contigencias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: provisoes contigencias (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Outros_Valores_Pagar` | `Outros_Valores_Pagar` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros valores pagar (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Total_Passivo` | `Total_Passivo` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: total passivo (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | todo |
-| `Data_Informacao_Numero_Cotistas` | `Data_Informacao_Numero_Cotistas` | texto | Data da Informação sobre detalhamento do número de cotistas (só em: `inf_mensal_fii_complemento`) | — | todo |
-| `Total_Numero_Cotistas` | `Total_Numero_Cotistas` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: total numero cotistas (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Numero_Cotistas_Pessoa_Fisica` | `Numero_Cotistas_Pessoa_Fisica` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas pessoa fisica (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Numero_Cotistas_Pessoa_Juridica_Nao_Financeira` | `Numero_Cotistas_Pessoa_Juridica_Nao_Financeira` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas pessoa juridica nao financeira (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Numero_Cotistas_Banco_Comercial` | `Numero_Cotistas_Banco_Comercial` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas banco comercial (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Numero_Cotistas_Corretora_Distribuidora` | `Numero_Cotistas_Corretora_Distribuidora` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas corretora distribuidora (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Numero_Cotistas_Outras_Pessoas_Juridicas_Financeira` | `Numero_Cotistas_Outras_Pessoas_Juridicas_Financeira` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas outras pessoas juridicas financeira (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Numero_Cotistas_Investidores_Nao_Residentes` | `Numero_Cotistas_Investidores_Nao_Residentes` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas investidores nao residentes (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Numero_Cotistas_Entidade_Aberta_Previdencia_Complementar` | `Numero_Cotistas_Entidade_Aberta_Previdencia_Complementar` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas entidade aberta previdencia complementar (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Numero_Cotistas_Entidade_Fechada_Previdência_Complementar` | `Numero_Cotistas_Entidade_Fechada_Previdência_Complementar` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas entidade fechada previdência complementar (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Numero_Cotistas_Regime_Proprio_Previdencia_Servidores_Publicos` | `Numero_Cotistas_Regime_Proprio_Previdencia_Servidores_Publicos` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas regime proprio previdencia servidores publicos (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Numero_Cotistas_Sociedade_Seguradora_Resseguradora` | `Numero_Cotistas_Sociedade_Seguradora_Resseguradora` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas sociedade seguradora resseguradora (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Numero_Cotistas_Sociedade_Capitalizacao_Arrendamento_Mercantil` | `Numero_Cotistas_Sociedade_Capitalizacao_Arrendamento_Mercantil` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas sociedade capitalizacao arrendamento mercantil (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Numero_Cotistas_FII` | `Numero_Cotistas_FII` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas fii (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Numero_Cotistas_Outros_Fundos` | `Numero_Cotistas_Outros_Fundos` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas outros fundos (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Numero_Cotistas_Distribuidores_Fundo` | `Numero_Cotistas_Distribuidores_Fundo` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas distribuidores fundo (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Numero_Cotistas_Outros_Tipos` | `Numero_Cotistas_Outros_Tipos` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas outros tipos (só em: `inf_mensal_fii_complemento`) | quantidade | todo |
-| `Valor_Ativo` | `Valor_Ativo` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valor ativo (só em: `inf_mensal_fii_complemento`) | moeda (R$) | todo |
-| `Patrimonio_Liquido` | `Patrimonio_Liquido` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: patrimonio liquido (só em: `inf_mensal_fii_complemento`) | moeda (R$) | todo |
-| `Cotas_Emitidas` | `Cotas_Emitidas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: cotas emitidas (só em: `inf_mensal_fii_complemento`) | quantidade (cotas) | todo |
-| `Valor_Patrimonial_Cotas` | `Valor_Patrimonial_Cotas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valor patrimonial cotas (só em: `inf_mensal_fii_complemento`) | moeda (R$) | todo |
-| `Percentual_Despesas_Taxa_Administracao` | `Percentual_Despesas_Taxa_Administracao` | decimal | Percentual de despesas com a taxa de administração em relação ao patrimônio líquido do mês (só em: `inf_mensal_fii_complemento`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Despesas_Agente_Custodiante` | `Percentual_Despesas_Agente_Custodiante` | decimal | Percentual de despesas com o agente custodiante em relação ao patrimônio líquido do mês (só em: `inf_mensal_fii_complemento`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Rentabilidade_Efetiva_Mes` | `Percentual_Rentabilidade_Efetiva_Mes` | decimal | Percentual de Rentabilidade Efetiva Mensal (só em: `inf_mensal_fii_complemento`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Rentabilidade_Patrimonial_Mes` | `Percentual_Rentabilidade_Patrimonial_Mes` | decimal | Percentual de Rentabilidade Patrimonial do Mês de Referência (só em: `inf_mensal_fii_complemento`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Dividend_Yield_Mes` | `Percentual_Dividend_Yield_Mes` | decimal | Percentual de Dividend Yield do Mês de Referência (só em: `inf_mensal_fii_complemento`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Percentual_Amortizacao_Cotas_Mes` | `Percentual_Amortizacao_Cotas_Mes` | decimal | Percentual de amortizações de cotas do Mês de Referência (só em: `inf_mensal_fii_complemento`) | percentual (a escala não consta do dicionário: fração de 0 a 1 em parte das colunas e pontos percentuais em outras) | todo |
-| `Data_Entrega` | `Data_Entrega` | texto | Data de entrega/recebimento do documento (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Nome_Fundo` | `Nome_Fundo` | texto | (nome da coluna nos arquivos anteriores à adaptação à Resolução CVM 175; depois, `Nome_Fundo_Classe`) (só em: `inf_mensal_fii_geral`) | — | 2016 |
-| `Data_Funcionamento` | `Data_Funcionamento` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: data funcionamento (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Publico_Alvo` | `Publico_Alvo` | texto | Público-alvo (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Codigo_ISIN` | `Codigo_ISIN` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: codigo isin (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Quantidade_Cotas_Emitidas` | `Quantidade_Cotas_Emitidas` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade cotas emitidas (só em: `inf_mensal_fii_geral`) | quantidade | todo |
-| `Fundo_Exclusivo` | `Fundo_Exclusivo` | texto | Indica se é fundo exclusivo (só em: `inf_mensal_fii_geral`) | S/N | todo |
-| `Cotistas_Vinculo_Familiar` | `Cotistas_Vinculo_Familiar` | texto | Indica se os cotistas possuem vínculo familiar ou societário familiar (só em: `inf_mensal_fii_geral`) | S/N | todo |
-| `Mandato` | `Mandato` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: mandato (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Segmento_Atuacao` | `Segmento_Atuacao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: segmento atuacao (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Tipo_Gestao` | `Tipo_Gestao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo gestao (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Prazo_Duracao` | `Prazo_Duracao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: prazo duracao (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Data_Prazo_Duracao` | `Data_Prazo_Duracao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: data prazo duracao (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Encerramento_Exercicio_Social` | `Encerramento_Exercicio_Social` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: encerramento exercicio social (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Mercado_Negociacao_Bolsa` | `Mercado_Negociacao_Bolsa` | texto | Indica se o mercado de negociação das cotas é Bolsa (só em: `inf_mensal_fii_geral`) | S/N | todo |
-| `Mercado_Negociacao_MBO` | `Mercado_Negociacao_MBO` | texto | Indica se o mercado de negociação das cotas é MBO (só em: `inf_mensal_fii_geral`) | S/N | todo |
-| `Mercado_Negociacao_MB` | `Mercado_Negociacao_MB` | texto | Indica se o mercado de negociação das cotas é MB (só em: `inf_mensal_fii_geral`) | S/N | todo |
-| `Entidade_Administradora_BVMF` | `Entidade_Administradora_BVMF` | texto | Indica se a entidade administradora de mercado organizado é BVMF (só em: `inf_mensal_fii_geral`) | S/N | todo |
-| `Entidade_Administradora_CETIP` | `Entidade_Administradora_CETIP` | texto | Indica se a entidade administradora de mercado organizado é CETIP (só em: `inf_mensal_fii_geral`) | S/N | todo |
-| `Nome_Administrador` | `Nome_Administrador` | texto | Nome do administrador (só em: `inf_mensal_fii_geral`) | — | todo |
-| `CNPJ_Administrador` | `CNPJ_Administrador` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj administrador (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Logradouro` | `Logradouro` | texto | Logradouro (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Numero` | `Numero` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: numero (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Complemento` | `Complemento` | texto | Complemento (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Bairro` | `Bairro` | texto | Bairro (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Cidade` | `Cidade` | texto | Cidade (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Estado` | `Estado` | texto | Estado (só em: `inf_mensal_fii_geral`) | — | todo |
-| `CEP` | `CEP` | texto | CEP (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Telefone1` | `Telefone1` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone1 (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Telefone2` | `Telefone2` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone2 (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Telefone3` | `Telefone3` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone3 (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Site` | `Site` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: site (só em: `inf_mensal_fii_geral`) | — | todo |
-| `Email` | `Email` | texto | Endereço de e-mail (só em: `inf_mensal_fii_geral`) | — | todo |
-| `CNPJ_Fundo_Classe` | `CNPJ_Fundo_Classe` | texto | CNPJ do fundo/classe | — | 2021 a 2026 |
-| `CRI_CRA` | `CRI_CRA` | decimal / texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cri cra (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | 2021 a 2026 |
-| `LCI_LCA` | `LCI_LCA` | decimal / texto | Sem descrição no dicionário da CVM; pelo nome da coluna: lci lca (só em: `inf_mensal_fii_ativo_passivo`) | moeda (R$) | 2021 a 2026 |
-| `Tipo_Fundo_Classe` | `Tipo_Fundo_Classe` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo fundo classe (só em: `inf_mensal_fii_geral`) | — | 2021 a 2026 |
-| `Nome_Fundo_Classe` | `Nome_Fundo_Classe` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome fundo classe (só em: `inf_mensal_fii_geral`) | — | 2021 a 2026 |
-| `ano` | — (partição) | inteiro | Ano do arquivo de origem | — | todo |
+| `cnpj` | `CNPJ_Fundo` / `CNPJ_Fundo_Classe` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | 2016 a 2026 |
+| `data_referencia_documento` | `Data_Referencia` | data | Data de referência do documento. | — | 2016 a 2026 |
+| `versao` | `Versao` | inteiro | Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação. | versão do documento | 2016 a 2026 |
+| `quantidade_cotas_emitidas` | `Cotas_Emitidas` / `Quantidade_Cotas_Emitidas` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: cotas emitidas. Só nas tabelas inf_mensal_fii_complemento, inf_mensal_fii_geral. | cotas | 2016 a 2026 |
+| `total_necessidades_liquidez` | `Total_Necessidades_Liquidez` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: total necessidades liquidez. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_disponibilidades` | `Disponibilidades` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: disponibilidades. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_titulos_publicos` | `Titulos_Publicos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: titulos publicos. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_titulos_privados` | `Titulos_Privados` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: titulos privados. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_fundos_renda_fixa` | `Fundos_Renda_Fixa` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: fundos renda fixa. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `total_investido` | `Total_Investido` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: total investido. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_direitos_bens_imoveis` | `Direitos_Bens_Imoveis` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: direitos bens imoveis. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_terrenos` | `Terrenos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: terrenos. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_imoveis_renda_acabados` | `Imoveis_Renda_Acabados` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: imoveis renda acabados. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_imoveis_renda_construcao` | `Imoveis_Renda_Construcao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: imoveis renda construcao. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_imoveis_venda_acabados` | `Imoveis_Venda_Acabados` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: imoveis venda acabados. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_imoveis_venda_construcao` | `Imoveis_Venda_Construcao` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: imoveis venda construcao. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_outros_direitos_reais` | `Outros_Direitos_Reais` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros direitos reais. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `quantidade_acoes` | `Acoes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: acoes. Só na tabela inf_mensal_fii_ativo_passivo. | ações | 2016 a 2026 |
+| `valor_debentures` | `Debentures` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: debentures. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_bonus_subscricao` | `Bonus_Subscricao` | decimal | Bônus de Subscrição, seus cupons, direitos, recibos de subscrição e certificados de desdobramentos. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_certificados_deposito_valores_mobiliarios` | `Certificados_Deposito_Valores_Mobiliarios` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: certificados deposito valores mobiliarios. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_cedulas_debentures` | `Cedulas_Debentures` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: cedulas debentures. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `quantidade_fundo_acoes` | `Fundo_Acoes` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: fundo acoes. Só na tabela inf_mensal_fii_ativo_passivo. | ações | 2016 a 2026 |
+| `valor_fip` | `FIP` | decimal | Fundo de Investimento em Participações. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_fii` | `FII` | decimal | Fundo de Investimento Imobiliário. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_fdic` | `FDIC` | decimal | Fundo de Investimento em Direitos Creditórios. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `quantidade_outras_cotas_fi` | `Outras_Cotas_FI` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outras cotas fi. Só na tabela inf_mensal_fii_ativo_passivo. | cotas | 2016 a 2026 |
+| `valor_notas_promissorias` | `Notas_Promissorias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: notas promissorias. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `quantidade_acoes_sociedades_atividades_fii` | `Acoes_Sociedades_Atividades_FII` | decimal | Ações de Sociedades cujo único propósito se enquadra entre as atividades permitidas aos FII. Só na tabela inf_mensal_fii_ativo_passivo. | ações | 2016 a 2026 |
+| `quantidade_cotas_sociedades_atividades_fii` | `Cotas_Sociedades_Atividades_FII` | decimal | Cotas de Sociedades que se enquadre entre as atividades permitidas aos FII. Só na tabela inf_mensal_fii_ativo_passivo. | cotas | 2016 a 2026 |
+| `cepac` | `CEPAC` | texto | Certificados de Potencial Adicional de Construção. Só na tabela inf_mensal_fii_ativo_passivo. | — | 2016 a 2026 |
+| `valor_cri` | `CRI` | decimal | Certificado de Recebíveis Imobiliários. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_letras_hipotecarias` | `Letras_Hipotecarias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: letras hipotecarias. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_lci` | `LCI` | decimal | Letras de Crédito Imobiliário. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_letras_imobiliarias_garantidas` | `LIG` | decimal | Letra Imobiliária Garantida. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_outros_valores_mobliarios` | `Outros_Valores_Mobliarios` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros valores mobliarios. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_valores_receber` | `Valores_Receber` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valores receber. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_contas_receber_aluguel` | `Contas_Receber_Aluguel` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: contas receber aluguel. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_contas_receber_venda_imoveis` | `Contas_Receber_Venda_Imoveis` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: contas receber venda imoveis. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_outros_valores_receber` | `Outros_Valores_Receber` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros valores receber. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_rendimentos_distribuir` | `Rendimentos_Distribuir` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: rendimentos distribuir. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `taxa_administracao_pagar` | `Taxa_Administracao_Pagar` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: taxa administracao pagar. Só na tabela inf_mensal_fii_ativo_passivo. | % | 2016 a 2026 |
+| `taxa_performance_pagar` | `Taxa_Performance_Pagar` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: taxa performance pagar. Só na tabela inf_mensal_fii_ativo_passivo. | % | 2016 a 2026 |
+| `valor_obrigacoes_aquisicao_imoveis` | `Obrigacoes_Aquisicao_Imoveis` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: obrigacoes aquisicao imoveis. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_adiantamento_venda_imoveis` | `Adiantamento_Venda_Imoveis` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: adiantamento venda imoveis. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_adiantamento_alugueis` | `Adiantamento_Alugueis` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: adiantamento alugueis. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_obrigacoes_securitizacao_recebiveis` | `Obrigacoes_Securitizacao_Recebiveis` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: obrigacoes securitizacao recebiveis. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_instrumentos_financeiros_derivativos` | `Instrumentos_Financeiros_Derivativos` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: instrumentos financeiros derivativos. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_provisoes_contigencias` | `Provisoes_Contigencias` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: provisoes contigencias. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_outros_valores_pagar` | `Outros_Valores_Pagar` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: outros valores pagar. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `total_passivo` | `Total_Passivo` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: total passivo. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_cri_cra` | `CRI_CRA` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: cri cra. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `valor_lci_lca` | `LCI_LCA` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: lci lca. Só na tabela inf_mensal_fii_ativo_passivo. | R$ | 2016 a 2026 |
+| `data_informacao_numero_cotistas` | `Data_Informacao_Numero_Cotistas` | data | Data da Informação sobre detalhamento do número de cotistas. Só na tabela inf_mensal_fii_complemento. | — | 2016 a 2026 |
+| `total_numero_cotistas` | `Total_Numero_Cotistas` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: total numero cotistas. Só na tabela inf_mensal_fii_complemento. | R$ | 2016 a 2026 |
+| `numero_cotistas_pessoa_fisica` | `Numero_Cotistas_Pessoa_Fisica` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas pessoa fisica. Só na tabela inf_mensal_fii_complemento. | cotistas | 2016 a 2026 |
+| `numero_cotistas_pessoa_juridica_nao_financeira` | `Numero_Cotistas_Pessoa_Juridica_Nao_Financeira` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas pessoa juridica nao financeira. Só na tabela inf_mensal_fii_complemento. | cotistas | 2016 a 2026 |
+| `numero_cotistas_banco_comercial` | `Numero_Cotistas_Banco_Comercial` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas banco comercial. Só na tabela inf_mensal_fii_complemento. | cotistas | 2016 a 2026 |
+| `numero_cotistas_corretora_distribuidora` | `Numero_Cotistas_Corretora_Distribuidora` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas corretora distribuidora. Só na tabela inf_mensal_fii_complemento. | cotistas | 2016 a 2026 |
+| `numero_cotistas_outras_pessoas_juridicas_financeira` | `Numero_Cotistas_Outras_Pessoas_Juridicas_Financeira` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas outras pessoas juridicas financeira. Só na tabela inf_mensal_fii_complemento. | cotistas | 2016 a 2026 |
+| `numero_cotistas_investidores_nao_residentes` | `Numero_Cotistas_Investidores_Nao_Residentes` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas investidores nao residentes. Só na tabela inf_mensal_fii_complemento. | cotistas | 2016 a 2026 |
+| `numero_cotistas_entidade_aberta_previdencia_complementar` | `Numero_Cotistas_Entidade_Aberta_Previdencia_Complementar` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas entidade aberta previdencia complementar. Só na tabela inf_mensal_fii_complemento. | cotistas | 2016 a 2026 |
+| `numero_cotistas_entidade_fechada_previdencia_complementar` | `Numero_Cotistas_Entidade_Fechada_Previdência_Complementar` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas entidade fechada previdencia complementar. Só na tabela inf_mensal_fii_complemento. | cotistas | 2016 a 2026 |
+| `numero_cotistas_regime_proprio_previdencia_servidores_publicos` | `Numero_Cotistas_Regime_Proprio_Previdencia_Servidores_Publicos` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas regime proprio previdencia servidores publicos. Só na tabela inf_mensal_fii_complemento. | cotistas | 2016 a 2026 |
+| `numero_cotistas_sociedade_seguradora_resseguradora` | `Numero_Cotistas_Sociedade_Seguradora_Resseguradora` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas sociedade seguradora resseguradora. Só na tabela inf_mensal_fii_complemento. | cotistas | 2016 a 2026 |
+| `numero_cotistas_sociedade_capitalizacao_arrendamento_mercantil` | `Numero_Cotistas_Sociedade_Capitalizacao_Arrendamento_Mercantil` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas sociedade capitalizacao arrendamento mercantil. Só na tabela inf_mensal_fii_complemento. | cotistas | 2016 a 2026 |
+| `numero_cotistas_fii` | `Numero_Cotistas_FII` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas fii. Só na tabela inf_mensal_fii_complemento. | cotistas | 2016 a 2026 |
+| `numero_cotistas_outros_fundos` | `Numero_Cotistas_Outros_Fundos` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas outros fundos. Só na tabela inf_mensal_fii_complemento. | cotistas | 2016 a 2026 |
+| `numero_cotistas_distribuidores_fundo` | `Numero_Cotistas_Distribuidores_Fundo` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas distribuidores fundo. Só na tabela inf_mensal_fii_complemento. | cotistas | 2016 a 2026 |
+| `numero_cotistas_outros_tipos` | `Numero_Cotistas_Outros_Tipos` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas outros tipos. Só na tabela inf_mensal_fii_complemento. | cotistas | 2016 a 2026 |
+| `valor_ativo` | `Valor_Ativo` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: valor ativo. Só na tabela inf_mensal_fii_complemento. | R$ | 2016 a 2026 |
+| `valor_patrimonio_liquido` | `Patrimonio_Liquido` | decimal | Sem descrição no dicionário da CVM; pelo nome da coluna: patrimonio liquido. Só na tabela inf_mensal_fii_complemento. | R$ | 2016 a 2026 |
+| `valor_patrimonial_cotas` | `Valor_Patrimonial_Cotas` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: valor patrimonial cotas. Só na tabela inf_mensal_fii_complemento. | R$ | 2016 a 2026 |
+| `percentual_despesas_taxa_administracao` | `Percentual_Despesas_Taxa_Administracao` | número | Percentual de despesas com a taxa de administração em relação ao patrimônio líquido do mês. Só na tabela inf_mensal_fii_complemento. | % | 2016 a 2026 |
+| `percentual_despesas_agente_custodiante` | `Percentual_Despesas_Agente_Custodiante` | número | Percentual de despesas com o agente custodiante em relação ao patrimônio líquido do mês. Só na tabela inf_mensal_fii_complemento. | % | 2016 a 2026 |
+| `percentual_rentabilidade_efetiva_mes` | `Percentual_Rentabilidade_Efetiva_Mes` | número | Percentual de Rentabilidade Efetiva Mensal. Só na tabela inf_mensal_fii_complemento. | % | 2016 a 2026 |
+| `percentual_rentabilidade_patrimonial_mes` | `Percentual_Rentabilidade_Patrimonial_Mes` | número | Percentual de Rentabilidade Patrimonial do Mês de Referência. Só na tabela inf_mensal_fii_complemento. | % | 2016 a 2026 |
+| `percentual_dividend_yield_mes` | `Percentual_Dividend_Yield_Mes` | número | Percentual de Dividend Yield do Mês de Referência. Só na tabela inf_mensal_fii_complemento. | % | 2016 a 2026 |
+| `percentual_amortizacao_cotas_mes` | `Percentual_Amortizacao_Cotas_Mes` | número | Percentual de amortizações de cotas do Mês de Referência. Só na tabela inf_mensal_fii_complemento. | % | 2016 a 2026 |
+| `data_entrega` | `Data_Entrega` | data | Data de entrega/recebimento do documento. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `nome_fundo_classe` | `Nome_Fundo` / `Nome_Fundo_Classe` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome fundo. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `data_funcionamento` | `Data_Funcionamento` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: data funcionamento. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `publico_alvo` | `Publico_Alvo` | texto | Público-alvo. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `codigo_isin` | `Codigo_ISIN` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: codigo isin. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `fundo_exclusivo` | `Fundo_Exclusivo` | lógico | Indica se é fundo exclusivo. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `cotistas_vinculo_familiar` | `Cotistas_Vinculo_Familiar` | lógico | Indica se os cotistas possuem vínculo familiar ou societário familiar. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `mandato` | `Mandato` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: mandato. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `segmento_atuacao` | `Segmento_Atuacao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: segmento atuacao. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `tipo_gestao` | `Tipo_Gestao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo gestao. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `prazo_duracao` | `Prazo_Duracao` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: prazo duracao. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `data_prazo_duracao` | `Data_Prazo_Duracao` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: data prazo duracao. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `encerramento_exercicio_social` | `Encerramento_Exercicio_Social` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: encerramento exercicio social. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `mercado_negociacao_bolsa` | `Mercado_Negociacao_Bolsa` | lógico | Indica se o mercado de negociação das cotas é Bolsa. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `mercado_negociacao_mbo` | `Mercado_Negociacao_MBO` | lógico | Indica se o mercado de negociação das cotas é MBO. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `mercado_negociacao_mb` | `Mercado_Negociacao_MB` | lógico | Indica se o mercado de negociação das cotas é MB. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `entidade_administradora_bvmf` | `Entidade_Administradora_BVMF` | lógico | Indica se a entidade administradora de mercado organizado é BVMF. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `entidade_administradora_cetip` | `Entidade_Administradora_CETIP` | lógico | Indica se a entidade administradora de mercado organizado é CETIP. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `nome_administrador` | `Nome_Administrador` | texto | Nome do administrador. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `cnpj_administrador` | `CNPJ_Administrador` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj administrador. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `logradouro` | `Logradouro` | texto | Logradouro. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `numero_logradouro` | `Numero` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: numero. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `complemento` | `Complemento` | texto | Complemento. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `bairro` | `Bairro` | texto | Bairro. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `nome_municipio` | `Cidade` | texto | Cidade. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `sigla_uf` | `Estado` | texto | Sigla da unidade da federação (duas letras), como a fonte publica. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `cep` | `CEP` | texto | CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `telefone1` | `Telefone1` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone1. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `telefone2` | `Telefone2` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone2. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `telefone3` | `Telefone3` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone3. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `site` | `Site` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: site. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `email` | `Email` | texto | Endereço de e-mail. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `tipo_fundo_classe` | `Tipo_Fundo_Classe` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
 
 ## No lake
-
-- Dataset `cvm/fii-inf-mensal`, particionado por `ano`; um arquivo Parquet por CSV (membro do ZIP).
-- O conversor lê o CSV (separador `;`, UTF-8 e, se falhar, ISO-8859-1), mantém os nomes de coluna do arquivo, deixa CNPJ, ISIN e códigos CVM como texto e **infere** os demais tipos (número ou texto): datas ficam como texto `AAAA-MM-DD`.
-- Linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
-- A partição vem do nome do arquivo (`..._AAAA`).
+- Dataset `cvm/fii-inf-mensal`, particionado por `ano`; um arquivo Parquet por CSV (membro do ZIP), com o nome `<arquivo>__<csv>.parquet` quando o bruto é um ZIP.
+- O Parquet é tipado (`quantilica.schema_version` 2), guiado por um contrato de colunas (`contratos/fii-inf-mensal.columns.toml`, empacotado com o fetcher): nomes por extenso (`CNPJ_Fundo` vira `cnpj`, `Data_Referencia` vira `data_referencia_documento`, `Versao` vira `versao`), datas `AAAA-MM-DD` como `date`, valores com ponto decimal como `decimal(p,s)` ou `float64`, sinalizadores `S`/`N` como `bool` e códigos (CNPJ, CEP, telefone, ISIN, código CVM) como texto, do jeito que a fonte publica. Uma coluna do CSV que o contrato não declara faz a conversão do arquivo falhar, e um valor que não converte vira nulo até 0,1% das linhas (`quantilica.cast_nulls` no rodapé).
+- O contrato tem 112 colunas: é a união das colunas das 3 tabelas do dataset, e o Parquet de cada tabela traz todas, com as que a tabela não tem em nulo (`quantilica.missing_columns` no rodapé). A coluna "Descrição" da tabela Variáveis diz em que tabelas ela existe.
+- O CSV é lido como texto (separador `;`, UTF-8 e, se falhar, ISO-8859-1) e linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
+- **Nomes antigos.** Até a versão 0.7.0 o lake guardava os cabeçalhos da fonte como vieram (`CNPJ_CIA`, `DT_REFER`...), com o tipo inferido de cada arquivo; a coluna "Na fonte" da tabela Variáveis traz, para cada coluna nova, o cabeçalho antigo (ou os cabeçalhos, quando a CVM mudou o nome entre eras). Os datasets só passam ao layout novo na reconstrução do lake da fonte a partir do bruto (data a registrar quando ela ocorrer).
+- A partição vem do nome do arquivo (`..._AAAA` ou `..._AAAA-MM`) e não é gravada como coluna do Parquet.
+- O esquema de referência (`fii-inf-mensal.schema.json`) vem do Parquet tipado da conversão de amostra.
 
 ## Cuidados de uso
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
-- **Várias versões por fundo e competência.** O arquivo traz cada reapresentação: em 2026, `Versao` vai de 1 a 6 em `inf_mensal_fii_geral` (12.251 linhas na versão 1 e 797 na 2). Para a posição vigente, escolha a maior `Versao` de cada `CNPJ_Fundo_Classe` e `Data_Referencia`.
-- **Competência como primeiro dia do mês.** `Data_Referencia` vem como `AAAA-MM-01` (a competência de outubro é 2026-10-01), não como o último dia do mês.
-- **CNPJ do administrador só com dígitos.** `CNPJ_Administrador` não traz máscara, enquanto `CNPJ_Fundo_Classe` traz; normalize antes de juntar.
-- **Mudança de layout entre arquivos.** O arquivo de 2016 (não regravado) traz `CNPJ_Fundo` em vez de `CNPJ_Fundo_Classe`; `inf_mensal_fii_ativo_passivo` tem 50 colunas em 2016 e 52 em 2021 e 2026, e `inf_mensal_fii_geral` passa de 36 para 37. Coalesça as colunas ao ler vários anos.
-- **Tipo inferido varia entre arquivos.** 11 coluna(s) (`Debentures`, `Bonus_Subscricao`, `Certificados_Deposito_Valores_Mobiliarios`...) ficam com tipos diferentes em arquivos diferentes (por exemplo, número num arquivo e texto noutro, ou texto quando o arquivo traz a coluna toda vazia), porque o conversor infere o tipo de cada CSV. Converta com `CAST` ao ler vários arquivos.
+- **Várias versões por fundo e competência.** O arquivo traz cada reapresentação: em 2026, `versao` vai de 1 a 6 em `inf_mensal_fii_geral` (12.251 linhas na versão 1 e 797 na 2). Para a posição vigente, escolha a maior `versao` de cada `cnpj` e `data_referencia_documento`.
+- **Competência como primeiro dia do mês.** `data_referencia_documento` vem como `AAAA-MM-01` (a competência de outubro é 2026-10-01), não como o último dia do mês.
+- **CNPJ do administrador só com dígitos.** `cnpj_administrador` não traz máscara, enquanto `cnpj` traz; normalize antes de juntar.
+- **Mudança de layout entre arquivos.** O arquivo de 2016 (não regravado) traz `cnpj` em vez de `cnpj`; `inf_mensal_fii_ativo_passivo` tem 50 colunas em 2016 e 52 em 2021 e 2026, e `inf_mensal_fii_geral` passa de 36 para 37. Coalesça as colunas ao ler vários anos.
 - **Linhas repetidas.** No arquivo mais recente convertido há linhas inteiramente repetidas em: `inf_mensal_fii_ativo_passivo` (2), `inf_mensal_fii_complemento` (2). Remova as duplicatas antes de contar ou somar.
+- **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 112 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
+- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
 
 ## Exemplos
 
@@ -307,7 +304,7 @@ Fundos distintos informados por competência, com a última versão de cada uma.
 import duckdb
 
 duckdb.sql("""
-    SELECT Data_Referencia, count(DISTINCT CNPJ_Fundo_Classe) AS fundos
+    SELECT data_referencia_documento, count(DISTINCT cnpj) AS fundos
     FROM read_parquet('lake/cvm/fii-inf-mensal/ano=2026/*__inf_mensal_fii_geral_2026.parquet')
     GROUP BY 1
     ORDER BY 1

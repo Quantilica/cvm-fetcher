@@ -1,116 +1,115 @@
 {
   "fonte": "cvm",
   "dataset": "cia-ipe",
-  "gerado_em": "2026-11-16T00:42:54+00:00",
+  "gerado_em": "2026-12-17T19:39:11+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "CNPJ_Companhia",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Companhia",
+      "nome": "nome_companhia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Codigo_CVM",
+      "nome": "codigo_cvm",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Referencia",
+      "nome": "data_referencia_documento",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Categoria",
+      "nome": "categoria",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo",
+      "nome": "tipo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Especie",
+      "nome": "especie",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Assunto",
+      "nome": "assunto",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Entrega",
+      "nome": "data_entrega",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Apresentacao",
+      "nome": "tipo_apresentacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Protocolo_Entrega",
+      "nome": "protocolo_entrega",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Versao",
+      "nome": "versao",
       "tipos": [
-        "int64",
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Link_Download",
+      "nome": "link_download",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2026"
     }
   ],
-  "arquivos": 6
+  "arquivos": 3
 }

@@ -12,9 +12,9 @@ dataset:
   unidade: "o saldo de uma conta contábil de um fundo (ou classe) em um mês"
   granularidade: {espacial: "nacional (sem recorte geográfico)", temporal: "mensal (último dia do mês, `DT_COMPTC`)"}
   formato_bruto: "ZIP com um CSV por tabela (ponto e vírgula), um arquivo por período, no espelho público da CVM"
-  lake: {estado: convertido, particoes: [ano, mes], chave: [CNPJ_FUNDO_CLASSE, CD_CONTA_BALCTE], colunas: 7}
+  lake: {estado: convertido, particoes: [ano, mes], chave: [CNPJ_FUNDO_CLASSE, CD_CONTA_BALCTE], colunas: 8}
   unidades_de_medida:
-    VL_SALDO_BALCTE: "moeda (R$)"
+    valor_saldo_balancete: "R$"
   dados_pessoais: nenhum
   eras:
     - {desde: 2023-11, mudanca: "`CNPJ_FUNDO` vira `CNPJ_FUNDO_CLASSE` e entra `TP_FUNDO_CLASSE` (adaptação à Resolução CVM 175)"}
@@ -46,8 +46,8 @@ Balancetes mensais dos fundos de investimento: o saldo de cada conta do plano co
 | Estado no lake | convertido |
 | Partições | `ano`, `mes` |
 | Chave | `CNPJ_FUNDO_CLASSE`, `CD_CONTA_BALCTE` |
-| Colunas | 7 |
-| Unidades de medida | `VL_SALDO_BALCTE`: moeda (R$) |
+| Colunas | 8 |
+| Unidades de medida | `valor_saldo_balancete`: R$ |
 | Dados pessoais | nenhum |
 | Eras | 2023-11: `CNPJ_FUNDO` vira `CNPJ_FUNDO_CLASSE` e entra `TP_FUNDO_CLASSE` (adaptação à Resolução CVM 175) |
 | Revisado em | 2026-11-16 |
@@ -65,39 +65,39 @@ Balancetes mensais dos fundos de investimento: o saldo de cada conta do plano co
 
 - Unidade de análise: o saldo de uma conta contábil de um fundo (ou classe) em um mês.
 - Particionado por `ano` e `mes`; o catálogo cobre 2015-01 a 2026-11, e conferimos as amostras 2015-01, 2020-12, 2026-10.
-- O arquivo de 2026-10 tem 1.954.887 linhas, 374 contas distintas (`CD_CONTA_BALCTE`) e um único `DT_COMPTC` (2026-10-31); o plano de contas (`PLANO_CONTA_BALCTE`) é o COFI. A chave `CNPJ_FUNDO_CLASSE` + `CD_CONTA_BALCTE` (em 2015-01 e 2020-12, `CNPJ_FUNDO` + `CD_CONTA_BALCTE`) é única nos três arquivos amostrados.
+- O arquivo de 2026-10 tem 1.954.887 linhas, 374 contas distintas (`codigo_conta_balancete`) e um único `data_competencia` (2026-10-31); o plano de contas (`plano_conta_balancete`) é o COFI. A chave `cnpj` + `codigo_conta_balancete` (em 2015-01 e 2020-12, `cnpj` + `codigo_conta_balancete`) é única nos três arquivos amostrados.
 - O portal disponibiliza os balancetes dos últimos doze meses com atualização semanal, e o histórico desde 2015-01 em arquivos que não são mais atualizados.
-- Uma tabela, com 7 colunas; o maior arquivo convertido tem 1.954.887 linhas. Chave candidata (única no arquivo mais recente convertido): `CNPJ_FUNDO_CLASSE`, `CD_CONTA_BALCTE`.
+- Uma tabela, com 7 colunas; o maior arquivo convertido tem 1.954.887 linhas. Chave candidata (única no arquivo mais recente convertido): `cnpj`, `codigo_conta_balancete`.
 
 ## Variáveis
 
-Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de coluna são os do arquivo, sem normalização. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem. A coluna Período mostra os períodos das amostras convertidas em que a coluna aparece (`todo` = em todos os arquivos das tabelas em que existe).
+Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contrato de colunas; onde o dicionário não define a coluna, a célula diz "Sem descrição no dicionário da CVM". A coluna "Na fonte" traz o(s) cabeçalho(s) do CSV; "Tipo" é o do Parquet do lake. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `CNPJ_FUNDO` | `CNPJ_FUNDO` | texto | CNPJ do fundo/classe (nome da coluna nos arquivos anteriores à adaptação à Resolução CVM 175; depois, `CNPJ_FUNDO_CLASSE`) | — | 2015-01 a 2020-12 |
-| `DT_COMPTC` | `DT_COMPTC` | texto | Data de competência do documento | — | todo |
-| `PLANO_CONTA_BALCTE` | `PLANO_CONTA_BALCTE` | texto | Plano contábil utilizado no balancete | — | todo |
-| `CD_CONTA_BALCTE` | `CD_CONTA_BALCTE` | inteiro | Código da conta | código ou número de identificação (sem unidade) | todo |
-| `VL_SALDO_BALCTE` | `VL_SALDO_BALCTE` | decimal | Saldo da conta | moeda (R$) | todo |
-| `TP_FUNDO_CLASSE` | `TP_FUNDO_CLASSE` | texto | Tipo de fundo/classe | — | 2026-10 |
-| `CNPJ_FUNDO_CLASSE` | `CNPJ_FUNDO_CLASSE` | texto | CNPJ do fundo/classe | — | 2026-10 |
-| `ano` | — (partição) | inteiro | Ano do arquivo de origem | — | todo |
-| `mes` | — (partição) | inteiro | Mês do arquivo de origem | — | todo |
+| `cnpj` | `CNPJ_FUNDO` / `CNPJ_FUNDO_CLASSE` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | 2015-01 a 2026-11 |
+| `data_competencia` | `DT_COMPTC` | data | Data de competência do documento. | — | 2015-01 a 2026-11 |
+| `plano_conta_balancete` | `PLANO_CONTA_BALCTE` | texto | Plano contábil utilizado no balancete. | — | 2015-01 a 2026-11 |
+| `codigo_conta_balancete` | `CD_CONTA_BALCTE` | texto | Código da conta. | — | 2015-01 a 2026-11 |
+| `valor_saldo_balancete` | `VL_SALDO_BALCTE` | decimal | Saldo da conta. | R$ | 2015-01 a 2026-11 |
+| `tipo_fundo_classe` | `TP_FUNDO_CLASSE` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. | — | 2015-01 a 2026-11 |
 
 ## No lake
-
-- Dataset `cvm/fi-balancete`, particionado por `ano`, `mes`; um arquivo Parquet por CSV (membro do ZIP).
-- O conversor lê o CSV (separador `;`, UTF-8 e, se falhar, ISO-8859-1), mantém os nomes de coluna do arquivo, deixa CNPJ, ISIN e códigos CVM como texto e **infere** os demais tipos (número ou texto): datas ficam como texto `AAAA-MM-DD`.
-- Linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
-- A partição vem do nome do arquivo (`..._AAAA-MM`, com hífen, como o fetcher grava o bruto).
+- Dataset `cvm/fi-balancete`, particionado por `ano` e `mes`; um arquivo Parquet por CSV (membro do ZIP), com o nome `<arquivo>__<csv>.parquet` quando o bruto é um ZIP.
+- O Parquet é tipado (`quantilica.schema_version` 2), guiado por um contrato de colunas (`contratos/fi-balancete.columns.toml`, empacotado com o fetcher): nomes por extenso (`DT_COMPTC` vira `data_competencia`, `CNPJ_FUNDO` vira `cnpj`, `DT_COMPTC` vira `data_competencia`), datas `AAAA-MM-DD` como `date`, valores com ponto decimal como `decimal(p,s)` ou `float64`, sinalizadores `S`/`N` como `bool` e códigos (CNPJ, CEP, telefone, ISIN, código CVM) como texto, do jeito que a fonte publica. Uma coluna do CSV que o contrato não declara faz a conversão do arquivo falhar, e um valor que não converte vira nulo até 0,1% das linhas (`quantilica.cast_nulls` no rodapé).
+- O contrato tem 6 colunas.
+- O CSV é lido como texto (separador `;`, UTF-8 e, se falhar, ISO-8859-1) e linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
+- **Nomes antigos.** Até a versão 0.7.0 o lake guardava os cabeçalhos da fonte como vieram (`CNPJ_CIA`, `DT_REFER`...), com o tipo inferido de cada arquivo; a coluna "Na fonte" da tabela Variáveis traz, para cada coluna nova, o cabeçalho antigo (ou os cabeçalhos, quando a CVM mudou o nome entre eras). Os datasets só passam ao layout novo na reconstrução do lake da fonte a partir do bruto (data a registrar quando ela ocorrer).
+- A partição vem do nome do arquivo (`..._AAAA` ou `..._AAAA-MM`) e não é gravada como coluna do Parquet.
+- O esquema de referência (`fi-balancete.schema.json`) vem do Parquet tipado da conversão de amostra.
 
 ## Cuidados de uso
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
-- **Troca de coluna de identificação.** Até 2023-10 o CNPJ está em `CNPJ_FUNDO` e o arquivo não tem `TP_FUNDO_CLASSE`; desde 2023-11 o CNPJ está em `CNPJ_FUNDO_CLASSE`. Ao ler vários meses com `union_by_name`, coalesça as duas colunas.
-- **O saldo não traz descrição da conta.** O arquivo traz só o código (`CD_CONTA_BALCTE`) e o plano; a descrição de cada conta está no plano COFI, fora do dataset.
-- **Saldos com sinal.** `VL_SALDO_BALCTE` é negativo em cerca de 19% das linhas (377.113 de 1.954.887 em 2026-10); o sinal segue a natureza da conta no plano, então confira o código antes de somar contas.
+- **Troca de coluna de identificação.** Até 2023-10 o CNPJ está em `cnpj` e o arquivo não tem `tipo_fundo_classe`; desde 2023-11 o CNPJ está em `cnpj`. Ao ler vários meses com `union_by_name`, coalesça as duas colunas.
+- **O saldo não traz descrição da conta.** O arquivo traz só o código (`codigo_conta_balancete`) e o plano; a descrição de cada conta está no plano COFI, fora do dataset.
+- **Saldos com sinal.** `valor_saldo_balancete` é negativo em cerca de 19% das linhas (377.113 de 1.954.887 em 2026-10); o sinal segue a natureza da conta no plano, então confira o código antes de somar contas.
+- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
 
 ## Exemplos
 
@@ -107,10 +107,10 @@ Saldo por conta de uma classe em um mês.
 import duckdb
 
 duckdb.sql("""
-    SELECT CD_CONTA_BALCTE, VL_SALDO_BALCTE
+    SELECT codigo_conta_balancete, valor_saldo_balancete
     FROM read_parquet('lake/cvm/fi-balancete/ano=2026/mes=10/*.parquet')
-    WHERE CNPJ_FUNDO_CLASSE = '00.017.024/0001-53'
-    ORDER BY CD_CONTA_BALCTE
+    WHERE cnpj = '00.017.024/0001-53'
+    ORDER BY codigo_conta_balancete
 """).show()
 ```
 

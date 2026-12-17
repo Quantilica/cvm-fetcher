@@ -1,93 +1,61 @@
 {
   "fonte": "cvm",
   "dataset": "fii-inf-anual",
-  "gerado_em": "2026-12-14T21:56:25+00:00",
+  "gerado_em": "2026-12-17T19:39:12+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "CNPJ_Fundo",
+      "nome": "cnpj",
       "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2020"
-    },
-    {
-      "nome": "Data_Referencia",
-      "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Versao",
+      "nome": "data_referencia_documento",
       "tipos": [
-        "int64"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Ativo",
+      "nome": "versao",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Objetivos",
+      "nome": "email",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Montante_Investido",
+      "nome": "nome_ativo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Origem_Recursos",
+      "nome": "valor_pago_ano_referencia",
       "tipos": [
-        "large_string"
+        "decimal128(20, 9)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Ativo_Negociado",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Natureza_Transacao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Data_Transacao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Valor_Envolvido",
+      "nome": "percentual_patrimonio_contabil",
       "tipos": [
         "double"
       ],
@@ -95,23 +63,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Assembleia",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Contraparte",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Valor",
+      "nome": "percentual_patrimonio_valor_mercado",
       "tipos": [
         "double"
       ],
@@ -119,352 +71,167 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valor_Justo",
+      "nome": "idade",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Valorizacao_Desvalorizacao",
+      "nome": "cpf",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Gestor",
+      "nome": "profissao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Gestor",
+      "nome": "formacao_academica",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Endereco_Gestor",
+      "nome": "quantidade_cotas_fii_detidas",
       "tipos": [
-        "large_string"
+        "decimal128(18, 8)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Telefone_Gestor",
+      "nome": "quantidade_cotas_fii_compradas",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Custodiante",
+      "nome": "quantidade_cotas_fii_vendidas",
       "tipos": [
-        "large_string"
+        "decimal128(18, 8)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Custodiante",
+      "nome": "condenacao_criminal",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Endereco_Custodiante",
+      "nome": "condenacao_processo_cvm",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Telefone_Custodiante",
+      "nome": "nome_fundo_classe",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Auditor_Independente",
+      "nome": "numero_processo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Auditor_Independente",
+      "nome": "nome_representante",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Endereco_Auditor_Independente",
+      "nome": "data_eleicao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Telefone_Auditor_Independente",
+      "nome": "termino_mandato",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Formador_Mercado",
+      "nome": "objetivos",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Formador_Mercado",
+      "nome": "montante_investido",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Endereco_Formador_Mercado",
+      "nome": "origem_recursos",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Telefone_Formador_Mercado",
+      "nome": "ativo_negociado",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Distribuidor_Cotas",
+      "nome": "natureza_transacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "CNPJ_Distribuidor_Cotas",
+      "nome": "data_transacao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Endereco_Distribuidor_Cotas",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Telefone_Distribuidor_Cotas",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Nome_Consultor_Especializado",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "CNPJ_Consultor_Especializado",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Endereco_Consultor_Especializado",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Telefone_Consultor_Especializado",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Nome_Empresa_Locacao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "CNPJ_Empresa_Locacao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Endereco_Empresa_Locacao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Telefone_Empresa_Locacao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Programa_Investimentos_Exercicio_Seguinte",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Resultado_Exercicio_Findo",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Conjuntura_Economica_Periodo_Findo",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Perspectiva_Periodo_Seguinte",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Criterios_Avaliacao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Analise_Impacto_Perda_Processos_Sigilosos",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Endereco_Fisico_Documentos_Assembleia_Geral",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Endereco_Eletronico_Documentos_Assembleia_Geral",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Meio_Comunicacao_Cotistas",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Regras_Participacao_Cotistas_Assembleia_Geral",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Pratica_Assembleia_Meio_Eletronico",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Politica_Remuneracao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Valor_Pago_Ano_Referencia",
-      "tipos": [
-        "double",
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Percentual_Patrimonio_Contabil",
+      "nome": "valor_envolvido",
       "tipos": [
         "double"
       ],
@@ -472,174 +239,23 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Patrimonio_Valor_Mercado",
+      "nome": "data_assembleia",
       "tipos": [
-        "double",
-        "int64",
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Politica_Divulgacao_Fato_Relevante",
+      "nome": "contraparte",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Politica_Negociacao_Cotas",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Politica_Exercicio_Direito_Voto",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Responsaveis_Politica_Divulgacao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Regras_Prazos_Chamada_Capital",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Link_Download_Anexo",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Nome_Diretor_Responsavel",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Idade",
-      "tipos": [
-        "int64",
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "CPF",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Profissao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Email",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Formacao_Academica",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Quantidade_Cotas_FII_Detidas",
-      "tipos": [
-        "double",
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Quantidade_Cotas_FII_Compradas",
-      "tipos": [
-        "int64",
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Quantidade_Cotas_FII_Vendidas",
-      "tipos": [
-        "double",
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Data_Inicio",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Condenacao_Criminal",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Condenacao_Processo_CVM",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotistas_Faixa_Ate_5",
-      "tipos": [
-        "double",
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotas_Detidas_Faixa_Ate_5",
+      "nome": "valor",
       "tipos": [
         "double"
       ],
@@ -647,7 +263,15 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Cotas_Detidas_Faixa_Ate_5",
+      "nome": "valor_justo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "percentual_valorizacao_desvalorizacao",
       "tipos": [
         "double"
       ],
@@ -655,7 +279,399 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Detido_PF_Faixa_Ate_5",
+      "nome": "nome_gestor",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "cnpj_gestor",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "endereco_gestor",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "telefone_gestor",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "nome_custodiante",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "cnpj_custodiante",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "endereco_custodiante",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "telefone_custodiante",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "nome_auditor_independente",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "cnpj_auditor_independente",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "endereco_auditor_independente",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "telefone_auditor_independente",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "nome_formador_mercado",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "cnpj_formador_mercado",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "endereco_formador_mercado",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "telefone_formador_mercado",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "nome_distribuidor_cotas",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "cnpj_distribuidor_cotas",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "endereco_distribuidor_cotas",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "telefone_distribuidor_cotas",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "nome_consultor_especializado",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "cnpj_consultor_especializado",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "endereco_consultor_especializado",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "telefone_consultor_especializado",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "nome_empresa_locacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "cnpj_empresa_locacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "endereco_empresa_locacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "telefone_empresa_locacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "programa_investimentos_exercicio_seguinte",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "resultado_exercicio_findo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "conjuntura_economica_periodo_findo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "perspectiva_periodo_seguinte",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "criterios_avaliacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "analise_impacto_perda_processos_sigilosos",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "endereco_fisico_documentos_assembleia_geral",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "endereco_eletronico_documentos_assembleia_geral",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "meio_comunicacao_cotistas",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "regras_participacao_cotistas_assembleia_geral",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "pratica_assembleia_meio_eletronico",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "politica_remuneracao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "politica_divulgacao_fato_relevante",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "politica_negociacao_cotas",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "politica_exercicio_direito_voto",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "responsaveis_politica_divulgacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "regras_prazos_chamada_capital",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "link_download_anexo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "nome_diretor_responsavel",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "data_inicio",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotistas_faixa_ate_5",
+      "tipos": [
+        "decimal128(18, 4)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotas_detidas_faixa_ate_5",
       "tipos": [
         "double"
       ],
@@ -663,7 +679,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Detido_PJ_Faixa_Ate_5",
+      "nome": "percentual_cotas_detidas_faixa_ate_5",
       "tipos": [
         "double"
       ],
@@ -671,16 +687,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero_Cotistas_Faixa_5a10",
-      "tipos": [
-        "double",
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotas_Detidas_Faixa_5a10",
+      "nome": "percentual_detido_pessoa_fisica_faixa_ate_5",
       "tipos": [
         "double"
       ],
@@ -688,7 +695,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Cotas_Detidas_Faixa_5a10",
+      "nome": "percentual_detido_pessoa_juridica_faixa_ate_5",
       "tipos": [
         "double"
       ],
@@ -696,7 +703,23 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Detido_PF_Faixa_5a10",
+      "nome": "numero_cotistas_faixa_5a10",
+      "tipos": [
+        "decimal128(18, 4)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotas_detidas_faixa_5a10",
+      "tipos": [
+        "decimal128(22, 12)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "percentual_cotas_detidas_faixa_5a10",
       "tipos": [
         "double"
       ],
@@ -704,7 +727,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Detido_PJ_Faixa_5a10",
+      "nome": "percentual_detido_pessoa_fisica_faixa_5a10",
       "tipos": [
         "double"
       ],
@@ -712,15 +735,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero_Cotistas_Faixa_10a15",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotas_Detidas_Faixa_10a15",
+      "nome": "percentual_detido_pessoa_juridica_faixa_5a10",
       "tipos": [
         "double"
       ],
@@ -728,7 +743,23 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Cotas_Detidas_Faixa_10a15",
+      "nome": "numero_cotistas_faixa_10a15",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotas_detidas_faixa_10a15",
+      "tipos": [
+        "decimal128(20, 11)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "percentual_cotas_detidas_faixa_10a15",
       "tipos": [
         "double"
       ],
@@ -736,7 +767,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Detido_PF_Faixa_10a15",
+      "nome": "percentual_detido_pessoa_fisica_faixa_10a15",
       "tipos": [
         "double"
       ],
@@ -744,7 +775,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Detido_PJ_Faixa_10a15",
+      "nome": "percentual_detido_pessoa_juridica_faixa_10a15",
       "tipos": [
         "double"
       ],
@@ -752,31 +783,23 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero_Cotistas_Faixa_15a20",
+      "nome": "numero_cotistas_faixa_15a20",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero_Cotas_Detidas_Faixa_15a20",
+      "nome": "numero_cotas_detidas_faixa_15a20",
       "tipos": [
-        "double"
+        "decimal128(19, 10)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Cotas_Detidas_Faixa_15a20",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Percentual_Detido_PF_Faixa_15a20",
+      "nome": "percentual_cotas_detidas_faixa_15a20",
       "tipos": [
         "double"
       ],
@@ -784,7 +807,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Detido_PJ_Faixa_15a20",
+      "nome": "percentual_detido_pessoa_fisica_faixa_15a20",
       "tipos": [
         "double"
       ],
@@ -792,16 +815,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero_Cotistas_Faixa_20a30",
-      "tipos": [
-        "double",
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotas_Detidas_Faixa_20a30",
+      "nome": "percentual_detido_pessoa_juridica_faixa_15a20",
       "tipos": [
         "double"
       ],
@@ -809,7 +823,23 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Cotas_Detidas_Faixa_20a30",
+      "nome": "numero_cotistas_faixa_20a30",
+      "tipos": [
+        "decimal128(18, 4)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotas_detidas_faixa_20a30",
+      "tipos": [
+        "decimal128(21, 11)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "percentual_cotas_detidas_faixa_20a30",
       "tipos": [
         "double"
       ],
@@ -817,7 +847,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Detido_PF_Faixa_20a30",
+      "nome": "percentual_detido_pessoa_fisica_faixa_20a30",
       "tipos": [
         "double"
       ],
@@ -825,7 +855,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Detido_PJ_Faixa_20a30",
+      "nome": "percentual_detido_pessoa_juridica_faixa_20a30",
       "tipos": [
         "double"
       ],
@@ -833,23 +863,15 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero_Cotistas_Faixa_30a40",
+      "nome": "numero_cotistas_faixa_30a40",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero_Cotas_Detidas_Faixa_30a40",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Percentual_Cotas_Detidas_Faixa_30a40",
+      "nome": "numero_cotas_detidas_faixa_30a40",
       "tipos": [
         "double"
       ],
@@ -857,7 +879,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Detido_PF_Faixa_30a40",
+      "nome": "percentual_cotas_detidas_faixa_30a40",
       "tipos": [
         "double"
       ],
@@ -865,7 +887,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Detido_PJ_Faixa_30a40",
+      "nome": "percentual_detido_pessoa_fisica_faixa_30a40",
       "tipos": [
         "double"
       ],
@@ -873,15 +895,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero_Cotistas_Faixa_40a50",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotas_Detidas_Faixa_40a50",
+      "nome": "percentual_detido_pessoa_juridica_faixa_30a40",
       "tipos": [
         "double"
       ],
@@ -889,7 +903,15 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Cotas_Detidas_Faixa_40a50",
+      "nome": "numero_cotistas_faixa_40a50",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotas_detidas_faixa_40a50",
       "tipos": [
         "double"
       ],
@@ -897,16 +919,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Detido_PF_Faixa_40a50",
-      "tipos": [
-        "double",
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Percentual_Detido_PJ_Faixa_40a50",
+      "nome": "percentual_cotas_detidas_faixa_40a50",
       "tipos": [
         "double"
       ],
@@ -914,16 +927,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Numero_Cotistas_Faixa_Acima_50",
-      "tipos": [
-        "double",
-        "int64"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Cotas_Detidas_Faixa_Acima_50",
+      "nome": "percentual_detido_pessoa_fisica_faixa_40a50",
       "tipos": [
         "double"
       ],
@@ -931,7 +935,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Cotas_Detidas_Faixa_Acima_50",
+      "nome": "percentual_detido_pessoa_juridica_faixa_40a50",
       "tipos": [
         "double"
       ],
@@ -939,7 +943,23 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Detido_PF_Faixa_Acima_50",
+      "nome": "numero_cotistas_faixa_acima_50",
+      "tipos": [
+        "decimal128(18, 8)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero_cotas_detidas_faixa_acima_50",
+      "tipos": [
+        "decimal128(27, 11)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "percentual_cotas_detidas_faixa_acima_50",
       "tipos": [
         "double"
       ],
@@ -947,7 +967,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Percentual_Detido_PJ_Faixa_Acima_50",
+      "nome": "percentual_detido_pessoa_fisica_faixa_acima_50",
       "tipos": [
         "double"
       ],
@@ -955,95 +975,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Diretor_Representante",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Funcao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Nome_Empresa",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Periodo",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Cargo_Funcao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Atividade_Principal",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Data_Entrega",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Nome_Fundo",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2022"
-    },
-    {
-      "nome": "Data_Funcionamento",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Publico_Alvo",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Codigo_ISIN",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Quantidade_Cotas_Emitidas",
+      "nome": "percentual_detido_pessoa_juridica_faixa_acima_50",
       "tipos": [
         "double"
       ],
@@ -1051,279 +983,87 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Fundo_Exclusivo",
+      "nome": "nome_diretor_representante",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Cotistas_Vinculo_Familiar",
+      "nome": "funcao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mandato",
+      "nome": "nome_empresa",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Segmento_Atuacao",
+      "nome": "periodo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Gestao",
+      "nome": "cargo_funcao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Prazo_Duracao",
+      "nome": "atividade_principal",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Data_Prazo_Duracao",
+      "nome": "data_entrega",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Encerramento_Exercicio_Social",
+      "nome": "data_funcionamento",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mercado_Negociacao_Bolsa",
+      "nome": "publico_alvo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mercado_Negociacao_MBO",
+      "nome": "codigo_isin",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Mercado_Negociacao_MB",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Entidade_Administradora_BVMF",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Entidade_Administradora_CETIP",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Nome_Administrador",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "CNPJ_Administrador",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Logradouro",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Complemento",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Bairro",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Cidade",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Estado",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "CEP",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Telefone1",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Telefone2",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Telefone3",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Site",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Nome_Prestador",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "CNPJ_Prestador",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Endereco",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Telefone",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Numero_Processo",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Juizo",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Instancia",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Data_Instauracao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "Valor_Causa",
+      "nome": "quantidade_cotas_emitidas",
       "tipos": [
         "double"
       ],
@@ -1331,109 +1071,341 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "Partes_Processo",
+      "nome": "fundo_exclusivo",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Chance_Perda",
+      "nome": "cotistas_vinculo_familiar",
       "tipos": [
-        "large_string"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Principais_Fatos",
+      "nome": "mandato",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Analise_Impacto_Perda",
+      "nome": "segmento_atuacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Valores",
+      "nome": "tipo_gestao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2016",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Causa_Contingencia",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Nome_Representante",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Forma_Remuneracao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Data_Eleicao",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Termino_Mandato",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "CNPJ_Fundo_Classe",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2021",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Tipo_Fundo_Classe",
+      "nome": "prazo_duracao",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2016",
       "periodo_fim": "2026"
     },
     {
-      "nome": "Nome_Fundo_Classe",
+      "nome": "data_prazo_duracao",
       "tipos": [
-        "large_string"
+        "date32[day]"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "encerramento_exercicio_social",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "mercado_negociacao_bolsa",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "mercado_negociacao_mbo",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "mercado_negociacao_mb",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "entidade_administradora_bvmf",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "entidade_administradora_cetip",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "nome_administrador",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "cnpj_administrador",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "logradouro",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "numero",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "complemento",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "bairro",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "nome_municipio",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "estado",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "cep",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "telefone1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "telefone2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "telefone3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "site",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "tipo_fundo_classe",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "nome_prestador",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "cnpj_prestador",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "endereco",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "telefone",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "juizo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "instancia",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "data_instauracao",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valor_causa",
+      "tipos": [
+        "decimal128(23, 12)"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "partes_processo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "chance_perda",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "principais_fatos",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "analise_impacto_perda",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "valores",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "causa_contingencia",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "forma_remuneracao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2016",
       "periodo_fim": "2026"
     }
   ],
-  "arquivos": 137
+  "arquivos": 36
 }

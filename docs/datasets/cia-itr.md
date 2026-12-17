@@ -12,18 +12,17 @@ dataset:
   unidade: "uma conta de uma demonstração de uma companhia em um trimestre (nas tabelas de demonstrações); um documento entregue (nas tabelas de cadastro)"
   granularidade: {espacial: "nacional (sem recorte geográfico)", temporal: "trimestral"}
   formato_bruto: "CSV com ponto e vírgula, em arquivo CSV ou ZIP (um CSV por tabela dentro do ZIP) no espelho público da CVM"
-  lake: {estado: convertido, particoes: [ano], chave: [], colunas: 30}
+  lake: {estado: convertido, particoes: [ano], chave: [], colunas: 31}
   unidades_de_medida:
-    VERSAO: "código ou número de identificação (sem unidade)"
-    ID_DOC: "código ou número de identificação (sem unidade)"
-    VL_CONTA: "moeda (ver ESCALA_MOEDA, quando houver; senão R$)"
-    NUM_ITEM_PARECER_DECL: "quantidade"
-    QT_ACAO_ORDIN_CAP_INTEGR: "quantidade"
-    QT_ACAO_PREF_CAP_INTEGR: "quantidade"
-    QT_ACAO_TOTAL_CAP_INTEGR: "quantidade"
-    QT_ACAO_ORDIN_TESOURO: "quantidade"
-    QT_ACAO_PREF_TESOURO: "quantidade"
-    QT_ACAO_TOTAL_TESOURO: "quantidade"
+    versao: "versão do documento"
+    valor_conta: "moeda da coluna moeda (REAL), na escala de escala_moeda"
+    numero_item_parecer_declaracao: "unidades"
+    quantidade_acao_ordinarias_capital_integralizado: "ações"
+    quantidade_acao_preferenciais_capital_integralizado: "ações"
+    quantidade_acao_total_capital_integralizado: "ações"
+    quantidade_acao_ordinarias_tesouro: "ações"
+    quantidade_acao_preferenciais_tesouro: "ações"
+    quantidade_acao_total_tesouro: "ações"
   dados_pessoais: nenhum
   eras: []
   revisado_em: 2026-11-15
@@ -54,8 +53,8 @@ Informações Trimestrais (ITR) das companhias abertas: balanço patrimonial e d
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 30 |
-| Unidades de medida | `VERSAO`: código ou número de identificação (sem unidade); `ID_DOC`: código ou número de identificação (sem unidade); `VL_CONTA`: moeda (ver ESCALA_MOEDA, quando houver; senão R$); `NUM_ITEM_PARECER_DECL`: quantidade; `QT_ACAO_ORDIN_CAP_INTEGR`: quantidade; `QT_ACAO_PREF_CAP_INTEGR`: quantidade; `QT_ACAO_TOTAL_CAP_INTEGR`: quantidade; `QT_ACAO_ORDIN_TESOURO`: quantidade; `QT_ACAO_PREF_TESOURO`: quantidade; `QT_ACAO_TOTAL_TESOURO`: quantidade |
+| Colunas | 31 |
+| Unidades de medida | `versao`: versão do documento; `valor_conta`: moeda da coluna moeda (REAL), na escala de escala_moeda; `numero_item_parecer_declaracao`: unidades; `quantidade_acao_ordinarias_capital_integralizado`: ações; `quantidade_acao_preferenciais_capital_integralizado`: ações; `quantidade_acao_total_capital_integralizado`: ações; `quantidade_acao_ordinarias_tesouro`: ações; `quantidade_acao_preferenciais_tesouro`: ações; `quantidade_acao_total_tesouro`: ações |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
 | Revisado em | 2026-11-15 |
@@ -76,12 +75,12 @@ Informações Trimestrais (ITR) das companhias abertas: balanço patrimonial e d
 
 | Tabela (nome do CSV sem o ano) | Colunas | Linhas no maior arquivo convertido | Chave candidata (única no maior arquivo) |
 |---|---|---|---|
-| `itr_cia_aberta` | 9 | 2.510 | `ID_DOC` |
+| `itr_cia_aberta` | 9 | 2.510 | `codigo_documento` |
 | `itr_cia_aberta_bpa_con` | 14 | 186.522 | não determinada |
 | `itr_cia_aberta_bpa_ind` | 14 | 285.530 | não determinada |
 | `itr_cia_aberta_bpp_con` | 14 | 318.798 | não determinada |
 | `itr_cia_aberta_bpp_ind` | 14 | 482.472 | não determinada |
-| `itr_cia_aberta_composicao_capital` | 10 | 2.158 | `CNPJ_CIA`, `DT_REFER` |
+| `itr_cia_aberta_composicao_capital` | 10 | 2.158 | `cnpj`, `data_referencia_documento` |
 | `itr_cia_aberta_dfc_md_con` | 15 | 2.140 | não determinada |
 | `itr_cia_aberta_dfc_md_ind` | 15 | 2.640 | não determinada |
 | `itr_cia_aberta_dfc_mi_con` | 15 | 139.644 | não determinada |
@@ -100,55 +99,58 @@ Informações Trimestrais (ITR) das companhias abertas: balanço patrimonial e d
 
 ## Variáveis
 
-Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de coluna são os do arquivo, sem normalização. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem.
+Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contrato de colunas; onde o dicionário não define a coluna, a célula diz "Sem descrição no dicionário da CVM". A coluna "Na fonte" traz o(s) cabeçalho(s) do CSV; "Tipo" é o do Parquet do lake. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `CNPJ_CIA` | `CNPJ_CIA` | texto | CNPJ da companhia | — | todo |
-| `DT_REFER` | `DT_REFER` | texto | Data de referência do documento | — | todo |
-| `VERSAO` | `VERSAO` | inteiro | Versão do documento | código ou número de identificação (sem unidade) | todo |
-| `DENOM_CIA` | `DENOM_CIA` | texto | Nome empresarial da companhia | — | todo |
-| `CD_CVM` | `CD_CVM` | texto | Código CVM (só em: `itr_cia_aberta`, `itr_cia_aberta_bpa_con`, `itr_cia_aberta_bpa_ind`, `itr_cia_aberta_bpp_con` e mais 13) | — | todo |
-| `CATEG_DOC` | `CATEG_DOC` | texto | Categoria do documento (só em: `itr_cia_aberta`) | — | todo |
-| `ID_DOC` | `ID_DOC` | inteiro | Identificador do documento (só em: `itr_cia_aberta`) | código ou número de identificação (sem unidade) | todo |
-| `DT_RECEB` | `DT_RECEB` | texto | Data da recebimento do documento (só em: `itr_cia_aberta`) | — | todo |
-| `LINK_DOC` | `LINK_DOC` | texto | Endereço para download do documento (só em: `itr_cia_aberta`) | — | todo |
-| `GRUPO_DFP` | `GRUPO_DFP` | texto | Nome e nível de agregação da demonstração (só em: `itr_cia_aberta_bpa_con`, `itr_cia_aberta_bpa_ind`, `itr_cia_aberta_bpp_con`, `itr_cia_aberta_bpp_ind` e mais 12) | — | todo |
-| `MOEDA` | `MOEDA` | texto | Moeda (só em: `itr_cia_aberta_bpa_con`, `itr_cia_aberta_bpa_ind`, `itr_cia_aberta_bpp_con`, `itr_cia_aberta_bpp_ind` e mais 12) | — | todo |
-| `ESCALA_MOEDA` | `ESCALA_MOEDA` | texto | Escala monetária (só em: `itr_cia_aberta_bpa_con`, `itr_cia_aberta_bpa_ind`, `itr_cia_aberta_bpp_con`, `itr_cia_aberta_bpp_ind` e mais 12) | — | todo |
-| `ORDEM_EXERC` | `ORDEM_EXERC` | texto | Ordem do exercício social (só em: `itr_cia_aberta_bpa_con`, `itr_cia_aberta_bpa_ind`, `itr_cia_aberta_bpp_con`, `itr_cia_aberta_bpp_ind` e mais 12) | — | todo |
-| `DT_FIM_EXERC` | `DT_FIM_EXERC` | texto | Data fim do exercício social (só em: `itr_cia_aberta_bpa_con`, `itr_cia_aberta_bpa_ind`, `itr_cia_aberta_bpp_con`, `itr_cia_aberta_bpp_ind` e mais 12) | — | todo |
-| `CD_CONTA` | `CD_CONTA` | texto | Código da conta (só em: `itr_cia_aberta_bpa_con`, `itr_cia_aberta_bpa_ind`, `itr_cia_aberta_bpp_con`, `itr_cia_aberta_bpp_ind` e mais 12) | — | todo |
-| `DS_CONTA` | `DS_CONTA` | texto | Descrição da conta (só em: `itr_cia_aberta_bpa_con`, `itr_cia_aberta_bpa_ind`, `itr_cia_aberta_bpp_con`, `itr_cia_aberta_bpp_ind` e mais 12) | — | todo |
-| `VL_CONTA` | `VL_CONTA` | decimal | Valor da conta (só em: `itr_cia_aberta_bpa_con`, `itr_cia_aberta_bpa_ind`, `itr_cia_aberta_bpp_con`, `itr_cia_aberta_bpp_ind` e mais 12) | moeda (ver ESCALA_MOEDA, quando houver; senão R$) | todo |
-| `ST_CONTA_FIXA` | `ST_CONTA_FIXA` | texto | Indica se é conta fixa ou não (só em: `itr_cia_aberta_bpa_con`, `itr_cia_aberta_bpa_ind`, `itr_cia_aberta_bpp_con`, `itr_cia_aberta_bpp_ind` e mais 12) | S/N | todo |
-| `DT_INI_EXERC` | `DT_INI_EXERC` | texto | Data início do exercício social (só em: `itr_cia_aberta_dfc_md_con`, `itr_cia_aberta_dfc_md_ind`, `itr_cia_aberta_dfc_mi_con`, `itr_cia_aberta_dfc_mi_ind` e mais 8) | — | todo |
-| `COLUNA_DF` | `COLUNA_DF` | texto | Coluna da demonstração financeira (só em: `itr_cia_aberta_dmpl_con`, `itr_cia_aberta_dmpl_ind`) | — | todo |
-| `TP_RELAT_ESP` | `TP_RELAT_ESP` | texto | Tipo Relatório da Revisão Especial (só em: `itr_cia_aberta_parecer`) | — | todo |
-| `TP_PARECER_DECL` | `TP_PARECER_DECL` | texto | Tipo do Parecer/Declaração (só em: `itr_cia_aberta_parecer`) | — | todo |
-| `NUM_ITEM_PARECER_DECL` | `NUM_ITEM_PARECER_DECL` | inteiro | Número da linha do texto do Parecer/Declaração (só em: `itr_cia_aberta_parecer`) | quantidade | todo |
-| `TXT_PARECER_DECL` | `TXT_PARECER_DECL` | texto | Texto do Parecer/Declaração (só em: `itr_cia_aberta_parecer`) | — | todo |
-| `QT_ACAO_ORDIN_CAP_INTEGR` | `QT_ACAO_ORDIN_CAP_INTEGR` | inteiro | Domínio : (só em: `itr_cia_aberta_composicao_capital`) | quantidade | 2023 a 2026 |
-| `QT_ACAO_PREF_CAP_INTEGR` | `QT_ACAO_PREF_CAP_INTEGR` | inteiro | Domínio : (só em: `itr_cia_aberta_composicao_capital`) | quantidade | 2023 a 2026 |
-| `QT_ACAO_TOTAL_CAP_INTEGR` | `QT_ACAO_TOTAL_CAP_INTEGR` | inteiro | Domínio : (só em: `itr_cia_aberta_composicao_capital`) | quantidade | 2023 a 2026 |
-| `QT_ACAO_ORDIN_TESOURO` | `QT_ACAO_ORDIN_TESOURO` | inteiro | Domínio : (só em: `itr_cia_aberta_composicao_capital`) | quantidade | 2023 a 2026 |
-| `QT_ACAO_PREF_TESOURO` | `QT_ACAO_PREF_TESOURO` | inteiro | Domínio : (só em: `itr_cia_aberta_composicao_capital`) | quantidade | 2023 a 2026 |
-| `QT_ACAO_TOTAL_TESOURO` | `QT_ACAO_TOTAL_TESOURO` | inteiro | Domínio : (só em: `itr_cia_aberta_composicao_capital`) | quantidade | 2023 a 2026 |
-| `ano` | — (partição) | inteiro | Ano do arquivo de origem | — | todo |
+| `cnpj` | `CNPJ_CIA` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | 2011 a 2026 |
+| `data_referencia_documento` | `DT_REFER` | data | Data de referência do documento. | — | 2011 a 2026 |
+| `versao` | `VERSAO` | inteiro | Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação. | versão do documento | 2011 a 2026 |
+| `nome_companhia` | `DENOM_CIA` | texto | Nome empresarial da companhia. | — | 2011 a 2026 |
+| `codigo_cvm` | `CD_CVM` | texto | Código CVM. Presente em 17 das 19 tabelas do dataset. | — | 2011 a 2026 |
+| `grupo_demonstracao` | `GRUPO_DFP` | texto | Nome e nível de agregação da demonstração. Presente em 16 das 19 tabelas do dataset. | — | 2011 a 2026 |
+| `moeda` | `MOEDA` | texto | Moeda. Presente em 16 das 19 tabelas do dataset. | — | 2011 a 2026 |
+| `escala_moeda` | `ESCALA_MOEDA` | texto | Escala monetária. Presente em 16 das 19 tabelas do dataset. | — | 2011 a 2026 |
+| `ordem_exercicio` | `ORDEM_EXERC` | texto | Ordem do exercício social. Presente em 16 das 19 tabelas do dataset. | — | 2011 a 2026 |
+| `data_fim_exercicio` | `DT_FIM_EXERC` | data | Data fim do exercício social. Presente em 16 das 19 tabelas do dataset. | — | 2011 a 2026 |
+| `codigo_conta` | `CD_CONTA` | texto | Código da conta. Presente em 16 das 19 tabelas do dataset. | — | 2011 a 2026 |
+| `descricao_conta` | `DS_CONTA` | texto | Descrição da conta. Presente em 16 das 19 tabelas do dataset. | — | 2011 a 2026 |
+| `valor_conta` | `VL_CONTA` | decimal | Valor da conta. Presente em 16 das 19 tabelas do dataset. | moeda da coluna moeda (REAL), na escala de escala_moeda | 2011 a 2026 |
+| `conta_fixa` | `ST_CONTA_FIXA` | lógico | Indica se é conta fixa ou não. Presente em 16 das 19 tabelas do dataset. | — | 2011 a 2026 |
+| `data_inicio_exercicio` | `DT_INI_EXERC` | data | Data início do exercício social. Presente em 12 das 19 tabelas do dataset. | — | 2011 a 2026 |
+| `coluna_demonstracao` | `COLUNA_DF` | texto | Coluna da demonstração financeira. Só nas tabelas itr_cia_aberta_DMPL_con, itr_cia_aberta_DMPL_ind. | — | 2011 a 2026 |
+| `categoria_documento` | `CATEG_DOC` | texto | Categoria do documento. Só na tabela itr_cia_aberta. | — | 2011 a 2026 |
+| `codigo_documento` | `ID_DOC` | texto | Código numérico do documento na CVM, que liga as tabelas de um mesmo documento. Só na tabela itr_cia_aberta. | — | 2011 a 2026 |
+| `data_recebimento` | `DT_RECEB` | data | Data da recebimento do documento. Só na tabela itr_cia_aberta. | — | 2011 a 2026 |
+| `link_documento` | `LINK_DOC` | texto | Endereço para download do documento. Só na tabela itr_cia_aberta. | — | 2011 a 2026 |
+| `tipo_relatorio_especial` | `TP_RELAT_ESP` | texto | Tipo Relatório da Revisão Especial. Só na tabela itr_cia_aberta_parecer. | — | 2011 a 2026 |
+| `tipo_parecer_declaracao` | `TP_PARECER_DECL` | texto | Tipo do Parecer/Declaração. Só na tabela itr_cia_aberta_parecer. | — | 2011 a 2026 |
+| `numero_item_parecer_declaracao` | `NUM_ITEM_PARECER_DECL` | inteiro | Número da linha do texto do Parecer/Declaração. Só na tabela itr_cia_aberta_parecer. | unidades | 2011 a 2026 |
+| `texto_parecer_declaracao` | `TXT_PARECER_DECL` | texto | Texto do Parecer/Declaração. Só na tabela itr_cia_aberta_parecer. | — | 2011 a 2026 |
+| `quantidade_acao_ordinarias_capital_integralizado` | `QT_ACAO_ORDIN_CAP_INTEGR` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: qt acao ordin cap integr. Só na tabela itr_cia_aberta_composicao_capital. | ações | 2011 a 2026 |
+| `quantidade_acao_preferenciais_capital_integralizado` | `QT_ACAO_PREF_CAP_INTEGR` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: qt acao pref cap integr. Só na tabela itr_cia_aberta_composicao_capital. | ações | 2011 a 2026 |
+| `quantidade_acao_total_capital_integralizado` | `QT_ACAO_TOTAL_CAP_INTEGR` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: qt acao total cap integr. Só na tabela itr_cia_aberta_composicao_capital. | ações | 2011 a 2026 |
+| `quantidade_acao_ordinarias_tesouro` | `QT_ACAO_ORDIN_TESOURO` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: qt acao ordin tesouro. Só na tabela itr_cia_aberta_composicao_capital. | ações | 2011 a 2026 |
+| `quantidade_acao_preferenciais_tesouro` | `QT_ACAO_PREF_TESOURO` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: qt acao pref tesouro. Só na tabela itr_cia_aberta_composicao_capital. | ações | 2011 a 2026 |
+| `quantidade_acao_total_tesouro` | `QT_ACAO_TOTAL_TESOURO` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: qt acao total tesouro. Só na tabela itr_cia_aberta_composicao_capital. | ações | 2011 a 2026 |
 
 ## No lake
-
-- Dataset `cvm/cia-itr`, particionado por `ano`; um arquivo Parquet por CSV (membro do ZIP).
-- O conversor lê o CSV (separador `;`, UTF-8 e, se falhar, ISO-8859-1), mantém os nomes de coluna do arquivo, deixa CNPJ, ISIN e códigos CVM como texto e **infere** os demais tipos (número ou texto): datas ficam como texto `AAAA-MM-DD`.
-- Linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
-- A partição vem do nome do arquivo (`..._AAAA`).
+- Dataset `cvm/cia-itr`, particionado por `ano`; um arquivo Parquet por CSV (membro do ZIP), com o nome `<arquivo>__<csv>.parquet` quando o bruto é um ZIP.
+- O Parquet é tipado (`quantilica.schema_version` 2), guiado por um contrato de colunas (`contratos/cia-itr.columns.toml`, empacotado com o fetcher): nomes por extenso (`CNPJ_CIA` vira `cnpj`, `DT_REFER` vira `data_referencia_documento`, `CD_CVM` vira `codigo_cvm`), datas `AAAA-MM-DD` como `date`, valores com ponto decimal como `decimal(p,s)` ou `float64`, sinalizadores `S`/`N` como `bool` e códigos (CNPJ, CEP, telefone, ISIN, código CVM) como texto, do jeito que a fonte publica. Uma coluna do CSV que o contrato não declara faz a conversão do arquivo falhar, e um valor que não converte vira nulo até 0,1% das linhas (`quantilica.cast_nulls` no rodapé).
+- O contrato tem 30 colunas: é a união das colunas das 19 tabelas do dataset, e o Parquet de cada tabela traz todas, com as que a tabela não tem em nulo (`quantilica.missing_columns` no rodapé). A coluna "Descrição" da tabela Variáveis diz em que tabelas ela existe.
+- O CSV é lido como texto (separador `;`, UTF-8 e, se falhar, ISO-8859-1) e linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
+- **Nomes antigos.** Até a versão 0.7.0 o lake guardava os cabeçalhos da fonte como vieram (`CNPJ_CIA`, `DT_REFER`...), com o tipo inferido de cada arquivo; a coluna "Na fonte" da tabela Variáveis traz, para cada coluna nova, o cabeçalho antigo (ou os cabeçalhos, quando a CVM mudou o nome entre eras). Os datasets só passam ao layout novo na reconstrução do lake da fonte a partir do bruto (data a registrar quando ela ocorrer).
+- A partição vem do nome do arquivo (`..._AAAA` ou `..._AAAA-MM`) e não é gravada como coluna do Parquet.
+- O esquema de referência (`cia-itr.schema.json`) vem do Parquet tipado da conversão de amostra.
 
 ## Cuidados de uso
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
-- **Reapresentações.** A mesma companhia e o mesmo trimestre podem ter mais de uma versão do documento (campo `VERSAO`); escolha a maior `VERSAO` de cada `CNPJ_CIA` e `DT_REFER` antes de somar.
-- **Valores em moeda com escala.** Os valores (`VL_CONTA`) vêm na moeda de `MOEDA` e na escala de `ESCALA_MOEDA`; aplique a escala antes de somar companhias.
-- **Períodos misturados.** A demonstração do resultado traz linhas de períodos diferentes (trimestre e acumulado do ano) no mesmo arquivo; confira `DT_INI_EXERC` e `DT_FIM_EXERC` antes de somar.
+- **Reapresentações.** A mesma companhia e o mesmo trimestre podem ter mais de uma versão do documento (campo `versao`); escolha a maior `versao` de cada `cnpj` e `data_referencia_documento` antes de somar.
+- **Valores em moeda com escala.** Os valores (`valor_conta`) vêm na moeda de `moeda` e na escala de `escala_moeda`; aplique a escala antes de somar companhias.
+- **Períodos misturados.** A demonstração do resultado traz linhas de períodos diferentes (trimestre e acumulado do ano) no mesmo arquivo; confira `data_inicio_exercicio` e `data_fim_exercicio` antes de somar.
+- **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 30 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
+- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
 
 ## Exemplos
 

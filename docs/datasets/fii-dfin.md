@@ -12,9 +12,9 @@ dataset:
   unidade: "uma demonstração financeira entregue por um FII (um documento, identificado pelo link)"
   granularidade: {espacial: "nacional (sem recorte geográfico)", temporal: "anual (arquivo por ano de entrega; `Data_Referencia` é a data-base da demonstração)"}
   formato_bruto: "CSV com ponto e vírgula, um arquivo por período, no espelho público da CVM"
-  lake: {estado: convertido, particoes: [ano], chave: [Link_Download], colunas: 10}
+  lake: {estado: convertido, particoes: [ano], chave: [Link_Download], colunas: 9}
   unidades_de_medida:
-    Versao: "código ou número de identificação (sem unidade)"
+    versao: "versão do documento"
   dados_pessoais: nenhum
   eras: []
   revisado_em: 2026-11-16
@@ -45,8 +45,8 @@ Demonstrações financeiras anuais dos Fundos de Investimento Imobiliário (FII)
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | `Link_Download` |
-| Colunas | 10 |
-| Unidades de medida | `Versao`: código ou número de identificação (sem unidade) |
+| Colunas | 9 |
+| Unidades de medida | `versao`: versão do documento |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
 | Revisado em | 2026-11-16 |
@@ -64,42 +64,42 @@ Demonstrações financeiras anuais dos Fundos de Investimento Imobiliário (FII)
 
 - Unidade de análise: uma demonstração financeira entregue por um FII (um documento, identificado pelo link).
 - Particionado por `ano`; o catálogo cobre 2016 a 2026, e conferimos as amostras 2016, 2021, 2026.
-- O arquivo traz o índice (`Link_Download` leva ao documento no FNET), não o conteúdo das demonstrações. O arquivo de 2026 tem 430 documentos (`Link_Download` único) e `Data_Referencia` de 2026-01-14 em diante; o de 2021 tem 662 e o de 2016 tem 298.
-- `Parecer_Auditor` descreve o tipo de parecer (por exemplo, `Com ressalva` no primeiro registro de 2026).
-- Uma tabela, com 10 colunas; o maior arquivo convertido tem 662 linhas. Chave candidata (única no arquivo mais recente convertido): `Link_Download`.
+- O arquivo traz o índice (`link_download` leva ao documento no FNET), não o conteúdo das demonstrações. O arquivo de 2026 tem 430 documentos (`link_download` único) e `data_referencia_documento` de 2026-01-14 em diante; o de 2021 tem 662 e o de 2016 tem 298.
+- `parecer_auditor` descreve o tipo de parecer (por exemplo, `Com ressalva` no primeiro registro de 2026).
+- Uma tabela, com 10 colunas; o maior arquivo convertido tem 662 linhas. Chave candidata (única no arquivo mais recente convertido): `link_download`.
 
 ## Variáveis
 
-Descrições do dicionário de dados (arquivos `META`) da CVM. Os nomes de coluna são os do arquivo, sem normalização. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem. A coluna Período mostra os períodos das amostras convertidas em que a coluna aparece (`todo` = em todos os arquivos das tabelas em que existe).
+Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contrato de colunas; onde o dicionário não define a coluna, a célula diz "Sem descrição no dicionário da CVM". A coluna "Na fonte" traz o(s) cabeçalho(s) do CSV; "Tipo" é o do Parquet do lake. Colunas que não existem em todas as tabelas dizem em quais tabelas aparecem.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `CNPJ_Fundo` | `CNPJ_Fundo` | texto | CNPJ do fundo/classe (nome da coluna nos arquivos anteriores à adaptação à Resolução CVM 175; depois, `CNPJ_Fundo_Classe`) | — | 2016 |
-| `Nome_Fundo` | `Nome_Fundo` | texto | (nome da coluna nos arquivos anteriores à adaptação à Resolução CVM 175; depois, `Nome_Fundo_Classe`) | — | 2016 |
-| `Data_Referencia` | `Data_Referencia` | texto | Data de referência do documento | — | todo |
-| `Versao` | `Versao` | inteiro | Versão do documento | código ou número de identificação (sem unidade) | todo |
-| `Data_Entrega` | `Data_Entrega` | texto | Data de entrega/recebimento do documento | — | todo |
-| `Link_Download` | `Link_Download` | texto | Endereço para download do documento | — | todo |
-| `Parecer_Auditor` | `Parecer_Auditor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: parecer auditor | — | todo |
-| `Tipo_Fundo_Classe` | `Tipo_Fundo_Classe` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: tipo fundo classe | — | 2021 a 2026 |
-| `CNPJ_Fundo_Classe` | `CNPJ_Fundo_Classe` | texto | CNPJ do fundo/classe | — | 2021 a 2026 |
-| `Nome_Fundo_Classe` | `Nome_Fundo_Classe` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome fundo classe | — | 2021 a 2026 |
-| `ano` | — (partição) | inteiro | Ano do arquivo de origem | — | todo |
+| `cnpj` | `CNPJ_Fundo` / `CNPJ_Fundo_Classe` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. | — | 2016 a 2026 |
+| `nome_fundo_classe` | `Nome_Fundo` / `Nome_Fundo_Classe` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome fundo. | — | 2016 a 2026 |
+| `data_referencia_documento` | `Data_Referencia` | data | Data de referência do documento. | — | 2016 a 2026 |
+| `versao` | `Versao` | inteiro | Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação. | versão do documento | 2016 a 2026 |
+| `data_entrega` | `Data_Entrega` | data | Data de entrega/recebimento do documento. | — | 2016 a 2026 |
+| `link_download` | `Link_Download` | texto | Endereço para download do documento. | — | 2016 a 2026 |
+| `parecer_auditor` | `Parecer_Auditor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: parecer auditor. | — | 2016 a 2026 |
+| `tipo_fundo_classe` | `Tipo_Fundo_Classe` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. | — | 2016 a 2026 |
 
 ## No lake
-
-- Dataset `cvm/fii-dfin`, particionado por `ano`; um arquivo Parquet por arquivo CSV de origem.
-- O conversor lê o CSV (separador `;`, UTF-8 e, se falhar, ISO-8859-1), mantém os nomes de coluna do arquivo, deixa CNPJ, ISIN e códigos CVM como texto e **infere** os demais tipos (número ou texto): datas ficam como texto `AAAA-MM-DD`.
-- Linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
-- A partição vem do nome do arquivo (`..._AAAA`).
+- Dataset `cvm/fii-dfin`, particionado por `ano`; um arquivo Parquet por CSV (membro do ZIP), com o nome `<arquivo>__<csv>.parquet` quando o bruto é um ZIP.
+- O Parquet é tipado (`quantilica.schema_version` 2), guiado por um contrato de colunas (`contratos/fii-dfin.columns.toml`, empacotado com o fetcher): nomes por extenso (`CNPJ_Fundo` vira `cnpj`, `Nome_Fundo` vira `nome_fundo_classe`, `Data_Referencia` vira `data_referencia_documento`), datas `AAAA-MM-DD` como `date`, valores com ponto decimal como `decimal(p,s)` ou `float64`, sinalizadores `S`/`N` como `bool` e códigos (CNPJ, CEP, telefone, ISIN, código CVM) como texto, do jeito que a fonte publica. Uma coluna do CSV que o contrato não declara faz a conversão do arquivo falhar, e um valor que não converte vira nulo até 0,1% das linhas (`quantilica.cast_nulls` no rodapé).
+- O contrato tem 8 colunas.
+- O CSV é lido como texto (separador `;`, UTF-8 e, se falhar, ISO-8859-1) e linhas com `;` dentro de um campo de texto sem aspas (que a CVM publica em alguns arquivos) são reparadas sem descartar a linha.
+- **Nomes antigos.** Até a versão 0.7.0 o lake guardava os cabeçalhos da fonte como vieram (`CNPJ_CIA`, `DT_REFER`...), com o tipo inferido de cada arquivo; a coluna "Na fonte" da tabela Variáveis traz, para cada coluna nova, o cabeçalho antigo (ou os cabeçalhos, quando a CVM mudou o nome entre eras). Os datasets só passam ao layout novo na reconstrução do lake da fonte a partir do bruto (data a registrar quando ela ocorrer).
+- A partição vem do nome do arquivo (`..._AAAA` ou `..._AAAA-MM`) e não é gravada como coluna do Parquet.
+- O esquema de referência (`fii-dfin.schema.json`) vem do Parquet tipado da conversão de amostra.
 
 ## Cuidados de uso
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
-- **Troca de colunas entre arquivos.** Os arquivos de 2016 usam `CNPJ_Fundo` e `Nome_Fundo`; o de 2026, `CNPJ_Fundo_Classe`, `Nome_Fundo_Classe` e `Tipo_Fundo_Classe` (os de 2021 e 2026 foram regravados em 2025-12 e 2026-11). Coalesça as colunas ao ler vários anos.
-- **Índice, não valores.** Para os valores das demonstrações é preciso baixar o documento de `Link_Download`; o dataset não traz contas nem saldos.
-- **Texto do parecer com caixa diferente.** No arquivo de 2016, `Parecer_Auditor` tem `ABSTENÇÃO DE OPNIÃO` (3 linhas) e `Abstenção de opinião` (1 linha); em 2026 há 6 valores (`Sem ressalva e sem ênfase` 276, `Sem ressalva e com ênfase` 71, `Abstenção de opinião` 39, `Com ressalva` 29, `Dispensado - art.23, §6º ICVM 516/11` 14 e `Adverso` 1). Padronize a caixa antes de agrupar.
+- **Troca de colunas entre arquivos.** Os arquivos de 2016 usam `cnpj` e `nome_fundo_classe`; o de 2026, `cnpj`, `nome_fundo_classe` e `tipo_fundo_classe` (os de 2021 e 2026 foram regravados em 2025-12 e 2026-11). Coalesça as colunas ao ler vários anos.
+- **Índice, não valores.** Para os valores das demonstrações é preciso baixar o documento de `link_download`; o dataset não traz contas nem saldos.
+- **Texto do parecer com caixa diferente.** No arquivo de 2016, `parecer_auditor` tem `ABSTENÇÃO DE OPNIÃO` (3 linhas) e `Abstenção de opinião` (1 linha); em 2026 há 6 valores (`Sem ressalva e sem ênfase` 276, `Sem ressalva e com ênfase` 71, `Abstenção de opinião` 39, `Com ressalva` 29, `Dispensado - art.23, §6º ICVM 516/11` 14 e `Adverso` 1). Padronize a caixa antes de agrupar.
 - **Janela de cinco anos.** O portal publica os últimos cinco anos e o histórico desde 2016; o catálogo do fetcher lista 11 arquivos (2016 a 2026).
+- **CNPJ e CPF como a fonte publica.** As colunas de CNPJ e CPF são texto, sem normalização: o CNPJ vem com a máscara `NN.NNN.NNN/NNNN-NN` em parte das tabelas e só com os 14 dígitos em outras, e o CPF pode vir mascarado ou parcial. Para juntar com outras fontes, tire a máscara (por exemplo, `regexp_replace(cnpj, '\D', '', 'g')`).
 
 ## Exemplos
 
@@ -109,7 +109,7 @@ Demonstrações entregues por ano e tipo de parecer.
 import duckdb
 
 duckdb.sql("""
-    SELECT ano, Parecer_Auditor, count(*) AS documentos
+    SELECT ano, parecer_auditor, count(*) AS documentos
     FROM read_parquet('lake/cvm/fii-dfin/**/*.parquet', hive_partitioning = true, union_by_name = true)
     GROUP BY ALL
     ORDER BY ALL
