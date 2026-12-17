@@ -39,7 +39,7 @@ descricao = "Endereço de e-mail. Só nas tabelas inf_anual_fii_diretor_responsa
 nome = "nome_ativo"
 nome_na_fonte = ["Nome_Ativo"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Ativo). Só nas tabelas inf_anual_fii_ativo_adquirido, inf_anual_fii_ativo_valor_contabil."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome ativo. Só nas tabelas inf_anual_fii_ativo_adquirido, inf_anual_fii_ativo_valor_contabil."
 
 [[coluna]]
 nome = "valor_pago_ano_referencia"
@@ -47,7 +47,7 @@ nome_na_fonte = ["Valor_Pago_Ano_Referencia"]
 tipo = "decimal(20,9)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Pago_Ano_Referencia). Só nas tabelas inf_anual_fii_complemento, inf_anual_fii_representante_cotista."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: valor pago ano referencia. Só nas tabelas inf_anual_fii_complemento, inf_anual_fii_representante_cotista."
 
 [[coluna]]
 nome = "percentual_patrimonio_contabil"
@@ -55,7 +55,7 @@ nome_na_fonte = ["Percentual_Patrimonio_Contabil"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Patrimonio_Contabil). Só nas tabelas inf_anual_fii_complemento, inf_anual_fii_representante_cotista."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual patrimonio contabil. Só nas tabelas inf_anual_fii_complemento, inf_anual_fii_representante_cotista."
 
 [[coluna]]
 nome = "percentual_patrimonio_valor_mercado"
@@ -63,7 +63,7 @@ nome_na_fonte = ["Percentual_Patrimonio_Valor_Mercado"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Patrimonio_Valor_Mercado). Só nas tabelas inf_anual_fii_complemento, inf_anual_fii_representante_cotista."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual patrimonio valor mercado. Só nas tabelas inf_anual_fii_complemento, inf_anual_fii_representante_cotista."
 
 [[coluna]]
 nome = "idade"
@@ -87,7 +87,7 @@ descricao = "Profissão. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_
 nome = "formacao_academica"
 nome_na_fonte = ["Formacao_Academica"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Formacao_Academica). Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: formacao academica. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista."
 
 [[coluna]]
 nome = "quantidade_cotas_fii_detidas"
@@ -95,7 +95,7 @@ nome_na_fonte = ["Quantidade_Cotas_FII_Detidas"]
 tipo = "decimal(18,8)"
 separador_decimal = "."
 unidade = "cotas"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Cotas_FII_Detidas). Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade cotas fii detidas. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista."
 
 [[coluna]]
 nome = "quantidade_cotas_fii_compradas"
@@ -103,7 +103,7 @@ nome_na_fonte = ["Quantidade_Cotas_FII_Compradas"]
 tipo = "int32"
 separador_decimal = "."
 unidade = "cotas"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Cotas_FII_Compradas). Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade cotas fii compradas. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista."
 
 [[coluna]]
 nome = "quantidade_cotas_fii_vendidas"
@@ -111,13 +111,13 @@ nome_na_fonte = ["Quantidade_Cotas_FII_Vendidas"]
 tipo = "decimal(18,8)"
 separador_decimal = "."
 unidade = "cotas"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Cotas_FII_Vendidas). Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade cotas fii vendidas. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista."
 
 [[coluna]]
 nome = "condenacao_criminal"
 nome_na_fonte = ["Condenacao_Criminal"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Condenacao_Criminal). Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: condenacao criminal. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista."
 
 [[coluna]]
 nome = "condenacao_processo_cvm"
@@ -129,7 +129,7 @@ descricao = "Condenação em processo administrativo da CVM. Só nas tabelas inf
 nome = "nome_fundo_classe"
 nome_na_fonte = ["Nome_Fundo", "Nome_Fundo_Classe"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Fundo). Só nas tabelas inf_anual_fii_geral, inf_anual_fii_representante_cotista_fundo."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome fundo. Só nas tabelas inf_anual_fii_geral, inf_anual_fii_representante_cotista_fundo."
 
 [[coluna]]
 nome = "numero_processo"
@@ -141,7 +141,7 @@ descricao = "Número do Processo Administrativo. Só nas tabelas inf_anual_fii_p
 nome = "nome_representante"
 nome_na_fonte = ["Nome_Representante"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Representante). Só nas tabelas inf_anual_fii_representante_cotista, inf_anual_fii_representante_cotista_fundo."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome representante. Só nas tabelas inf_anual_fii_representante_cotista, inf_anual_fii_representante_cotista_fundo."
 
 [[coluna]]
 nome = "data_eleicao"
@@ -155,37 +155,37 @@ nome = "termino_mandato"
 nome_na_fonte = ["Termino_Mandato"]
 tipo = "date"
 formato = "ymd"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Termino_Mandato). Só nas tabelas inf_anual_fii_representante_cotista, inf_anual_fii_representante_cotista_fundo."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: termino mandato. Só nas tabelas inf_anual_fii_representante_cotista, inf_anual_fii_representante_cotista_fundo."
 
 [[coluna]]
 nome = "objetivos"
 nome_na_fonte = ["Objetivos"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Objetivos). Só na tabela inf_anual_fii_ativo_adquirido."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: objetivos. Só na tabela inf_anual_fii_ativo_adquirido."
 
 [[coluna]]
 nome = "montante_investido"
 nome_na_fonte = ["Montante_Investido"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Montante_Investido). Só na tabela inf_anual_fii_ativo_adquirido."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: montante investido. Só na tabela inf_anual_fii_ativo_adquirido."
 
 [[coluna]]
 nome = "origem_recursos"
 nome_na_fonte = ["Origem_Recursos"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Origem_Recursos). Só na tabela inf_anual_fii_ativo_adquirido."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: origem recursos. Só na tabela inf_anual_fii_ativo_adquirido."
 
 [[coluna]]
 nome = "ativo_negociado"
 nome_na_fonte = ["Ativo_Negociado"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ativo_Negociado). Só na tabela inf_anual_fii_ativo_transacao."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: ativo negociado. Só na tabela inf_anual_fii_ativo_transacao."
 
 [[coluna]]
 nome = "natureza_transacao"
 nome_na_fonte = ["Natureza_Transacao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Natureza_Transacao). Só na tabela inf_anual_fii_ativo_transacao."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: natureza transacao. Só na tabela inf_anual_fii_ativo_transacao."
 
 [[coluna]]
 nome = "data_transacao"
@@ -200,7 +200,7 @@ nome_na_fonte = ["Valor_Envolvido"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Envolvido). Só na tabela inf_anual_fii_ativo_transacao."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: valor envolvido. Só na tabela inf_anual_fii_ativo_transacao."
 
 [[coluna]]
 nome = "data_assembleia"
@@ -208,13 +208,13 @@ nome_na_fonte = ["Data_Assembleia"]
 tipo = "date"
 formato = "ymd"
 sentinelas = ["0001-01-01"]
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Assembleia). Só na tabela inf_anual_fii_ativo_transacao."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data assembleia. Só na tabela inf_anual_fii_ativo_transacao."
 
 [[coluna]]
 nome = "contraparte"
 nome_na_fonte = ["Contraparte"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Contraparte). Só na tabela inf_anual_fii_ativo_transacao."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: contraparte. Só na tabela inf_anual_fii_ativo_transacao."
 
 [[coluna]]
 nome = "valor"
@@ -222,13 +222,13 @@ nome_na_fonte = ["Valor"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor). Só na tabela inf_anual_fii_ativo_valor_contabil."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: valor. Só na tabela inf_anual_fii_ativo_valor_contabil."
 
 [[coluna]]
 nome = "valor_justo"
 nome_na_fonte = ["Valor_Justo"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Justo). Só na tabela inf_anual_fii_ativo_valor_contabil."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: valor justo. Só na tabela inf_anual_fii_ativo_valor_contabil."
 
 [[coluna]]
 nome = "percentual_valorizacao_desvalorizacao"
@@ -236,37 +236,37 @@ nome_na_fonte = ["Percentual_Valorizacao_Desvalorizacao"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Valorizacao_Desvalorizacao). Só na tabela inf_anual_fii_ativo_valor_contabil."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual valorizacao desvalorizacao. Só na tabela inf_anual_fii_ativo_valor_contabil."
 
 [[coluna]]
 nome = "nome_gestor"
 nome_na_fonte = ["Nome_Gestor"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Gestor). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome gestor. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "cnpj_gestor"
 nome_na_fonte = ["CNPJ_Gestor"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_Gestor). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj gestor. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "endereco_gestor"
 nome_na_fonte = ["Endereco_Gestor"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Endereco_Gestor). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: endereco gestor. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "telefone_gestor"
 nome_na_fonte = ["Telefone_Gestor"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Telefone_Gestor). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: telefone gestor. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "nome_custodiante"
 nome_na_fonte = ["Nome_Custodiante"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Custodiante). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome custodiante. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "cnpj_custodiante"
@@ -278,109 +278,109 @@ descricao = "CNPJ do Custodiante. Só na tabela inf_anual_fii_complemento."
 nome = "endereco_custodiante"
 nome_na_fonte = ["Endereco_Custodiante"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Endereco_Custodiante). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: endereco custodiante. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "telefone_custodiante"
 nome_na_fonte = ["Telefone_Custodiante"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Telefone_Custodiante). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: telefone custodiante. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "nome_auditor_independente"
 nome_na_fonte = ["Nome_Auditor_Independente"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Auditor_Independente). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome auditor independente. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "cnpj_auditor_independente"
 nome_na_fonte = ["CNPJ_Auditor_Independente"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_Auditor_Independente). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj auditor independente. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "endereco_auditor_independente"
 nome_na_fonte = ["Endereco_Auditor_Independente"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Endereco_Auditor_Independente). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: endereco auditor independente. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "telefone_auditor_independente"
 nome_na_fonte = ["Telefone_Auditor_Independente"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Telefone_Auditor_Independente). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: telefone auditor independente. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "nome_formador_mercado"
 nome_na_fonte = ["Nome_Formador_Mercado"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Formador_Mercado). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome formador mercado. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "cnpj_formador_mercado"
 nome_na_fonte = ["CNPJ_Formador_Mercado"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_Formador_Mercado). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj formador mercado. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "endereco_formador_mercado"
 nome_na_fonte = ["Endereco_Formador_Mercado"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Endereco_Formador_Mercado). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: endereco formador mercado. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "telefone_formador_mercado"
 nome_na_fonte = ["Telefone_Formador_Mercado"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Telefone_Formador_Mercado). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: telefone formador mercado. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "nome_distribuidor_cotas"
 nome_na_fonte = ["Nome_Distribuidor_Cotas"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Distribuidor_Cotas). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome distribuidor cotas. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "cnpj_distribuidor_cotas"
 nome_na_fonte = ["CNPJ_Distribuidor_Cotas"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_Distribuidor_Cotas). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj distribuidor cotas. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "endereco_distribuidor_cotas"
 nome_na_fonte = ["Endereco_Distribuidor_Cotas"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Endereco_Distribuidor_Cotas). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: endereco distribuidor cotas. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "telefone_distribuidor_cotas"
 nome_na_fonte = ["Telefone_Distribuidor_Cotas"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Telefone_Distribuidor_Cotas). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: telefone distribuidor cotas. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "nome_consultor_especializado"
 nome_na_fonte = ["Nome_Consultor_Especializado"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Consultor_Especializado). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome consultor especializado. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "cnpj_consultor_especializado"
 nome_na_fonte = ["CNPJ_Consultor_Especializado"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_Consultor_Especializado). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj consultor especializado. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "endereco_consultor_especializado"
 nome_na_fonte = ["Endereco_Consultor_Especializado"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Endereco_Consultor_Especializado). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: endereco consultor especializado. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "telefone_consultor_especializado"
 nome_na_fonte = ["Telefone_Consultor_Especializado"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Telefone_Consultor_Especializado). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: telefone consultor especializado. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "nome_empresa_locacao"
@@ -446,25 +446,25 @@ descricao = "Análise dos impactos em caso de perda e valores envolvidos relacio
 nome = "endereco_fisico_documentos_assembleia_geral"
 nome_na_fonte = ["Endereco_Fisico_Documentos_Assembleia_Geral"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Endereco_Fisico_Documentos_Assembleia_Geral). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: endereco fisico documentos assembleia geral. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "endereco_eletronico_documentos_assembleia_geral"
 nome_na_fonte = ["Endereco_Eletronico_Documentos_Assembleia_Geral"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Endereco_Eletronico_Documentos_Assembleia_Geral). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: endereco eletronico documentos assembleia geral. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "meio_comunicacao_cotistas"
 nome_na_fonte = ["Meio_Comunicacao_Cotistas"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Meio_Comunicacao_Cotistas). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: meio comunicacao cotistas. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "regras_participacao_cotistas_assembleia_geral"
 nome_na_fonte = ["Regras_Participacao_Cotistas_Assembleia_Geral"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Regras_Participacao_Cotistas_Assembleia_Geral). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: regras participacao cotistas assembleia geral. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "pratica_assembleia_meio_eletronico"
@@ -476,56 +476,56 @@ descricao = "Práticas para a realização de assembleia por meio eletrônico. S
 nome = "politica_remuneracao"
 nome_na_fonte = ["Politica_Remuneracao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Politica_Remuneracao). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: politica remuneracao. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "politica_divulgacao_fato_relevante"
 nome_na_fonte = ["Politica_Divulgacao_Fato_Relevante"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Politica_Divulgacao_Fato_Relevante). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: politica divulgacao fato relevante. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "politica_negociacao_cotas"
 nome_na_fonte = ["Politica_Negociacao_Cotas"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Politica_Negociacao_Cotas). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: politica negociacao cotas. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "politica_exercicio_direito_voto"
 nome_na_fonte = ["Politica_Exercicio_Direito_Voto"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Politica_Exercicio_Direito_Voto). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: politica exercicio direito voto. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "responsaveis_politica_divulgacao"
 nome_na_fonte = ["Responsaveis_Politica_Divulgacao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Responsaveis_Politica_Divulgacao). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: responsaveis politica divulgacao. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "regras_prazos_chamada_capital"
 nome_na_fonte = ["Regras_Prazos_Chamada_Capital"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Regras_Prazos_Chamada_Capital). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: regras prazos chamada capital. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "link_download_anexo"
 nome_na_fonte = ["Link_Download_Anexo"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Link_Download_Anexo). Só na tabela inf_anual_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: link download anexo. Só na tabela inf_anual_fii_complemento."
 
 [[coluna]]
 nome = "nome_diretor_responsavel"
 nome_na_fonte = ["Nome_Diretor_Responsavel"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Diretor_Responsavel). Só na tabela inf_anual_fii_diretor_responsavel."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome diretor responsavel. Só na tabela inf_anual_fii_diretor_responsavel."
 
 [[coluna]]
 nome = "data_inicio"
 nome_na_fonte = ["Data_Inicio"]
 tipo = "date"
 formato = "ymd"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Inicio). Só na tabela inf_anual_fii_diretor_responsavel."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data inicio. Só na tabela inf_anual_fii_diretor_responsavel."
 
 [[coluna]]
 nome = "numero_cotistas_faixa_ate_5"
@@ -578,7 +578,7 @@ descricao = "Número de cotistas (Faixa de distribuição: acima de 5% até 10% 
 [[coluna]]
 nome = "numero_cotas_detidas_faixa_5a10"
 nome_na_fonte = ["Numero_Cotas_Detidas_Faixa_5a10"]
-tipo = "float64"
+tipo = "decimal(22,12)"
 separador_decimal = "."
 unidade = "cotas"
 descricao = "Número de cotas detidas (Faixa de distribuição: acima de 5% até 10% das cotas). Só na tabela inf_anual_fii_distribuicao_cotistas."
@@ -851,37 +851,37 @@ descricao = "Percentual detido por PJ (Faixa de distribuição: acima de 50% das
 nome = "nome_diretor_representante"
 nome_na_fonte = ["Nome_Diretor_Representante"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Diretor_Representante). Só na tabela inf_anual_fii_experiencia_profissional."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome diretor representante. Só na tabela inf_anual_fii_experiencia_profissional."
 
 [[coluna]]
 nome = "funcao"
 nome_na_fonte = ["Funcao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Funcao). Só na tabela inf_anual_fii_experiencia_profissional."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: funcao. Só na tabela inf_anual_fii_experiencia_profissional."
 
 [[coluna]]
 nome = "nome_empresa"
 nome_na_fonte = ["Nome_Empresa"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Empresa). Só na tabela inf_anual_fii_experiencia_profissional."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome empresa. Só na tabela inf_anual_fii_experiencia_profissional."
 
 [[coluna]]
 nome = "periodo"
 nome_na_fonte = ["Periodo"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Periodo). Só na tabela inf_anual_fii_experiencia_profissional."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: periodo. Só na tabela inf_anual_fii_experiencia_profissional."
 
 [[coluna]]
 nome = "cargo_funcao"
 nome_na_fonte = ["Cargo_Funcao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Cargo_Funcao). Só na tabela inf_anual_fii_experiencia_profissional."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cargo funcao. Só na tabela inf_anual_fii_experiencia_profissional."
 
 [[coluna]]
 nome = "atividade_principal"
 nome_na_fonte = ["Atividade_Principal"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Atividade_Principal). Só na tabela inf_anual_fii_experiencia_profissional."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: atividade principal. Só na tabela inf_anual_fii_experiencia_profissional."
 
 [[coluna]]
 nome = "data_entrega"
@@ -895,7 +895,7 @@ nome = "data_funcionamento"
 nome_na_fonte = ["Data_Funcionamento"]
 tipo = "date"
 formato = "ymd"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Funcionamento). Só na tabela inf_anual_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data funcionamento. Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "publico_alvo"
@@ -907,7 +907,7 @@ descricao = "Público-alvo. Só na tabela inf_anual_fii_geral."
 nome = "codigo_isin"
 nome_na_fonte = ["Codigo_ISIN"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Codigo_ISIN). Só na tabela inf_anual_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: codigo isin. Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "quantidade_cotas_emitidas"
@@ -915,7 +915,7 @@ nome_na_fonte = ["Quantidade_Cotas_Emitidas"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "cotas"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Cotas_Emitidas). Só na tabela inf_anual_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade cotas emitidas. Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "fundo_exclusivo"
@@ -937,38 +937,38 @@ descricao = "Indica se os cotistas possuem vínculo familiar ou societário fami
 nome = "mandato"
 nome_na_fonte = ["Mandato"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Mandato). Só na tabela inf_anual_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: mandato. Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "segmento_atuacao"
 nome_na_fonte = ["Segmento_Atuacao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Segmento_Atuacao). Só na tabela inf_anual_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: segmento atuacao. Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "tipo_gestao"
 nome_na_fonte = ["Tipo_Gestao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Gestao). Só na tabela inf_anual_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tipo gestao. Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "prazo_duracao"
 nome_na_fonte = ["Prazo_Duracao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Prazo_Duracao). Só na tabela inf_anual_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: prazo duracao. Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "data_prazo_duracao"
 nome_na_fonte = ["Data_Prazo_Duracao"]
 tipo = "date"
 formato = "ymd"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Prazo_Duracao). Só na tabela inf_anual_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data prazo duracao. Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "encerramento_exercicio_social"
 nome_na_fonte = ["Encerramento_Exercicio_Social"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Encerramento_Exercicio_Social). Só na tabela inf_anual_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: encerramento exercicio social. Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "mercado_negociacao_bolsa"
@@ -1020,7 +1020,7 @@ descricao = "Nome do administrador. Só na tabela inf_anual_fii_geral."
 nome = "cnpj_administrador"
 nome_na_fonte = ["CNPJ_Administrador"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_Administrador). Só na tabela inf_anual_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj administrador. Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "logradouro"
@@ -1032,7 +1032,7 @@ descricao = "Logradouro. Só na tabela inf_anual_fii_geral."
 nome = "numero"
 nome_na_fonte = ["Numero"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Numero). Só na tabela inf_anual_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: numero. Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "complemento"
@@ -1062,31 +1062,31 @@ descricao = "Estado. Só na tabela inf_anual_fii_geral."
 nome = "cep"
 nome_na_fonte = ["CEP"]
 tipo = "string"
-descricao = "CEP. Só na tabela inf_anual_fii_geral."
+descricao = "CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "telefone1"
 nome_na_fonte = ["Telefone1"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Telefone1). Só na tabela inf_anual_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: telefone1. Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "telefone2"
 nome_na_fonte = ["Telefone2"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Telefone2). Só na tabela inf_anual_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: telefone2. Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "telefone3"
 nome_na_fonte = ["Telefone3"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Telefone3). Só na tabela inf_anual_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: telefone3. Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "site"
 nome_na_fonte = ["Site"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Site). Só na tabela inf_anual_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: site. Só na tabela inf_anual_fii_geral."
 
 [[coluna]]
 nome = "tipo_fundo_classe"
@@ -1098,19 +1098,19 @@ descricao = "Tipo do fundo ou da classe de cotas, como a fonte publica. Até 202
 nome = "nome_prestador"
 nome_na_fonte = ["Nome_Prestador"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Prestador). Só na tabela inf_anual_fii_prestador_servico."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome prestador. Só na tabela inf_anual_fii_prestador_servico."
 
 [[coluna]]
 nome = "cnpj_prestador"
 nome_na_fonte = ["CNPJ_Prestador"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_Prestador). Só na tabela inf_anual_fii_prestador_servico."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj prestador. Só na tabela inf_anual_fii_prestador_servico."
 
 [[coluna]]
 nome = "endereco"
 nome_na_fonte = ["Endereco"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Endereco). Só na tabela inf_anual_fii_prestador_servico."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: endereco. Só na tabela inf_anual_fii_prestador_servico."
 
 [[coluna]]
 nome = "telefone"
@@ -1122,67 +1122,67 @@ descricao = "Telefone. Só na tabela inf_anual_fii_prestador_servico."
 nome = "juizo"
 nome_na_fonte = ["Juizo"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Juizo). Só na tabela inf_anual_fii_processo."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: juizo. Só na tabela inf_anual_fii_processo."
 
 [[coluna]]
 nome = "instancia"
 nome_na_fonte = ["Instancia"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Instancia). Só na tabela inf_anual_fii_processo."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: instancia. Só na tabela inf_anual_fii_processo."
 
 [[coluna]]
 nome = "data_instauracao"
 nome_na_fonte = ["Data_Instauracao"]
 tipo = "date"
 formato = "ymd"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Instauracao). Só na tabela inf_anual_fii_processo."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data instauracao. Só na tabela inf_anual_fii_processo."
 
 [[coluna]]
 nome = "valor_causa"
 nome_na_fonte = ["Valor_Causa"]
-tipo = "float64"
+tipo = "decimal(23,12)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Causa). Só na tabela inf_anual_fii_processo."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: valor causa. Só na tabela inf_anual_fii_processo."
 
 [[coluna]]
 nome = "partes_processo"
 nome_na_fonte = ["Partes_Processo"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Partes_Processo). Só na tabela inf_anual_fii_processo."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: partes processo. Só na tabela inf_anual_fii_processo."
 
 [[coluna]]
 nome = "chance_perda"
 nome_na_fonte = ["Chance_Perda"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Chance_Perda). Só na tabela inf_anual_fii_processo."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: chance perda. Só na tabela inf_anual_fii_processo."
 
 [[coluna]]
 nome = "principais_fatos"
 nome_na_fonte = ["Principais_Fatos"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Principais_Fatos). Só na tabela inf_anual_fii_processo."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: principais fatos. Só na tabela inf_anual_fii_processo."
 
 [[coluna]]
 nome = "analise_impacto_perda"
 nome_na_fonte = ["Analise_Impacto_Perda"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Analise_Impacto_Perda). Só na tabela inf_anual_fii_processo."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: analise impacto perda. Só na tabela inf_anual_fii_processo."
 
 [[coluna]]
 nome = "valores"
 nome_na_fonte = ["Valores"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valores). Só na tabela inf_anual_fii_processo_semelhante."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: valores. Só na tabela inf_anual_fii_processo_semelhante."
 
 [[coluna]]
 nome = "causa_contingencia"
 nome_na_fonte = ["Causa_Contingencia"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Causa_Contingencia). Só na tabela inf_anual_fii_processo_semelhante."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: causa contingencia. Só na tabela inf_anual_fii_processo_semelhante."
 
 [[coluna]]
 nome = "forma_remuneracao"
 nome_na_fonte = ["Forma_Remuneracao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Forma_Remuneracao). Só na tabela inf_anual_fii_representante_cotista."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: forma remuneracao. Só na tabela inf_anual_fii_representante_cotista."

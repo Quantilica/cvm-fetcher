@@ -30,21 +30,21 @@ descricao = "Identificador da subclasse."
 nome = "tipo_documento"
 nome_na_fonte = ["Tipo_Documento"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Documento)."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tipo documento."
 
 [[coluna]]
 nome = "data_inicio_competencia"
 nome_na_fonte = ["Data_Inicio_Competencia"]
 tipo = "date"
 formato = "ymd"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Inicio_Competencia)."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data inicio competencia."
 
 [[coluna]]
 nome = "data_fim_competencia"
 nome_na_fonte = ["Data_Fim_Competencia"]
 tipo = "date"
 formato = "ymd"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Fim_Competencia)."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data fim competencia."
 
 [[coluna]]
 nome = "codigo_documento"
@@ -58,7 +58,7 @@ nome = "data_hora_entrega"
 nome_na_fonte = ["Data_Hora_Entrega"]
 tipo = "timestamp"
 formato = "iso"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Hora_Entrega)."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data hora entrega."
 
 [[coluna]]
 nome = "tipo_apresentacao"
@@ -72,10 +72,10 @@ nome_na_fonte = ["Ativo"]
 tipo = "bool"
 verdadeiro = ["S"]
 falso = ["N"]
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ativo)."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: ativo."
 
 [[coluna]]
 nome = "sistema_origem"
 nome_na_fonte = ["Sistema_Origem"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Sistema_Origem)."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: sistema origem."

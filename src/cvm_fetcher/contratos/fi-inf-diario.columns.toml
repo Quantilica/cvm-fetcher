@@ -39,7 +39,7 @@ descricao = "Valor total da carteira."
 [[coluna]]
 nome = "valor_quota"
 nome_na_fonte = ["VL_QUOTA"]
-tipo = "float64"
+tipo = "decimal(25,12)"
 separador_decimal = "."
 unidade = "R$ por cota"
 descricao = "Valor da cota."
@@ -53,19 +53,19 @@ unidade = "R$"
 descricao = "Valor do patrimônio líquido."
 
 [[coluna]]
-nome = "captacao_dia"
+nome = "valor_captacao_dia"
 nome_na_fonte = ["CAPTC_DIA"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "Captação do dia."
 
 [[coluna]]
-nome = "resgate_dia"
+nome = "valor_resgate_dia"
 nome_na_fonte = ["RESG_DIA"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "Resgate no dia."
 
 [[coluna]]

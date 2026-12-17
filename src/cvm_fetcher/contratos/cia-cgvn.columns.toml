@@ -86,40 +86,40 @@ descricao = "Data fim do Exercício Social. Só na tabela cgvn_cia_aberta."
 nome = "motivo_reapresentacao"
 nome_na_fonte = ["Motivo_Reapresentacao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Motivo_Reapresentacao). Só na tabela cgvn_cia_aberta."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: motivo reapresentacao. Só na tabela cgvn_cia_aberta."
 
 [[coluna]]
 nome = "codigo_item"
 nome_na_fonte = ["ID_Item"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (ID_Item). Só na tabela cgvn_cia_aberta_praticas."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: id item. Só na tabela cgvn_cia_aberta_praticas."
 
 [[coluna]]
 nome = "capitulo"
 nome_na_fonte = ["Capitulo"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Capitulo). Só na tabela cgvn_cia_aberta_praticas."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: capitulo. Só na tabela cgvn_cia_aberta_praticas."
 
 [[coluna]]
 nome = "principio"
 nome_na_fonte = ["Principio"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Principio). Só na tabela cgvn_cia_aberta_praticas."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: principio. Só na tabela cgvn_cia_aberta_praticas."
 
 [[coluna]]
 nome = "pratica_recomendada"
 nome_na_fonte = ["Pratica_Recomendada"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pratica_Recomendada). Só na tabela cgvn_cia_aberta_praticas."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: pratica recomendada. Só na tabela cgvn_cia_aberta_praticas."
 
 [[coluna]]
 nome = "pratica_adotada"
 nome_na_fonte = ["Pratica_Adotada"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pratica_Adotada). Só na tabela cgvn_cia_aberta_praticas."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: pratica adotada. Só na tabela cgvn_cia_aberta_praticas."
 
 [[coluna]]
 nome = "explicacao"
 nome_na_fonte = ["Explicacao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Explicacao). Só na tabela cgvn_cia_aberta_praticas."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: explicacao. Só na tabela cgvn_cia_aberta_praticas."

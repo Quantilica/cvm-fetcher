@@ -982,7 +982,7 @@ nome_na_fonte = ["CLASSE_UNICA"]
 tipo = "bool"
 verdadeiro = ["S"]
 falso = ["N"]
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CLASSE_UNICA). Só na tabela inf_mensal_fidc_tab_I."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: classe unica. Só na tabela inf_mensal_fidc_tab_I."
 
 [[coluna]]
 nome = "cnpj_administrador"
@@ -1006,7 +1006,7 @@ descricao = "Classe. Só na tabela inf_mensal_fidc_tab_I."
 nome = "cnpj_classe"
 nome_na_fonte = ["CNPJ_CLASSE"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_CLASSE). Só na tabela inf_mensal_fidc_tab_I."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj classe. Só na tabela inf_mensal_fidc_tab_I."
 
 [[coluna]]
 nome = "condominio"
@@ -1663,19 +1663,19 @@ unidade = "R$"
 descricao = "(I.2.j) Warrants, Contrato de Compra e Venda de Produtos, Mercadorias e/ou Serviços para Entrega ou Prestação Futura. Só na tabela inf_mensal_fidc_tab_I."
 
 [[coluna]]
-nome = "debenture_cri_tab_i2"
+nome = "valor_debenture_cri_tab_i2"
 nome_na_fonte = ["TAB_I2_DEBENTURE_CRI"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(I.2) (-) Provisões sobre Debêntures, CRI, Notas Promissórias e Letras Financeiras. Só na tabela inf_mensal_fidc_tab_I."
 
 [[coluna]]
-nome = "cota_fidc_tab_i2"
+nome = "quantidade_cota_fidc_tab_i2"
 nome_na_fonte = ["TAB_I2_COTA_FIDC"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "cotas"
 descricao = "(I.2) (-) Provisões sobre Cotas de Fundos de Investimento em Direitos Creditórios. Só na tabela inf_mensal_fidc_tab_I."
 
 [[coluna]]
@@ -1772,7 +1772,7 @@ nome_na_fonte = ["SEQUENCIAL"]
 tipo = "int32"
 separador_decimal = "."
 unidade = "sem unidade definida pela fonte"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (SEQUENCIAL). Só na tabela inf_mensal_fidc_tab_VIII."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: sequencial. Só na tabela inf_mensal_fidc_tab_VIII."
 
 [[coluna]]
 nome = "valor"
@@ -1780,7 +1780,7 @@ nome_na_fonte = ["VALOR"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (VALOR). Só na tabela inf_mensal_fidc_tab_VIII."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: valor. Só na tabela inf_mensal_fidc_tab_VIII."
 
 [[coluna]]
 nome = "quantidade_direitos_creditorios_risco_tab_vii_a1_1"
@@ -2770,7 +2770,7 @@ descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Outros. Só na t
 nome = "codigo_subclasse"
 nome_na_fonte = ["ID_SUBCLASSE"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (ID_SUBCLASSE). Só na tabela inf_mensal_fidc_tab_X_1."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: id subclasse. Só na tabela inf_mensal_fidc_tab_X_1."
 
 [[coluna]]
 nome = "numero_cotistas_tab_x"
@@ -2781,155 +2781,155 @@ unidade = "cotistas"
 descricao = "(X.1) Número de Cotistas. Só na tabela inf_mensal_fidc_tab_X_1."
 
 [[coluna]]
-nome = "scr_risco_devedor_aa_tab_x"
+nome = "valor_scr_risco_devedor_aa_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_AA"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - AA. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_devedor_a_tab_x"
+nome = "valor_scr_risco_devedor_a_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_A"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - A. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_devedor_b_tab_x"
+nome = "valor_scr_risco_devedor_b_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_B"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - B. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_devedor_c_tab_x"
+nome = "valor_scr_risco_devedor_c_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_C"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - C. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_devedor_d_tab_x"
+nome = "valor_scr_risco_devedor_d_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_D"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - D. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_devedor_e_tab_x"
+nome = "valor_scr_risco_devedor_e_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_E"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - E. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_devedor_f_tab_x"
+nome = "valor_scr_risco_devedor_f_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_F"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - F. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_devedor_g_tab_x"
+nome = "valor_scr_risco_devedor_g_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_G"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - G. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_devedor_h_tab_x"
+nome = "valor_scr_risco_devedor_h_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_H"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - H. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_operacao_aa_tab_x"
+nome = "valor_scr_risco_operacao_aa_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_AA"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - AA. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_operacao_a_tab_x"
+nome = "valor_scr_risco_operacao_a_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_A"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - A. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_operacao_b_tab_x"
+nome = "valor_scr_risco_operacao_b_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_B"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - B. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_operacao_c_tab_x"
+nome = "valor_scr_risco_operacao_c_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_C"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - C. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_operacao_d_tab_x"
+nome = "valor_scr_risco_operacao_d_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_D"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - D. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_operacao_e_tab_x"
+nome = "valor_scr_risco_operacao_e_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_E"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - E. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_operacao_f_tab_x"
+nome = "valor_scr_risco_operacao_f_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_F"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - F. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_operacao_g_tab_x"
+nome = "valor_scr_risco_operacao_g_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_G"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - G. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "scr_risco_operacao_h_tab_x"
+nome = "valor_scr_risco_operacao_h_tab_x"
 nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_H"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - H. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
-nome = "debito_tributarios_tab_x"
+nome = "valor_debito_tributarios_tab_x"
 nome_na_fonte = ["TAB_X_DEBITO_TRIBUT"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "(X.9.1) Valor total dos direitos creditórios cedidos por cedentes que possuem débitos tributários inscritos em dívida Ativa da União. Só na tabela inf_mensal_fidc_tab_X."
 
 [[coluna]]
@@ -3024,7 +3024,7 @@ nome_na_fonte = ["TAB_X_PR_DESEMP_ESPERADO"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (TAB_X_PR_DESEMP_ESPERADO). Só na tabela inf_mensal_fidc_tab_X_6."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tab x pr desemp esperado. Só na tabela inf_mensal_fidc_tab_X_6."
 
 [[coluna]]
 nome = "percentual_desempenho_real_tab_x"
@@ -3032,7 +3032,7 @@ nome_na_fonte = ["TAB_X_PR_DESEMP_REAL"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (TAB_X_PR_DESEMP_REAL). Só na tabela inf_mensal_fidc_tab_X_6."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tab x pr desemp real. Só na tabela inf_mensal_fidc_tab_X_6."
 
 [[coluna]]
 nome = "valor_garantia_direitos_creditorios_tab_x"
@@ -3040,7 +3040,7 @@ nome_na_fonte = ["TAB_X_VL_GARANTIA_DIRCRED"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (TAB_X_VL_GARANTIA_DIRCRED). Só na tabela inf_mensal_fidc_tab_X_7."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tab x vl garantia dircred. Só na tabela inf_mensal_fidc_tab_X_7."
 
 [[coluna]]
 nome = "percentual_garantia_direitos_creditorios_tab_x"
@@ -3048,4 +3048,4 @@ nome_na_fonte = ["TAB_X_PR_GARANTIA_DIRCRED"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (TAB_X_PR_GARANTIA_DIRCRED). Só na tabela inf_mensal_fidc_tab_X_7."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tab x pr garantia dircred. Só na tabela inf_mensal_fidc_tab_X_7."

@@ -33,25 +33,25 @@ descricao = "Versão do documento: a CVM reenvia o mesmo documento (mesma entida
 nome = "endereco"
 nome_na_fonte = ["Endereco"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Endereco). Presente em 6 das 16 tabelas do dataset."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: endereco. Presente em 6 das 16 tabelas do dataset."
 
 [[coluna]]
 nome = "area"
 nome_na_fonte = ["Area"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Area). Presente em 6 das 16 tabelas do dataset."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: area. Presente em 6 das 16 tabelas do dataset."
 
 [[coluna]]
 nome = "outras_caracteristicas_relevantes"
 nome_na_fonte = ["Outras_Caracteristicas_Relevantes"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Caracteristicas_Relevantes). Presente em 6 das 16 tabelas do dataset."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: outras caracteristicas relevantes. Presente em 6 das 16 tabelas do dataset."
 
 [[coluna]]
 nome = "nome_imovel"
 nome_na_fonte = ["Nome_Imovel"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Imovel). Só nas tabelas inf_trimestral_fii_alienacao_imovel, inf_trimestral_fii_aquisicao_imovel, inf_trimestral_fii_imovel, inf_trimestral_fii_imovel_renda_acabado_inquilino."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome imovel. Só nas tabelas inf_trimestral_fii_alienacao_imovel, inf_trimestral_fii_aquisicao_imovel, inf_trimestral_fii_imovel, inf_trimestral_fii_imovel_renda_acabado_inquilino."
 
 [[coluna]]
 nome = "numero_unidades"
@@ -59,7 +59,7 @@ nome_na_fonte = ["Numero_Unidades"]
 tipo = "int32"
 separador_decimal = "."
 unidade = "unidades"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Numero_Unidades). Só nas tabelas inf_trimestral_fii_alienacao_imovel, inf_trimestral_fii_aquisicao_imovel, inf_trimestral_fii_imovel."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: numero unidades. Só nas tabelas inf_trimestral_fii_alienacao_imovel, inf_trimestral_fii_aquisicao_imovel, inf_trimestral_fii_imovel."
 
 [[coluna]]
 nome = "percentual_imovel_total_investido"
@@ -67,7 +67,7 @@ nome_na_fonte = ["Percentual_Imovel_Total_Investido"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Imovel_Total_Investido). Só nas tabelas inf_trimestral_fii_alienacao_imovel, inf_trimestral_fii_aquisicao_imovel, inf_trimestral_fii_imovel."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual imovel total investido. Só nas tabelas inf_trimestral_fii_alienacao_imovel, inf_trimestral_fii_aquisicao_imovel, inf_trimestral_fii_imovel."
 
 [[coluna]]
 nome = "percentual_terreno_total_investido"
@@ -75,7 +75,7 @@ nome_na_fonte = ["Percentual_Terreno_Total_Investido"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Terreno_Total_Investido). Só nas tabelas inf_trimestral_fii_alienacao_terreno, inf_trimestral_fii_aquisicao_terreno, inf_trimestral_fii_terreno."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual terreno total investido. Só nas tabelas inf_trimestral_fii_alienacao_terreno, inf_trimestral_fii_aquisicao_terreno, inf_trimestral_fii_terreno."
 
 [[coluna]]
 nome = "percentual_terreno_patrimonio_liquido"
@@ -83,20 +83,20 @@ nome_na_fonte = ["Percentual_Terreno_PL"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Terreno_PL). Só nas tabelas inf_trimestral_fii_alienacao_terreno, inf_trimestral_fii_aquisicao_terreno, inf_trimestral_fii_terreno."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual terreno pl. Só nas tabelas inf_trimestral_fii_alienacao_terreno, inf_trimestral_fii_aquisicao_terreno, inf_trimestral_fii_terreno."
 
 [[coluna]]
 nome = "nome_ativo"
 nome_na_fonte = ["Nome_Ativo"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Ativo). Só nas tabelas inf_trimestral_fii_ativo, inf_trimestral_fii_ativo_garantia_rentabilidade, inf_trimestral_fii_direito."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome ativo. Só nas tabelas inf_trimestral_fii_ativo, inf_trimestral_fii_ativo_garantia_rentabilidade, inf_trimestral_fii_direito."
 
 [[coluna]]
 nome = "data_alienacao"
 nome_na_fonte = ["Data_Alienacao"]
 tipo = "date"
 formato = "ymd"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Alienacao). Só nas tabelas inf_trimestral_fii_alienacao_imovel, inf_trimestral_fii_alienacao_terreno."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data alienacao. Só nas tabelas inf_trimestral_fii_alienacao_imovel, inf_trimestral_fii_alienacao_terreno."
 
 [[coluna]]
 nome = "valor"
@@ -104,13 +104,13 @@ nome_na_fonte = ["Valor"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor). Só nas tabelas inf_trimestral_fii_ativo, inf_trimestral_fii_direito."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: valor. Só nas tabelas inf_trimestral_fii_ativo, inf_trimestral_fii_direito."
 
 [[coluna]]
 nome = "caracteristicas_contratuais"
 nome_na_fonte = ["Caracteristicas_Contratuais"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Caracteristicas_Contratuais). Só nas tabelas inf_trimestral_fii_complemento, inf_trimestral_fii_imovel_renda_acabado_contrato."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: caracteristicas contratuais. Só nas tabelas inf_trimestral_fii_complemento, inf_trimestral_fii_imovel_renda_acabado_contrato."
 
 [[coluna]]
 nome = "classe"
@@ -124,13 +124,13 @@ nome_na_fonte = ["Percentual_Receitas_FII"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Receitas_FII). Só nas tabelas inf_trimestral_fii_imovel, inf_trimestral_fii_imovel_renda_acabado_inquilino."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual receitas fii. Só nas tabelas inf_trimestral_fii_imovel, inf_trimestral_fii_imovel_renda_acabado_inquilino."
 
 [[coluna]]
 nome = "nome_endereco_imovel"
 nome_na_fonte = ["Nome_Endereco_Imovel"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Endereco_Imovel). Só nas tabelas inf_trimestral_fii_imovel_desempenho, inf_trimestral_fii_imovel_renda_acabado_contrato."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome endereco imovel. Só nas tabelas inf_trimestral_fii_imovel_desempenho, inf_trimestral_fii_imovel_renda_acabado_contrato."
 
 [[coluna]]
 nome = "percentual_imovel_patrimonio_liquido"
@@ -138,7 +138,7 @@ nome_na_fonte = ["Percentual_Imovel_PL"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Imovel_PL). Só na tabela inf_trimestral_fii_alienacao_imovel."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual imovel pl. Só na tabela inf_trimestral_fii_alienacao_imovel."
 
 [[coluna]]
 nome = "categoria"
@@ -180,7 +180,7 @@ descricao = "Número da Série. Só na tabela inf_trimestral_fii_ativo."
 nome = "codigo_acao"
 nome_na_fonte = ["Codigo_Acao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Codigo_Acao). Só na tabela inf_trimestral_fii_ativo."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: codigo acao. Só na tabela inf_trimestral_fii_ativo."
 
 [[coluna]]
 nome = "data_vencimento"
@@ -195,7 +195,7 @@ nome_na_fonte = ["Quantidade"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "unidades"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade). Só na tabela inf_trimestral_fii_ativo."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade. Só na tabela inf_trimestral_fii_ativo."
 
 [[coluna]]
 nome = "percentual_garantido_relativo"
@@ -203,19 +203,19 @@ nome_na_fonte = ["Percentual_Garantido_Relativo"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Garantido_Relativo). Só na tabela inf_trimestral_fii_ativo_garantia_rentabilidade."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual garantido relativo. Só na tabela inf_trimestral_fii_ativo_garantia_rentabilidade."
 
 [[coluna]]
 nome = "garantidor"
 nome_na_fonte = ["Garantidor"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Garantidor). Só na tabela inf_trimestral_fii_ativo_garantia_rentabilidade."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: garantidor. Só na tabela inf_trimestral_fii_ativo_garantia_rentabilidade."
 
 [[coluna]]
 nome = "principais_caracteristicas_garantia"
 nome_na_fonte = ["Principais_Caracteristicas_Garantia"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Principais_Caracteristicas_Garantia). Só na tabela inf_trimestral_fii_ativo_garantia_rentabilidade."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: principais caracteristicas garantia. Só na tabela inf_trimestral_fii_ativo_garantia_rentabilidade."
 
 [[coluna]]
 nome = "percentual_vencimento_valor_total_faixa_ate_3meses"
@@ -223,7 +223,7 @@ nome_na_fonte = ["Percentual_Vencimento_Valor_Total_Faixa_Ate_3Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Valor_Total_Faixa_Ate_3Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento valor total faixa ate 3meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_receita_fii_faixa_ate_3meses"
@@ -231,7 +231,7 @@ nome_na_fonte = ["Percentual_Vencimento_Receita_FII_Faixa_Ate_3Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Receita_FII_Faixa_Ate_3Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento receita fii faixa ate 3meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_valor_total_faixa_3a6meses"
@@ -239,7 +239,7 @@ nome_na_fonte = ["Percentual_Vencimento_Valor_Total_Faixa_3a6Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Valor_Total_Faixa_3a6Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento valor total faixa 3a6meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_receita_fii_faixa_3a6meses"
@@ -247,7 +247,7 @@ nome_na_fonte = ["Percentual_Vencimento_Receita_FII_Faixa_3a6Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Receita_FII_Faixa_3a6Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento receita fii faixa 3a6meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_valor_total_faixa_6a9meses"
@@ -255,7 +255,7 @@ nome_na_fonte = ["Percentual_Vencimento_Valor_Total_Faixa_6a9Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Valor_Total_Faixa_6a9Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento valor total faixa 6a9meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_receita_fii_faixa_6a9meses"
@@ -263,7 +263,7 @@ nome_na_fonte = ["Percentual_Vencimento_Receita_FII_Faixa_6a9Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Receita_FII_Faixa_6a9Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento receita fii faixa 6a9meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_valor_total_faixa_9a12meses"
@@ -271,7 +271,7 @@ nome_na_fonte = ["Percentual_Vencimento_Valor_Total_Faixa_9a12Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Valor_Total_Faixa_9a12Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento valor total faixa 9a12meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_receita_fii_faixa_9a12meses"
@@ -279,7 +279,7 @@ nome_na_fonte = ["Percentual_Vencimento_Receita_FII_Faixa_9a12Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Receita_FII_Faixa_9a12Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento receita fii faixa 9a12meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_valor_total_faixa_12a15meses"
@@ -287,7 +287,7 @@ nome_na_fonte = ["Percentual_Vencimento_Valor_Total_Faixa_12a15Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Valor_Total_Faixa_12a15Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento valor total faixa 12a15meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_receita_fii_faixa_12a15meses"
@@ -295,7 +295,7 @@ nome_na_fonte = ["Percentual_Vencimento_Receita_FII_Faixa_12a15Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Receita_FII_Faixa_12a15Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento receita fii faixa 12a15meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_valor_total_faixa_15a18meses"
@@ -303,7 +303,7 @@ nome_na_fonte = ["Percentual_Vencimento_Valor_Total_Faixa_15a18Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Valor_Total_Faixa_15a18Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento valor total faixa 15a18meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_receita_fii_faixa_15a18meses"
@@ -311,7 +311,7 @@ nome_na_fonte = ["Percentual_Vencimento_Receita_FII_Faixa_15a18Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Receita_FII_Faixa_15a18Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento receita fii faixa 15a18meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_valor_total_faixa_18a21meses"
@@ -319,7 +319,7 @@ nome_na_fonte = ["Percentual_Vencimento_Valor_Total_Faixa_18a21Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Valor_Total_Faixa_18a21Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento valor total faixa 18a21meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_receita_fii_faixa_18a21meses"
@@ -327,7 +327,7 @@ nome_na_fonte = ["Percentual_Vencimento_Receita_FII_Faixa_18a21Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Receita_FII_Faixa_18a21Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento receita fii faixa 18a21meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_valor_total_faixa_21a24meses"
@@ -335,7 +335,7 @@ nome_na_fonte = ["Percentual_Vencimento_Valor_Total_Faixa_21a24Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Valor_Total_Faixa_21a24Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento valor total faixa 21a24meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_receita_fii_faixa_21a24meses"
@@ -343,7 +343,7 @@ nome_na_fonte = ["Percentual_Vencimento_Receita_FII_Faixa_21a24Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Receita_FII_Faixa_21a24Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento receita fii faixa 21a24meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_valor_total_faixa_24a27meses"
@@ -351,7 +351,7 @@ nome_na_fonte = ["Percentual_Vencimento_Valor_Total_Faixa_24a27Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Valor_Total_Faixa_24a27Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento valor total faixa 24a27meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_receita_fii_faixa_24a27meses"
@@ -359,7 +359,7 @@ nome_na_fonte = ["Percentual_Vencimento_Receita_FII_Faixa_24a27Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Receita_FII_Faixa_24a27Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento receita fii faixa 24a27meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_valor_total_faixa_27a30meses"
@@ -367,7 +367,7 @@ nome_na_fonte = ["Percentual_Vencimento_Valor_Total_Faixa_27a30Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Valor_Total_Faixa_27a30Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento valor total faixa 27a30meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_receita_fii_faixa_27a30meses"
@@ -375,7 +375,7 @@ nome_na_fonte = ["Percentual_Vencimento_Receita_FII_Faixa_27a30Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Receita_FII_Faixa_27a30Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento receita fii faixa 27a30meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_valor_total_faixa_30a33meses"
@@ -383,7 +383,7 @@ nome_na_fonte = ["Percentual_Vencimento_Valor_Total_Faixa_30a33Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Valor_Total_Faixa_30a33Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento valor total faixa 30a33meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_receita_fii_faixa_30a33meses"
@@ -391,7 +391,7 @@ nome_na_fonte = ["Percentual_Vencimento_Receita_FII_Faixa_30a33Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Receita_FII_Faixa_30a33Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento receita fii faixa 30a33meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_valor_total_faixa_33a36meses"
@@ -399,7 +399,7 @@ nome_na_fonte = ["Percentual_Vencimento_Valor_Total_Faixa_33a36Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Valor_Total_Faixa_33a36Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento valor total faixa 33a36meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_receita_fii_faixa_33a36meses"
@@ -407,7 +407,7 @@ nome_na_fonte = ["Percentual_Vencimento_Receita_FII_Faixa_33a36Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Receita_FII_Faixa_33a36Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento receita fii faixa 33a36meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_valor_total_faixa_acima_36meses"
@@ -415,7 +415,7 @@ nome_na_fonte = ["Percentual_Vencimento_Valor_Total_Faixa_Acima_36Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Valor_Total_Faixa_Acima_36Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento valor total faixa acima 36meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_receita_fii_faixa_acima_36meses"
@@ -423,7 +423,7 @@ nome_na_fonte = ["Percentual_Vencimento_Receita_FII_Faixa_Acima_36Meses"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Receita_FII_Faixa_Acima_36Meses). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento receita fii faixa acima 36meses. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_valor_total_faixa_indeterminado"
@@ -431,7 +431,7 @@ nome_na_fonte = ["Percentual_Vencimento_Valor_Total_Faixa_Indeterminado"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Valor_Total_Faixa_Indeterminado). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento valor total faixa indeterminado. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_vencimento_receita_fii_faixa_indeterminado"
@@ -439,7 +439,7 @@ nome_na_fonte = ["Percentual_Vencimento_Receita_FII_Faixa_Indeterminado"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vencimento_Receita_FII_Faixa_Indeterminado). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vencimento receita fii faixa indeterminado. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_indexador_valor_total_igpm"
@@ -447,7 +447,7 @@ nome_na_fonte = ["Percentual_Indexador_Valor_Total_IGPM"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Indexador_Valor_Total_IGPM). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual indexador valor total igpm. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_indexador_receita_fii_igpm"
@@ -455,7 +455,7 @@ nome_na_fonte = ["Percentual_Indexador_Receita_FII_IGPM"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Indexador_Receita_FII_IGPM). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual indexador receita fii igpm. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_indexador_valor_total_inpc"
@@ -463,7 +463,7 @@ nome_na_fonte = ["Percentual_Indexador_Valor_Total_INPC"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Indexador_Valor_Total_INPC). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual indexador valor total inpc. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_indexador_receita_fii_inpc"
@@ -471,7 +471,7 @@ nome_na_fonte = ["Percentual_Indexador_Receita_FII_INPC"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Indexador_Receita_FII_INPC). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual indexador receita fii inpc. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_indexador_valor_total_ipca"
@@ -479,7 +479,7 @@ nome_na_fonte = ["Percentual_Indexador_Valor_Total_IPCA"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Indexador_Valor_Total_IPCA). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual indexador valor total ipca. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_indexador_receita_fii_ipca"
@@ -487,7 +487,7 @@ nome_na_fonte = ["Percentual_Indexador_Receita_FII_IPCA"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Indexador_Receita_FII_IPCA). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual indexador receita fii ipca. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_indexador_valor_total_incc"
@@ -495,7 +495,7 @@ nome_na_fonte = ["Percentual_Indexador_Valor_Total_INCC"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Indexador_Valor_Total_INCC). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual indexador valor total incc. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "percentual_indexador_receita_fii_incc"
@@ -503,39 +503,39 @@ nome_na_fonte = ["Percentual_Indexador_Receita_FII_INCC"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Indexador_Receita_FII_INCC). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual indexador receita fii incc. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "politica_contratacao_seguro_imovel_renda_acabado"
 nome_na_fonte = ["Politica_Contratacao_Seguro_Imovel_Renda_Acabado"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Politica_Contratacao_Seguro_Imovel_Renda_Acabado). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: politica contratacao seguro imovel renda acabado. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "politica_contratacao_seguro_imovel_renda_construcao"
 nome_na_fonte = ["Politica_Contratacao_Seguro_Imovel_Renda_Construcao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Politica_Contratacao_Seguro_Imovel_Renda_Construcao). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: politica contratacao seguro imovel renda construcao. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "politica_contratacao_seguro_imovel_venda_acabado"
 nome_na_fonte = ["Politica_Contratacao_Seguro_Imovel_Venda_Acabado"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Politica_Contratacao_Seguro_Imovel_Venda_Acabado). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: politica contratacao seguro imovel venda acabado. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "politica_contratacao_seguro_imovel_venda_construcao"
 nome_na_fonte = ["Politica_Contratacao_Seguro_Imovel_Venda_Construcao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Politica_Contratacao_Seguro_Imovel_Venda_Construcao). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: politica contratacao seguro imovel venda construcao. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "valor_ativo_liquidez_valor_disponibilidades"
 nome_na_fonte = ["Ativo_Liquidez_Valor_Disponibilidades"]
-tipo = "float64"
+tipo = "decimal(22,12)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ativo_Liquidez_Valor_Disponibilidades). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: ativo liquidez valor disponibilidades. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "valor_ativo_liquidez_valor_titulos_publicos"
@@ -543,7 +543,7 @@ nome_na_fonte = ["Ativo_Liquidez_Valor_Titulos_Publicos"]
 tipo = "decimal(19,8)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ativo_Liquidez_Valor_Titulos_Publicos). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: ativo liquidez valor titulos publicos. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "valor_ativo_liquidez_valor_titulos_privados"
@@ -551,7 +551,7 @@ nome_na_fonte = ["Ativo_Liquidez_Valor_Titulos_Privados"]
 tipo = "decimal(19,8)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ativo_Liquidez_Valor_Titulos_Privados). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: ativo liquidez valor titulos privados. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "valor_ativo_liquidez_valor_fundos_renda_fixa"
@@ -559,13 +559,13 @@ nome_na_fonte = ["Ativo_Liquidez_Valor_Fundos_Renda_Fixa"]
 tipo = "decimal(20,9)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ativo_Liquidez_Valor_Fundos_Renda_Fixa). Só na tabela inf_trimestral_fii_complemento."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: ativo liquidez valor fundos renda fixa. Só na tabela inf_trimestral_fii_complemento."
 
 [[coluna]]
 nome = "principais_caracteristicas"
 nome_na_fonte = ["Principais_Caracteristicas"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Principais_Caracteristicas). Só na tabela inf_trimestral_fii_direito."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: principais caracteristicas. Só na tabela inf_trimestral_fii_direito."
 
 [[coluna]]
 nome = "data_entrega"
@@ -578,14 +578,14 @@ descricao = "Data de entrega/recebimento do documento. Só na tabela inf_trimest
 nome = "nome_fundo_classe"
 nome_na_fonte = ["Nome_Fundo", "Nome_Fundo_Classe"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Fundo). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome fundo. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "data_funcionamento"
 nome_na_fonte = ["Data_Funcionamento"]
 tipo = "date"
 formato = "ymd"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Funcionamento). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data funcionamento. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "publico_alvo"
@@ -597,7 +597,7 @@ descricao = "Público-alvo. Só na tabela inf_trimestral_fii_geral."
 nome = "codigo_isin"
 nome_na_fonte = ["Codigo_ISIN"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Codigo_ISIN). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: codigo isin. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "quantidade_cotas_emitidas"
@@ -605,7 +605,7 @@ nome_na_fonte = ["Quantidade_Cotas_Emitidas"]
 tipo = "decimal(26,10)"
 separador_decimal = "."
 unidade = "cotas"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Cotas_Emitidas). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade cotas emitidas. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "fundo_exclusivo"
@@ -621,7 +621,7 @@ nome_na_fonte = ["Fundo_Nao_Listado_Exclusivo"]
 tipo = "bool"
 verdadeiro = ["Sim"]
 falso = ["Não"]
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Fundo_Nao_Listado_Exclusivo). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: fundo nao listado exclusivo. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "cotistas_vinculo_familiar"
@@ -635,38 +635,38 @@ descricao = "Indica se os cotistas possuem vínculo familiar ou societário fami
 nome = "mandato"
 nome_na_fonte = ["Mandato"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Mandato). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: mandato. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "segmento_atuacao"
 nome_na_fonte = ["Segmento_Atuacao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Segmento_Atuacao). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: segmento atuacao. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "tipo_gestao"
 nome_na_fonte = ["Tipo_Gestao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Gestao). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tipo gestao. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "prazo_duracao"
 nome_na_fonte = ["Prazo_Duracao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Prazo_Duracao). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: prazo duracao. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "data_prazo_duracao"
 nome_na_fonte = ["Data_Prazo_Duracao"]
 tipo = "date"
 formato = "ymd"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Prazo_Duracao). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data prazo duracao. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "encerramento_exercicio_social"
 nome_na_fonte = ["Encerramento_Exercicio_Social"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Encerramento_Exercicio_Social). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: encerramento exercicio social. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "mercado_negociacao_bolsa"
@@ -718,7 +718,7 @@ descricao = "Nome do administrador. Só na tabela inf_trimestral_fii_geral."
 nome = "cnpj_administrador"
 nome_na_fonte = ["CNPJ_Administrador"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_Administrador). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj administrador. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "logradouro"
@@ -730,7 +730,7 @@ descricao = "Logradouro. Só na tabela inf_trimestral_fii_geral."
 nome = "numero"
 nome_na_fonte = ["Numero"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Numero). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: numero. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "complemento"
@@ -760,31 +760,31 @@ descricao = "Estado. Só na tabela inf_trimestral_fii_geral."
 nome = "cep"
 nome_na_fonte = ["CEP"]
 tipo = "string"
-descricao = "CEP. Só na tabela inf_trimestral_fii_geral."
+descricao = "CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "telefone1"
 nome_na_fonte = ["Telefone1"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Telefone1). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: telefone1. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "telefone2"
 nome_na_fonte = ["Telefone2"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Telefone2). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: telefone2. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "telefone3"
 nome_na_fonte = ["Telefone3"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Telefone3). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: telefone3. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "site"
 nome_na_fonte = ["Site"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Site). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: site. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "email"
@@ -797,7 +797,7 @@ nome = "data_encerramento_trimestre"
 nome_na_fonte = ["Data_Encerramento_Trimestre"]
 tipo = "date"
 formato = "ymd"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Encerramento_Trimestre). Só na tabela inf_trimestral_fii_geral."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data encerramento trimestre. Só na tabela inf_trimestral_fii_geral."
 
 [[coluna]]
 nome = "tipo_fundo_classe"
@@ -811,7 +811,7 @@ nome_na_fonte = ["Percentual_Vacancia"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vacancia). Só na tabela inf_trimestral_fii_imovel."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vacancia. Só na tabela inf_trimestral_fii_imovel."
 
 [[coluna]]
 nome = "percentual_inadimplencia"
@@ -819,7 +819,7 @@ nome_na_fonte = ["Percentual_Inadimplencia"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Inadimplencia). Só na tabela inf_trimestral_fii_imovel."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual inadimplencia. Só na tabela inf_trimestral_fii_imovel."
 
 [[coluna]]
 nome = "percentual_locado"
@@ -827,7 +827,7 @@ nome_na_fonte = ["Percentual_Locado"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Locado). Só na tabela inf_trimestral_fii_imovel."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual locado. Só na tabela inf_trimestral_fii_imovel."
 
 [[coluna]]
 nome = "percentual_vendido"
@@ -835,7 +835,7 @@ nome_na_fonte = ["Percentual_Vendido"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Vendido). Só na tabela inf_trimestral_fii_imovel."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual vendido. Só na tabela inf_trimestral_fii_imovel."
 
 [[coluna]]
 nome = "percentual_conclusao_obras_realizado"
@@ -843,7 +843,7 @@ nome_na_fonte = ["Percentual_Conclusao_Obras_Realizado"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Conclusao_Obras_Realizado). Só na tabela inf_trimestral_fii_imovel."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual conclusao obras realizado. Só na tabela inf_trimestral_fii_imovel."
 
 [[coluna]]
 nome = "percentual_conclusao_obras_previsto"
@@ -851,7 +851,7 @@ nome_na_fonte = ["Percentual_Conclusao_Obras_Previsto"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Conclusao_Obras_Previsto). Só na tabela inf_trimestral_fii_imovel."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual conclusao obras previsto. Só na tabela inf_trimestral_fii_imovel."
 
 [[coluna]]
 nome = "custo_construcao_realizado"
@@ -859,7 +859,7 @@ nome_na_fonte = ["Custo_Construcao_Realizado"]
 tipo = "decimal(20,8)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Custo_Construcao_Realizado). Só na tabela inf_trimestral_fii_imovel."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: custo construcao realizado. Só na tabela inf_trimestral_fii_imovel."
 
 [[coluna]]
 nome = "custo_construcao_previsto"
@@ -867,25 +867,25 @@ nome_na_fonte = ["Custo_Construcao_Previsto"]
 tipo = "decimal(20,8)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Custo_Construcao_Previsto). Só na tabela inf_trimestral_fii_imovel."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: custo construcao previsto. Só na tabela inf_trimestral_fii_imovel."
 
 [[coluna]]
 nome = "justificativa_evolucao_inferior_previsto"
 nome_na_fonte = ["Justificativa_Evolucao_Inferior_Previsto"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Justificativa_Evolucao_Inferior_Previsto). Só na tabela inf_trimestral_fii_imovel_desempenho."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: justificativa evolucao inferior previsto. Só na tabela inf_trimestral_fii_imovel_desempenho."
 
 [[coluna]]
 nome = "justificativa_custo_superior_previsto"
 nome_na_fonte = ["Justificativa_Custo_Superior_Previsto"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Justificativa_Custo_Superior_Previsto). Só na tabela inf_trimestral_fii_imovel_desempenho."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: justificativa custo superior previsto. Só na tabela inf_trimestral_fii_imovel_desempenho."
 
 [[coluna]]
 nome = "setor_atuacao"
 nome_na_fonte = ["Setor_Atuacao"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Setor_Atuacao). Só na tabela inf_trimestral_fii_imovel_renda_acabado_inquilino."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: setor atuacao. Só na tabela inf_trimestral_fii_imovel_renda_acabado_inquilino."
 
 [[coluna]]
 nome = "percentual_receita_imovel"
@@ -893,13 +893,13 @@ nome_na_fonte = ["Percentual_Receita_Imovel"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Receita_Imovel). Só na tabela inf_trimestral_fii_imovel_renda_acabado_inquilino."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual receita imovel. Só na tabela inf_trimestral_fii_imovel_renda_acabado_inquilino."
 
 [[coluna]]
 nome = "descricao_mes_referencia"
 nome_na_fonte = ["Mes_Referencia"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Mes_Referencia). Só na tabela inf_trimestral_fii_rentabilidade_efetiva."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: mes referencia. Só na tabela inf_trimestral_fii_rentabilidade_efetiva."
 
 [[coluna]]
 nome = "percentual_rentabilidade_efetiva_mes"
@@ -915,7 +915,7 @@ nome_na_fonte = ["Percentual_Rentabilidade_Auferida_Ausencia_Garantia"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Rentabilidade_Auferida_Ausencia_Garantia). Só na tabela inf_trimestral_fii_rentabilidade_efetiva."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual rentabilidade auferida ausencia garantia. Só na tabela inf_trimestral_fii_rentabilidade_efetiva."
 
 [[coluna]]
 nome = "receita_venda_estoque_contabil"
@@ -923,7 +923,7 @@ nome_na_fonte = ["Receita_Venda_Estoque_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Receita_Venda_Estoque_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: receita venda estoque contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "receita_venda_estoque_financeiro"
@@ -931,7 +931,7 @@ nome_na_fonte = ["Receita_Venda_Estoque_Financeiro"]
 tipo = "decimal(18,7)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Receita_Venda_Estoque_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: receita venda estoque financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "custo_estoque_contabil"
@@ -939,7 +939,7 @@ nome_na_fonte = ["Custo_Estoque_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Custo_Estoque_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: custo estoque contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "custo_estoque_financeiro"
@@ -947,7 +947,7 @@ nome_na_fonte = ["Custo_Estoque_Financeiro"]
 tipo = "decimal(18,7)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Custo_Estoque_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: custo estoque financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_ajuste_realizacao_estoque_contabil"
@@ -955,7 +955,7 @@ nome_na_fonte = ["Ajuste_Realizacao_Estoque_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ajuste_Realizacao_Estoque_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: ajuste realizacao estoque contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_ajuste_realizacao_estoque_financeiro"
@@ -963,7 +963,7 @@ nome_na_fonte = ["Ajuste_Realizacao_Estoque_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ajuste_Realizacao_Estoque_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: ajuste realizacao estoque financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_outras_receitas_despesas_estoque_contabil"
@@ -971,7 +971,7 @@ nome_na_fonte = ["Outras_Receitas_Despesas_Estoque_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Receitas_Despesas_Estoque_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: outras receitas despesas estoque contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_outras_receitas_despesas_estoque_financeiro"
@@ -979,7 +979,7 @@ nome_na_fonte = ["Outras_Receitas_Despesas_Estoque_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Receitas_Despesas_Estoque_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: outras receitas despesas estoque financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_liquido_estoque_contabil"
@@ -987,7 +987,7 @@ nome_na_fonte = ["Resultado_Liquido_Estoque_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Liquido_Estoque_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado liquido estoque contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_liquido_estoque_financeiro"
@@ -995,7 +995,7 @@ nome_na_fonte = ["Resultado_Liquido_Estoque_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Liquido_Estoque_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado liquido estoque financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "receita_aluguel_investimento_contabil"
@@ -1003,7 +1003,7 @@ nome_na_fonte = ["Receita_Aluguel_Investimento_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Receita_Aluguel_Investimento_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: receita aluguel investimento contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "receita_aluguel_investimento_financeiro"
@@ -1011,7 +1011,7 @@ nome_na_fonte = ["Receita_Aluguel_Investimento_Financeiro"]
 tipo = "decimal(18,7)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Receita_Aluguel_Investimento_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: receita aluguel investimento financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_manutencao_investimento_contabil"
@@ -1019,7 +1019,7 @@ nome_na_fonte = ["Despesa_Manutencao_Investimento_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Manutencao_Investimento_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa manutencao investimento contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_manutencao_investimento_financeiro"
@@ -1027,7 +1027,7 @@ nome_na_fonte = ["Despesa_Manutencao_Investimento_Financeiro"]
 tipo = "decimal(19,10)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Manutencao_Investimento_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa manutencao investimento financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "receita_venda_investimento_contabil"
@@ -1035,7 +1035,7 @@ nome_na_fonte = ["Receita_Venda_Investimento_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Receita_Venda_Investimento_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: receita venda investimento contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "receita_venda_investimento_financeiro"
@@ -1043,7 +1043,7 @@ nome_na_fonte = ["Receita_Venda_Investimento_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Receita_Venda_Investimento_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: receita venda investimento financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "custo_investimento_contabil"
@@ -1051,7 +1051,7 @@ nome_na_fonte = ["Custo_Investimento_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Custo_Investimento_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: custo investimento contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "custo_investimento_financeiro"
@@ -1059,7 +1059,7 @@ nome_na_fonte = ["Custo_Investimento_Financeiro"]
 tipo = "decimal(19,9)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Custo_Investimento_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: custo investimento financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_ajuste_justo_investimento_contabil"
@@ -1067,7 +1067,7 @@ nome_na_fonte = ["Ajuste_Justo_Investimento_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ajuste_Justo_Investimento_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: ajuste justo investimento contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_ajuste_justo_investimento_financeiro"
@@ -1075,7 +1075,7 @@ nome_na_fonte = ["Ajuste_Justo_Investimento_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ajuste_Justo_Investimento_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: ajuste justo investimento financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_outras_receitas_despesas_investimento_contabil"
@@ -1083,7 +1083,7 @@ nome_na_fonte = ["Outras_Receitas_Despesas_Investimento_Contabil"]
 tipo = "decimal(20,10)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Receitas_Despesas_Investimento_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: outras receitas despesas investimento contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_outras_receitas_despesas_investimento_financeiro"
@@ -1091,7 +1091,7 @@ nome_na_fonte = ["Outras_Receitas_Despesas_Investimento_Financeiro"]
 tipo = "decimal(20,10)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Receitas_Despesas_Investimento_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: outras receitas despesas investimento financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_liquido_renda_contabil"
@@ -1099,7 +1099,7 @@ nome_na_fonte = ["Resultado_Liquido_Renda_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Liquido_Renda_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado liquido renda contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_liquido_renda_investimento_financeiro"
@@ -1107,7 +1107,7 @@ nome_na_fonte = ["Resultado_Liquido_Renda_Investimento_Financeiro"]
 tipo = "decimal(18,3)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Liquido_Renda_Investimento_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado liquido renda investimento financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "receita_juros_tvm_contabil"
@@ -1115,7 +1115,7 @@ nome_na_fonte = ["Receita_Juros_TVM_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Receita_Juros_TVM_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: receita juros tvm contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "receita_juros_tvm_financeiro"
@@ -1123,7 +1123,7 @@ nome_na_fonte = ["Receita_Juros_TVM_Financeiro"]
 tipo = "decimal(21,9)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Receita_Juros_TVM_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: receita juros tvm financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_ajuste_justo_tvm_contabil"
@@ -1131,7 +1131,7 @@ nome_na_fonte = ["Ajuste_Justo_TVM_Contabil"]
 tipo = "decimal(21,9)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ajuste_Justo_TVM_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: ajuste justo tvm contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_ajuste_justo_tvm_financeiro"
@@ -1139,7 +1139,7 @@ nome_na_fonte = ["Ajuste_Justo_TVM_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ajuste_Justo_TVM_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: ajuste justo tvm financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_venda_tvm_contabil"
@@ -1147,7 +1147,7 @@ nome_na_fonte = ["Resultado_Venda_TVM_Contabil"]
 tipo = "decimal(19,9)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Venda_TVM_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado venda tvm contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_venda_tvm_financeiro"
@@ -1155,7 +1155,7 @@ nome_na_fonte = ["Resultado_Venda_TVM_Financeiro"]
 tipo = "decimal(19,9)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Venda_TVM_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado venda tvm financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_outras_receitas_despesas_tvm_contabil"
@@ -1163,7 +1163,7 @@ nome_na_fonte = ["Outras_Receitas_Despesas_TVM_Contabil"]
 tipo = "decimal(20,9)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Receitas_Despesas_TVM_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: outras receitas despesas tvm contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_outras_receitas_despesas_tvm_financeiro"
@@ -1171,7 +1171,7 @@ nome_na_fonte = ["Outras_Receitas_Despesas_TVM_Financeiro"]
 tipo = "decimal(20,9)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Receitas_Despesas_TVM_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: outras receitas despesas tvm financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_liquido_tvm_contabil"
@@ -1179,7 +1179,7 @@ nome_na_fonte = ["Resultado_Liquido_TVM_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Liquido_TVM_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado liquido tvm contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_liquido_tvm_financeiro"
@@ -1187,7 +1187,7 @@ nome_na_fonte = ["Resultado_Liquido_TVM_Financeiro"]
 tipo = "decimal(20,8)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Liquido_TVM_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado liquido tvm financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_liquido_total_contabil"
@@ -1195,7 +1195,7 @@ nome_na_fonte = ["Resultado_Liquido_Total_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Liquido_Total_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado liquido total contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_liquido_total_financeiro"
@@ -1203,7 +1203,7 @@ nome_na_fonte = ["Resultado_Liquido_Total_Financeiro"]
 tipo = "decimal(20,8)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Liquido_Total_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado liquido total financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "receita_juros_aplicacao_contabil"
@@ -1211,7 +1211,7 @@ nome_na_fonte = ["Receita_Juros_Aplicacao_Contabil"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Receita_Juros_Aplicacao_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: receita juros aplicacao contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "receita_juros_aplicacao_financeiro"
@@ -1219,7 +1219,7 @@ nome_na_fonte = ["Receita_Juros_Aplicacao_Financeiro"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Receita_Juros_Aplicacao_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: receita juros aplicacao financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_ajuste_justo_aplicacao_contabil"
@@ -1227,7 +1227,7 @@ nome_na_fonte = ["Ajuste_Justo_Aplicacao_Contabil"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ajuste_Justo_Aplicacao_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: ajuste justo aplicacao contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_ajuste_justo_aplicacao_financeiro"
@@ -1235,7 +1235,7 @@ nome_na_fonte = ["Ajuste_Justo_Aplicacao_Financeiro"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ajuste_Justo_Aplicacao_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: ajuste justo aplicacao financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_venda_aplicacao_contabil"
@@ -1243,15 +1243,15 @@ nome_na_fonte = ["Resultado_Venda_Aplicacao_Contabil"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Venda_Aplicacao_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado venda aplicacao contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_venda_aplicacao_financeiro"
 nome_na_fonte = ["Resultado_Venda_Aplicacao_Financeiro"]
-tipo = "float64"
+tipo = "decimal(21,12)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Venda_Aplicacao_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado venda aplicacao financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_outras_receitas_despesas_aplicacao_contabil"
@@ -1259,7 +1259,7 @@ nome_na_fonte = ["Outras_Receitas_Despesas_Aplicacao_Contabil"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Receitas_Despesas_Aplicacao_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: outras receitas despesas aplicacao contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_outras_receitas_despesas_aplicacao_financeiro"
@@ -1267,7 +1267,7 @@ nome_na_fonte = ["Outras_Receitas_Despesas_Aplicacao_Financeiro"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Receitas_Despesas_Aplicacao_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: outras receitas despesas aplicacao financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_liquido_recurso_liquidez_contabil"
@@ -1275,7 +1275,7 @@ nome_na_fonte = ["Resultado_Liquido_Recurso_Liquidez_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Liquido_Recurso_Liquidez_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado liquido recurso liquidez contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_liquido_recurso_liquidez_financeiro"
@@ -1283,7 +1283,7 @@ nome_na_fonte = ["Resultado_Liquido_Recurso_Liquidez_Financeiro"]
 tipo = "decimal(20,10)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Liquido_Recurso_Liquidez_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado liquido recurso liquidez financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_liquido_derivativos_contabil"
@@ -1291,7 +1291,7 @@ nome_na_fonte = ["Resultado_Liquido_Derivativos_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Liquido_Derivativos_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado liquido derivativos contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_liquido_derivativos_financeiro"
@@ -1299,7 +1299,7 @@ nome_na_fonte = ["Resultado_Liquido_Derivativos_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Liquido_Derivativos_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado liquido derivativos financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "taxa_administracao_contabil"
@@ -1307,7 +1307,7 @@ nome_na_fonte = ["Taxa_Administracao_Contabil"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Taxa_Administracao_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: taxa administracao contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "taxa_administracao_financeiro"
@@ -1315,7 +1315,7 @@ nome_na_fonte = ["Taxa_Administracao_Financeiro"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Taxa_Administracao_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: taxa administracao financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "taxa_desempenho_contabil"
@@ -1323,7 +1323,7 @@ nome_na_fonte = ["Taxa_Desempenho_Contabil"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Taxa_Desempenho_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: taxa desempenho contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "taxa_desempenho_financeiro"
@@ -1331,7 +1331,7 @@ nome_na_fonte = ["Taxa_Desempenho_Financeiro"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Taxa_Desempenho_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: taxa desempenho financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_consultoria_especializada_contabil"
@@ -1339,7 +1339,7 @@ nome_na_fonte = ["Despesa_Consultoria_Especializada_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Consultoria_Especializada_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa consultoria especializada contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_consultoria_especializada_financeiro"
@@ -1347,7 +1347,7 @@ nome_na_fonte = ["Despesa_Consultoria_Especializada_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Consultoria_Especializada_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa consultoria especializada financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_empresa_especializada_contabil"
@@ -1355,7 +1355,7 @@ nome_na_fonte = ["Despesa_Empresa_Especializada_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Empresa_Especializada_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa empresa especializada contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_empresa_especializada_financeiro"
@@ -1363,7 +1363,7 @@ nome_na_fonte = ["Despesa_Empresa_Especializada_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Empresa_Especializada_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa empresa especializada financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_formador_mercado_contabil"
@@ -1371,7 +1371,7 @@ nome_na_fonte = ["Despesa_Formador_Mercado_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Formador_Mercado_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa formador mercado contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_formador_mercado_financeiro"
@@ -1379,7 +1379,7 @@ nome_na_fonte = ["Despesa_Formador_Mercado_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Formador_Mercado_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa formador mercado financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_custodia_contabil"
@@ -1387,7 +1387,7 @@ nome_na_fonte = ["Despesa_Custodia_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Custodia_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa custodia contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_custodia_financeiro"
@@ -1395,7 +1395,7 @@ nome_na_fonte = ["Despesa_Custodia_Financeiro"]
 tipo = "decimal(18,6)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Custodia_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa custodia financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_auditoria_independente_contabil"
@@ -1403,7 +1403,7 @@ nome_na_fonte = ["Despesa_Auditoria_Independente_Contabil"]
 tipo = "decimal(18,3)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Auditoria_Independente_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa auditoria independente contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_auditoria_independente_financeiro"
@@ -1411,7 +1411,7 @@ nome_na_fonte = ["Despesa_Auditoria_Independente_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Auditoria_Independente_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa auditoria independente financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_representantes_cotistas_contabil"
@@ -1419,7 +1419,7 @@ nome_na_fonte = ["Despesa_Representantes_Cotistas_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Representantes_Cotistas_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa representantes cotistas contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_representantes_cotistas_financeiro"
@@ -1427,7 +1427,7 @@ nome_na_fonte = ["Despesa_Representantes_Cotistas_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Representantes_Cotistas_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa representantes cotistas financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "taxa_imposto_contribuicao_contabil"
@@ -1435,7 +1435,7 @@ nome_na_fonte = ["Taxa_Imposto_Contribuicao_Contabil"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Taxa_Imposto_Contribuicao_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: taxa imposto contribuicao contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "taxa_imposto_contribuicao_financeiro"
@@ -1443,7 +1443,7 @@ nome_na_fonte = ["Taxa_Imposto_Contribuicao_Financeiro"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Taxa_Imposto_Contribuicao_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: taxa imposto contribuicao financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_comissoes_emolumentos_contabil"
@@ -1451,7 +1451,7 @@ nome_na_fonte = ["Despesa_Comissoes_Emolumentos_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Comissoes_Emolumentos_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa comissoes emolumentos contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_comissoes_emolumentos_financeiro"
@@ -1459,7 +1459,7 @@ nome_na_fonte = ["Despesa_Comissoes_Emolumentos_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Comissoes_Emolumentos_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa comissoes emolumentos financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_honorarios_defesas_contabil"
@@ -1467,7 +1467,7 @@ nome_na_fonte = ["Despesa_Honorarios_Defesas_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Honorarios_Defesas_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa honorarios defesas contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_honorarios_defesas_financeiro"
@@ -1475,7 +1475,7 @@ nome_na_fonte = ["Despesa_Honorarios_Defesas_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Honorarios_Defesas_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa honorarios defesas financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_contratos_seguros_contabil"
@@ -1483,7 +1483,7 @@ nome_na_fonte = ["Despesa_Contratos_Seguros_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Contratos_Seguros_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa contratos seguros contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_contratos_seguros_financeiro"
@@ -1491,7 +1491,7 @@ nome_na_fonte = ["Despesa_Contratos_Seguros_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Contratos_Seguros_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa contratos seguros financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_avaliacoes_contabil"
@@ -1499,7 +1499,7 @@ nome_na_fonte = ["Despesa_Avaliacoes_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Avaliacoes_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa avaliacoes contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_avaliacoes_financeiro"
@@ -1507,7 +1507,7 @@ nome_na_fonte = ["Despesa_Avaliacoes_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Avaliacoes_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa avaliacoes financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "taxa_ingresso_saida_cotista_contabil"
@@ -1515,7 +1515,7 @@ nome_na_fonte = ["Taxa_Ingresso_Saida_Cotista_Contabil"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Taxa_Ingresso_Saida_Cotista_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: taxa ingresso saida cotista contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "taxa_ingresso_saida_cotista_financeiro"
@@ -1523,7 +1523,7 @@ nome_na_fonte = ["Taxa_Ingresso_Saida_Cotista_Financeiro"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Taxa_Ingresso_Saida_Cotista_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: taxa ingresso saida cotista financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_registro_cartorio_contabil"
@@ -1531,7 +1531,7 @@ nome_na_fonte = ["Despesa_Registro_Cartorio_Contabil"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Registro_Cartorio_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa registro cartorio contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "despesa_registro_cartorio_financeiro"
@@ -1539,15 +1539,15 @@ nome_na_fonte = ["Despesa_Registro_Cartorio_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Despesa_Registro_Cartorio_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: despesa registro cartorio financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_outras_receitas_depesas_contabil"
 nome_na_fonte = ["Outras_Receitas_Depesas_Contabil"]
-tipo = "float64"
+tipo = "decimal(23,12)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Receitas_Depesas_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: outras receitas depesas contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_outras_receitas_depesas_financeiro"
@@ -1555,7 +1555,7 @@ nome_na_fonte = ["Outras_Receitas_Depesas_Financeiro"]
 tipo = "decimal(23,11)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Receitas_Depesas_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: outras receitas depesas financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "total_receitas_despesas_contabil"
@@ -1563,7 +1563,7 @@ nome_na_fonte = ["Total_Receitas_Despesas_Contabil"]
 tipo = "decimal(18,3)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Total_Receitas_Despesas_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: total receitas despesas contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "total_receitas_despesas_financeiro"
@@ -1571,7 +1571,7 @@ nome_na_fonte = ["Total_Receitas_Despesas_Financeiro"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Total_Receitas_Despesas_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: total receitas despesas financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_trimestral_liquido_contabil"
@@ -1579,7 +1579,7 @@ nome_na_fonte = ["Resultado_Trimestral_Liquido_Contabil"]
 tipo = "decimal(18,3)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Trimestral_Liquido_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado trimestral liquido contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_trimestral_liquido_financeiro"
@@ -1587,7 +1587,7 @@ nome_na_fonte = ["Resultado_Trimestral_Liquido_Financeiro"]
 tipo = "decimal(22,11)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Trimestral_Liquido_Financeiro). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado trimestral liquido financeiro. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_financeiro_liquido_acumulado"
@@ -1595,7 +1595,7 @@ nome_na_fonte = ["Resultado_Financeiro_Liquido_Acumulado"]
 tipo = "decimal(20,10)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Financeiro_Liquido_Acumulado). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado financeiro liquido acumulado. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_resultado_financeiro_liquido_acumulado_95"
@@ -1603,13 +1603,13 @@ nome_na_fonte = ["Resultado_Financeiro_Liquido_Acumulado_95"]
 tipo = "decimal(18,4)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resultado_Financeiro_Liquido_Acumulado_95). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resultado financeiro liquido acumulado 95. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "parcela_rendimento_retido"
 nome_na_fonte = ["Parcela_Rendimento_Retido"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Parcela_Rendimento_Retido). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: parcela rendimento retido. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "lucro_contabil"
@@ -1617,7 +1617,7 @@ nome_na_fonte = ["Lucro_Contabil"]
 tipo = "decimal(18,4)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Lucro_Contabil). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: lucro contabil. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_rendimentos_declarados"
@@ -1625,7 +1625,7 @@ nome_na_fonte = ["Rendimentos_Declarados"]
 tipo = "decimal(19,9)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Rendimentos_Declarados). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: rendimentos declarados. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_rendimentos_pagos_antecipadamente"
@@ -1633,7 +1633,7 @@ nome_na_fonte = ["Rendimentos_Pagos_Antecipadamente"]
 tipo = "decimal(18,4)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Rendimentos_Pagos_Antecipadamente). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: rendimentos pagos antecipadamente. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "valor_rendimento_liquido_pagar"
@@ -1641,7 +1641,7 @@ nome_na_fonte = ["Rendimento_Liquido_Pagar"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Rendimento_Liquido_Pagar). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: rendimento liquido pagar. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
 
 [[coluna]]
 nome = "percentual_resultado_financeiro_liquido_declarado"
@@ -1649,4 +1649,4 @@ nome_na_fonte = ["Percentual_Resultado_Financeiro_Liquido_Declarado"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Resultado_Financeiro_Liquido_Declarado). Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percentual resultado financeiro liquido declarado. Só na tabela inf_trimestral_fii_resultado_contabil_financeiro."

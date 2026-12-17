@@ -306,13 +306,13 @@ descricao = "Data de emissão. Só na tabela cda_fi_BLC_1."
 nome = "cnpj_fundo_cota"
 nome_na_fonte = ["CNPJ_FUNDO_COTA"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_FUNDO_COTA). Só na tabela cda_fi_BLC_2."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj fundo cota. Só na tabela cda_fi_BLC_2."
 
 [[coluna]]
 nome = "nome_fundo_cota"
 nome_na_fonte = ["NM_FUNDO_COTA"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (NM_FUNDO_COTA). Só na tabela cda_fi_BLC_2."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nm fundo cota. Só na tabela cda_fi_BLC_2."
 
 [[coluna]]
 nome = "codigo_swap"

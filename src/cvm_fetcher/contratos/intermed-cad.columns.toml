@@ -133,7 +133,7 @@ descricao = "Nome do município. Só na tabela cad_intermed."
 nome = "sigla_uf"
 nome_na_fonte = ["UF"]
 tipo = "string"
-descricao = "Unidade da Federação. Só na tabela cad_intermed."
+descricao = "Sigla da unidade da federação (duas letras), como a fonte publica. Só na tabela cad_intermed."
 
 [[coluna]]
 nome = "nome_pais"
@@ -145,7 +145,7 @@ descricao = "País. Só na tabela cad_intermed."
 nome = "cep"
 nome_na_fonte = ["CEP"]
 tipo = "string"
-descricao = "CEP. Só na tabela cad_intermed."
+descricao = "CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só na tabela cad_intermed."
 
 [[coluna]]
 nome = "ddd_telefone"
@@ -181,7 +181,7 @@ descricao = "Endereço de e-mail. Só na tabela cad_intermed."
 nome = "site_web"
 nome_na_fonte = ["SITE_WEB"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (SITE_WEB). Só na tabela cad_intermed."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: site web. Só na tabela cad_intermed."
 
 [[coluna]]
 nome = "tipo_responsavel"

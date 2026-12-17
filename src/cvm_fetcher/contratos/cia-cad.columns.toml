@@ -151,7 +151,7 @@ descricao = "Nome do município."
 nome = "sigla_uf"
 nome_na_fonte = ["UF"]
 tipo = "string"
-descricao = "Unidade da Federação."
+descricao = "Sigla da unidade da federação (duas letras), como a fonte publica."
 
 [[coluna]]
 nome = "nome_pais"
@@ -163,7 +163,7 @@ descricao = "País."
 nome = "cep"
 nome_na_fonte = ["CEP"]
 tipo = "string"
-descricao = "CEP."
+descricao = "CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos)."
 
 [[coluna]]
 nome = "ddd_telefone"
@@ -254,7 +254,7 @@ descricao = "País do responsável."
 nome = "cep_responsavel"
 nome_na_fonte = ["CEP_RESP"]
 tipo = "string"
-descricao = "CEP do responsável."
+descricao = "CEP do endereço do responsável, só dígitos e sem hífen, como a fonte publica (sem completar zeros à esquerda)."
 
 [[coluna]]
 nome = "ddd_telefone_responsavel"

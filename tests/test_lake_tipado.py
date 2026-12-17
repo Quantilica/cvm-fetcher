@@ -359,3 +359,27 @@ def test_leitura_em_texto_repara_linha_com_ponto_e_virgula_a_mais(
     assert df.schema == {"A": pl.String, "B": pl.String, "C": pl.String}
     assert "ponto e virgula" in " ".join(df.row(0))
     assert df.height == 2
+
+
+def test_cnpj_da_sociedade_do_fre_tem_coluna_propria(tmp_path: Path) -> None:
+    """``CNPJ`` da participação societária (a investida) não vira a coluna ``cnpj``.
+
+    O motor casa o cabeçalho da fonte também com o nome das colunas do contrato; o
+    conversor apelida o cabeçalho antes (``CNPJ_Sociedade``) para a coluna da
+    investida ter nome próprio, ao lado de ``cnpj`` (a companhia).
+    """
+    csv = (
+        "CNPJ_Companhia;ID_Sociedade;Razao_Social;CNPJ\n"
+        "00.000.000/0001-91;7;SOCIEDADE X;22.222.222/0001-22\n"
+    )
+    raw = _bruto(
+        tmp_path,
+        "cia-fre",
+        {"fre_cia_aberta_participacao_sociedade_2024.csv": csv},
+    )
+    res = converter.convert(raw, tmp_path / "lake")
+    assert not res.errors, res.errors
+    linha = pq.read_table(_parquets(tmp_path / "lake", "cia-fre")[0]).to_pylist()[0]
+    assert linha["cnpj"] == "00.000.000/0001-91"
+    assert linha["cnpj_sociedade"] == "22.222.222/0001-22"
+    assert linha["razao_social"] == "SOCIEDADE X"

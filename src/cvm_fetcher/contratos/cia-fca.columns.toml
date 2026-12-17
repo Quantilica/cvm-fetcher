@@ -46,7 +46,7 @@ descricao = "Nome da empresa. Presente em 9 das 10 tabelas do dataset."
 nome = "sigla_uf"
 nome_na_fonte = ["Sigla_UF"]
 tipo = "string"
-descricao = "Sigla da Unidade da Federação. Presente em 5 das 10 tabelas do dataset."
+descricao = "Sigla da unidade da federação (duas letras), como a fonte publica. Presente em 5 das 10 tabelas do dataset."
 
 [[coluna]]
 nome = "nome_pais"
@@ -88,7 +88,7 @@ descricao = "Cidade. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca
 nome = "cep"
 nome_na_fonte = ["CEP"]
 tipo = "string"
-descricao = "CEP. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador."
+descricao = "CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador."
 
 [[coluna]]
 nome = "ddi_telefone"

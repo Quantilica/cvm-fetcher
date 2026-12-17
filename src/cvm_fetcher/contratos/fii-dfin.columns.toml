@@ -18,7 +18,7 @@ descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo
 nome = "nome_fundo_classe"
 nome_na_fonte = ["Nome_Fundo", "Nome_Fundo_Classe"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Fundo)."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome fundo."
 
 [[coluna]]
 nome = "data_referencia_documento"
@@ -52,7 +52,7 @@ descricao = "Endereço para download do documento."
 nome = "parecer_auditor"
 nome_na_fonte = ["Parecer_Auditor"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Parecer_Auditor)."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: parecer auditor."
 
 [[coluna]]
 nome = "tipo_fundo_classe"

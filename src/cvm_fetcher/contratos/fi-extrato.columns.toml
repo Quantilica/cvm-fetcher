@@ -125,11 +125,11 @@ falso = ["N"]
 descricao = "Indica se é fundo-espelho."
 
 [[coluna]]
-nome = "aplicacao_minimo"
+nome = "valor_aplicacao_minimo"
 nome_na_fonte = ["APLIC_MIN"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "Aplicação mínima."
 
 [[coluna]]
@@ -363,11 +363,11 @@ falso = ["N"]
 descricao = "Indica se o fundo pode realizar investimentos no exterior."
 
 [[coluna]]
-nome = "aplicacao_maximo_ativo_exterior"
+nome = "valor_aplicacao_maximo_ativo_exterior"
 nome_na_fonte = ["APLIC_MAX_ATIVO_EXTERIOR"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "Limite máximo, em relação ao Patrimônio Líquido do fundo, que pode ser aplicado em ativos no exterior."
 
 [[coluna]]
@@ -379,11 +379,11 @@ falso = ["N"]
 descricao = "Indica se o regulamento permite que o fundo adquira ativos de crédito privado."
 
 [[coluna]]
-nome = "aplicacao_maximo_ativo_credito_privado"
+nome = "valor_aplicacao_maximo_ativo_credito_privado"
 nome_na_fonte = ["APLIC_MAX_ATIVO_CRED_PRIV"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "Limite máximo, em relação ao Patrimônio Líquido do fundo, que pode ser aplicado em ativos de crédito privado."
 
 [[coluna]]

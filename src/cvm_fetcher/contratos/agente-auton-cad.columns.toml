@@ -99,13 +99,13 @@ descricao = "Nome do município. Só na tabela cad_agente_auton_pj."
 nome = "sigla_uf"
 nome_na_fonte = ["UF"]
 tipo = "string"
-descricao = "Unidade da Federação. Só na tabela cad_agente_auton_pj."
+descricao = "Sigla da unidade da federação (duas letras), como a fonte publica. Só na tabela cad_agente_auton_pj."
 
 [[coluna]]
 nome = "cep"
 nome_na_fonte = ["CEP"]
 tipo = "string"
-descricao = "CEP. Só na tabela cad_agente_auton_pj."
+descricao = "CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só na tabela cad_agente_auton_pj."
 
 [[coluna]]
 nome = "ddd_telefone"

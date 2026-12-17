@@ -43,7 +43,7 @@ chave_cruzamento = true
 descricao = "Código CVM. Presente em 17 das 19 tabelas do dataset."
 
 [[coluna]]
-nome = "nome_grupo_dfp"
+nome = "grupo_demonstracao"
 nome_na_fonte = ["GRUPO_DFP"]
 tipo = "string"
 descricao = "Nome e nível de agregação da demonstração. Presente em 16 das 19 tabelas do dataset."
@@ -90,11 +90,11 @@ nome = "valor_conta"
 nome_na_fonte = ["VL_CONTA"]
 tipo = "decimal(21,10)"
 separador_decimal = "."
-unidade = "moeda informada em moeda, na escala de escala_moeda"
+unidade = "moeda da coluna moeda (REAL), na escala de escala_moeda"
 descricao = "Valor da conta. Presente em 16 das 19 tabelas do dataset."
 
 [[coluna]]
-nome = "situacao_conta_fixa"
+nome = "conta_fixa"
 nome_na_fonte = ["ST_CONTA_FIXA"]
 tipo = "bool"
 verdadeiro = ["S"]
@@ -141,7 +141,7 @@ tipo = "string"
 descricao = "Endereço para download do documento. Só na tabela itr_cia_aberta."
 
 [[coluna]]
-nome = "tipo_relatorio_esp"
+nome = "tipo_relatorio_especial"
 nome_na_fonte = ["TP_RELAT_ESP"]
 tipo = "string"
 descricao = "Tipo Relatório da Revisão Especial. Só na tabela itr_cia_aberta_parecer."
@@ -172,7 +172,7 @@ nome_na_fonte = ["QT_ACAO_ORDIN_CAP_INTEGR"]
 tipo = "int64"
 separador_decimal = "."
 unidade = "ações"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (QT_ACAO_ORDIN_CAP_INTEGR). Só na tabela itr_cia_aberta_composicao_capital."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: qt acao ordin cap integr. Só na tabela itr_cia_aberta_composicao_capital."
 
 [[coluna]]
 nome = "quantidade_acao_preferenciais_capital_integralizado"
@@ -180,7 +180,7 @@ nome_na_fonte = ["QT_ACAO_PREF_CAP_INTEGR"]
 tipo = "int64"
 separador_decimal = "."
 unidade = "ações"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (QT_ACAO_PREF_CAP_INTEGR). Só na tabela itr_cia_aberta_composicao_capital."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: qt acao pref cap integr. Só na tabela itr_cia_aberta_composicao_capital."
 
 [[coluna]]
 nome = "quantidade_acao_total_capital_integralizado"
@@ -188,7 +188,7 @@ nome_na_fonte = ["QT_ACAO_TOTAL_CAP_INTEGR"]
 tipo = "int64"
 separador_decimal = "."
 unidade = "ações"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (QT_ACAO_TOTAL_CAP_INTEGR). Só na tabela itr_cia_aberta_composicao_capital."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: qt acao total cap integr. Só na tabela itr_cia_aberta_composicao_capital."
 
 [[coluna]]
 nome = "quantidade_acao_ordinarias_tesouro"
@@ -196,7 +196,7 @@ nome_na_fonte = ["QT_ACAO_ORDIN_TESOURO"]
 tipo = "int64"
 separador_decimal = "."
 unidade = "ações"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (QT_ACAO_ORDIN_TESOURO). Só na tabela itr_cia_aberta_composicao_capital."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: qt acao ordin tesouro. Só na tabela itr_cia_aberta_composicao_capital."
 
 [[coluna]]
 nome = "quantidade_acao_preferenciais_tesouro"
@@ -204,7 +204,7 @@ nome_na_fonte = ["QT_ACAO_PREF_TESOURO"]
 tipo = "int32"
 separador_decimal = "."
 unidade = "ações"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (QT_ACAO_PREF_TESOURO). Só na tabela itr_cia_aberta_composicao_capital."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: qt acao pref tesouro. Só na tabela itr_cia_aberta_composicao_capital."
 
 [[coluna]]
 nome = "quantidade_acao_total_tesouro"
@@ -212,4 +212,4 @@ nome_na_fonte = ["QT_ACAO_TOTAL_TESOURO"]
 tipo = "int64"
 separador_decimal = "."
 unidade = "ações"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (QT_ACAO_TOTAL_TESOURO). Só na tabela itr_cia_aberta_composicao_capital."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: qt acao total tesouro. Só na tabela itr_cia_aberta_composicao_capital."

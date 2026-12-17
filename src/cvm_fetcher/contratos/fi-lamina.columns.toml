@@ -141,27 +141,27 @@ unidade = "%"
 descricao = "Percentual máximo do PL que pode ser aplicado em um só fundo de investimento. Só na tabela lamina_fi."
 
 [[coluna]]
-nome = "investimento_inicial_minimo"
+nome = "valor_investimento_inicial_minimo"
 nome_na_fonte = ["INVEST_INICIAL_MIN"]
 tipo = "decimal(21,4)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "Investimento inicial mínimo. Só na tabela lamina_fi."
 
 [[coluna]]
-nome = "investimento_adicional"
+nome = "valor_investimento_adicional"
 nome_na_fonte = ["INVEST_ADIC"]
 tipo = "decimal(21,4)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "Investimento adicional. Só na tabela lamina_fi."
 
 [[coluna]]
-nome = "resgate_minimo"
+nome = "valor_resgate_minimo"
 nome_na_fonte = ["RESGATE_MIN"]
 tipo = "decimal(20,4)"
 separador_decimal = "."
-unidade = "sem unidade definida pela fonte"
+unidade = "R$"
 descricao = "Resgate mínimo. Só na tabela lamina_fi."
 
 [[coluna]]
@@ -561,7 +561,7 @@ descricao = "Endereço eletrônico e demais canais disponíveis para o encaminha
 nome = "informacao_sac"
 nome_na_fonte = ["INF_SAC"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (INF_SAC). Só na tabela lamina_fi."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: inf sac. Só na tabela lamina_fi."
 
 [[coluna]]
 nome = "tipo_ativo"
