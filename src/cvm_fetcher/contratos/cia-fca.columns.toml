@@ -1,0 +1,532 @@
+# Contrato de colunas do dataset cvm/cia-fca.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "cia-fca"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ_CIA", "CNPJ_Companhia"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+
+[[coluna]]
+nome = "data_referencia_documento"
+nome_na_fonte = ["DT_REFER", "Data_Referencia"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de referência do documento."
+
+[[coluna]]
+nome = "versao"
+nome_na_fonte = ["VERSAO", "Versao"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "versão do documento"
+descricao = "Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação."
+
+[[coluna]]
+nome = "codigo_documento"
+nome_na_fonte = ["ID_DOC", "ID_Documento"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código numérico do documento na CVM, que liga as tabelas de um mesmo documento."
+
+[[coluna]]
+nome = "nome_empresarial"
+nome_na_fonte = ["Nome_Empresarial"]
+tipo = "string"
+descricao = "Nome da empresa. Presente em 9 das 10 tabelas do dataset."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["Sigla_UF"]
+tipo = "string"
+descricao = "Sigla da Unidade da Federação. Presente em 5 das 10 tabelas do dataset."
+
+[[coluna]]
+nome = "nome_pais"
+nome_na_fonte = ["Pais"]
+tipo = "string"
+descricao = "País. Presente em 5 das 10 tabelas do dataset."
+
+[[coluna]]
+nome = "tipo_endereco"
+nome_na_fonte = ["Tipo_Endereco"]
+tipo = "string"
+descricao = "Tipo de endereço. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "logradouro"
+nome_na_fonte = ["Logradouro"]
+tipo = "string"
+descricao = "Logradouro. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "complemento"
+nome_na_fonte = ["Complemento"]
+tipo = "string"
+descricao = "Complemento. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "bairro"
+nome_na_fonte = ["Bairro"]
+tipo = "string"
+descricao = "Bairro. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Cidade"]
+tipo = "string"
+descricao = "Cidade. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "cep"
+nome_na_fonte = ["CEP"]
+tipo = "string"
+descricao = "CEP. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "ddi_telefone"
+nome_na_fonte = ["DDI_Telefone"]
+tipo = "string"
+descricao = "Código de DDI (Telefone). Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "ddd_telefone"
+nome_na_fonte = ["DDD_Telefone"]
+tipo = "string"
+descricao = "Código de DDD (Telefone). Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "telefone"
+nome_na_fonte = ["Telefone"]
+tipo = "string"
+descricao = "Telefone. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "ddi_fax"
+nome_na_fonte = ["DDI_Fax"]
+tipo = "string"
+descricao = "DDI fax. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "ddd_fax"
+nome_na_fonte = ["DDD_Fax"]
+tipo = "string"
+descricao = "Código de DDD (FAX). Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "fax"
+nome_na_fonte = ["Fax"]
+tipo = "string"
+descricao = "FAX. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "email"
+nome_na_fonte = ["Email"]
+tipo = "string"
+descricao = "Endereço de e-mail. Só nas tabelas fca_cia_aberta_departamento_acionistas, fca_cia_aberta_dri, fca_cia_aberta_endereco, fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "codigo_cvm"
+nome_na_fonte = ["CD_CVM", "Codigo_CVM"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código CVM. Só nas tabelas fca_cia_aberta, fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "data_inicio_atuacao"
+nome_na_fonte = ["Data_Inicio_Atuacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início de atuação. Só nas tabelas fca_cia_aberta_dri, fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "data_fim_atuacao"
+nome_na_fonte = ["Data_Fim_Atuacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data fim de atuação. Só nas tabelas fca_cia_aberta_dri, fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "nome_companhia"
+nome_na_fonte = ["DENOM_CIA"]
+tipo = "string"
+descricao = "Nome empresarial da companhia. Só na tabela fca_cia_aberta."
+
+[[coluna]]
+nome = "categoria_documento"
+nome_na_fonte = ["CATEG_DOC"]
+tipo = "string"
+descricao = "Categoria do documento. Só na tabela fca_cia_aberta."
+
+[[coluna]]
+nome = "data_recebimento"
+nome_na_fonte = ["DT_RECEB"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da recebimento do documento. Só na tabela fca_cia_aberta."
+
+[[coluna]]
+nome = "link_documento"
+nome_na_fonte = ["LINK_DOC"]
+tipo = "string"
+descricao = "Endereço para download do documento. Só na tabela fca_cia_aberta."
+
+[[coluna]]
+nome = "nome_auditor"
+nome_na_fonte = ["Auditor"]
+tipo = "string"
+descricao = "Nome do Auditor. Só na tabela fca_cia_aberta_auditor."
+
+[[coluna]]
+nome = "cpf_cnpj_auditor"
+nome_na_fonte = ["CPF_CNPJ_Auditor"]
+tipo = "string"
+descricao = "CPF/CNPJ do auditor. Só na tabela fca_cia_aberta_auditor."
+
+[[coluna]]
+nome = "codigo_cvm_auditor"
+nome_na_fonte = ["Codigo_CVM_Auditor"]
+tipo = "string"
+descricao = "Código CVM do auditor. Só na tabela fca_cia_aberta_auditor."
+
+[[coluna]]
+nome = "origem_auditor"
+nome_na_fonte = ["Origem_Auditor"]
+tipo = "string"
+descricao = "Nacionalidade do auditor. Só na tabela fca_cia_aberta_auditor."
+
+[[coluna]]
+nome = "data_inicio_atuacao_auditor"
+nome_na_fonte = ["Data_Inicio_Atuacao_Auditor"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início de atuação do auditor. Só na tabela fca_cia_aberta_auditor."
+
+[[coluna]]
+nome = "data_fim_atuacao_auditor"
+nome_na_fonte = ["Data_Fim_Atuacao_Auditor"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data fim de atuação do auditor. Só na tabela fca_cia_aberta_auditor."
+
+[[coluna]]
+nome = "responsavel_tecnico"
+nome_na_fonte = ["Responsavel_Tecnico"]
+tipo = "string"
+descricao = "Responsável técnico. Só na tabela fca_cia_aberta_auditor."
+
+[[coluna]]
+nome = "cpf_responsavel_tecnico"
+nome_na_fonte = ["CPF_Responsavel_Tecnico"]
+tipo = "string"
+descricao = "CPF do responsável técnico. Só na tabela fca_cia_aberta_auditor."
+
+[[coluna]]
+nome = "data_inicio_atuacao_responsavel_tecnico"
+nome_na_fonte = ["Data_Inicio_Atuacao_Responsavel_Tecnico"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início de atuação do responsável técnico. Só na tabela fca_cia_aberta_auditor."
+
+[[coluna]]
+nome = "data_fim_atuacao_responsavel_tecnico"
+nome_na_fonte = ["Data_Fim_Atuacao_Responsavel_Tecnico"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data fim de atuação do responsável técnico. Só na tabela fca_cia_aberta_auditor."
+
+[[coluna]]
+nome = "canal_divulgacao"
+nome_na_fonte = ["Canal_Divulgacao"]
+tipo = "string"
+descricao = "Canal de Divulgação. Só na tabela fca_cia_aberta_canal_divulgacao."
+
+[[coluna]]
+nome = "contato"
+nome_na_fonte = ["Contato"]
+tipo = "string"
+descricao = "Contato. Só na tabela fca_cia_aberta_departamento_acionistas."
+
+[[coluna]]
+nome = "data_inicio_contato"
+nome_na_fonte = ["Data_Inicio_Contato"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início do contato. Só na tabela fca_cia_aberta_departamento_acionistas."
+
+[[coluna]]
+nome = "data_fim_contato"
+nome_na_fonte = ["Data_Fim_Contato"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data fim do contato. Só na tabela fca_cia_aberta_departamento_acionistas."
+
+[[coluna]]
+nome = "tipo_responsavel"
+nome_na_fonte = ["Tipo_Responsavel"]
+tipo = "string"
+descricao = "Tipo de responsável. Só na tabela fca_cia_aberta_dri."
+
+[[coluna]]
+nome = "responsavel"
+nome_na_fonte = ["Responsavel"]
+tipo = "string"
+descricao = "Responsável. Só na tabela fca_cia_aberta_dri."
+
+[[coluna]]
+nome = "cpf_responsavel"
+nome_na_fonte = ["CPF_Responsavel"]
+tipo = "string"
+descricao = "CPF do responsável. Só na tabela fca_cia_aberta_dri."
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Unidade da Federação. Só na tabela fca_cia_aberta_dri."
+
+[[coluna]]
+nome = "caixa_postal"
+nome_na_fonte = ["Caixa_Postal"]
+tipo = "string"
+descricao = "Caixa Postal. Só na tabela fca_cia_aberta_endereco."
+
+[[coluna]]
+nome = "escriturador"
+nome_na_fonte = ["Escriturador"]
+tipo = "string"
+descricao = "Escriturador. Só na tabela fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "cnpj_escriturador"
+nome_na_fonte = ["CNPJ_Escriturador"]
+tipo = "string"
+descricao = "CNPJ do Escriturador. Só na tabela fca_cia_aberta_escriturador."
+
+[[coluna]]
+nome = "data_nome_empresarial"
+nome_na_fonte = ["Data_Nome_Empresarial"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do nome empresarial. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "nome_empresarial_anterior"
+nome_na_fonte = ["Nome_Empresarial_Anterior"]
+tipo = "string"
+descricao = "Nome anterior da empresa. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "data_constituicao"
+nome_na_fonte = ["Data_Constituicao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da constituição. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "data_registro_cvm"
+nome_na_fonte = ["Data_Registro_CVM"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de registro na CVM. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "categoria_registro_cvm"
+nome_na_fonte = ["Categoria_Registro_CVM"]
+tipo = "string"
+descricao = "Categoria do registro na CVM. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "data_categoria_registro_cvm"
+nome_na_fonte = ["Data_Categoria_Registro_CVM"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da categoria do registro na CVM. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "situacao_registro_cvm"
+nome_na_fonte = ["Situacao_Registro_CVM"]
+tipo = "string"
+descricao = "Situação do registro na CVM. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "data_situacao_registro_cvm"
+nome_na_fonte = ["Data_Situacao_Registro_CVM"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da situação do registro na CVM. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "pais_origem"
+nome_na_fonte = ["Pais_Origem"]
+tipo = "string"
+descricao = "País de origem. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "pais_custodia_valores_mobiliarios"
+nome_na_fonte = ["Pais_Custodia_Valores_Mobiliarios"]
+tipo = "string"
+descricao = "Pais de custódia dos valores mobiliários. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "setor_atividade"
+nome_na_fonte = ["Setor_Atividade"]
+tipo = "string"
+descricao = "Setor de Atividade. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "descricao_atividade"
+nome_na_fonte = ["Descricao_Atividade"]
+tipo = "string"
+descricao = "Descrição da atividade. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "situacao_emissor"
+nome_na_fonte = ["Situacao_Emissor"]
+tipo = "string"
+descricao = "Situação do emissor. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "data_situacao_emissor"
+nome_na_fonte = ["Data_Situacao_Emissor"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da situação do emissor. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "especie_controle_acionario"
+nome_na_fonte = ["Especie_Controle_Acionario"]
+tipo = "string"
+descricao = "Espécie de controle acionário. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "data_especie_controle_acionario"
+nome_na_fonte = ["Data_Especie_Controle_Acionario"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da espécie do controle acionário. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "dia_encerramento_exercicio_social"
+nome_na_fonte = ["Dia_Encerramento_Exercicio_Social"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "dia"
+descricao = "Dia de encerramento do exercício social. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "mes_encerramento_exercicio_social"
+nome_na_fonte = ["Mes_Encerramento_Exercicio_Social"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "mês"
+descricao = "Mês de encerramento do exercício social. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "data_alteracao_exercicio_social"
+nome_na_fonte = ["Data_Alteracao_Exercicio_Social"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de alteração do exercício social. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "pagina_web"
+nome_na_fonte = ["Pagina_Web"]
+tipo = "string"
+descricao = "Página Web. Só na tabela fca_cia_aberta_geral."
+
+[[coluna]]
+nome = "data_admissao_negociacao"
+nome_na_fonte = ["Data_Admissao_Negociacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de admissão para negociação. Só na tabela fca_cia_aberta_pais_estrangeiro_negociacao."
+
+[[coluna]]
+nome = "valor_mobiliario"
+nome_na_fonte = ["Valor_Mobiliario"]
+tipo = "string"
+descricao = "Valor mobiliário. Só na tabela fca_cia_aberta_valor_mobiliario."
+
+[[coluna]]
+nome = "sigla_classe_acao_preferencial"
+nome_na_fonte = ["Sigla_Classe_Acao_Preferencial"]
+tipo = "string"
+descricao = "Sigla da classe de ação preferencial. Só na tabela fca_cia_aberta_valor_mobiliario."
+
+[[coluna]]
+nome = "classe_acao_preferencial"
+nome_na_fonte = ["Classe_Acao_Preferencial"]
+tipo = "string"
+descricao = "Classe de ação preferencial. Só na tabela fca_cia_aberta_valor_mobiliario."
+
+[[coluna]]
+nome = "codigo_negociacao"
+nome_na_fonte = ["Codigo_Negociacao"]
+tipo = "string"
+descricao = "Código de negociação (ticker). Só na tabela fca_cia_aberta_valor_mobiliario."
+
+[[coluna]]
+nome = "composicao_bdr_unit"
+nome_na_fonte = ["Composicao_BDR_Unit"]
+tipo = "string"
+descricao = "Composição de BDR Unit. Só na tabela fca_cia_aberta_valor_mobiliario."
+
+[[coluna]]
+nome = "nome_mercado"
+nome_na_fonte = ["Mercado"]
+tipo = "string"
+descricao = "Nome do Mercado. Só na tabela fca_cia_aberta_valor_mobiliario."
+
+[[coluna]]
+nome = "sigla_entidade_administradora"
+nome_na_fonte = ["Sigla_Entidade_Administradora"]
+tipo = "string"
+descricao = "Sigla da entidade administradora. Só na tabela fca_cia_aberta_valor_mobiliario."
+
+[[coluna]]
+nome = "entidade_administradora"
+nome_na_fonte = ["Entidade_Administradora"]
+tipo = "string"
+descricao = "Entidade administradora. Só na tabela fca_cia_aberta_valor_mobiliario."
+
+[[coluna]]
+nome = "data_inicio_negociacao"
+nome_na_fonte = ["Data_Inicio_Negociacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início da negociação. Só na tabela fca_cia_aberta_valor_mobiliario."
+
+[[coluna]]
+nome = "data_fim_negociacao"
+nome_na_fonte = ["Data_Fim_Negociacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data fim da negociação. Só na tabela fca_cia_aberta_valor_mobiliario."
+
+[[coluna]]
+nome = "segmento"
+nome_na_fonte = ["Segmento"]
+tipo = "string"
+descricao = "Segmento. Só na tabela fca_cia_aberta_valor_mobiliario."
+
+[[coluna]]
+nome = "data_inicio_listagem"
+nome_na_fonte = ["Data_Inicio_Listagem"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início de listagem. Só na tabela fca_cia_aberta_valor_mobiliario."
+
+[[coluna]]
+nome = "data_fim_listagem"
+nome_na_fonte = ["Data_Fim_Listagem"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data fim de listagem. Só na tabela fca_cia_aberta_valor_mobiliario."

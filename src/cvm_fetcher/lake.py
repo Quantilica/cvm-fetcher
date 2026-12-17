@@ -6,6 +6,17 @@ Monthly datasets (e.g. Informes Diários de Fundos) are partitioned by ``ano=/me
 annual reports (e.g. DFP) by ``ano=``; and static registrations (cadastros) are stored
 unpartitioned.
 
+O Parquet é tipado (``quantilica.schema_version`` 2). Cada dataset tem um contrato
+de colunas, empacotado em ``contratos/<dataset_id>.columns.toml`` e lido por
+:func:`contrato`: ele nomeia as colunas do lake (sem os prefixos crípticos da
+fonte), casa cada uma com o cabeçalho do CSV (``nome_na_fonte``, com os cabeçalhos
+de todas as eras) e diz como é lida (datas ``AAAA-MM-DD``, ponto decimal,
+sinalizadores ``S``/``N``). Um dataset reúne várias tabelas (um CSV por tabela
+dentro do ZIP), e o contrato é a união das colunas delas: a tabela que não tem uma
+coluna a grava com nulos. Uma coluna do CSV que o contrato não declara é erro, e um
+valor que não converte, além da tolerância do contrato, também. Os CSV são lidos
+como texto (``cvm_fetcher.reader``): o contrato dá os tipos.
+
 The annual CDA archives (``fi-cda-historico``, 600 MB of CSV in one member) are
 converted one member at a time, streamed to Parquet (``GRUPOS_ZIP_EM_FLUXO``).
 """
@@ -19,6 +30,8 @@ import re
 import tempfile
 import zipfile
 from dataclasses import dataclass, field
+from functools import cache
+from importlib import resources
 from pathlib import Path
 from typing import Any
 
@@ -29,8 +42,11 @@ try:
         LakeWriter,
         output_id,
     )
+    from quantilica.analytics.lake_tipos import TiposError
+    from quantilica.analytics.schema import DataContract
     from quantilica.core.files import decompress_archive
     from quantilica.core.lake import (
+        SCHEMA_VERSION,
         DatasetDescriptor,
         composite_file_key,
         file_key,
@@ -48,15 +64,13 @@ except ImportError as exc:
 from cvm_fetcher import __version__
 from cvm_fetcher.catalog import GROUPS
 from cvm_fetcher.reader import read_csv_smart
-from cvm_fetcher.tipos import (
-    TIPOS_COMO,
-    codigo_overrides,
-    eh_coluna_de_codigo,
-    tipo_overrides,
-)
 from cvm_fetcher.zips import zip_sem_arquivos
 
 SOURCE_ID = "cvm"
+
+CONTRACTS_PACKAGE = "cvm_fetcher"
+CONTRACTS_DIR = "contratos"
+CONTRACT_SUFFIX = ".columns.toml"
 
 logger = logging.getLogger(__name__)
 
@@ -66,38 +80,9 @@ logger = logging.getLogger(__name__)
 #: de cada Parquet de ZIP (``quantilica.converter``) e conferida antes do pulo:
 #: com outra revisão no lake, o ZIP é reconvertido. Não é a versão do pacote, que
 #: muda sem mexer no layout. A reconversão não apaga as saídas de chaves antigas.
+#: Mudar nome ou tipo de coluna não pede subir esta revisão: o contrato (versão e
+#: sha256) entra na conferência (``_zip_converter_tag``).
 LAKE_LAYOUT_REVISION = 1
-
-#: Revisão do que o conversor grava, por dataset: sobe quando a mudança não toca o
-#: bruto, só o tipo ou o valor das colunas (``LAKE_LAYOUT_REVISION`` não serve: ele
-#: reconverte todo ZIP). O ``LakeWriter`` grava a revisão em cada Parquet e, com
-#: ``if_converter_older``, reconverte sozinho no build seguinte o que foi gravado
-#: com revisão menor (ausente vale 0), sem ``--force``. Dataset fora do mapa não
-#: declara revisão e nada muda para ele.
-#:
-#: 1: CEP, DDD, telefone e CPF passam a texto; ``fip-inf`` passa a ter as colunas
-#: numéricas sempre decimais (``cvm_fetcher.tipos``). Mudar de novo o tipo de uma
-#: coluna de um dataset pede subir o valor dele aqui.
-#:
-#: Atenção: subir a revisão de um dataset pesado (``fi-cda``, ``fi-inf-diario``)
-#: reconverte tudo dele no build diário, sem interruptor. Combine antes.
-REVISAO_DO_CONVERSOR: dict[str, int] = {
-    dataset: 1
-    for dataset in (
-        "adm-cart-cad",
-        "agente-auton-cad",
-        "agente-fiduc-cad",
-        "auditor-cad",
-        "cia-cad",
-        "cia-fca",
-        "cia-fre",
-        "consultor-cad",
-        "fi-lamina",
-        "fii-inf-anual",
-        "fip-inf",
-        "intermed-cad",
-    )
-}
 
 #: Grupos cujo ZIP é lido em fluxo: um membro por vez, extraído do ZIP em blocos
 #: para um arquivo temporário (em UTF-8) e gravado no lake com ``scan_csv`` e
@@ -134,96 +119,74 @@ _YM = re.compile(r"[-_](?P<ano>(?:19|20)\d{2})-(?P<mes>0[1-9]|1[0-2])(?:@|\.|$|\
 _Y = re.compile(r"[-_](?P<ano>(?:19|20)\d{2})(?:@|\.|$|\b)")
 
 
-def _cast_code_columns(df: pl.DataFrame) -> pl.DataFrame:
-    """Garante que as colunas de código permaneçam como pl.String."""
-    exprs = [
-        pl.col(col).cast(pl.String)
-        for col in df.columns
-        if eh_coluna_de_codigo(col) and df.schema[col] != pl.String
-    ]
-    return df.with_columns(exprs) if exprs else df
+@cache
+def contrato(dataset_id: str) -> DataContract:
+    """Devolve o contrato de colunas empacotado de ``dataset_id`` (com cache).
 
+    O contrato é ``contratos/<dataset_id>.columns.toml`` dentro do pacote, lido por
+    :mod:`importlib.resources` para funcionar também a partir de um wheel.
 
-def _detect_code_overrides(
-    path: Path, group: str | None = None, *, encoding: str = "latin-1"
-) -> dict[str, Any]:
-    """Detecta pelo cabeçalho as colunas de tipo fixo, para leitura direta.
-
-    Colunas de código (CNPJ, CPF, CEP, DDD, telefone, ISIN, código CVM) saem como
-    ``pl.String``; as do dataset ``group`` que têm tipo fixo em
-    ``TIPOS_POR_DATASET`` saem no tipo declarado.
+    Raises:
+        FileNotFoundError: O dataset não tem contrato empacotado.
+        ContratoInvalido: O contrato quebra as regras de um contrato tipado.
     """
-    try:
-        with open(path, "rb") as f:
-            line = f.readline().decode(encoding, errors="replace").strip()
-        headers = [h.strip('" ') for h in line.split(";")]
-        return {**tipo_overrides(group, headers), **codigo_overrides(headers)}
-    except Exception as exc:  # noqa: BLE001 - cabeçalho ilegível não deve abortar a conversão
-        logger.warning(
-            "%s: cabeçalho ilegível (%s); sem override de tipo; "
-            "colunas de código podem vir tipadas errado",
-            path.name,
-            exc,
+    recurso = (
+        resources.files(CONTRACTS_PACKAGE)
+        / CONTRACTS_DIR
+        / f"{dataset_id}{CONTRACT_SUFFIX}"
+    )
+    if not recurso.is_file():
+        raise FileNotFoundError(
+            f"sem contrato de colunas empacotado para {dataset_id!r}"
         )
-        return {}
+    return DataContract.from_toml(recurso.read_text(encoding="utf-8"))
 
 
-def _read_csv_with_codes(path: Path, group: str | None = None) -> pl.DataFrame:
-    """Lê um CSV da CVM com os tipos fixos (códigos como texto, esquema estável).
+def _uma_linha(exc: BaseException, limite: int = 600) -> str:
+    """A mensagem de erro numa linha só, para que a coluna, a contagem e os exemplos
+    da falha de conversão não se percam (o motor os lista depois da primeira)."""
+    partes = [linha.strip() for linha in str(exc).splitlines() if linha.strip()]
+    texto = " ".join(partes) if partes else repr(exc)
+    return texto if len(texto) <= limite else texto[: limite - 1] + "…"
 
-    Se o tipo fixo de uma coluna numérica não couber nos valores do arquivo
-    (texto onde se esperava número), só essa coluna sai como texto, com um aviso
-    (dado depois da segunda leitura): a conversão não falha por isso.
+
+#: Cabeçalhos que a leitura renomeia antes do contrato, por (grupo, tabela): o motor
+#: casa o cabeçalho da fonte também com o *nome* das colunas do contrato, e ``CNPJ``
+#: casa com ``cnpj``. Na tabela de participações societárias do FRE essa coluna é o
+#: CNPJ da sociedade investida (a da companhia é ``CNPJ_Companhia``), e o contrato a
+#: nomeia ``cnpj_sociedade``: sem o apelido o motor a trataria como a coluna ``cnpj``.
+_APELIDOS_DE_CABECALHO: dict[tuple[str, str], dict[str, str]] = {
+    ("cia-fre", "fre_cia_aberta_participacao_sociedade"): {"CNPJ": "CNPJ_Sociedade"},
+}
+_ANO_NO_NOME = re.compile(r"_(?:19|20)\d{2}(?:-?\d{2})?$")
+
+
+def _ler_csv_texto(path: Path, group: str | None = None) -> pl.DataFrame:
+    """Lê um CSV da CVM com todas as colunas como texto.
+
+    Nenhum tipo é inferido aqui: códigos (CNPJ, CEP, telefone, ISIN) mantêm o zero
+    à esquerda e a máscara da fonte, e o contrato de colunas converte datas,
+    números e sinalizadores na gravação.
     """
-    overrides = _detect_code_overrides(path, group)
-    try:
-        df = read_csv_smart(path, schema_overrides=overrides)
-    except pl.exceptions.PolarsError:
-        fixos = {c: t for c, t in overrides.items() if t != pl.String}
-        if not fixos:
-            raise
-        # Só a coluna que não cabe no tipo fixo fica como texto: lê as fixas como
-        # texto (se ainda falhar, o erro é de outra causa e segue) e converte
-        # cada uma; as que não convertem ficam texto, com aviso.
-        df = read_csv_smart(
-            path,
-            schema_overrides={**overrides, **{c: pl.String for c in fixos}},
-        )
-        falhas = []
-        for coluna, tipo in fixos.items():
-            try:
-                # Vazio (ou só espaços) é nulo, não texto: uma coluna sem valor
-                # nenhum não deve virar texto por causa disso.
-                limpo = pl.col(coluna).str.strip_chars()
-                limpo = pl.when(limpo == "").then(None).otherwise(limpo)
-                df = df.with_columns(limpo.cast(tipo, strict=True).alias(coluna))
-            except pl.exceptions.PolarsError:
-                falhas.append(coluna)
-        if falhas:
-            logger.warning(
-                "%s: tipo fixo não coube nos valores (%s); essas colunas ficam "
-                "como texto",
-                path.name,
-                ", ".join(sorted(falhas)),
+    df = read_csv_smart(path, texto=True)
+    if group is not None:
+        tabela = _ANO_NO_NOME.sub("", path.stem).lower()
+        apelidos = _APELIDOS_DE_CABECALHO.get((group, tabela))
+        if apelidos:
+            df = df.rename(
+                {de: para for de, para in apelidos.items() if de in df.columns}
             )
-    return _cast_code_columns(df)
+    return df
 
 
 def _novo_writer(
     dataset_dir: Path,
     descriptor: DatasetDescriptor,
-    group: str,
     *,
     force: bool = False,
 ) -> LakeWriter:
-    """``LakeWriter`` do dataset, com a revisão do conversor dele (se houver)."""
-    return LakeWriter(
-        dataset_dir,
-        descriptor,
-        force=force,
-        converter_revision=REVISAO_DO_CONVERSOR.get(TIPOS_COMO.get(group, group)),
-        if_converter_older=True,
-    )
+    """``LakeWriter`` do dataset."""
+    return LakeWriter(dataset_dir, descriptor, force=force)
 
 
 def _extrair_membro_utf8(
@@ -269,23 +232,37 @@ def _nome_temporario(nome_no_zip: str) -> str:
     return nome or "membro.csv"
 
 
+def _leitura_em_fluxo_ok(csv_path: Path, quote: str | None) -> bool:
+    """O CSV é lido inteiro, com todas as colunas, sem erro de leitura em fluxo.
+
+    Uma consulta que lê todas as colunas confere o número de campos de cada linha
+    (uma linha com ``;`` a mais é erro); uma que lê só algumas não.
+    """
+    try:
+        pl.scan_csv(
+            csv_path, separator=";", quote_char=quote, infer_schema=False
+        ).select(pl.all().len()).collect(engine="streaming")
+    except pl.exceptions.PolarsError:
+        return False
+    return True
+
+
 def _escrever_csv_em_fluxo(
     writer: LakeWriter,
     zip_path: Path,
     csv_path: Path,
-    group: str,
+    contract: DataContract,
     **kwargs: Any,
 ) -> Any:
     """Grava um CSV UTF-8 no lake em fluxo (``scan_csv`` e ``sink_parquet``).
 
-    Mesma leitura de ``_read_csv_with_codes``: separador ``;``, tipos inferidos do
-    arquivo todo, colunas de código e tipos fixos do dataset vindos do cabeçalho,
-    aspas como delimitador e, se falhar, como texto. Se nenhuma das duas leituras
-    em fluxo servir (linhas com ``;`` a mais, tipo fixo que não cabe), cai na
-    leitura em memória, que repara o arquivo, e avisa; um arquivo acima de
-    ``LIMITE_LEITURA_EM_MEMORIA`` não cai nela: é erro do membro.
+    Mesma leitura de ``_ler_csv_texto``: separador ``;``, todas as colunas como
+    texto e aspas como delimitador e, se falhar, como texto. Se nenhuma das duas
+    leituras em fluxo servir (linhas com ``;`` a mais), cai na leitura em memória,
+    que repara o arquivo, e avisa; um arquivo acima de ``LIMITE_LEITURA_EM_MEMORIA``
+    não cai nela: é erro do membro. Uma falha do contrato (coluna não declarada,
+    valor que não converte) não é da leitura: sobe como veio, sem tentar de novo.
     """
-    overrides = _detect_code_overrides(csv_path, group, encoding="utf-8")
     ultimo_erro: Exception | None = None
     for quote in ('"', None):
         try:
@@ -293,19 +270,30 @@ def _escrever_csv_em_fluxo(
                 csv_path,
                 separator=";",
                 quote_char=quote,
-                infer_schema_length=None,
-                schema_overrides=overrides,
+                infer_schema=False,
             )
-            schema = lazy.collect_schema()
-            texto = [
-                pl.col(c).cast(pl.String)
-                for c in schema.names()
-                if eh_coluna_de_codigo(c) and schema[c] != pl.String
-            ]
-            if texto:
-                lazy = lazy.with_columns(texto)
-            return writer.write_polars(lazy, zip_path, **kwargs)
-        except pl.exceptions.PolarsError as exc:
+            lazy.collect_schema()
+            return writer.write_polars(lazy, zip_path, contract=contract, **kwargs)
+        except (pl.exceptions.PolarsError, TiposError, LakeError) as exc:
+            # O motor embrulha a falha de leitura do plano em ``TiposError`` (e este
+            # em ``LakeError``): só a que tem o erro do Polars na origem faz tentar o
+            # outro tratamento das aspas. A falha do contrato (valor que não converte,
+            # coluna não declarada) sobe, a menos que o CSV tenha linha com ``;`` a
+            # mais: o Polars só confere o número de campos das colunas que a consulta
+            # lê, e a contagem de falhas do contrato lê só algumas, então a linha
+            # irregular vira "valor que não converte" (campos deslocados) em vez de
+            # erro de leitura.
+            origem: BaseException = exc
+            while origem.__cause__ is not None:
+                origem = origem.__cause__
+            if isinstance(origem, pl.exceptions.PolarsError):
+                pass
+            elif isinstance(origem, TiposError) and not _leitura_em_fluxo_ok(
+                csv_path, quote
+            ):
+                pass
+            else:
+                raise
             ultimo_erro = exc
             logger.info("%s: leitura em fluxo falhou (%s)", csv_path.name, exc)
     tamanho = csv_path.stat().st_size
@@ -320,14 +308,17 @@ def _escrever_csv_em_fluxo(
         "%s: leitura em fluxo falhou; lido inteiro na memória", csv_path.name
     )
     return writer.write_polars(
-        _read_csv_with_codes(csv_path, group), zip_path, **kwargs
+        _ler_csv_texto(csv_path, contract.dataset_id),
+        zip_path,
+        contract=contract,
+        **kwargs,
     )
 
 
 def _converter_zip_em_fluxo(
     writer: LakeWriter,
     path: Path,
-    group: str,
+    contract: DataContract,
     part_vals: dict[str, str],
     result: ConvertResult,
 ) -> None:
@@ -363,6 +354,7 @@ def _converter_zip_em_fluxo(
                     partitions=part_vals,
                     file_key_name=key,
                     origin_outputs=saidas,
+                    contract=contract,
                 ):
                     result.skipped += 1
                     continue
@@ -373,10 +365,10 @@ def _converter_zip_em_fluxo(
                         writer,
                         path,
                         csv_path,
-                        group,
+                        contract,
                         partitions=part_vals,
                         file_key_name=key,
-                        converter=_zip_converter_tag(),
+                        converter=_zip_converter_tag(contract),
                         origin_outputs=saidas,
                     )
                 if written.status == "skipped":
@@ -385,16 +377,22 @@ def _converter_zip_em_fluxo(
                     result.converted += 1
             except Exception as exc:  # noqa: BLE001 - erro só deste membro
                 erros += 1
-                message = str(exc).strip()
-                first_line = message.splitlines()[0] if message else repr(exc)
-                result.errors.append(f"{path.name}:{info.filename}: {first_line}")
+                result.errors.append(f"{path.name}:{info.filename}: {_uma_linha(exc)}")
         if not erros:
             _prune_stale_zip_outputs(writer, path, part_vals, set(keys.values()))
 
 
-def _zip_converter_tag() -> str:
-    """Tag gravada nos Parquets de ZIP: só a revisão do layout, nunca a versão."""
-    return f"cvm-fetcher layout-{LAKE_LAYOUT_REVISION}"
+def _zip_converter_tag(contract: DataContract | None = None) -> str:
+    """Tag gravada nos Parquets de ZIP: revisão do layout e contrato, nunca a versão.
+
+    O sha256 do contrato entra na tag porque ``origin_complete`` só confere a
+    *versão* do contrato (``contract_version``): sem ele, editar um contrato sem
+    subir a versão deixaria o ZIP "em dia" com as colunas antigas.
+    """
+    tag = f"cvm-fetcher layout-{LAKE_LAYOUT_REVISION}"
+    if contract is not None:
+        tag += f" contrato-{contract.sha256().split(':')[-1][:12]}"
+    return tag
 
 
 def _prune_stale_zip_outputs(
@@ -416,7 +414,10 @@ def _prune_stale_zip_outputs(
 
 
 def _zip_outputs_current(
-    writer: LakeWriter, path: Path, partitions: dict[str, str]
+    writer: LakeWriter,
+    path: Path,
+    partitions: dict[str, str],
+    contract: DataContract,
 ) -> int | None:
     """Quantas saídas do ZIP ``path`` já estão no lake, sem abrir o ZIP.
 
@@ -425,28 +426,34 @@ def _zip_outputs_current(
     declara ao lake, antes da primeira gravação, todas as saídas do ZIP
     (``origin_outputs``); aqui, ``LakeWriter.origin_complete`` confirma, só pelos
     rodapés e pelo sidecar, que todas existem com o sha256 atual e foram gravadas
-    na revisão atual do layout (``LAKE_LAYOUT_REVISION``). Devolve o número de
-    saídas, ou ``None`` quando o ZIP não está completo no lake (conversão
-    interrompida, membro que falhou, Parquet gravado antes da declaração, outro
-    sha256, outra revisão) ou quando a partição do nome não é a das saídas
-    declaradas: aí o ZIP é aberto e convertido como antes. Sem ``force``, sempre a
-    pré-checagem.
+    na revisão atual do layout (``LAKE_LAYOUT_REVISION``) e com a versão e o
+    sha256 atuais do contrato. Devolve o número de saídas, ou ``None`` quando o ZIP
+    não está completo no lake (conversão interrompida, membro que falhou, Parquet
+    gravado antes da declaração, outro sha256, outra revisão, outro contrato) ou
+    quando a partição do nome não é a das saídas declaradas: aí o ZIP é aberto e
+    convertido como antes. Sem ``force``, sempre a pré-checagem.
 
     Os nomes dos membros não se sabem sem abrir o ZIP, então ``expected=`` não
     cabe aqui: a conferência do prefixo de partição das saídas declaradas segue
     valendo.
     """
-    if writer.force or not writer.origin_complete(path, converter=_zip_converter_tag()):
+    if writer.force or not writer.origin_complete(
+        path,
+        contract_version=contract.version,
+        converter=_zip_converter_tag(contract),
+    ):
         return None
-    saidas = writer.origin_outputs(path)
+    saidas = writer.origin_outputs(path, contract_version=contract.version)
     prefixo = output_id(partitions, "")
     if not saidas or not all(o.startswith(prefixo) for o in saidas):
         return None
     return len(saidas)
 
 
-def _revisao_do_layout_velha(writer: LakeWriter, path: Path) -> bool:
-    """O ZIP está completo no lake, mas gravado em outra revisão do layout.
+def _revisao_do_layout_velha(
+    writer: LakeWriter, path: Path, contract: DataContract
+) -> bool:
+    """O ZIP está completo no lake, mas gravado em outra revisão do layout ou contrato.
 
     Nesse caso o conteúdo antigo ainda "está em dia" para o ``is_current`` de cada
     membro (mesmo sha256, mesma declaração), que pularia a regravação e deixaria a
@@ -455,8 +462,12 @@ def _revisao_do_layout_velha(writer: LakeWriter, path: Path) -> bool:
     """
     if writer.force:
         return False
-    return writer.origin_complete(path) and not writer.origin_complete(
-        path, converter=_zip_converter_tag()
+    return writer.origin_complete(
+        path, contract_version=contract.version
+    ) and not writer.origin_complete(
+        path,
+        contract_version=contract.version,
+        converter=_zip_converter_tag(contract),
     )
 
 
@@ -575,6 +586,12 @@ class LakeConverter:
             if not group or group not in allowed:
                 continue
 
+            try:
+                contract = contrato(group)
+            except Exception as exc:  # noqa: BLE001 - erro só deste arquivo
+                result.errors.append(f"{path.name}: {_uma_linha(exc)}")
+                continue
+
             part_keys, part_vals = resolve_partitions(path)
             writer_key = f"{group}:" + ",".join(part_keys)
 
@@ -588,8 +605,8 @@ class LakeConverter:
                         alias=alias,
                         partition_keys=part_keys,
                         partition_types=partition_types_for(part_keys),
+                        schema_version=SCHEMA_VERSION,
                     ),
-                    group,
                     force=force,
                 )
             writer = writers[writer_key]
@@ -598,14 +615,15 @@ class LakeConverter:
                 try:
                     # Em dia no lake: pula antes de ler (ou detectar o cabeçalho
                     # de) o bruto, que pode estar numa montagem de rede lenta.
-                    if writer.is_current(path, partitions=part_vals):
+                    if writer.is_current(path, partitions=part_vals, contract=contract):
                         result.skipped += 1
                         continue
-                    df = _read_csv_with_codes(path, group)
+                    df = _ler_csv_texto(path, group)
                     written = writer.write_polars(
                         df,
                         path,
                         partitions=part_vals,
+                        contract=contract,
                         converter=f"cvm-fetcher {__version__}",
                     )
                     if written.status == "skipped":
@@ -618,18 +636,18 @@ class LakeConverter:
                     pl.exceptions.PolarsError,
                     Exception,
                 ) as exc:
-                    message = str(exc).strip()
-                    first_line = message.splitlines()[0] if message else repr(exc)
-                    result.errors.append(f"{path.name}: {first_line}")
+                    result.errors.append(f"{path.name}: {_uma_linha(exc)}")
                     continue
 
             elif path.suffix.lower() == ".zip":
                 zip_writer = writer
                 try:
-                    em_dia = _zip_outputs_current(writer, path, part_vals)
-                    if em_dia is None and _revisao_do_layout_velha(writer, path):
+                    em_dia = _zip_outputs_current(writer, path, part_vals, contract)
+                    if em_dia is None and _revisao_do_layout_velha(
+                        writer, path, contract
+                    ):
                         zip_writer = _novo_writer(
-                            writer.dataset_dir, writer.descriptor, group, force=True
+                            writer.dataset_dir, writer.descriptor, force=True
                         )
                 except Exception as exc:  # noqa: BLE001 - na dúvida, converte como antes
                     logger.warning(
@@ -638,7 +656,7 @@ class LakeConverter:
                     em_dia = None
                 if em_dia is not None:
                     outputs = (
-                        writer.origin_outputs(path, converter=_zip_converter_tag())
+                        writer.origin_outputs(path, contract_version=contract.version)
                         or []
                     )
                     _prune_stale_zip_outputs(
@@ -654,9 +672,7 @@ class LakeConverter:
                 except Exception as exc:  # noqa: BLE001 - erro só deste arquivo
                     # Inclui UnicodeDecodeError (nome de membro inválido com a
                     # flag UTF-8): um ZIP ruim não derruba o convert() inteiro.
-                    message = str(exc).strip()
-                    first_line = message.splitlines()[0] if message else repr(exc)
-                    result.errors.append(f"{path.name}: {first_line}")
+                    result.errors.append(f"{path.name}: {_uma_linha(exc)}")
                     continue
                 if vazio:
                     # Retratos vazios não substituem a conversão anterior: nada é
@@ -671,12 +687,10 @@ class LakeConverter:
                 if group in GRUPOS_ZIP_EM_FLUXO:
                     try:
                         _converter_zip_em_fluxo(
-                            zip_writer, path, group, part_vals, result
+                            zip_writer, path, contract, part_vals, result
                         )
                     except Exception as exc:  # noqa: BLE001 - erro só deste arquivo
-                        message = str(exc).strip()
-                        first_line = message.splitlines()[0] if message else repr(exc)
-                        result.errors.append(f"{path.name}: {first_line}")
+                        result.errors.append(f"{path.name}: {_uma_linha(exc)}")
                     continue
                 with tempfile.TemporaryDirectory() as tmp:
                     try:
@@ -699,32 +713,43 @@ class LakeConverter:
                         saidas = sorted(
                             {output_id(part_vals, k) for k in keys.values()}
                         )
+                        erros_do_zip = 0
                         for member in members:
                             key = keys[member]
-                            if zip_writer.is_current(
-                                path,
-                                partitions=part_vals,
-                                file_key_name=key,
-                                origin_outputs=saidas,
-                            ):
-                                result.skipped += 1
+                            try:
+                                if zip_writer.is_current(
+                                    path,
+                                    partitions=part_vals,
+                                    file_key_name=key,
+                                    origin_outputs=saidas,
+                                    contract=contract,
+                                ):
+                                    result.skipped += 1
+                                    continue
+                                df = _ler_csv_texto(member, group)
+                                written = zip_writer.write_polars(
+                                    df,
+                                    path,
+                                    partitions=part_vals,
+                                    file_key_name=key,
+                                    contract=contract,
+                                    converter=_zip_converter_tag(contract),
+                                    origin_outputs=saidas,
+                                )
+                            except Exception as exc:  # noqa: BLE001 - erro só deste membro
+                                erros_do_zip += 1
+                                result.errors.append(
+                                    f"{path.name}:{member.name}: {_uma_linha(exc)}"
+                                )
                                 continue
-                            df = _read_csv_with_codes(member, group)
-                            written = zip_writer.write_polars(
-                                df,
-                                path,
-                                partitions=part_vals,
-                                file_key_name=key,
-                                converter=_zip_converter_tag(),
-                                origin_outputs=saidas,
-                            )
                             if written.status == "skipped":
                                 result.skipped += 1
                             else:
                                 result.converted += 1
-                        _prune_stale_zip_outputs(
-                            zip_writer, path, part_vals, set(keys.values())
-                        )
+                        if not erros_do_zip:
+                            _prune_stale_zip_outputs(
+                                zip_writer, path, part_vals, set(keys.values())
+                            )
                     except (
                         LakeError,
                         OSError,
@@ -732,9 +757,7 @@ class LakeConverter:
                         pl.exceptions.PolarsError,
                         Exception,
                     ) as exc:
-                        message = str(exc).strip()
-                        first_line = message.splitlines()[0] if message else repr(exc)
-                        result.errors.append(f"{path.name}: {first_line}")
+                        result.errors.append(f"{path.name}: {_uma_linha(exc)}")
                         continue
 
         return result

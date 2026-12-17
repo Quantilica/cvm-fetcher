@@ -1,0 +1,215 @@
+# Contrato de colunas do dataset cvm/cia-itr.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "cia-itr"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ_CIA"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+
+[[coluna]]
+nome = "data_referencia_documento"
+nome_na_fonte = ["DT_REFER"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de referência do documento."
+
+[[coluna]]
+nome = "versao"
+nome_na_fonte = ["VERSAO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "versão do documento"
+descricao = "Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação."
+
+[[coluna]]
+nome = "nome_companhia"
+nome_na_fonte = ["DENOM_CIA"]
+tipo = "string"
+descricao = "Nome empresarial da companhia."
+
+[[coluna]]
+nome = "codigo_cvm"
+nome_na_fonte = ["CD_CVM"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código CVM. Presente em 17 das 19 tabelas do dataset."
+
+[[coluna]]
+nome = "nome_grupo_dfp"
+nome_na_fonte = ["GRUPO_DFP"]
+tipo = "string"
+descricao = "Nome e nível de agregação da demonstração. Presente em 16 das 19 tabelas do dataset."
+
+[[coluna]]
+nome = "moeda"
+nome_na_fonte = ["MOEDA"]
+tipo = "string"
+descricao = "Moeda. Presente em 16 das 19 tabelas do dataset."
+
+[[coluna]]
+nome = "escala_moeda"
+nome_na_fonte = ["ESCALA_MOEDA"]
+tipo = "string"
+descricao = "Escala monetária. Presente em 16 das 19 tabelas do dataset."
+
+[[coluna]]
+nome = "ordem_exercicio"
+nome_na_fonte = ["ORDEM_EXERC"]
+tipo = "string"
+descricao = "Ordem do exercício social. Presente em 16 das 19 tabelas do dataset."
+
+[[coluna]]
+nome = "data_fim_exercicio"
+nome_na_fonte = ["DT_FIM_EXERC"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data fim do exercício social. Presente em 16 das 19 tabelas do dataset."
+
+[[coluna]]
+nome = "codigo_conta"
+nome_na_fonte = ["CD_CONTA"]
+tipo = "string"
+descricao = "Código da conta. Presente em 16 das 19 tabelas do dataset."
+
+[[coluna]]
+nome = "descricao_conta"
+nome_na_fonte = ["DS_CONTA"]
+tipo = "string"
+descricao = "Descrição da conta. Presente em 16 das 19 tabelas do dataset."
+
+[[coluna]]
+nome = "valor_conta"
+nome_na_fonte = ["VL_CONTA"]
+tipo = "decimal(21,10)"
+separador_decimal = "."
+unidade = "moeda informada em moeda, na escala de escala_moeda"
+descricao = "Valor da conta. Presente em 16 das 19 tabelas do dataset."
+
+[[coluna]]
+nome = "situacao_conta_fixa"
+nome_na_fonte = ["ST_CONTA_FIXA"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se é conta fixa ou não. Presente em 16 das 19 tabelas do dataset."
+
+[[coluna]]
+nome = "data_inicio_exercicio"
+nome_na_fonte = ["DT_INI_EXERC"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data início do exercício social. Presente em 12 das 19 tabelas do dataset."
+
+[[coluna]]
+nome = "coluna_demonstracao"
+nome_na_fonte = ["COLUNA_DF"]
+tipo = "string"
+descricao = "Coluna da demonstração financeira. Só nas tabelas itr_cia_aberta_DMPL_con, itr_cia_aberta_DMPL_ind."
+
+[[coluna]]
+nome = "categoria_documento"
+nome_na_fonte = ["CATEG_DOC"]
+tipo = "string"
+descricao = "Categoria do documento. Só na tabela itr_cia_aberta."
+
+[[coluna]]
+nome = "codigo_documento"
+nome_na_fonte = ["ID_DOC"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código numérico do documento na CVM, que liga as tabelas de um mesmo documento. Só na tabela itr_cia_aberta."
+
+[[coluna]]
+nome = "data_recebimento"
+nome_na_fonte = ["DT_RECEB"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da recebimento do documento. Só na tabela itr_cia_aberta."
+
+[[coluna]]
+nome = "link_documento"
+nome_na_fonte = ["LINK_DOC"]
+tipo = "string"
+descricao = "Endereço para download do documento. Só na tabela itr_cia_aberta."
+
+[[coluna]]
+nome = "tipo_relatorio_esp"
+nome_na_fonte = ["TP_RELAT_ESP"]
+tipo = "string"
+descricao = "Tipo Relatório da Revisão Especial. Só na tabela itr_cia_aberta_parecer."
+
+[[coluna]]
+nome = "tipo_parecer_declaracao"
+nome_na_fonte = ["TP_PARECER_DECL"]
+tipo = "string"
+descricao = "Tipo do Parecer/Declaração. Só na tabela itr_cia_aberta_parecer."
+
+[[coluna]]
+nome = "numero_item_parecer_declaracao"
+nome_na_fonte = ["NUM_ITEM_PARECER_DECL"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Número da linha do texto do Parecer/Declaração. Só na tabela itr_cia_aberta_parecer."
+
+[[coluna]]
+nome = "texto_parecer_declaracao"
+nome_na_fonte = ["TXT_PARECER_DECL"]
+tipo = "string"
+descricao = "Texto do Parecer/Declaração. Só na tabela itr_cia_aberta_parecer."
+
+[[coluna]]
+nome = "quantidade_acao_ordinarias_capital_integralizado"
+nome_na_fonte = ["QT_ACAO_ORDIN_CAP_INTEGR"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (QT_ACAO_ORDIN_CAP_INTEGR). Só na tabela itr_cia_aberta_composicao_capital."
+
+[[coluna]]
+nome = "quantidade_acao_preferenciais_capital_integralizado"
+nome_na_fonte = ["QT_ACAO_PREF_CAP_INTEGR"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (QT_ACAO_PREF_CAP_INTEGR). Só na tabela itr_cia_aberta_composicao_capital."
+
+[[coluna]]
+nome = "quantidade_acao_total_capital_integralizado"
+nome_na_fonte = ["QT_ACAO_TOTAL_CAP_INTEGR"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (QT_ACAO_TOTAL_CAP_INTEGR). Só na tabela itr_cia_aberta_composicao_capital."
+
+[[coluna]]
+nome = "quantidade_acao_ordinarias_tesouro"
+nome_na_fonte = ["QT_ACAO_ORDIN_TESOURO"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (QT_ACAO_ORDIN_TESOURO). Só na tabela itr_cia_aberta_composicao_capital."
+
+[[coluna]]
+nome = "quantidade_acao_preferenciais_tesouro"
+nome_na_fonte = ["QT_ACAO_PREF_TESOURO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (QT_ACAO_PREF_TESOURO). Só na tabela itr_cia_aberta_composicao_capital."
+
+[[coluna]]
+nome = "quantidade_acao_total_tesouro"
+nome_na_fonte = ["QT_ACAO_TOTAL_TESOURO"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (QT_ACAO_TOTAL_TESOURO). Só na tabela itr_cia_aberta_composicao_capital."

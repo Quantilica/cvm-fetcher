@@ -1,0 +1,108 @@
+# Contrato de colunas do dataset cvm/agente-fiduc-cad.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "agente-fiduc-cad"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "data_registro"
+nome_na_fonte = ["DT_REG"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de registro."
+
+[[coluna]]
+nome = "data_cancelamento"
+nome_na_fonte = ["DT_CANCEL"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de cancelamento."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["SIT"]
+tipo = "string"
+descricao = "Situação."
+
+[[coluna]]
+nome = "data_inicio_situacao"
+nome_na_fonte = ["DT_INI_SIT"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data início da situação."
+
+[[coluna]]
+nome = "nome_agente_fiduc"
+nome_na_fonte = ["AGENTE_FIDUC"]
+tipo = "string"
+descricao = "Nome do Agente Fiduciário. Só na tabela cad_agente_fiduc_pf."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. Só na tabela cad_agente_fiduc_pj."
+
+[[coluna]]
+nome = "denominacao_social"
+nome_na_fonte = ["DENOM_SOCIAL"]
+tipo = "string"
+descricao = "Denominação Social. Só na tabela cad_agente_fiduc_pj."
+
+[[coluna]]
+nome = "logradouro"
+nome_na_fonte = ["LOGRADOURO"]
+tipo = "string"
+descricao = "Logradouro. Só na tabela cad_agente_fiduc_pj."
+
+[[coluna]]
+nome = "complemento"
+nome_na_fonte = ["COMPL"]
+tipo = "string"
+descricao = "Complemento de endereço. Só na tabela cad_agente_fiduc_pj."
+
+[[coluna]]
+nome = "bairro"
+nome_na_fonte = ["BAIRRO"]
+tipo = "string"
+descricao = "Bairro. Só na tabela cad_agente_fiduc_pj."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["MUN"]
+tipo = "string"
+descricao = "Nome do município. Só na tabela cad_agente_fiduc_pj."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Unidade da Federação. Só na tabela cad_agente_fiduc_pj."
+
+[[coluna]]
+nome = "nome_pais"
+nome_na_fonte = ["PAIS"]
+tipo = "string"
+descricao = "País. Só na tabela cad_agente_fiduc_pj."
+
+[[coluna]]
+nome = "cep"
+nome_na_fonte = ["CEP"]
+tipo = "string"
+descricao = "CEP. Só na tabela cad_agente_fiduc_pj."
+
+[[coluna]]
+nome = "ddd_telefone"
+nome_na_fonte = ["DDD_TEL"]
+tipo = "string"
+descricao = "Código de DDD (Telefone). Só na tabela cad_agente_fiduc_pj."
+
+[[coluna]]
+nome = "telefone"
+nome_na_fonte = ["TEL"]
+tipo = "string"
+descricao = "Telefone. Só na tabela cad_agente_fiduc_pj."

@@ -1,0 +1,439 @@
+# Contrato de colunas do dataset cvm/fip-inf.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "fip-inf"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ_FUNDO", "CNPJ_FUNDO_CLASSE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+
+[[coluna]]
+nome = "denominacao_social"
+nome_na_fonte = ["DENOM_SOCIAL"]
+tipo = "string"
+descricao = "Denominação Social."
+
+[[coluna]]
+nome = "data_competencia"
+nome_na_fonte = ["DT_COMPTC"]
+tipo = "date"
+formato = "ymd"
+chave_cruzamento = true
+descricao = "Data de competência do documento."
+
+[[coluna]]
+nome = "valor_patrimonio_liquido"
+nome_na_fonte = ["VL_PATRIM_LIQ"]
+tipo = "decimal(21,8)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do patrimônio líquido."
+
+[[coluna]]
+nome = "quantidade_cota"
+nome_na_fonte = ["QT_COTA"]
+tipo = "decimal(22,10)"
+separador_decimal = "."
+unidade = "cotas"
+descricao = "Quantidade de Cotas."
+
+[[coluna]]
+nome = "valor_patrimonio_cota"
+nome_na_fonte = ["VL_PATRIM_COTA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "R$ por cota"
+descricao = "Valor Patrimonial da Cota."
+
+[[coluna]]
+nome = "numero_cotistas"
+nome_na_fonte = ["NR_COTST"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas."
+
+[[coluna]]
+nome = "entidade_investimento"
+nome_na_fonte = ["ENTID_INVEST"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o fundo é entidade de investimento."
+
+[[coluna]]
+nome = "publico_alvo"
+nome_na_fonte = ["PUBLICO_ALVO"]
+tipo = "string"
+descricao = "Público-alvo."
+
+[[coluna]]
+nome = "valor_capital_comprom"
+nome_na_fonte = ["VL_CAP_COMPROM"]
+tipo = "decimal(21,8)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor total do capital comprometido."
+
+[[coluna]]
+nome = "quantidade_cota_subscritas"
+nome_na_fonte = ["QT_COTA_SUBSCR"]
+tipo = "decimal(21,8)"
+separador_decimal = "."
+unidade = "cotas"
+descricao = "Quantidade de cotas subscritas."
+
+[[coluna]]
+nome = "valor_capital_subscritas"
+nome_na_fonte = ["VL_CAP_SUBSCR"]
+tipo = "decimal(21,8)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor total do capital subscrito."
+
+[[coluna]]
+nome = "quantidade_cota_integralizado"
+nome_na_fonte = ["QT_COTA_INTEGR"]
+tipo = "decimal(21,8)"
+separador_decimal = "."
+unidade = "cotas"
+descricao = "Quantidade de cotas integralizadas."
+
+[[coluna]]
+nome = "valor_capital_integralizado"
+nome_na_fonte = ["VL_CAP_INTEGR"]
+tipo = "decimal(21,8)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor total do capital integralizado."
+
+[[coluna]]
+nome = "valor_investimento_fip_cota"
+nome_na_fonte = ["VL_INVEST_FIP_COTA"]
+tipo = "decimal(20,8)"
+separador_decimal = "."
+unidade = "R$ por cota"
+descricao = "Valor total investido em cotas de outros FIP."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_pessoa_fisica"
+nome_na_fonte = ["NR_COTST_SUBSCR_PF"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na categoria Pessoa Física."
+
+[[coluna]]
+nome = "percentual_cota_subscritas_pessoa_fisica"
+nome_na_fonte = ["PR_COTA_SUBSCR_PF"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual das cotas subscritas na categoria Pessoa Física."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_pessoa_juridica_nao_financeira"
+nome_na_fonte = ["NR_COTST_SUBSCR_PJ_NAO_FINANC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na categoria Pessoa Jurídica Não Financeira."
+
+[[coluna]]
+nome = "percentual_cota_subscritas_pessoa_juridica_nao_financeira"
+nome_na_fonte = ["PR_COTA_SUBSCR_PJ_NAO_FINANC"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual das cotas subscritas na categoria Pessoa Jurídica Não Financeira."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_banco"
+nome_na_fonte = ["NR_COTST_SUBSCR_BANCO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na categoria Banco Comercial."
+
+[[coluna]]
+nome = "percentual_cota_subscritas_banco"
+nome_na_fonte = ["PR_COTA_SUBSCR_BANCO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual das cotas subscritas na categoria Banco Comercial."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_corretora_distribuicao"
+nome_na_fonte = ["NR_COTST_SUBSCR_CORRETORA_DISTRIB"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na categoria Corretora ou Distribuidora."
+
+[[coluna]]
+nome = "percentual_cota_subscritas_corretora_distribuicao"
+nome_na_fonte = ["PR_COTA_SUBSCR_CORRETORA_DISTRIB"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual das cotas subscritas na categoria Corretora ou Distribuidora."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_pessoa_juridica_financeira"
+nome_na_fonte = ["NR_COTST_SUBSCR_PJ_FINANC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na categoria Outras Pessoas Jurídicas Financeiras."
+
+[[coluna]]
+nome = "percentual_cota_subscritas_pessoa_juridica_financeira"
+nome_na_fonte = ["PR_COTA_SUBSCR_PJ_FINANC"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual das cotas subscritas na categoria Outras Pessoas Jurídicas Financeiras."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_invnr"
+nome_na_fonte = ["NR_COTST_SUBSCR_INVNR"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na categoria Investidores Não Residentes."
+
+[[coluna]]
+nome = "percentual_cota_subscritas_invnr"
+nome_na_fonte = ["PR_COTA_SUBSCR_INVNR"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual das cotas subscritas na categoria Investidores Não Residentes."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_eapc"
+nome_na_fonte = ["NR_COTST_SUBSCR_EAPC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na categoria Entidade Aberta de Previdência Complementar."
+
+[[coluna]]
+nome = "percentual_cota_subscritas_eapc"
+nome_na_fonte = ["PR_COTA_SUBSCR_EAPC"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual das cotas subscritas na categoria Entidade Aberta de Previdência Complementar."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_efpc"
+nome_na_fonte = ["NR_COTST_SUBSCR_EFPC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na categoria Entidade Fechada de Previdência Complementar."
+
+[[coluna]]
+nome = "percentual_cota_subscritas_efpc"
+nome_na_fonte = ["PR_COTA_SUBSCR_EFPC"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual das cotas subscritas na categoria Entidade Fechada de Previdência Complementar."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_rpps"
+nome_na_fonte = ["NR_COTST_SUBSCR_RPPS"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na categoria Regime Próprio de Previdência dos Servidores Públicos."
+
+[[coluna]]
+nome = "percentual_cota_subscritas_rpps"
+nome_na_fonte = ["PR_COTA_SUBSCR_RPPS"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual das cotas subscritas na categoria Regime Próprio de Previdência dos Servidores Públicos."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_seguradora"
+nome_na_fonte = ["NR_COTST_SUBSCR_SEGUR"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na categoria Sociedade Seguradora ou Resseguradora."
+
+[[coluna]]
+nome = "percentual_cota_subscritas_seguradora"
+nome_na_fonte = ["PR_COTA_SUBSCR_SEGUR"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual das cotas subscritas na categoria Sociedade Seguradora ou Resseguradora."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_capitalizacao"
+nome_na_fonte = ["NR_COTST_SUBSCR_CAPITALIZ"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na categoria Sociedade de Capitalização e de Arrendamento Mercantil."
+
+[[coluna]]
+nome = "percentual_cota_subscritas_capitalizacao"
+nome_na_fonte = ["PR_COTA_SUBSCR_CAPITALIZ"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual das cotas subscritas na categoria Sociedade de Capitalização e de Arrendamento Mercantil."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_fii"
+nome_na_fonte = ["NR_COTST_SUBSCR_FII"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na categoria Fundos de Investimento Imobiliário."
+
+[[coluna]]
+nome = "percentual_cota_subscritas_fii"
+nome_na_fonte = ["PR_COTA_SUBSCR_FII"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual das cotas subscritas na categoria Fundos de Investimento Imobiliário."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_fi"
+nome_na_fonte = ["NR_COTST_SUBSCR_FI"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na categoria Outros Fundos de Investimento."
+
+[[coluna]]
+nome = "percentual_cota_subscritas_fi"
+nome_na_fonte = ["PR_COTA_SUBSCR_FI"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual das cotas subscritas na categoria Outros Fundos de Investimento."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_distribuicao"
+nome_na_fonte = ["NR_COTST_SUBSCR_DISTRIB"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na categoria Cotistas de Distribuidores do Fundo."
+
+[[coluna]]
+nome = "percentual_cota_subscritas_distribuicao"
+nome_na_fonte = ["PR_COTA_SUBSCR_DISTRIB"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual das cotas subscritas na categoria Cotistas de Distribuidores do Fundo."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_outro"
+nome_na_fonte = ["NR_COTST_SUBSCR_OUTRO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na categoria Outros Tipos de Cotistas Não Relacionados."
+
+[[coluna]]
+nome = "percentual_cota_subscritas_outro"
+nome_na_fonte = ["PR_COTA_SUBSCR_OUTRO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual das cotas subscritas na categoria Outros Tipos de Cotistas Não Relacionados."
+
+[[coluna]]
+nome = "numero_total_cotistas_subscritas"
+nome_na_fonte = ["NR_TOTAL_COTST_SUBSCR"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número total de cotistas subscritores."
+
+[[coluna]]
+nome = "percentual_total_cota_subscritas"
+nome_na_fonte = ["PR_TOTAL_COTA_SUBSCR"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual total das cotas subscritas."
+
+[[coluna]]
+nome = "classe_cota"
+nome_na_fonte = ["CLASSE_COTA"]
+tipo = "string"
+descricao = "Classe de cotas."
+
+[[coluna]]
+nome = "numero_cotistas_subscritas_classe"
+nome_na_fonte = ["NR_COTST_SUBSCR_CLASSE"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas subscritores na classe."
+
+[[coluna]]
+nome = "quantidade_cota_subscritas_classe"
+nome_na_fonte = ["QT_COTA_SUBSCR_CLASSE"]
+tipo = "decimal(21,8)"
+separador_decimal = "."
+unidade = "cotas"
+descricao = "Quantidade de cotas subscritas na classe."
+
+[[coluna]]
+nome = "quantidade_cota_integralizado_classe"
+nome_na_fonte = ["QT_COTA_INTEGR_CLASSE"]
+tipo = "decimal(21,8)"
+separador_decimal = "."
+unidade = "cotas"
+descricao = "Quantidade de cotas integralizadas na classe."
+
+[[coluna]]
+nome = "valor_quota_classe"
+nome_na_fonte = ["VL_QUOTA_CLASSE"]
+tipo = "decimal(21,8)"
+separador_decimal = "."
+unidade = "R$ por cota"
+descricao = "Valor da cota da classe."
+
+[[coluna]]
+nome = "direito_polit_classe"
+nome_na_fonte = ["DIREITO_POLIT_CLASSE"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se a classe de cotas possui direitos políticos especiais."
+
+[[coluna]]
+nome = "direito_economico_classe"
+nome_na_fonte = ["DIREITO_ECON_CLASSE"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se a classe de cotas possui distintos direitos econômico-financeiros."
+
+[[coluna]]
+nome = "tipo_fundo_classe"
+nome_na_fonte = ["TP_FUNDO_CLASSE"]
+tipo = "string"
+descricao = "Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. Só na tabela inf_quadrimestral_fip."

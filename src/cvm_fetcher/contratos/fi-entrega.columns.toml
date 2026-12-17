@@ -1,0 +1,81 @@
+# Contrato de colunas do dataset cvm/fi-entrega.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "fi-entrega"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_fundo_classe"
+nome_na_fonte = ["Tipo_Fundo_Classe"]
+tipo = "string"
+descricao = "Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ_Fundo_Classe"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+
+[[coluna]]
+nome = "codigo_subclasse"
+nome_na_fonte = ["ID_Subclasse"]
+tipo = "string"
+descricao = "Identificador da subclasse."
+
+[[coluna]]
+nome = "tipo_documento"
+nome_na_fonte = ["Tipo_Documento"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Documento)."
+
+[[coluna]]
+nome = "data_inicio_competencia"
+nome_na_fonte = ["Data_Inicio_Competencia"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Inicio_Competencia)."
+
+[[coluna]]
+nome = "data_fim_competencia"
+nome_na_fonte = ["Data_Fim_Competencia"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Fim_Competencia)."
+
+[[coluna]]
+nome = "codigo_documento"
+nome_na_fonte = ["ID_Documento"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código numérico do documento na CVM, que liga as tabelas de um mesmo documento."
+
+[[coluna]]
+nome = "data_hora_entrega"
+nome_na_fonte = ["Data_Hora_Entrega"]
+tipo = "timestamp"
+formato = "iso"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Hora_Entrega)."
+
+[[coluna]]
+nome = "tipo_apresentacao"
+nome_na_fonte = ["Tipo_Apresentacao"]
+tipo = "string"
+descricao = "Tipo de Apresentação."
+
+[[coluna]]
+nome = "ativo"
+nome_na_fonte = ["Ativo"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ativo)."
+
+[[coluna]]
+nome = "sistema_origem"
+nome_na_fonte = ["Sistema_Origem"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Sistema_Origem)."

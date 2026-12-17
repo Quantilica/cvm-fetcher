@@ -1,0 +1,654 @@
+# Contrato de colunas do dataset cvm/fi-lamina.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "fi-lamina"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ_FUNDO", "CNPJ_FUNDO_CLASSE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+
+[[coluna]]
+nome = "denominacao_social"
+nome_na_fonte = ["DENOM_SOCIAL"]
+tipo = "string"
+descricao = "Denominação Social."
+
+[[coluna]]
+nome = "data_competencia"
+nome_na_fonte = ["DT_COMPTC"]
+tipo = "date"
+formato = "ymd"
+chave_cruzamento = true
+descricao = "Data de competência do documento."
+
+[[coluna]]
+nome = "tipo_fundo_classe"
+nome_na_fonte = ["TP_FUNDO_CLASSE"]
+tipo = "string"
+descricao = "Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras."
+
+[[coluna]]
+nome = "codigo_subclasse"
+nome_na_fonte = ["ID_SUBCLASSE"]
+tipo = "string"
+descricao = "Identificador da subclasse."
+
+[[coluna]]
+nome = "nome_fantasia"
+nome_na_fonte = ["NM_FANTASIA"]
+tipo = "string"
+descricao = "Nome fantasia do fundo. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "endereco_eletronico"
+nome_na_fonte = ["ENDER_ELETRONICO"]
+tipo = "string"
+descricao = "Endereço eletrônico. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "publico_alvo"
+nome_na_fonte = ["PUBLICO_ALVO"]
+tipo = "string"
+descricao = "Público-alvo. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "restricao_investimento"
+nome_na_fonte = ["RESTR_INVEST"]
+tipo = "string"
+descricao = "Restrições de investimento. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "objetivo"
+nome_na_fonte = ["OBJETIVO"]
+tipo = "string"
+descricao = "Objetivos do fundo. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "polit_investimento"
+nome_na_fonte = ["POLIT_INVEST"]
+tipo = "string"
+descricao = "Política de investimento. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "percentual_patrimonio_liquido_ativo_exterior"
+nome_na_fonte = ["PR_PL_ATIVO_EXTERIOR"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do PL que pode ser aplicado em ativos do exterior. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "percentual_patrimonio_liquido_ativo_credito_privado"
+nome_na_fonte = ["PR_PL_ATIVO_CRED_PRIV"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do PL que pode ser aplicado em crédito privado. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "percentual_patrimonio_liquido_alavancagem"
+nome_na_fonte = ["PR_PL_ALAVANC"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Limite de alavancagem (% em relação ao PL). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "percentual_ativo_emissor"
+nome_na_fonte = ["PR_ATIVO_EMISSOR"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Limite de concentração em ativos de um só emissor que não seja a União Federal. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "derivativos_protecao_carteira"
+nome_na_fonte = ["DERIV_PROTECAO_CARTEIRA"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o fundo utiliza derivativos apenas para proteção da carteira. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "risco_perda"
+nome_na_fonte = ["RISCO_PERDA"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se as estratégias de investimento do fundo podem resultar em perdas patrimoniais significativas para seus cotistas. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "risco_perda_negativo"
+nome_na_fonte = ["RISCO_PERDA_NEGATIVO"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se as estratégias de investimento do fundo podem resultar em perdas superiores ao capital aplicado e a consequente obrigação do cotista de aportar recursos adicionais para cobrir o prejuízo do fundo. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "percentual_patrimonio_liquido_aplicacao_maximo_fundo_unico"
+nome_na_fonte = ["PR_PL_APLIC_MAX_FUNDO_UNICO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual máximo do PL que pode ser aplicado em um só fundo de investimento. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "investimento_inicial_minimo"
+nome_na_fonte = ["INVEST_INICIAL_MIN"]
+tipo = "decimal(21,4)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Investimento inicial mínimo. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "investimento_adicional"
+nome_na_fonte = ["INVEST_ADIC"]
+tipo = "decimal(21,4)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Investimento adicional. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "resgate_minimo"
+nome_na_fonte = ["RESGATE_MIN"]
+tipo = "decimal(20,4)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Resgate mínimo. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "horario_aplicacao_resgate"
+nome_na_fonte = ["HORA_APLIC_RESGATE"]
+tipo = "string"
+descricao = "Horário para aplicação e resgate. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "valor_minimo_permanente"
+nome_na_fonte = ["VL_MIN_PERMAN"]
+tipo = "decimal(18,4)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor mínimo para permanência. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "quantidade_dia_carencia"
+nome_na_fonte = ["QT_DIA_CAREN"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "dias"
+descricao = "Número de dias de carência. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "condicao_carencia"
+nome_na_fonte = ["CONDIC_CAREN"]
+tipo = "string"
+descricao = "Condições do período de carência. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "conversao_cota_compra"
+nome_na_fonte = ["CONVERSAO_COTA_COMPRA"]
+tipo = "string"
+descricao = "Evento considerado para o cálculo do valor das cotas compradas. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "quantidade_dia_conversao_cota_compra"
+nome_na_fonte = ["QT_DIA_CONVERSAO_COTA_COMPRA"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotas"
+descricao = "Número de dias para conversão de cotas contado da data da aplicação. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "conversao_cota_cancelamento"
+nome_na_fonte = ["CONVERSAO_COTA_CANC"]
+tipo = "string"
+descricao = "Evento considerado para o cálculo do valor das cotas canceladas. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "quantidade_dia_conversao_cota_resgate"
+nome_na_fonte = ["QT_DIA_CONVERSAO_COTA_RESGATE"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotas"
+descricao = "Número de dias para conversão de cotas após o pedido de resgate. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "tipo_dia_pagto_resgate"
+nome_na_fonte = ["TP_DIA_PAGTO_RESGATE"]
+tipo = "string"
+descricao = "Tipo de prazo para o efetivo pagamento dos resgates. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "quantidade_dia_pagto_resgate"
+nome_na_fonte = ["QT_DIA_PAGTO_RESGATE"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "dias"
+descricao = "Prazo para o efetivo pagamento dos resgates, contado a partir da data do pedido. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "tipo_taxa_administracao"
+nome_na_fonte = ["TP_TAXA_ADM"]
+tipo = "string"
+descricao = "Tipo da taxa de administração. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "taxa_administracao"
+nome_na_fonte = ["TAXA_ADM"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de administração. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "taxa_administracao_minimo"
+nome_na_fonte = ["TAXA_ADM_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de administração mínima (quando variável). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "taxa_administracao_maximo"
+nome_na_fonte = ["TAXA_ADM_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de administração máxima (quando variável). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "taxa_administracao_observacao"
+nome_na_fonte = ["TAXA_ADM_OBS"]
+tipo = "string"
+descricao = "Comentários ou esclarecimentos sobre a taxa de administração. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "taxa_entrada"
+nome_na_fonte = ["TAXA_ENTR"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de entrada. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "condicao_entrada"
+nome_na_fonte = ["CONDIC_ENTR"]
+tipo = "string"
+descricao = "Condições de entrada. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "quantidade_dia_saida"
+nome_na_fonte = ["QT_DIA_SAIDA"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "dias"
+descricao = "Número de dias de saída para resgatar suas cotas do fundo. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "taxa_saida"
+nome_na_fonte = ["TAXA_SAIDA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de saída. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "condicao_saida"
+nome_na_fonte = ["CONDIC_SAIDA"]
+tipo = "string"
+descricao = "Condições de saída. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "taxa_performance"
+nome_na_fonte = ["TAXA_PERFM"]
+tipo = "string"
+descricao = "Taxa de performance. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "percentual_patrimonio_liquido_despesa"
+nome_na_fonte = ["PR_PL_DESPESA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Despesas pagas pelo fundo (em % do PL diário médio). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "data_inicio_despesa"
+nome_na_fonte = ["DT_INI_DESPESA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Início do período considerado para o cálculo das despesas. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "data_fim_despesa"
+nome_na_fonte = ["DT_FIM_DESPESA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Fim do período considerado para o cálculo das despesas. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "endereco_eletronico_despesa"
+nome_na_fonte = ["ENDER_ELETRONICO_DESPESA"]
+tipo = "string"
+descricao = "Endereço eletrônico do administrador onde a descrição das despesas do fundo pode ser encontrada. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "valor_patrimonio_liquido"
+nome_na_fonte = ["VL_PATRIM_LIQ"]
+tipo = "decimal(19,6)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do patrimônio líquido. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "classe_risco_administrador"
+nome_na_fonte = ["CLASSE_RISCO_ADMIN"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Risco do fundo de acordo com a classificação do administrador (escala de 1 a 5). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "percentual_rentabilidade_fundo_5ano"
+nome_na_fonte = ["PR_RENTAB_FUNDO_5ANO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Rentabilidade acumulada nos últimos 5 anos (valor percentual). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "indice_referencia"
+nome_na_fonte = ["INDICE_REFER"]
+tipo = "string"
+descricao = "Índice de referência do fundo. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "percentual_variacao_indice_referencia_5ano"
+nome_na_fonte = ["PR_VARIACAO_INDICE_REFER_5ANO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação do índice de referência do fundo, nos últimos 5 anos (valor percentual). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "quantidade_ano_perda"
+nome_na_fonte = ["QT_ANO_PERDA"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Número de anos em que o fundo perdeu parte do patrimônio que detinha no início do respectivo ano. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "data_inicio_atividade_5ano"
+nome_na_fonte = ["DT_INI_ATIV_5ANO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início do funcionamento do fundo (quando o fundo tiver sido constituído há menos de 5 anos). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "ano_sem_rentabilidade"
+nome_na_fonte = ["ANO_SEM_RENTAB"]
+tipo = "string"
+descricao = "Anos em que não foram apresentados dados de rentabilidade. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "calculo_rentabilidade_fundo_gatilho"
+nome_na_fonte = ["CALC_RENTAB_FUNDO_GATILHO"]
+tipo = "string"
+descricao = "Descrição da fórmula de cálculo da rentabilidade do fundo, incluindo todas as condições (gatilhos) e cláusulas que afetarão o desempenho. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "percentual_variacao_performance"
+nome_na_fonte = ["PR_VARIACAO_PERFM"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação do desempenho do fundo (valor percentual). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "calculo_rentabilidade_fundo"
+nome_na_fonte = ["CALC_RENTAB_FUNDO"]
+tipo = "string"
+descricao = "Fórmula de cálculo de sua rentabilidade. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "rentabilidade_gatilho"
+nome_na_fonte = ["RENTAB_GATILHO"]
+tipo = "string"
+descricao = "Indicação dos valores dos cenários ou gatilhos que afetam a rentabilidade. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "descricao_rentabilidade_gatilho"
+nome_na_fonte = ["DS_RENTAB_GATILHO"]
+tipo = "string"
+descricao = "Descrição de como o cenário/gatilho afeta a variação do desempenho do fundo. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "ano_exemplo"
+nome_na_fonte = ["ANO_EXEMPLO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "ano"
+descricao = "Ano de referência (exemplo para comparar custos e benefícios de se investir no fundo). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "ano_anterior_exemplo"
+nome_na_fonte = ["ANO_ANTER_EXEMPLO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "ano"
+descricao = "Ano anterior ao de referência (exemplo para comparar custos e benefícios de se investir no fundo). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "valor_resgate_exemplo"
+nome_na_fonte = ["VL_RESGATE_EXEMPLO"]
+tipo = "decimal(18,6)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor que poderia ser resgatado já deduzido dos impostos (exemplo para comparar custos e benefícios de se investir no fundo). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "valor_imposto_exemplo"
+nome_na_fonte = ["VL_IMPOSTO_EXEMPLO"]
+tipo = "decimal(18,6)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor dos impostos que seriam pagos (exemplo para comparar custos e benefícios de se investir no fundo). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "valor_taxa_entrada_exemplo"
+nome_na_fonte = ["VL_TAXA_ENTR_EXEMPLO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor da taxa de ingresso (exemplo para comparar custos e benefícios de se investir no fundo). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "valor_taxa_saida_exemplo"
+nome_na_fonte = ["VL_TAXA_SAIDA_EXEMPLO"]
+tipo = "decimal(18,4)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor da taxa de saída (exemplo para comparar custos e benefícios de se investir no fundo). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "valor_ajuste_performance_exemplo"
+nome_na_fonte = ["VL_AJUSTE_PERFM_EXEMPLO"]
+tipo = "decimal(18,6)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do ajuste sobre performance individual (exemplo para comparar custos e benefícios de se investir no fundo). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "valor_despesa_exemplo"
+nome_na_fonte = ["VL_DESPESA_EXEMPLO"]
+tipo = "decimal(18,6)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor total das despesas do fundo (exemplo para comparar custos e benefícios de se investir no fundo). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "valor_despesa_3ano"
+nome_na_fonte = ["VL_DESPESA_3ANO"]
+tipo = "decimal(18,6)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Despesas previstas para 3 anos (se a taxa total de despesas se mantiver constante). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "valor_despesa_5ano"
+nome_na_fonte = ["VL_DESPESA_5ANO"]
+tipo = "decimal(18,6)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Despesas previstas para 5 anos (se a taxa total de despesas se mantiver constante). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "valor_retorno_3ano"
+nome_na_fonte = ["VL_RETORNO_3ANO"]
+tipo = "decimal(18,6)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Retorno bruto hipotético para 3 anos após dedução das despesas e do valor do investimento original (antes da incidência de impostos, de taxas de ingresso e/ou saída, ou de taxa de performance). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "valor_retorno_5ano"
+nome_na_fonte = ["VL_RETORNO_5ANO"]
+tipo = "decimal(18,6)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Retorno bruto hipotético para 5 anos após dedução das despesas e do valor do investimento original (antes da incidência de impostos, de taxas de ingresso e/ou saída, ou de taxa de performance). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "remuneracao_distribuicao"
+nome_na_fonte = ["REMUN_DISTRIB"]
+tipo = "string"
+descricao = "Descrição da forma de remuneração dos distribuidores. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "distribuicao_gestor_unico"
+nome_na_fonte = ["DISTRIB_GESTOR_UNICO"]
+tipo = "string"
+descricao = "Informa se o principal distribuidor oferta, para o público alvo do fundo, preponderantemente fundos geridos por um único gestor, ou por gestores ligados a um mesmo grupo econômico. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "conflito_venda"
+nome_na_fonte = ["CONFLITO_VENDA"]
+tipo = "string"
+descricao = "Informa se existe conflito de interesses no esforço de venda. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "telefone_sac"
+nome_na_fonte = ["TEL_SAC"]
+tipo = "string"
+descricao = "Telefone do serviço de atendimento ao cotista. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "endereco_eletronico_reclamacao"
+nome_na_fonte = ["ENDER_ELETRONICO_RECLAMACAO"]
+tipo = "string"
+descricao = "Endereço eletrônico e demais canais disponíveis para o encaminhamento de reclamações. Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "informacao_sac"
+nome_na_fonte = ["INF_SAC"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (INF_SAC). Só na tabela lamina_fi."
+
+[[coluna]]
+nome = "tipo_ativo"
+nome_na_fonte = ["TP_ATIVO"]
+tipo = "string"
+descricao = "Tipo de ativo. Só na tabela lamina_fi_carteira."
+
+[[coluna]]
+nome = "percentual_patrimonio_liquido_ativo"
+nome_na_fonte = ["PR_PL_ATIVO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Concentração dos investimentos do fundo por tipo de ativo (em % do PL). Só na tabela lamina_fi_carteira."
+
+[[coluna]]
+nome = "ano_rentabilidade"
+nome_na_fonte = ["ANO_RENTAB"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "ano"
+descricao = "Ano referente à rentabilidade do fundo. Só na tabela lamina_fi_rentab_ano."
+
+[[coluna]]
+nome = "percentual_rentabilidade_ano"
+nome_na_fonte = ["PR_RENTAB_ANO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Rentabilidade (líquida de despesas, mas não de impostos) do fundo no ano de referência (valor percentual). Só na tabela lamina_fi_rentab_ano."
+
+[[coluna]]
+nome = "percentual_variacao_indice_referencia_ano"
+nome_na_fonte = ["PR_VARIACAO_INDICE_REFER_ANO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação anual do índice de referência do fundo (valor percentual). Só na tabela lamina_fi_rentab_ano."
+
+[[coluna]]
+nome = "percentual_performance_indice_referencia_ano"
+nome_na_fonte = ["PR_PERFM_INDICE_REFER_ANO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Desempenho anual do fundo como percentual do índice de referência. Só na tabela lamina_fi_rentab_ano."
+
+[[coluna]]
+nome = "rentabilidade_ano_observacao"
+nome_na_fonte = ["RENTAB_ANO_OBS"]
+tipo = "string"
+descricao = "Comentários ou esclarecimentos sobre a rentabilidade do fundo no ano de referência. Só na tabela lamina_fi_rentab_ano."
+
+[[coluna]]
+nome = "mes_rentabilidade"
+nome_na_fonte = ["MES_RENTAB"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "mês"
+descricao = "Mês referente à rentabilidade do fundo. Só na tabela lamina_fi_rentab_mes."
+
+[[coluna]]
+nome = "percentual_rentabilidade_mes"
+nome_na_fonte = ["PR_RENTAB_MES"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Rentabilidade (líquida de despesas, mas não de impostos) do fundo no mês de referência (valor percentual). Só na tabela lamina_fi_rentab_mes."
+
+[[coluna]]
+nome = "percentual_variacao_indice_referencia_mes"
+nome_na_fonte = ["PR_VARIACAO_INDICE_REFER_MES"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação mensal do índice de referência do fundo (valor percentual). Só na tabela lamina_fi_rentab_mes."
+
+[[coluna]]
+nome = "percentual_performance_indice_referencia_mes"
+nome_na_fonte = ["PR_PERFM_INDICE_REFER_MES"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Desempenho mensal do fundo como percentual do índice de referência. Só na tabela lamina_fi_rentab_mes."
+
+[[coluna]]
+nome = "rentabilidade_mes_observacao"
+nome_na_fonte = ["RENTAB_MES_OBS"]
+tipo = "string"
+descricao = "Comentários ou esclarecimentos sobre a rentabilidade do fundo no mês de referência. Só na tabela lamina_fi_rentab_mes."

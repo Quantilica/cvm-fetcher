@@ -1,0 +1,408 @@
+# Contrato de colunas do dataset cvm/fi-cda.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "fi-cda"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_fundo_classe"
+nome_na_fonte = ["TP_FUNDO", "TP_FUNDO_CLASSE"]
+tipo = "string"
+descricao = "Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ_FUNDO", "CNPJ_FUNDO_CLASSE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+
+[[coluna]]
+nome = "denominacao_social"
+nome_na_fonte = ["DENOM_SOCIAL"]
+tipo = "string"
+descricao = "Denominação Social."
+
+[[coluna]]
+nome = "data_competencia"
+nome_na_fonte = ["DT_COMPTC"]
+tipo = "date"
+formato = "ymd"
+chave_cruzamento = true
+descricao = "Data de competência do documento."
+
+[[coluna]]
+nome = "tipo_aplicacao"
+nome_na_fonte = ["TP_APLIC"]
+tipo = "string"
+descricao = "Tipo de aplicação. Presente em 12 das 13 tabelas do dataset."
+
+[[coluna]]
+nome = "valor_venda_negociacao"
+nome_na_fonte = ["VL_VENDA_NEGOC"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor das vendas dos negócios realizados no mês. Presente em 12 das 13 tabelas do dataset."
+
+[[coluna]]
+nome = "valor_aquisicao_negociacao"
+nome_na_fonte = ["VL_AQUIS_NEGOC"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor das aquisições dos negócios realizados no mês. Presente em 12 das 13 tabelas do dataset."
+
+[[coluna]]
+nome = "valor_mercado_posicao_final"
+nome_na_fonte = ["VL_MERC_POS_FINAL"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor de mercado da posição final. Presente em 12 das 13 tabelas do dataset."
+
+[[coluna]]
+nome = "valor_custo_posicao_final"
+nome_na_fonte = ["VL_CUSTO_POS_FINAL"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor de custo da posição final. Presente em 12 das 13 tabelas do dataset."
+
+[[coluna]]
+nome = "data_confidencial_aplicacao"
+nome_na_fonte = ["DT_CONFID_APLIC"]
+tipo = "date"
+formato = "ymd"
+descricao = "Prazo de confidencialidade da aplicação. Presente em 12 das 13 tabelas do dataset."
+
+[[coluna]]
+nome = "tipo_ativo"
+nome_na_fonte = ["TP_ATIVO"]
+tipo = "string"
+descricao = "Tipo de ativo. Presente em 10 das 13 tabelas do dataset."
+
+[[coluna]]
+nome = "emissor_ligado"
+nome_na_fonte = ["EMISSOR_LIGADO"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o emissor da aplicação é ligado ao gestor ou administrador do fundo de investimento. Presente em 10 das 13 tabelas do dataset."
+
+[[coluna]]
+nome = "tipo_negociacao"
+nome_na_fonte = ["TP_NEGOC"]
+tipo = "string"
+descricao = "Tipo de negociação. Presente em 10 das 13 tabelas do dataset."
+
+[[coluna]]
+nome = "quantidade_venda_negociacao"
+nome_na_fonte = ["QT_VENDA_NEGOC"]
+tipo = "decimal(22,6)"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Quantidade de vendas dos negócios realizados no mês. Presente em 10 das 13 tabelas do dataset."
+
+[[coluna]]
+nome = "quantidade_aquisicao_negociacao"
+nome_na_fonte = ["QT_AQUIS_NEGOC"]
+tipo = "decimal(22,6)"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Quantidade de aquisições dos negócios realizados no mês. Presente em 10 das 13 tabelas do dataset."
+
+[[coluna]]
+nome = "quantidade_posicao_final"
+nome_na_fonte = ["QT_POS_FINAL"]
+tipo = "decimal(22,6)"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Quantidade da posição final. Presente em 10 das 13 tabelas do dataset."
+
+[[coluna]]
+nome = "data_vencimento"
+nome_na_fonte = ["DT_VENC"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de vencimento. Presente em 6 das 13 tabelas do dataset."
+
+[[coluna]]
+nome = "nome_emissor"
+nome_na_fonte = ["EMISSOR"]
+tipo = "string"
+descricao = "Nome do Emissor. Presente em 6 das 13 tabelas do dataset."
+
+[[coluna]]
+nome = "descricao_ativo"
+nome_na_fonte = ["DS_ATIVO"]
+tipo = "string"
+descricao = "Descrição do ativo. Só nas tabelas cda_fi_BLC_4, cda_fi_BLC_8, cda_fie, cda_fiim."
+
+[[coluna]]
+nome = "tipo_pessoa_emissor"
+nome_na_fonte = ["PF_PJ_EMISSOR"]
+tipo = "string"
+descricao = "Indica se o emissor é pessoa física ou jurídica. Só nas tabelas cda_fi_BLC_6, cda_fi_BLC_8, cda_fie, cda_fiim."
+
+[[coluna]]
+nome = "cpf_cnpj_emissor"
+nome_na_fonte = ["CPF_CNPJ_EMISSOR"]
+tipo = "string"
+descricao = "Informa o código de identificação do emissor, pessoa física ou jurídica. Só nas tabelas cda_fi_BLC_6, cda_fi_BLC_8, cda_fie, cda_fiim."
+
+[[coluna]]
+nome = "risco_emissor"
+nome_na_fonte = ["RISCO_EMISSOR"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o emissor do título possui classificação de risco. Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_7, cda_fie, cda_fiim."
+
+[[coluna]]
+nome = "codigo_documento"
+nome_na_fonte = ["ID_DOC"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código numérico do documento na CVM, que liga as tabelas de um mesmo documento. Só nas tabelas cda_fie, cda_fie_CONFID, cda_fiim."
+
+[[coluna]]
+nome = "valor_patrimonio_liquido"
+nome_na_fonte = ["VL_PATRIM_LIQ"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do patrimônio líquido. Só nas tabelas cda_fi_PL, cda_fie, cda_fiim."
+
+[[coluna]]
+nome = "codigo_ativo"
+nome_na_fonte = ["CD_ATIVO"]
+tipo = "string"
+descricao = "Código do ativo. Só nas tabelas cda_fi_BLC_4, cda_fie, cda_fiim."
+
+[[coluna]]
+nome = "codigo_selic"
+nome_na_fonte = ["CD_SELIC"]
+tipo = "string"
+descricao = "Código SELIC. Só nas tabelas cda_fi_BLC_1, cda_fie, cda_fiim."
+
+[[coluna]]
+nome = "data_inicio_vigencia"
+nome_na_fonte = ["DT_INI_VIGENCIA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data início da vigência. Só nas tabelas cda_fi_BLC_4, cda_fie, cda_fiim."
+
+[[coluna]]
+nome = "codigo_pais"
+nome_na_fonte = ["CD_PAIS"]
+tipo = "string"
+descricao = "Código do país. Só nas tabelas cda_fi_BLC_7, cda_fie, cda_fiim."
+
+[[coluna]]
+nome = "nome_pais"
+nome_na_fonte = ["PAIS"]
+tipo = "string"
+descricao = "País. Só nas tabelas cda_fi_BLC_7, cda_fie, cda_fiim."
+
+[[coluna]]
+nome = "codigo_bv_mercado"
+nome_na_fonte = ["CD_BV_MERC"]
+tipo = "string"
+descricao = "Código da Bolsa ou Mercado de balcão. Só nas tabelas cda_fi_BLC_7, cda_fie, cda_fiim."
+
+[[coluna]]
+nome = "bv_mercado"
+nome_na_fonte = ["BV_MERC"]
+tipo = "string"
+descricao = "Bolsa ou Mercado de balcão. Só nas tabelas cda_fi_BLC_7, cda_fie, cda_fiim."
+
+[[coluna]]
+nome = "codigo_isin"
+nome_na_fonte = ["CD_ISIN"]
+tipo = "string"
+descricao = "Código ISIN (International Securities Identification Number). Só nas tabelas cda_fi_BLC_1, cda_fi_BLC_4."
+
+[[coluna]]
+nome = "titulo_posfixado"
+nome_na_fonte = ["TITULO_POSFX"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se é título pós-fixado. Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6."
+
+[[coluna]]
+nome = "codigo_indexador_posfixado"
+nome_na_fonte = ["CD_INDEXADOR_POSFX"]
+tipo = "string"
+descricao = "Código do indexador (somente pós-fixados). Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6."
+
+[[coluna]]
+nome = "descricao_indexador_posfixado"
+nome_na_fonte = ["DS_INDEXADOR_POSFX"]
+tipo = "string"
+descricao = "Descrição do indexador (somente pós-fixados). Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6."
+
+[[coluna]]
+nome = "percentual_indexador_posfixado"
+nome_na_fonte = ["PR_INDEXADOR_POSFX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do indexador (somente pós-fixados). Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6."
+
+[[coluna]]
+nome = "percentual_cupom_posfixado"
+nome_na_fonte = ["PR_CUPOM_POSFX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do cupom (somente pós-fixados). Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6."
+
+[[coluna]]
+nome = "percentual_taxa_prefixado"
+nome_na_fonte = ["PR_TAXA_PREFX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual da taxa contratada (somente pré-fixados). Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6."
+
+[[coluna]]
+nome = "nome_agencia_risco"
+nome_na_fonte = ["AG_RISCO"]
+tipo = "string"
+descricao = "Nome da agência de classificação de risco. Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_7."
+
+[[coluna]]
+nome = "data_risco"
+nome_na_fonte = ["DT_RISCO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da classificação de risco. Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_7."
+
+[[coluna]]
+nome = "grau_risco"
+nome_na_fonte = ["GRAU_RISCO"]
+tipo = "string"
+descricao = "Grau de risco atribuído. Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_7."
+
+[[coluna]]
+nome = "tipo_titulo_publico"
+nome_na_fonte = ["TP_TITPUB"]
+tipo = "string"
+descricao = "Tipo de título público. Só na tabela cda_fi_BLC_1."
+
+[[coluna]]
+nome = "data_emissao"
+nome_na_fonte = ["DT_EMISSAO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de emissão. Só na tabela cda_fi_BLC_1."
+
+[[coluna]]
+nome = "cnpj_fundo_cota"
+nome_na_fonte = ["CNPJ_FUNDO_CLASSE_COTA", "CNPJ_FUNDO_COTA"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_FUNDO_CLASSE_COTA). Só na tabela cda_fi_BLC_2."
+
+[[coluna]]
+nome = "nome_fundo_cota"
+nome_na_fonte = ["NM_FUNDO_CLASSE_SUBCLASSE_COTA", "NM_FUNDO_COTA"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (NM_FUNDO_CLASSE_SUBCLASSE_COTA). Só na tabela cda_fi_BLC_2."
+
+[[coluna]]
+nome = "codigo_subclasse"
+nome_na_fonte = ["ID_SUBCLASSE"]
+tipo = "string"
+descricao = "Identificador da subclasse. Só na tabela cda_fi_BLC_2."
+
+[[coluna]]
+nome = "codigo_swap"
+nome_na_fonte = ["CD_SWAP"]
+tipo = "string"
+descricao = "Código SWAP. Só na tabela cda_fi_BLC_3."
+
+[[coluna]]
+nome = "descricao_swap"
+nome_na_fonte = ["DS_SWAP"]
+tipo = "string"
+descricao = "Descrição do tipo de ativo SWAP. Só na tabela cda_fi_BLC_3."
+
+[[coluna]]
+nome = "data_fim_vigencia"
+nome_na_fonte = ["DT_FIM_VIGENCIA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data fim da vigência. Só na tabela cda_fi_BLC_4."
+
+[[coluna]]
+nome = "cnpj_emissor"
+nome_na_fonte = ["CNPJ_EMISSOR"]
+tipo = "string"
+descricao = "CNPJ do emissor. Só na tabela cda_fi_BLC_5."
+
+[[coluna]]
+nome = "titulo_cetip"
+nome_na_fonte = ["TITULO_CETIP"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se é título registrado na CETIP. Só na tabela cda_fi_BLC_6."
+
+[[coluna]]
+nome = "titulo_garantia"
+nome_na_fonte = ["TITULO_GARANTIA"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o título possui garantia ou seguro. Só na tabela cda_fi_BLC_6."
+
+[[coluna]]
+nome = "cnpj_instituicao_financeira_coobrigacao"
+nome_na_fonte = ["CNPJ_INSTITUICAO_FINANC_COOBR"]
+tipo = "string"
+descricao = "CNPJ da instituição financeira com coobrigação. Só na tabela cda_fi_BLC_6."
+
+[[coluna]]
+nome = "investimento_coletivo"
+nome_na_fonte = ["INVEST_COLETIVO"]
+tipo = "string"
+descricao = "Indica se é veículo de investimento coletivo. Só na tabela cda_fi_BLC_7."
+
+[[coluna]]
+nome = "investimento_coletivo_gestor"
+nome_na_fonte = ["INVEST_COLETIVO_GESTOR"]
+tipo = "string"
+descricao = "Indica se a gestão da carteira do veículo de investimento coletivo conta com influência, direta ou indireta, do gestor. Só na tabela cda_fi_BLC_7."
+
+[[coluna]]
+nome = "codigo_ativo_bv_mercado"
+nome_na_fonte = ["CD_ATIVO_BV_MERC"]
+tipo = "string"
+descricao = "Código do ativo na Bolsa ou Mercado de balcão onde foi adquirido. Só na tabela cda_fi_BLC_7."
+
+[[coluna]]
+nome = "descricao_ativo_exterior"
+nome_na_fonte = ["DS_ATIVO_EXTERIOR"]
+tipo = "string"
+descricao = "Descrição do ativo no exterior. Só na tabela cda_fi_BLC_7."
+
+[[coluna]]
+nome = "quantidade_ativo_exterior"
+nome_na_fonte = ["QT_ATIVO_EXTERIOR"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Quantidade de ativos no exterior. Só na tabela cda_fi_BLC_7."
+
+[[coluna]]
+nome = "valor_ativo_exterior"
+nome_na_fonte = ["VL_ATIVO_EXTERIOR"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do ativo no exterior. Só na tabela cda_fi_BLC_7."

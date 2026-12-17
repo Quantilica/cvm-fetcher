@@ -93,7 +93,7 @@ def test_convert_end_to_end(tmp_path: Path) -> None:
     assert check_dataset(cad_lake) == []
     df_cad = scan_dataset(cad_lake).collect()
     assert df_cad.height == 1
-    assert "CNPJ_CIA" in df_cad.columns
+    assert "cnpj" in df_cad.columns
 
     # Check partitioned fi-inf-diario
     fi_lake = lake_dir / SOURCE_ID / "fi-inf-diario"
@@ -155,8 +155,8 @@ def test_cadastro_com_varios_snapshots_converte_so_o_mais_novo(
         _zip(
             raw / f"cad_adm_cart@202610{day}.zip",
             {
-                "cad_adm_cart_pf.csv": f"CPF;NOME\n1;{nome}\n",
-                "cad_adm_cart_pj.csv": f"CNPJ;NOME\n2;{nome}\n",
+                "cad_adm_cart_pf.csv": f"ADMIN;SIT\nPESSOA;{nome}\n",
+                "cad_adm_cart_pj.csv": f"CNPJ;SIT\n2;{nome}\n",
             },
         )
     lake = tmp_path / "lake"
@@ -172,7 +172,7 @@ def test_cadastro_com_varios_snapshots_converte_so_o_mais_novo(
     assert res2.skipped == 4
 
     df = scan_dataset(lake / SOURCE_ID / "adm-cart-cad").collect()
-    assert set(df["NOME"].to_list()) == {"NOVO"}
+    assert set(df["situacao"].to_list()) == {"NOVO"}
 
 
 def test_historico_com_snapshots_na_mesma_particao(tmp_path: Path) -> None:
@@ -180,15 +180,27 @@ def test_historico_com_snapshots_na_mesma_particao(tmp_path: Path) -> None:
     raw = tmp_path / "raw" / "fi-entrega"
     _zip(
         raw / "fi_entrega_documento_2026-09@20261027.zip",
-        {"fi_entrega_documento_202609.csv": "CNPJ;DOC\n1;velho\n"},
+        {
+            "fi_entrega_documento_202609.csv": (
+                "CNPJ_Fundo_Classe;Tipo_Documento\n1;velho\n"
+            )
+        },
     )
     _zip(
         raw / "fi_entrega_documento_2026-09@20261029.zip",
-        {"fi_entrega_documento_202609.csv": "CNPJ;DOC\n1;novo\n"},
+        {
+            "fi_entrega_documento_202609.csv": (
+                "CNPJ_Fundo_Classe;Tipo_Documento\n1;novo\n"
+            )
+        },
     )
     _zip(
         raw / "fi_entrega_documento_2026-08@20261024.zip",
-        {"fi_entrega_documento_202608.csv": "CNPJ;DOC\n2;unico\n"},
+        {
+            "fi_entrega_documento_202608.csv": (
+                "CNPJ_Fundo_Classe;Tipo_Documento\n2;unico\n"
+            )
+        },
     )
     lake = tmp_path / "lake"
 
@@ -201,25 +213,25 @@ def test_historico_com_snapshots_na_mesma_particao(tmp_path: Path) -> None:
     assert (res2.converted, res2.skipped) == (0, 3)
 
     df = scan_dataset(lake / SOURCE_ID / "fi-entrega").collect()
-    assert sorted(df["DOC"].to_list()) == ["novo", "unico"]
+    assert sorted(df["tipo_documento"].to_list()) == ["novo", "unico"]
 
 
 def test_snapshot_novo_substitui_o_anterior_uma_vez(tmp_path: Path) -> None:
     """Quando sai um snapshot novo, ele é convertido uma vez e depois pulado."""
     raw = tmp_path / "raw" / "cia-cad"
     raw.mkdir(parents=True)
-    (raw / "cad_cia_aberta@20261027.csv").write_text("CNPJ;SIT\n1;A\n")
+    (raw / "cad_cia_aberta@20261027.csv").write_text("CNPJ_CIA;SIT\n1;A\n")
     lake = tmp_path / "lake"
     assert converter.convert(tmp_path / "raw", lake).converted == 1
 
-    (raw / "cad_cia_aberta@20261028.csv").write_text("CNPJ;SIT\n1;B\n")
+    (raw / "cad_cia_aberta@20261028.csv").write_text("CNPJ_CIA;SIT\n1;B\n")
     res = converter.convert(tmp_path / "raw", lake)
     assert (res.converted, res.skipped) == (1, 1)
     res = converter.convert(tmp_path / "raw", lake)
     assert (res.converted, res.skipped) == (0, 2)
 
     df = scan_dataset(lake / SOURCE_ID / "cia-cad").collect()
-    assert df["SIT"].to_list() == ["B"]
+    assert df["situacao"].to_list() == ["B"]
 
 
 def test_securit_cri_alias_and_code_columns(tmp_path: Path) -> None:
@@ -229,8 +241,8 @@ def test_securit_cri_alias_and_code_columns(tmp_path: Path) -> None:
     raw = tmp_path / "raw" / "securit-cri"
     raw.mkdir(parents=True)
     (raw / "securit_cri_2024@20240601.csv").write_text(
-        "CNPJ_EMISSOR;CD_CVM;CODIGO_ISIN;DENOM_SOCIAL\n"
-        "00123456000199;01234;BRCRI0000001;EMISSORA TESTE\n",
+        "CNPJ_Emissora;Nome_Emissora;Codigo_Identificacao_Certificado\n"
+        "00123456000199;EMISSORA TESTE;0001234\n",
         encoding="utf-8",
     )
     lake = tmp_path / "lake"
@@ -244,18 +256,16 @@ def test_securit_cri_alias_and_code_columns(tmp_path: Path) -> None:
     assert desc.alias == "securitizacao_cri"
 
     df = scan_dataset(ds_dir).collect()
-    assert df["CNPJ_EMISSOR"].dtype == pl.String
-    assert df["CD_CVM"].dtype == pl.String
-    assert df["CODIGO_ISIN"].dtype == pl.String
-    assert df["CD_CVM"][0] == "01234"
+    assert df["cnpj_emissora"].dtype == pl.String
+    assert df["codigo_identificacao_certificado"].dtype == pl.String
+    assert df["codigo_identificacao_certificado"][0] == "0001234"  # zeros preservados
 
 
 def test_convert_by_canonical_alias_cvm(tmp_path: Path) -> None:
     raw = tmp_path / "raw" / "securit-cri"
     raw.mkdir(parents=True)
     (raw / "securit_cri_2023@20240101.csv").write_text(
-        "CNPJ_EMISSOR;CD_CVM;CODIGO_ISIN;DENOM_SOCIAL\n"
-        "00123456000199;01234;BRCRI0000001;EMISSORA TESTE\n",
+        "CNPJ_Emissora;Nome_Emissora\n00123456000199;EMISSORA TESTE\n",
         encoding="utf-8",
     )
     lake = tmp_path / "lake"

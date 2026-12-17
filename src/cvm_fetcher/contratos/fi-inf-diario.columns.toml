@@ -1,0 +1,83 @@
+# Contrato de colunas do dataset cvm/fi-inf-diario.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "fi-inf-diario"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_fundo_classe"
+nome_na_fonte = ["TP_FUNDO", "TP_FUNDO_CLASSE"]
+tipo = "string"
+descricao = "Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ_FUNDO", "CNPJ_FUNDO_CLASSE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+
+[[coluna]]
+nome = "data_competencia"
+nome_na_fonte = ["DT_COMPTC"]
+tipo = "date"
+formato = "ymd"
+chave_cruzamento = true
+descricao = "Data de competência do documento."
+
+[[coluna]]
+nome = "valor_total"
+nome_na_fonte = ["VL_TOTAL"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor total da carteira."
+
+[[coluna]]
+nome = "valor_quota"
+nome_na_fonte = ["VL_QUOTA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "R$ por cota"
+descricao = "Valor da cota."
+
+[[coluna]]
+nome = "valor_patrimonio_liquido"
+nome_na_fonte = ["VL_PATRIM_LIQ"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do patrimônio líquido."
+
+[[coluna]]
+nome = "captacao_dia"
+nome_na_fonte = ["CAPTC_DIA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Captação do dia."
+
+[[coluna]]
+nome = "resgate_dia"
+nome_na_fonte = ["RESG_DIA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Resgate no dia."
+
+[[coluna]]
+nome = "numero_cotistas"
+nome_na_fonte = ["NR_COTST"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de cotistas."
+
+[[coluna]]
+nome = "codigo_subclasse"
+nome_na_fonte = ["ID_SUBCLASSE"]
+tipo = "string"
+descricao = "Identificador da subclasse."

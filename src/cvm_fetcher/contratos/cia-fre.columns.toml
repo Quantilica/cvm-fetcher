@@ -1,0 +1,2660 @@
+# Contrato de colunas do dataset cvm/cia-fre.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "cia-fre"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ_CIA", "CNPJ_Companhia"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+
+[[coluna]]
+nome = "data_referencia_documento"
+nome_na_fonte = ["DT_REFER", "Data_Referencia"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de referência do documento."
+
+[[coluna]]
+nome = "versao"
+nome_na_fonte = ["VERSAO", "Versao"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "versão do documento"
+descricao = "Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação."
+
+[[coluna]]
+nome = "codigo_documento"
+nome_na_fonte = ["ID_DOC", "ID_Documento"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código numérico do documento na CVM, que liga as tabelas de um mesmo documento."
+
+[[coluna]]
+nome = "nome_companhia"
+nome_na_fonte = ["DENOM_CIA", "Nome_Companhia"]
+tipo = "string"
+descricao = "Nome empresarial da companhia. Presente em 60 das 61 tabelas do dataset."
+
+[[coluna]]
+nome = "data_inicio_exercicio_social"
+nome_na_fonte = ["Data_Inicio_Exercicio_Social"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início do Exercício Social. Presente em 13 das 61 tabelas do dataset."
+
+[[coluna]]
+nome = "data_fim_exercicio_social"
+nome_na_fonte = ["Data_Fim_Exercicio_Social"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data fim do Exercício Social. Presente em 13 das 61 tabelas do dataset."
+
+[[coluna]]
+nome = "orgao_administracao"
+nome_na_fonte = ["Orgao_Administracao"]
+tipo = "string"
+descricao = "Órgão da administração. Presente em 9 das 61 tabelas do dataset."
+
+[[coluna]]
+nome = "tipo_classe_acao_preferencial"
+nome_na_fonte = ["Tipo_Classe_Acao_Preferencial"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Classe_Acao_Preferencial). Presente em 8 das 61 tabelas do dataset."
+
+[[coluna]]
+nome = "quantidade_sem_resposta"
+nome_na_fonte = ["Quantidade_Sem_Resposta"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Sem_Resposta). Presente em 8 das 61 tabelas do dataset."
+
+[[coluna]]
+nome = "valor_mobiliario"
+nome_na_fonte = ["Valor_Mobiliario"]
+tipo = "string"
+descricao = "Valor mobiliário. Presente em 7 das 61 tabelas do dataset."
+
+[[coluna]]
+nome = "especie_acao"
+nome_na_fonte = ["Especie_Acao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Especie_Acao). Presente em 6 das 61 tabelas do dataset."
+
+[[coluna]]
+nome = "quantidade_outros"
+nome_na_fonte = ["Quantidade_Outros"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Outros). Presente em 6 das 61 tabelas do dataset."
+
+[[coluna]]
+nome = "quantidade_acoes"
+nome_na_fonte = ["Quantidade_Acoes"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Acoes). Presente em 5 das 61 tabelas do dataset."
+
+[[coluna]]
+nome = "observacao"
+nome_na_fonte = ["Observacao"]
+tipo = "string"
+descricao = "Observação. Presente em 5 das 61 tabelas do dataset."
+
+[[coluna]]
+nome = "posicao"
+nome_na_fonte = ["Posicao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Posicao). Presente em 5 das 61 tabelas do dataset."
+
+[[coluna]]
+nome = "data_emissao"
+nome_na_fonte = ["Data_Emissao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de Emissão. Só nas tabelas fre_cia_aberta_capital_social_aumento, fre_cia_aberta_mercado_estrangeiro, fre_cia_aberta_outro_valor_mobiliario, fre_cia_aberta_titulo_exterior."
+
+[[coluna]]
+nome = "escala_cotacao"
+nome_na_fonte = ["Escala_Cotacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Escala_Cotacao). Só nas tabelas fre_cia_aberta_plano_recompra_classe_acao, fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao, fre_cia_aberta_valor_mobiliario_tesouraria_ultimo_exercicio, fre_cia_aberta_volume_valor_mobiliario."
+
+[[coluna]]
+nome = "codigo_capital_social"
+nome_na_fonte = ["ID_Capital_Social"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (ID_Capital_Social). Só nas tabelas fre_cia_aberta_capital_social, fre_cia_aberta_capital_social_classe_acao, fre_cia_aberta_capital_social_titulo_conversivel."
+
+[[coluna]]
+nome = "quantidade_acoes_ordinarias"
+nome_na_fonte = ["Quantidade_Acoes_Ordinarias"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Acoes_Ordinarias). Só nas tabelas fre_cia_aberta_capital_social, fre_cia_aberta_capital_social_aumento, fre_cia_aberta_capital_social_reducao."
+
+[[coluna]]
+nome = "quantidade_acoes_preferenciais"
+nome_na_fonte = ["Quantidade_Acoes_Preferenciais"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Acoes_Preferenciais). Só nas tabelas fre_cia_aberta_capital_social, fre_cia_aberta_capital_social_aumento, fre_cia_aberta_capital_social_reducao."
+
+[[coluna]]
+nome = "quantidade_total_acoes"
+nome_na_fonte = ["Quantidade_Total_Acoes"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Total_Acoes). Só nas tabelas fre_cia_aberta_capital_social, fre_cia_aberta_capital_social_aumento, fre_cia_aberta_capital_social_reducao."
+
+[[coluna]]
+nome = "data_deliberacao"
+nome_na_fonte = ["Data_Deliberacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Deliberacao). Só nas tabelas fre_cia_aberta_capital_social_aumento, fre_cia_aberta_capital_social_reducao, fre_cia_aberta_plano_recompra."
+
+[[coluna]]
+nome = "conversibilidade"
+nome_na_fonte = ["Conversibilidade"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Conversibilidade). Só nas tabelas fre_cia_aberta_direito_acao, fre_cia_aberta_outro_valor_mobiliario, fre_cia_aberta_titulo_exterior."
+
+[[coluna]]
+nome = "restricao_circulacao"
+nome_na_fonte = ["Restricao_Circulacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Restricao_Circulacao). Só nas tabelas fre_cia_aberta_direito_acao, fre_cia_aberta_outro_valor_mobiliario, fre_cia_aberta_titulo_exterior."
+
+[[coluna]]
+nome = "descricao_restricao_circulacao"
+nome_na_fonte = ["Descricao_Restricao_Circulacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Descricao_Restricao_Circulacao). Só nas tabelas fre_cia_aberta_direito_acao, fre_cia_aberta_outro_valor_mobiliario, fre_cia_aberta_titulo_exterior."
+
+[[coluna]]
+nome = "condicao_alteracao_direitos"
+nome_na_fonte = ["Condicao_Alteracao_Direitos"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Condicao_Alteracao_Direitos). Só nas tabelas fre_cia_aberta_direito_acao, fre_cia_aberta_outro_valor_mobiliario, fre_cia_aberta_titulo_exterior."
+
+[[coluna]]
+nome = "identificacao_valor_mobiliario"
+nome_na_fonte = ["Identificacao_Valor_Mobiliario"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Identificacao_Valor_Mobiliario). Só nas tabelas fre_cia_aberta_mercado_estrangeiro, fre_cia_aberta_outro_valor_mobiliario, fre_cia_aberta_titulo_exterior."
+
+[[coluna]]
+nome = "quantidade_total_membros"
+nome_na_fonte = ["Quantidade_Total_Membros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "membros"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Total_Membros). Só nas tabelas fre_cia_aberta_acao_entregue, fre_cia_aberta_remuneracao_acao, fre_cia_aberta_remuneracao_variavel."
+
+[[coluna]]
+nome = "quantidade_membros_remunerados"
+nome_na_fonte = ["Quantidade_Membros_Remunerados"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "membros"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Membros_Remunerados). Só nas tabelas fre_cia_aberta_acao_entregue, fre_cia_aberta_remuneracao_acao, fre_cia_aberta_remuneracao_variavel."
+
+[[coluna]]
+nome = "quantidade_feminino"
+nome_na_fonte = ["Quantidade_Feminino"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Feminino). Só nas tabelas fre_cia_aberta_administrador_declaracao_genero, fre_cia_aberta_empregado_local_declaracao_genero, fre_cia_aberta_empregado_posicao_declaracao_genero."
+
+[[coluna]]
+nome = "quantidade_masculino"
+nome_na_fonte = ["Quantidade_Masculino"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Masculino). Só nas tabelas fre_cia_aberta_administrador_declaracao_genero, fre_cia_aberta_empregado_local_declaracao_genero, fre_cia_aberta_empregado_posicao_declaracao_genero."
+
+[[coluna]]
+nome = "quantidade_nao_binario"
+nome_na_fonte = ["Quantidade_Nao_Binario"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Nao_Binario). Só nas tabelas fre_cia_aberta_administrador_declaracao_genero, fre_cia_aberta_empregado_local_declaracao_genero, fre_cia_aberta_empregado_posicao_declaracao_genero."
+
+[[coluna]]
+nome = "nao_aplicavel"
+nome_na_fonte = ["Nao_Aplicavel"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nao_Aplicavel). Só nas tabelas fre_cia_aberta_administrador_PCD, fre_cia_aberta_administrador_declaracao_genero, fre_cia_aberta_administrador_declaracao_raca."
+
+[[coluna]]
+nome = "quantidade_amarelo"
+nome_na_fonte = ["Quantidade_Amarelo"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Amarelo). Só nas tabelas fre_cia_aberta_administrador_declaracao_raca, fre_cia_aberta_empregado_local_declaracao_raca, fre_cia_aberta_empregado_posicao_declaracao_raca."
+
+[[coluna]]
+nome = "quantidade_branco"
+nome_na_fonte = ["Quantidade_Branco"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Branco). Só nas tabelas fre_cia_aberta_administrador_declaracao_raca, fre_cia_aberta_empregado_local_declaracao_raca, fre_cia_aberta_empregado_posicao_declaracao_raca."
+
+[[coluna]]
+nome = "quantidade_preto"
+nome_na_fonte = ["Quantidade_Preto"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Preto). Só nas tabelas fre_cia_aberta_administrador_declaracao_raca, fre_cia_aberta_empregado_local_declaracao_raca, fre_cia_aberta_empregado_posicao_declaracao_raca."
+
+[[coluna]]
+nome = "quantidade_pardo"
+nome_na_fonte = ["Quantidade_Pardo"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Pardo). Só nas tabelas fre_cia_aberta_administrador_declaracao_raca, fre_cia_aberta_empregado_local_declaracao_raca, fre_cia_aberta_empregado_posicao_declaracao_raca."
+
+[[coluna]]
+nome = "quantidade_indigena"
+nome_na_fonte = ["Quantidade_Indigena"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Indigena). Só nas tabelas fre_cia_aberta_administrador_declaracao_raca, fre_cia_aberta_empregado_local_declaracao_raca, fre_cia_aberta_empregado_posicao_declaracao_raca."
+
+[[coluna]]
+nome = "local"
+nome_na_fonte = ["Local"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Local). Só nas tabelas fre_cia_aberta_empregado_local_declaracao_genero, fre_cia_aberta_empregado_local_declaracao_raca, fre_cia_aberta_empregado_local_faixa_etaria."
+
+[[coluna]]
+nome = "codigo_cvm"
+nome_na_fonte = ["CD_CVM", "Codigo_CVM"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código CVM. Só nas tabelas fre_cia_aberta, fre_cia_aberta_participacao_sociedade."
+
+[[coluna]]
+nome = "nome_membro"
+nome_na_fonte = ["Nome"]
+tipo = "string"
+descricao = "Nome da Pessoa Física. Só nas tabelas fre_cia_aberta_administrador_membro_conselho_fiscal, fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "cpf"
+nome_na_fonte = ["CPF"]
+tipo = "string"
+descricao = "Cadastro de Pessoas Físicas. Só nas tabelas fre_cia_aberta_administrador_membro_conselho_fiscal, fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "profissao"
+nome_na_fonte = ["Profissao"]
+tipo = "string"
+descricao = "Profissão. Só nas tabelas fre_cia_aberta_administrador_membro_conselho_fiscal, fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "data_eleicao"
+nome_na_fonte = ["Data_Eleicao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da eleição. Só nas tabelas fre_cia_aberta_administrador_membro_conselho_fiscal, fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "data_posse"
+nome_na_fonte = ["Data_Posse"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da posse. Só nas tabelas fre_cia_aberta_administrador_membro_conselho_fiscal, fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "data_inicio_primeiro_mandato"
+nome_na_fonte = ["Data_Inicio_Primeiro_Mandato"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Inicio_Primeiro_Mandato). Só nas tabelas fre_cia_aberta_administrador_membro_conselho_fiscal, fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "prazo_mandato"
+nome_na_fonte = ["Prazo_Mandato"]
+tipo = "string"
+descricao = "Prazo do mandato. Só nas tabelas fre_cia_aberta_administrador_membro_conselho_fiscal, fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "outro_cargo_funcao"
+nome_na_fonte = ["Outro_Cargo_Funcao"]
+tipo = "string"
+descricao = "Outros cargos e funções exercidas. Só nas tabelas fre_cia_aberta_administrador_membro_conselho_fiscal, fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "experiencia_profissional"
+nome_na_fonte = ["Experiencia_Profissional"]
+tipo = "string"
+descricao = "Experiência profissional. Só nas tabelas fre_cia_aberta_administrador_membro_conselho_fiscal, fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "data_nascimento"
+nome_na_fonte = ["Data_Nascimento"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de nascimento. Só nas tabelas fre_cia_aberta_administrador_membro_conselho_fiscal, fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "numero_mandatos_consecutivos"
+nome_na_fonte = ["Numero_Mandatos_Consecutivos"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "mandatos"
+descricao = "Número de mandatos consecutivos. Só nas tabelas fre_cia_aberta_administrador_membro_conselho_fiscal, fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "percentual_participacao_reunioes"
+nome_na_fonte = ["Percentual_Participacao_Reunioes"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de participação nas reuniões. Só nas tabelas fre_cia_aberta_administrador_membro_conselho_fiscal, fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "nome_pais"
+nome_na_fonte = ["Pais"]
+tipo = "string"
+descricao = "País. Só nas tabelas fre_cia_aberta_ativo_imobilizado, fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Unidade da Federação. Só nas tabelas fre_cia_aberta_ativo_imobilizado, fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Cidade", "Municipio"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Cidade). Só nas tabelas fre_cia_aberta_ativo_imobilizado, fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "codigo_auditor"
+nome_na_fonte = ["ID_Auditor"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (ID_Auditor). Só nas tabelas fre_cia_aberta_auditor, fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["Sigla_UF"]
+tipo = "string"
+descricao = "Sigla da Unidade da Federação. Só nas tabelas fre_cia_aberta_auditor_responsavel, fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "codigo_capital_social_aumento"
+nome_na_fonte = ["ID_Capital_Social_Aumento"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (ID_Capital_Social_Aumento). Só nas tabelas fre_cia_aberta_capital_social_aumento, fre_cia_aberta_capital_social_aumento_classe_acao."
+
+[[coluna]]
+nome = "codigo_capital_social_desdobramento"
+nome_na_fonte = ["ID_Capital_Social_Desdobramento"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (ID_Capital_Social_Desdobramento). Só nas tabelas fre_cia_aberta_capital_social_desdobramento, fre_cia_aberta_capital_social_desdobramento_classe_acao."
+
+[[coluna]]
+nome = "data_hora_aprovacao"
+nome_na_fonte = ["Data_Aprovacao"]
+tipo = "timestamp"
+formato = "ymd_opt_hms"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Aprovacao). Só nas tabelas fre_cia_aberta_capital_social_desdobramento, fre_cia_aberta_politica_negociacao."
+
+[[coluna]]
+nome = "codigo_capital_social_reducao"
+nome_na_fonte = ["ID_Capital_Social_Reducao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (ID_Capital_Social_Reducao). Só nas tabelas fre_cia_aberta_capital_social_reducao, fre_cia_aberta_capital_social_reducao_classe_acao."
+
+[[coluna]]
+nome = "classe_acao_preferencial"
+nome_na_fonte = ["Classe_Acao_Preferencial"]
+tipo = "string"
+descricao = "Classe de ação preferencial. Só nas tabelas fre_cia_aberta_direito_acao, fre_cia_aberta_volume_valor_mobiliario."
+
+[[coluna]]
+nome = "condicao_conversibilidade_efeito_capital_social"
+nome_na_fonte = ["Condicao_Conversibilidade_Efeito_Capital_Social"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Condicao_Conversibilidade_Efeito_Capital_Social). Só nas tabelas fre_cia_aberta_direito_acao, fre_cia_aberta_outro_valor_mobiliario."
+
+[[coluna]]
+nome = "resgatavel"
+nome_na_fonte = ["Resgatavel"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Resgatavel). Só nas tabelas fre_cia_aberta_direito_acao, fre_cia_aberta_outro_valor_mobiliario."
+
+[[coluna]]
+nome = "hipotese_resgate_formula_calculo"
+nome_na_fonte = ["Hipotese_Resgate_Formula_Calculo"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Hipotese_Resgate_Formula_Calculo). Só nas tabelas fre_cia_aberta_direito_acao, fre_cia_aberta_outro_valor_mobiliario."
+
+[[coluna]]
+nome = "outras_caracteristicas_relevantes"
+nome_na_fonte = ["Outras_Caracteristicas_Relevantes"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Caracteristicas_Relevantes). Só nas tabelas fre_cia_aberta_direito_acao, fre_cia_aberta_outro_valor_mobiliario."
+
+[[coluna]]
+nome = "quantidade_acoes_preferenciais_circulacao"
+nome_na_fonte = ["Quantidade_Acoes_Preferenciais_Circulacao"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Quantidade de ações preferenciais em circulação. Só nas tabelas fre_cia_aberta_distribuicao_capital, fre_cia_aberta_distribuicao_capital_classe_acao."
+
+[[coluna]]
+nome = "percentual_acoes_preferenciais_circulacao"
+nome_na_fonte = ["Percentual_Acoes_Preferenciais_Circulacao"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de ações preferenciais em circulação. Só nas tabelas fre_cia_aberta_distribuicao_capital, fre_cia_aberta_distribuicao_capital_classe_acao."
+
+[[coluna]]
+nome = "quantidade_total_acoes_circulacao"
+nome_na_fonte = ["Quantidade_Total_Acoes_Circulacao"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Quantidade total de ações em circulação. Só nas tabelas fre_cia_aberta_distribuicao_capital, fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "percentual_total_acoes_circulacao"
+nome_na_fonte = ["Percentual_Total_Acoes_Circulacao"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual total de ações em circulação. Só nas tabelas fre_cia_aberta_distribuicao_capital, fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "valor"
+nome_na_fonte = ["Valor"]
+tipo = "decimal(24,8)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor). Só nas tabelas fre_cia_aberta_informacao_financeira, fre_cia_aberta_outro_valor_mobiliario."
+
+[[coluna]]
+nome = "data_vencimento"
+nome_na_fonte = ["Data_Vencimento"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de Vencimento. Só nas tabelas fre_cia_aberta_outro_valor_mobiliario, fre_cia_aberta_titulo_exterior."
+
+[[coluna]]
+nome = "quantidade"
+nome_na_fonte = ["Quantidade"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade). Só nas tabelas fre_cia_aberta_outro_valor_mobiliario, fre_cia_aberta_titulo_exterior."
+
+[[coluna]]
+nome = "quantidade_pessoa_fisica"
+nome_na_fonte = ["Quantidade_Pessoa_Fisica"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Pessoa_Fisica). Só nas tabelas fre_cia_aberta_outro_valor_mobiliario, fre_cia_aberta_titular_valor_mobiliario."
+
+[[coluna]]
+nome = "quantidade_pessoa_juridica"
+nome_na_fonte = ["Quantidade_Pessoa_Juridica"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Pessoa_Juridica). Só nas tabelas fre_cia_aberta_outro_valor_mobiliario, fre_cia_aberta_titular_valor_mobiliario."
+
+[[coluna]]
+nome = "saldo_devedor"
+nome_na_fonte = ["Saldo_Devedor"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Saldo_Devedor). Só nas tabelas fre_cia_aberta_outro_valor_mobiliario, fre_cia_aberta_titulo_exterior."
+
+[[coluna]]
+nome = "codigo_sociedade"
+nome_na_fonte = ["ID_Sociedade"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (ID_Sociedade). Só nas tabelas fre_cia_aberta_participacao_sociedade, fre_cia_aberta_participacao_sociedade_valorizacao_acao."
+
+[[coluna]]
+nome = "codigo_plano_recompra"
+nome_na_fonte = ["ID_Plano_Recompra"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (ID_Plano_Recompra). Só nas tabelas fre_cia_aberta_plano_recompra, fre_cia_aberta_plano_recompra_classe_acao."
+
+[[coluna]]
+nome = "quantidade_adquirida"
+nome_na_fonte = ["Quantidade_Adquirida"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Adquirida). Só nas tabelas fre_cia_aberta_plano_recompra_classe_acao, fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "valor_preco_medio"
+nome_na_fonte = ["Valor_Preco_Medio"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Preco_Medio). Só nas tabelas fre_cia_aberta_plano_recompra_classe_acao, fre_cia_aberta_valor_mobiliario_tesouraria_ultimo_exercicio."
+
+[[coluna]]
+nome = "codigo_politica"
+nome_na_fonte = ["ID_Politica"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (ID_Politica). Só nas tabelas fre_cia_aberta_politica_negociacao, fre_cia_aberta_politica_negociacao_cargo."
+
+[[coluna]]
+nome = "codigo_acionista"
+nome_na_fonte = ["ID_Acionista"]
+tipo = "string"
+descricao = "Identificador único do registro de acionista. Só nas tabelas fre_cia_aberta_posicao_acionaria, fre_cia_aberta_posicao_acionaria_classe_acao."
+
+[[coluna]]
+nome = "nome_administrador"
+nome_na_fonte = ["Nome_Administrador"]
+tipo = "string"
+descricao = "Nome do administrador. Só nas tabelas fre_cia_aberta_relacao_familiar, fre_cia_aberta_relacao_subordinacao."
+
+[[coluna]]
+nome = "cpf_administrador"
+nome_na_fonte = ["CPF_Administrador"]
+tipo = "string"
+descricao = "CPF do administrador. Só nas tabelas fre_cia_aberta_relacao_familiar, fre_cia_aberta_relacao_subordinacao."
+
+[[coluna]]
+nome = "cargo_administrador"
+nome_na_fonte = ["Cargo_Administrador"]
+tipo = "string"
+descricao = "Cargo do administrador. Só nas tabelas fre_cia_aberta_relacao_familiar, fre_cia_aberta_relacao_subordinacao."
+
+[[coluna]]
+nome = "nome_pessoa_relacionada"
+nome_na_fonte = ["Nome_Pessoa_Relacionada"]
+tipo = "string"
+descricao = "Nome da pessoa relacionada. Só nas tabelas fre_cia_aberta_relacao_familiar, fre_cia_aberta_relacao_subordinacao."
+
+[[coluna]]
+nome = "cargo_pessoa_relacionada"
+nome_na_fonte = ["Cargo_Pessoa_Relacionada"]
+tipo = "string"
+descricao = "Cargo da pessoa relacionada. Só nas tabelas fre_cia_aberta_relacao_familiar, fre_cia_aberta_relacao_subordinacao."
+
+[[coluna]]
+nome = "numero_membros"
+nome_na_fonte = ["Numero_Membros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "membros"
+descricao = "Número de membros. Só nas tabelas fre_cia_aberta_remuneracao_maxima_minima_media, fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "numero_membros_remunerados"
+nome_na_fonte = ["Numero_Membros_Remunerados"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "membros"
+descricao = "Número de membros remunerados. Só nas tabelas fre_cia_aberta_remuneracao_maxima_minima_media, fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "descricao_valor_mobiliario"
+nome_na_fonte = ["Descricao_Valor_Mobiliario"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Descricao_Valor_Mobiliario). Só nas tabelas fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao, fre_cia_aberta_valor_mobiliario_tesouraria_ultimo_exercicio."
+
+[[coluna]]
+nome = "quantidade_pcd"
+nome_na_fonte = ["Quantidade_PCD"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_PCD). Só nas tabelas fre_cia_aberta_administrador_PCD, fre_cia_aberta_empregado_PCD."
+
+[[coluna]]
+nome = "quantidade_nao_pcd"
+nome_na_fonte = ["Quantidade_Nao_PCD"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Nao_PCD). Só nas tabelas fre_cia_aberta_administrador_PCD, fre_cia_aberta_empregado_PCD."
+
+[[coluna]]
+nome = "quantidade_ate30anos"
+nome_na_fonte = ["Quantidade_Ate30Anos"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Ate30Anos). Só nas tabelas fre_cia_aberta_empregado_local_faixa_etaria, fre_cia_aberta_empregado_posicao_faixa_etaria."
+
+[[coluna]]
+nome = "quantidade_30a50anos"
+nome_na_fonte = ["Quantidade_30a50Anos"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_30a50Anos). Só nas tabelas fre_cia_aberta_empregado_local_faixa_etaria, fre_cia_aberta_empregado_posicao_faixa_etaria."
+
+[[coluna]]
+nome = "quantidade_acima50anos"
+nome_na_fonte = ["Quantidade_Acima50Anos"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Acima50Anos). Só nas tabelas fre_cia_aberta_empregado_local_faixa_etaria, fre_cia_aberta_empregado_posicao_faixa_etaria."
+
+[[coluna]]
+nome = "categoria_documento"
+nome_na_fonte = ["CATEG_DOC"]
+tipo = "string"
+descricao = "Categoria do documento. Só na tabela fre_cia_aberta."
+
+[[coluna]]
+nome = "data_recebimento"
+nome_na_fonte = ["DT_RECEB"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da recebimento do documento. Só na tabela fre_cia_aberta."
+
+[[coluna]]
+nome = "link_documento"
+nome_na_fonte = ["LINK_DOC"]
+tipo = "string"
+descricao = "Endereço para download do documento. Só na tabela fre_cia_aberta."
+
+[[coluna]]
+nome = "cargo_eletivo_ocupado"
+nome_na_fonte = ["Cargo_Eletivo_Ocupado"]
+tipo = "string"
+descricao = "Cargo eletivo ocupado. Só na tabela fre_cia_aberta_administrador_membro_conselho_fiscal."
+
+[[coluna]]
+nome = "complemento_cargo_eletivo_ocupado"
+nome_na_fonte = ["Complemento_Cargo_Eletivo_Ocupado"]
+tipo = "string"
+descricao = "Cargo eletivo ocupado (Complemento). Só na tabela fre_cia_aberta_administrador_membro_conselho_fiscal."
+
+[[coluna]]
+nome = "eleito_controlador"
+nome_na_fonte = ["Eleito_Controlador"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se foi eleito pelo controlador. Só na tabela fre_cia_aberta_administrador_membro_conselho_fiscal."
+
+[[coluna]]
+nome = "descricao_bem_ativo"
+nome_na_fonte = ["Descricao_Bem_Ativo"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Descricao_Bem_Ativo). Só na tabela fre_cia_aberta_ativo_imobilizado."
+
+[[coluna]]
+nome = "tipo_propriedade"
+nome_na_fonte = ["Tipo_Propriedade"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Propriedade). Só na tabela fre_cia_aberta_ativo_imobilizado."
+
+[[coluna]]
+nome = "tipo_ativo"
+nome_na_fonte = ["Tipo_Ativo"]
+tipo = "string"
+descricao = "Tipo de Ativo (Valor Mobiliário). Só na tabela fre_cia_aberta_ativo_intangivel."
+
+[[coluna]]
+nome = "descricao_ativo"
+nome_na_fonte = ["Descricao_Ativo"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Descricao_Ativo). Só na tabela fre_cia_aberta_ativo_intangivel."
+
+[[coluna]]
+nome = "duracao"
+nome_na_fonte = ["Duracao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Duracao). Só na tabela fre_cia_aberta_ativo_intangivel."
+
+[[coluna]]
+nome = "evento_perda_direito"
+nome_na_fonte = ["Evento_Perda_Direito"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Evento_Perda_Direito). Só na tabela fre_cia_aberta_ativo_intangivel."
+
+[[coluna]]
+nome = "consequencia_perda_direito"
+nome_na_fonte = ["Consequencia_Perda_Direito"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Consequencia_Perda_Direito). Só na tabela fre_cia_aberta_ativo_intangivel."
+
+[[coluna]]
+nome = "nome_auditor"
+nome_na_fonte = ["Auditor"]
+tipo = "string"
+descricao = "Nome do Auditor. Só na tabela fre_cia_aberta_auditor."
+
+[[coluna]]
+nome = "cpf_auditor"
+nome_na_fonte = ["CPF_Auditor"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CPF_Auditor). Só na tabela fre_cia_aberta_auditor."
+
+[[coluna]]
+nome = "cnpj_auditor"
+nome_na_fonte = ["CNPJ_Auditor"]
+tipo = "string"
+descricao = "CNPJ do Auditor. Só na tabela fre_cia_aberta_auditor."
+
+[[coluna]]
+nome = "codigo_cvm_auditor"
+nome_na_fonte = ["Codigo_CVM_Auditor"]
+tipo = "string"
+descricao = "Código CVM do auditor. Só na tabela fre_cia_aberta_auditor."
+
+[[coluna]]
+nome = "tipo_origem_auditor"
+nome_na_fonte = ["Tipo_Origem_Auditor"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Origem_Auditor). Só na tabela fre_cia_aberta_auditor."
+
+[[coluna]]
+nome = "data_inicio_contratacao"
+nome_na_fonte = ["Data_Inicio_Contratacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Inicio_Contratacao). Só na tabela fre_cia_aberta_auditor."
+
+[[coluna]]
+nome = "data_fim_contratacao"
+nome_na_fonte = ["Data_Fim_Contratacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Fim_Contratacao). Só na tabela fre_cia_aberta_auditor."
+
+[[coluna]]
+nome = "data_inicio_prestacao_servico"
+nome_na_fonte = ["Data_Inicio_Prestacao_Servico"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Inicio_Prestacao_Servico). Só na tabela fre_cia_aberta_auditor."
+
+[[coluna]]
+nome = "servico_contratado"
+nome_na_fonte = ["Servico_Contratado"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Servico_Contratado). Só na tabela fre_cia_aberta_auditor."
+
+[[coluna]]
+nome = "remuneracao_auditor"
+nome_na_fonte = ["Remuneracao_Auditor"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Remuneracao_Auditor). Só na tabela fre_cia_aberta_auditor."
+
+[[coluna]]
+nome = "justificativa_substituicao"
+nome_na_fonte = ["Justificativa_Substituicao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Justificativa_Substituicao). Só na tabela fre_cia_aberta_auditor."
+
+[[coluna]]
+nome = "razao_apresentada"
+nome_na_fonte = ["Razao_Apresentada"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Razao_Apresentada). Só na tabela fre_cia_aberta_auditor."
+
+[[coluna]]
+nome = "data_inicio_responsavel_tecnico"
+nome_na_fonte = ["Data_Inicio_Responsavel_Tecnico"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Inicio_Responsavel_Tecnico). Só na tabela fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "data_fim_responsavel_tecnico"
+nome_na_fonte = ["Data_Fim_Responsavel_Tecnico"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Fim_Responsavel_Tecnico). Só na tabela fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "responsavel_tecnico"
+nome_na_fonte = ["Responsavel_Tecnico"]
+tipo = "string"
+descricao = "Responsável técnico. Só na tabela fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "cpf_responsavel_tecnico"
+nome_na_fonte = ["CPF_Responsavel_Tecnico"]
+tipo = "string"
+descricao = "CPF do responsável técnico. Só na tabela fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "logradouro"
+nome_na_fonte = ["Logradouro"]
+tipo = "string"
+descricao = "Logradouro. Só na tabela fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "complemento"
+nome_na_fonte = ["Complemento"]
+tipo = "string"
+descricao = "Complemento. Só na tabela fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "bairro"
+nome_na_fonte = ["Bairro"]
+tipo = "string"
+descricao = "Bairro. Só na tabela fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "cep"
+nome_na_fonte = ["CEP"]
+tipo = "string"
+descricao = "CEP. Só na tabela fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "ddi_telefone"
+nome_na_fonte = ["DDI_Telefone"]
+tipo = "string"
+descricao = "Código de DDI (Telefone). Só na tabela fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "ddd_telefone"
+nome_na_fonte = ["DDD_Telefone"]
+tipo = "string"
+descricao = "Código de DDD (Telefone). Só na tabela fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "telefone"
+nome_na_fonte = ["Telefone"]
+tipo = "string"
+descricao = "Telefone. Só na tabela fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "fax"
+nome_na_fonte = ["Fax"]
+tipo = "string"
+descricao = "FAX. Só na tabela fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "email"
+nome_na_fonte = ["Email"]
+tipo = "string"
+descricao = "Endereço de e-mail. Só na tabela fre_cia_aberta_auditor_responsavel."
+
+[[coluna]]
+nome = "tipo_capital"
+nome_na_fonte = ["Tipo_Capital"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Capital). Só na tabela fre_cia_aberta_capital_social."
+
+[[coluna]]
+nome = "data_autorizacao_aprovacao"
+nome_na_fonte = ["Data_Autorizacao_Aprovacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Autorizacao_Aprovacao). Só na tabela fre_cia_aberta_capital_social."
+
+[[coluna]]
+nome = "valor_capital"
+nome_na_fonte = ["Valor_Capital"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Capital). Só na tabela fre_cia_aberta_capital_social."
+
+[[coluna]]
+nome = "prazo_integralizacao"
+nome_na_fonte = ["Prazo_Integralizacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Prazo_Integralizacao). Só na tabela fre_cia_aberta_capital_social."
+
+[[coluna]]
+nome = "orgao_deliberacao_aumento"
+nome_na_fonte = ["Orgao_Deliberacao_Aumento"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Orgao_Deliberacao_Aumento). Só na tabela fre_cia_aberta_capital_social_aumento."
+
+[[coluna]]
+nome = "valor_total_emissao"
+nome_na_fonte = ["Valor_Total_Emissao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Total_Emissao). Só na tabela fre_cia_aberta_capital_social_aumento."
+
+[[coluna]]
+nome = "tipo_subscricao"
+nome_na_fonte = ["Tipo_Subscricao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Subscricao). Só na tabela fre_cia_aberta_capital_social_aumento."
+
+[[coluna]]
+nome = "valor_subscricao_capital_anterior"
+nome_na_fonte = ["Subscricao_Capital_Anterior"]
+tipo = "decimal(19,8)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Subscricao_Capital_Anterior). Só na tabela fre_cia_aberta_capital_social_aumento."
+
+[[coluna]]
+nome = "fator_cotacao"
+nome_na_fonte = ["Fator_Cotacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Fator_Cotacao). Só na tabela fre_cia_aberta_capital_social_aumento."
+
+[[coluna]]
+nome = "preco_emissao"
+nome_na_fonte = ["Preco_Emissao"]
+tipo = "decimal(19,8)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Preco_Emissao). Só na tabela fre_cia_aberta_capital_social_aumento."
+
+[[coluna]]
+nome = "criterio_determinacao_preco_emissao"
+nome_na_fonte = ["Criterio_Determinacao_Preco_Emissao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Criterio_Determinacao_Preco_Emissao). Só na tabela fre_cia_aberta_capital_social_aumento."
+
+[[coluna]]
+nome = "forma_integralizacao"
+nome_na_fonte = ["Forma_Integralizacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Forma_Integralizacao). Só na tabela fre_cia_aberta_capital_social_aumento."
+
+[[coluna]]
+nome = "tipo_evento"
+nome_na_fonte = ["Tipo_Evento"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Evento). Só na tabela fre_cia_aberta_capital_social_desdobramento."
+
+[[coluna]]
+nome = "quantidade_acoes_ordinarias_antes_aprovacao"
+nome_na_fonte = ["Quantidade_Acoes_Ordinarias_Antes_Aprovacao"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Acoes_Ordinarias_Antes_Aprovacao). Só na tabela fre_cia_aberta_capital_social_desdobramento."
+
+[[coluna]]
+nome = "quantidade_acoes_preferenciais_antes_aprovacao"
+nome_na_fonte = ["Quantidade_Acoes_Preferenciais_Antes_Aprovacao"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Acoes_Preferenciais_Antes_Aprovacao). Só na tabela fre_cia_aberta_capital_social_desdobramento."
+
+[[coluna]]
+nome = "quantidade_total_acoes_antes_aprovacao"
+nome_na_fonte = ["Quantidade_Total_Acoes_Antes_Aprovacao"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Total_Acoes_Antes_Aprovacao). Só na tabela fre_cia_aberta_capital_social_desdobramento."
+
+[[coluna]]
+nome = "quantidade_acoes_ordinarias_depois_aprovacao"
+nome_na_fonte = ["Quantidade_Acoes_Ordinarias_Depois_Aprovacao"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Acoes_Ordinarias_Depois_Aprovacao). Só na tabela fre_cia_aberta_capital_social_desdobramento."
+
+[[coluna]]
+nome = "quantidade_acoes_preferenciais_depois_aprovacao"
+nome_na_fonte = ["Quantidade_Acoes_Preferenciais_Depois_Aprovacao"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Acoes_Preferenciais_Depois_Aprovacao). Só na tabela fre_cia_aberta_capital_social_desdobramento."
+
+[[coluna]]
+nome = "quantidade_total_acoes_depois_aprovacao"
+nome_na_fonte = ["Quantidade_Total_Acoes_Depois_Aprovacao"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Total_Acoes_Depois_Aprovacao). Só na tabela fre_cia_aberta_capital_social_desdobramento."
+
+[[coluna]]
+nome = "quantidade_acoes_antes_aprovacao"
+nome_na_fonte = ["Quantidade_Acoes_Antes_Aprovacao"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Acoes_Antes_Aprovacao). Só na tabela fre_cia_aberta_capital_social_desdobramento_classe_acao."
+
+[[coluna]]
+nome = "quantidade_acoes_depois_aprovacao"
+nome_na_fonte = ["Quantidade_Acoes_Depois_Aprovacao"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Acoes_Depois_Aprovacao). Só na tabela fre_cia_aberta_capital_social_desdobramento_classe_acao."
+
+[[coluna]]
+nome = "data_reducao"
+nome_na_fonte = ["Data_Reducao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Reducao). Só na tabela fre_cia_aberta_capital_social_reducao."
+
+[[coluna]]
+nome = "valor_total_reducao"
+nome_na_fonte = ["Valor_Total_Reducao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Total_Reducao). Só na tabela fre_cia_aberta_capital_social_reducao."
+
+[[coluna]]
+nome = "valor_reducao_capital_anterior"
+nome_na_fonte = ["Reducao_Capital_Anterior"]
+tipo = "decimal(18,6)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Reducao_Capital_Anterior). Só na tabela fre_cia_aberta_capital_social_reducao."
+
+[[coluna]]
+nome = "valor_restituido_por_acao"
+nome_na_fonte = ["Valor_Restituido_Por_Acao"]
+tipo = "decimal(18,8)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Restituido_Por_Acao). Só na tabela fre_cia_aberta_capital_social_reducao."
+
+[[coluna]]
+nome = "forma_restituicao"
+nome_na_fonte = ["Forma_Restituicao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Forma_Restituicao). Só na tabela fre_cia_aberta_capital_social_reducao."
+
+[[coluna]]
+nome = "razao_reducao"
+nome_na_fonte = ["Razao_Reducao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Razao_Reducao). Só na tabela fre_cia_aberta_capital_social_reducao."
+
+[[coluna]]
+nome = "titulo_conversivel_acao"
+nome_na_fonte = ["Titulo_Conversivel_Acao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Titulo_Conversivel_Acao). Só na tabela fre_cia_aberta_capital_social_titulo_conversivel."
+
+[[coluna]]
+nome = "condicoes_conversao"
+nome_na_fonte = ["Condicoes_Conversao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Condicoes_Conversao). Só na tabela fre_cia_aberta_capital_social_titulo_conversivel."
+
+[[coluna]]
+nome = "percentual_tag_along"
+nome_na_fonte = ["Percentual_Tag_Along"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Tag_Along). Só na tabela fre_cia_aberta_direito_acao."
+
+[[coluna]]
+nome = "direito_dividendo"
+nome_na_fonte = ["Direito_Dividendo"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direito_Dividendo). Só na tabela fre_cia_aberta_direito_acao."
+
+[[coluna]]
+nome = "direito_voto"
+nome_na_fonte = ["Direito_Voto"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direito_Voto). Só na tabela fre_cia_aberta_direito_acao."
+
+[[coluna]]
+nome = "descricao_voto_restrito"
+nome_na_fonte = ["Descricao_Voto_Restrito"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Descricao_Voto_Restrito). Só na tabela fre_cia_aberta_direito_acao."
+
+[[coluna]]
+nome = "direito_reembolso_capital"
+nome_na_fonte = ["Direito_Reembolso_Capital"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direito_Reembolso_Capital). Só na tabela fre_cia_aberta_direito_acao."
+
+[[coluna]]
+nome = "caracteristicas_reembolso_capital"
+nome_na_fonte = ["Caracteristicas_Reembolso_Capital"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Caracteristicas_Reembolso_Capital). Só na tabela fre_cia_aberta_direito_acao."
+
+[[coluna]]
+nome = "quantidade_acionistas_pessoa_fisica"
+nome_na_fonte = ["Quantidade_Acionistas_PF"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Quantidade de acionistas pessoas físicas. Só na tabela fre_cia_aberta_distribuicao_capital."
+
+[[coluna]]
+nome = "quantidade_acionistas_pessoa_juridica"
+nome_na_fonte = ["Quantidade_Acionistas_PJ"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Quantidade de acionistas pessoas jurídicas. Só na tabela fre_cia_aberta_distribuicao_capital."
+
+[[coluna]]
+nome = "quantidade_acionistas_investidores_institucionais"
+nome_na_fonte = ["Quantidade_Acionistas_Investidores_Institucionais"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "investidores"
+descricao = "Quantidade de investidores institucionais. Só na tabela fre_cia_aberta_distribuicao_capital."
+
+[[coluna]]
+nome = "quantidade_acoes_ordinarias_circulacao"
+nome_na_fonte = ["Quantidade_Acoes_Ordinarias_Circulacao"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Quantidade de ações ordinárias em circulação. Só na tabela fre_cia_aberta_distribuicao_capital."
+
+[[coluna]]
+nome = "percentual_acoes_ordinarias_circulacao"
+nome_na_fonte = ["Percentual_Acoes_Ordinarias_Circulacao"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de ações ordinárias em circulação. Só na tabela fre_cia_aberta_distribuicao_capital."
+
+[[coluna]]
+nome = "data_ultima_assembleia"
+nome_na_fonte = ["Data_Ultima_Assembleia"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da última assembléia geral de acionistas. Só na tabela fre_cia_aberta_distribuicao_capital."
+
+[[coluna]]
+nome = "sigla_classe_acoes_preferenciais"
+nome_na_fonte = ["Sigla_Classe_Acoes_Preferenciais"]
+tipo = "string"
+descricao = "Classe de ações preferenciais (Sigla). Só na tabela fre_cia_aberta_distribuicao_capital_classe_acao."
+
+[[coluna]]
+nome = "classe_acoes_preferenciais"
+nome_na_fonte = ["Classe_Acoes_Preferenciais"]
+tipo = "string"
+descricao = "Classe de ações preferenciais. Só na tabela fre_cia_aberta_distribuicao_capital_classe_acao."
+
+[[coluna]]
+nome = "lucro_liquido_ajustado"
+nome_na_fonte = ["Lucro_Liquido_Ajustado"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Lucro_Liquido_Ajustado). Só na tabela fre_cia_aberta_distribuicao_dividendos."
+
+[[coluna]]
+nome = "taxa_retorno_patrimonio_liquido_emissor"
+nome_na_fonte = ["Taxa_Retorno_Patrimonio_Liquido_Emissor"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Taxa_Retorno_Patrimonio_Liquido_Emissor). Só na tabela fre_cia_aberta_distribuicao_dividendos."
+
+[[coluna]]
+nome = "lucro_liquido_retido"
+nome_na_fonte = ["Lucro_Liquido_Retido"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Lucro_Liquido_Retido). Só na tabela fre_cia_aberta_distribuicao_dividendos."
+
+[[coluna]]
+nome = "valor_dividendo_distribuido_lucro_liquido_ajustado"
+nome_na_fonte = ["Dividendo_Distribuido_Lucro_Liquido_Ajustado"]
+tipo = "decimal(18,8)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Dividendo_Distribuido_Lucro_Liquido_Ajustado). Só na tabela fre_cia_aberta_distribuicao_dividendos."
+
+[[coluna]]
+nome = "valor_dividendo_distribuido_total"
+nome_na_fonte = ["Dividendo_Distribuido_Total"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Dividendo_Distribuido_Total). Só na tabela fre_cia_aberta_distribuicao_dividendos."
+
+[[coluna]]
+nome = "data_aprovacao_retencao"
+nome_na_fonte = ["Data_Aprovacao_Retencao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Aprovacao_Retencao). Só na tabela fre_cia_aberta_distribuicao_dividendos."
+
+[[coluna]]
+nome = "classe_acao"
+nome_na_fonte = ["Classe_Acao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Classe_Acao). Só na tabela fre_cia_aberta_distribuicao_dividendos_classe_acao."
+
+[[coluna]]
+nome = "dividendo_distribuido"
+nome_na_fonte = ["Dividendo_Distribuido"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Dividendo_Distribuido). Só na tabela fre_cia_aberta_distribuicao_dividendos_classe_acao."
+
+[[coluna]]
+nome = "valor_montante"
+nome_na_fonte = ["Montante"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Montante). Só na tabela fre_cia_aberta_distribuicao_dividendos_classe_acao."
+
+[[coluna]]
+nome = "data_pagamento_dividendo"
+nome_na_fonte = ["Data_Pagamento_Dividendo"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Pagamento_Dividendo). Só na tabela fre_cia_aberta_distribuicao_dividendos_classe_acao."
+
+[[coluna]]
+nome = "valor_passivo"
+nome_na_fonte = ["Passivo"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Passivo). Só na tabela fre_cia_aberta_endividamento."
+
+[[coluna]]
+nome = "indice_endividamento"
+nome_na_fonte = ["Indice_Endividamento"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Indice_Endividamento). Só na tabela fre_cia_aberta_endividamento."
+
+[[coluna]]
+nome = "tipo_indice"
+nome_na_fonte = ["Tipo_Indice"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Indice). Só na tabela fre_cia_aberta_endividamento."
+
+[[coluna]]
+nome = "descricao_outro_indice"
+nome_na_fonte = ["Descricao_Outro_Indice"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Descricao_Outro_Indice). Só na tabela fre_cia_aberta_endividamento."
+
+[[coluna]]
+nome = "data_operacao"
+nome_na_fonte = ["Data_Operacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Operacao). Só na tabela fre_cia_aberta_grupo_economico_reestruturacao."
+
+[[coluna]]
+nome = "descricao_operacao"
+nome_na_fonte = ["Descricao_Operacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Descricao_Operacao). Só na tabela fre_cia_aberta_grupo_economico_reestruturacao."
+
+[[coluna]]
+nome = "evento_societario"
+nome_na_fonte = ["Evento_Societario"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Evento_Societario). Só na tabela fre_cia_aberta_grupo_economico_reestruturacao."
+
+[[coluna]]
+nome = "data_constituicao_emissor"
+nome_na_fonte = ["Data_Constituicao_Emissor"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Constituicao_Emissor). Só na tabela fre_cia_aberta_historico_emissor."
+
+[[coluna]]
+nome = "forma_constituicao_emissor"
+nome_na_fonte = ["Forma_Constituicao_Emissor"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Forma_Constituicao_Emissor). Só na tabela fre_cia_aberta_historico_emissor."
+
+[[coluna]]
+nome = "sigla_pais_constituicao_emissor"
+nome_na_fonte = ["Sigla_Pais_Constituicao_Emissor"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Sigla_Pais_Constituicao_Emissor). Só na tabela fre_cia_aberta_historico_emissor."
+
+[[coluna]]
+nome = "pais_constituicao_emissor"
+nome_na_fonte = ["Pais_Constituicao_Emissor"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pais_Constituicao_Emissor). Só na tabela fre_cia_aberta_historico_emissor."
+
+[[coluna]]
+nome = "prazo_duracao_emissor"
+nome_na_fonte = ["Prazo_Duracao_Emissor"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Prazo_Duracao_Emissor). Só na tabela fre_cia_aberta_historico_emissor."
+
+[[coluna]]
+nome = "data_registro_emissor"
+nome_na_fonte = ["Data_Registro_Emissor"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Registro_Emissor). Só na tabela fre_cia_aberta_historico_emissor."
+
+[[coluna]]
+nome = "requisicao_registro_emissor"
+nome_na_fonte = ["Requisicao_Registro_Emissor"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Requisicao_Registro_Emissor). Só na tabela fre_cia_aberta_historico_emissor."
+
+[[coluna]]
+nome = "codigo_conta"
+nome_na_fonte = ["Codigo_Conta"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Codigo_Conta). Só na tabela fre_cia_aberta_informacao_financeira."
+
+[[coluna]]
+nome = "descricao_conta"
+nome_na_fonte = ["Descricao_Conta"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Descricao_Conta). Só na tabela fre_cia_aberta_informacao_financeira."
+
+[[coluna]]
+nome = "informacao_financeira"
+nome_na_fonte = ["Informacao_Financeira"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Informacao_Financeira). Só na tabela fre_cia_aberta_informacao_financeira."
+
+[[coluna]]
+nome = "tipo_moeda"
+nome_na_fonte = ["Tipo_Moeda"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Moeda). Só na tabela fre_cia_aberta_informacao_financeira."
+
+[[coluna]]
+nome = "escala_moeda"
+nome_na_fonte = ["Escala_Moeda"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Escala_Moeda). Só na tabela fre_cia_aberta_informacao_financeira."
+
+[[coluna]]
+nome = "tipo_comite"
+nome_na_fonte = ["Tipo_Comite"]
+tipo = "string"
+descricao = "Tipo de comitê. Só na tabela fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "descricao_outros_comites"
+nome_na_fonte = ["Descricao_Outros_Comites"]
+tipo = "string"
+descricao = "Descrição de outros comitês. Só na tabela fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "cargo_ocupado"
+nome_na_fonte = ["Cargo_Ocupado"]
+tipo = "string"
+descricao = "Cargo ocupado. Só na tabela fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "descricao_outro_cargo_ocupado"
+nome_na_fonte = ["Descricao_Outro_Cargo_Ocupado"]
+tipo = "string"
+descricao = "Descrição de outros cargos ocupados. Só na tabela fre_cia_aberta_membro_comite."
+
+[[coluna]]
+nome = "tipo_obrigacao"
+nome_na_fonte = ["Tipo_Obrigacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Obrigacao). Só na tabela fre_cia_aberta_obrigacao."
+
+[[coluna]]
+nome = "tipo_garantia"
+nome_na_fonte = ["Tipo_Garantia"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Garantia). Só na tabela fre_cia_aberta_obrigacao."
+
+[[coluna]]
+nome = "descricao_outras_garantias"
+nome_na_fonte = ["Descricao_Outras_Garantias"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Descricao_Outras_Garantias). Só na tabela fre_cia_aberta_obrigacao."
+
+[[coluna]]
+nome = "valor_divida_inferior_1_ano"
+nome_na_fonte = ["Divida_Inferior_1_Ano"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Divida_Inferior_1_Ano). Só na tabela fre_cia_aberta_obrigacao."
+
+[[coluna]]
+nome = "valor_divida_1a3anos"
+nome_na_fonte = ["Divida_1a3Anos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Divida_1a3Anos). Só na tabela fre_cia_aberta_obrigacao."
+
+[[coluna]]
+nome = "valor_divida_3a5anos"
+nome_na_fonte = ["Divida_3a5Anos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Divida_3a5Anos). Só na tabela fre_cia_aberta_obrigacao."
+
+[[coluna]]
+nome = "valor_divida_superior_5anos"
+nome_na_fonte = ["Divida_Superior_5Anos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Divida_Superior_5Anos). Só na tabela fre_cia_aberta_obrigacao."
+
+[[coluna]]
+nome = "valor_divida_total"
+nome_na_fonte = ["Divida_Total"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Divida_Total). Só na tabela fre_cia_aberta_obrigacao."
+
+[[coluna]]
+nome = "quantidade_investidor_institucional"
+nome_na_fonte = ["Quantidade_Investidor_Institucional"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Investidor_Institucional). Só na tabela fre_cia_aberta_outro_valor_mobiliario."
+
+[[coluna]]
+nome = "caracteristicas_valores_mobiliarios_divida"
+nome_na_fonte = ["Caracteristicas_Valores_Mobiliarios_Divida"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Caracteristicas_Valores_Mobiliarios_Divida). Só na tabela fre_cia_aberta_outro_valor_mobiliario."
+
+[[coluna]]
+nome = "razao_social"
+nome_na_fonte = ["Razao_Social"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Razao_Social). Só na tabela fre_cia_aberta_participacao_sociedade."
+
+[[coluna]]
+nome = "cnpj_sociedade"
+nome_na_fonte = ["CNPJ_Sociedade"]
+tipo = "string"
+descricao = "Cadastro Nacional de Pessoas Jurídicas. Só na tabela fre_cia_aberta_participacao_sociedade."
+
+[[coluna]]
+nome = "tipo_sociedade"
+nome_na_fonte = ["Tipo_Sociedade"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Sociedade). Só na tabela fre_cia_aberta_participacao_sociedade."
+
+[[coluna]]
+nome = "descricao_atividades"
+nome_na_fonte = ["Descricao_Atividades"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Descricao_Atividades). Só na tabela fre_cia_aberta_participacao_sociedade."
+
+[[coluna]]
+nome = "pais_sede"
+nome_na_fonte = ["Pais_Sede"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pais_Sede). Só na tabela fre_cia_aberta_participacao_sociedade."
+
+[[coluna]]
+nome = "sigla_uf_sede"
+nome_na_fonte = ["UF_Sede"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (UF_Sede). Só na tabela fre_cia_aberta_participacao_sociedade."
+
+[[coluna]]
+nome = "nome_municipio_sede"
+nome_na_fonte = ["Municipio_Sede"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Municipio_Sede). Só na tabela fre_cia_aberta_participacao_sociedade."
+
+[[coluna]]
+nome = "valor_participacao_emissor"
+nome_na_fonte = ["Participacao_Emissor"]
+tipo = "decimal(18,7)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Participacao_Emissor). Só na tabela fre_cia_aberta_participacao_sociedade."
+
+[[coluna]]
+nome = "possui_registro_cvm"
+nome_na_fonte = ["Possui_Registro_CVM"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Possui_Registro_CVM). Só na tabela fre_cia_aberta_participacao_sociedade."
+
+[[coluna]]
+nome = "razao_aquisicao_manutencao"
+nome_na_fonte = ["Razao_Aquisicao_Manutencao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Razao_Aquisicao_Manutencao). Só na tabela fre_cia_aberta_participacao_sociedade."
+
+[[coluna]]
+nome = "data_valor_mercado"
+nome_na_fonte = ["Data_Valor_Mercado"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Valor_Mercado). Só na tabela fre_cia_aberta_participacao_sociedade."
+
+[[coluna]]
+nome = "data_valor_contabil"
+nome_na_fonte = ["Data_Valor_Contabil"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Valor_Contabil). Só na tabela fre_cia_aberta_participacao_sociedade."
+
+[[coluna]]
+nome = "valor_mercado"
+nome_na_fonte = ["Valor_Mercado"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Mercado). Só na tabela fre_cia_aberta_participacao_sociedade."
+
+[[coluna]]
+nome = "valor_contabil"
+nome_na_fonte = ["Valor_Contabil"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Contabil). Só na tabela fre_cia_aberta_participacao_sociedade."
+
+[[coluna]]
+nome = "data_encerramento"
+nome_na_fonte = ["Data_Encerramento"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Encerramento). Só na tabela fre_cia_aberta_participacao_sociedade_valorizacao_acao."
+
+[[coluna]]
+nome = "variacao_percentual_valor_contabil"
+nome_na_fonte = ["Variacao_Percentual_Valor_Contabil"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Variacao_Percentual_Valor_Contabil). Só na tabela fre_cia_aberta_participacao_sociedade_valorizacao_acao."
+
+[[coluna]]
+nome = "variacao_percentual_valor_mercado"
+nome_na_fonte = ["Variacao_Percentual_Valor_Mercado"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Variacao_Percentual_Valor_Mercado). Só na tabela fre_cia_aberta_participacao_sociedade_valorizacao_acao."
+
+[[coluna]]
+nome = "valor_montante_dividendos_recebidos"
+nome_na_fonte = ["Valor_Montante_Dividendos_Recebidos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Montante_Dividendos_Recebidos). Só na tabela fre_cia_aberta_participacao_sociedade_valorizacao_acao."
+
+[[coluna]]
+nome = "data_inicio_recompra"
+nome_na_fonte = ["Data_Inicio_Recompra"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Inicio_Recompra). Só na tabela fre_cia_aberta_plano_recompra."
+
+[[coluna]]
+nome = "data_fim_recompra"
+nome_na_fonte = ["Data_Fim_Recompra"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Fim_Recompra). Só na tabela fre_cia_aberta_plano_recompra."
+
+[[coluna]]
+nome = "valor_reserva_disponivel_recompra"
+nome_na_fonte = ["Valor_Reserva_Disponivel_Recompra"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Reserva_Disponivel_Recompra). Só na tabela fre_cia_aberta_plano_recompra."
+
+[[coluna]]
+nome = "outras_caracteristicas_importantes"
+nome_na_fonte = ["Outras_Caracteristicas_Importantes"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Caracteristicas_Importantes). Só na tabela fre_cia_aberta_plano_recompra."
+
+[[coluna]]
+nome = "quantidade_prevista"
+nome_na_fonte = ["Quantidade_Prevista"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Prevista). Só na tabela fre_cia_aberta_plano_recompra_classe_acao."
+
+[[coluna]]
+nome = "percentual_previsto"
+nome_na_fonte = ["Percentual_Previsto"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Previsto). Só na tabela fre_cia_aberta_plano_recompra_classe_acao."
+
+[[coluna]]
+nome = "percentual_adquirido"
+nome_na_fonte = ["Percentual_Adquirido"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Adquirido). Só na tabela fre_cia_aberta_plano_recompra_classe_acao."
+
+[[coluna]]
+nome = "orgao_aprovacao"
+nome_na_fonte = ["Orgao_Aprovacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Orgao_Aprovacao). Só na tabela fre_cia_aberta_politica_negociacao."
+
+[[coluna]]
+nome = "principais_caracteristicas"
+nome_na_fonte = ["Principais_Caracteristicas"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Principais_Caracteristicas). Só na tabela fre_cia_aberta_politica_negociacao."
+
+[[coluna]]
+nome = "vedacao_procedimentos_fiscalizacao"
+nome_na_fonte = ["Vedacao_Procedimentos_Fiscalizacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Vedacao_Procedimentos_Fiscalizacao). Só na tabela fre_cia_aberta_politica_negociacao."
+
+[[coluna]]
+nome = "cargo_pessoa_vinculada"
+nome_na_fonte = ["Cargo_Pessoa_Vinculada"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Cargo_Pessoa_Vinculada). Só na tabela fre_cia_aberta_politica_negociacao_cargo."
+
+[[coluna]]
+nome = "nome_acionista"
+nome_na_fonte = ["Acionista"]
+tipo = "string"
+descricao = "Nome do acionista. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "tipo_pessoa_acionista"
+nome_na_fonte = ["Tipo_Pessoa_Acionista"]
+tipo = "string"
+descricao = "Tipo de pessoa do acionista. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "cpf_cnpj_acionista"
+nome_na_fonte = ["CPF_CNPJ_Acionista"]
+tipo = "string"
+descricao = "CPF/CNPJ do acionista. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "codigo_acionista_relacionado"
+nome_na_fonte = ["ID_Acionista_Relacionado"]
+tipo = "string"
+descricao = "Identificador único do acionista relacionado na hierarquia de controle. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "nome_acionista_relacionado"
+nome_na_fonte = ["Acionista_Relacionado"]
+tipo = "string"
+descricao = "Nome do acionista relacionado na hierarquia de controle. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "tipo_pessoa_acionista_relacionado"
+nome_na_fonte = ["Tipo_Pessoa_Acionista_Relacionado"]
+tipo = "string"
+descricao = "Tipo de pessoa do acionista relacionado na hierarquia de controle. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "cpf_cnpj_acionista_relacionado"
+nome_na_fonte = ["CPF_CNPJ_Acionista_Relacionado"]
+tipo = "string"
+descricao = "CPF/CNPJ do acionista relacionado na hierarquia de controle. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "quantidade_acao_ordinaria_circulacao"
+nome_na_fonte = ["Quantidade_Acao_Ordinaria_Circulacao"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Quantidade de ações ordinárias em circulação. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "percentual_acao_ordinaria_circulacao"
+nome_na_fonte = ["Percentual_Acao_Ordinaria_Circulacao"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de ações ordinárias em circulação. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "quantidade_acao_preferencial_circulacao"
+nome_na_fonte = ["Quantidade_Acao_Preferencial_Circulacao"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "ações"
+descricao = "Quantidade de ações preferenciais em circulação. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "percentual_acao_preferencial_circulacao"
+nome_na_fonte = ["Percentual_Acao_Preferencial_Circulacao"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de ações preferenciais em circulação. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "nacionalidade"
+nome_na_fonte = ["Nacionalidade"]
+tipo = "string"
+descricao = "Nacionalidade. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "residente_exterior"
+nome_na_fonte = ["Residente_Exterior"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o acionista é residente no exterior. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "nome_representante_legal"
+nome_na_fonte = ["Representante_Legal"]
+tipo = "string"
+descricao = "Nome do representante legal. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "tipo_pessoa_representante_legal"
+nome_na_fonte = ["Tipo_Pessoa_Representante_Legal"]
+tipo = "string"
+descricao = "Tipo de pessoa do representante legal. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "cpf_cnpj_representante_legal"
+nome_na_fonte = ["CPF_CNPJ_Representante_legal"]
+tipo = "string"
+descricao = "CPF/CNPJ do representante legal. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "data_composicao_capital_social"
+nome_na_fonte = ["Data_Composicao_Capital_Social"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de composição do capital social. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "data_ultima_alteracao"
+nome_na_fonte = ["Data_Ultima_Alteracao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da última alteração. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "acionista_controlador"
+nome_na_fonte = ["Acionista_Controlador"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se acionista é controlador. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "participante_acordo_acionistas"
+nome_na_fonte = ["Participante_Acordo_Acionistas"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se acionista participa do acordo de acionistas. Só na tabela fre_cia_aberta_posicao_acionaria."
+
+[[coluna]]
+nome = "percentual_acoes"
+nome_na_fonte = ["Percentual_Acoes"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Acoes). Só na tabela fre_cia_aberta_posicao_acionaria_classe_acao."
+
+[[coluna]]
+nome = "nome_emissor"
+nome_na_fonte = ["Nome_Emissor"]
+tipo = "string"
+descricao = "Nome do Emissor. Só na tabela fre_cia_aberta_relacao_familiar."
+
+[[coluna]]
+nome = "cnpj_emissor"
+nome_na_fonte = ["CNPJ_Emissor"]
+tipo = "string"
+descricao = "CNPJ do emissor. Só na tabela fre_cia_aberta_relacao_familiar."
+
+[[coluna]]
+nome = "cpf_pessoa_relacionada"
+nome_na_fonte = ["CPF_Pessoa_Relacionada"]
+tipo = "string"
+descricao = "CPF da pessoa relacionada. Só na tabela fre_cia_aberta_relacao_familiar."
+
+[[coluna]]
+nome = "nome_emissor_pessoa_relacionada"
+nome_na_fonte = ["Nome_Emissor_Pessoa_Relacionada"]
+tipo = "string"
+descricao = "Nome do emissor (Pessoa Relacionada). Só na tabela fre_cia_aberta_relacao_familiar."
+
+[[coluna]]
+nome = "cnpj_emissor_pessoa_relacionada"
+nome_na_fonte = ["CNPJ_Emissor_Pessoa_Relacionada"]
+tipo = "string"
+descricao = "Nome do emissor (Pessoa Relacionada). Só na tabela fre_cia_aberta_relacao_familiar."
+
+[[coluna]]
+nome = "tipo_parentesco"
+nome_na_fonte = ["Tipo_Parentesco"]
+tipo = "string"
+descricao = "Tipo de parentesco. Só na tabela fre_cia_aberta_relacao_familiar."
+
+[[coluna]]
+nome = "tipo_pessoa_relacionada"
+nome_na_fonte = ["Tipo_Pessoa_Relacionada"]
+tipo = "string"
+descricao = "Tipo de Pessoa Relacionada. Só na tabela fre_cia_aberta_relacao_subordinacao."
+
+[[coluna]]
+nome = "documento_pessoa_relacionada"
+nome_na_fonte = ["Documento_Pessoa_Relacionada"]
+tipo = "string"
+descricao = "CPF/CNPJ da Pessoa Relacionada. Só na tabela fre_cia_aberta_relacao_subordinacao."
+
+[[coluna]]
+nome = "categoria_pessoa_relacionada"
+nome_na_fonte = ["Categoria_Pessoa_Relacionada"]
+tipo = "string"
+descricao = "Tipo ou categoria da Pessoa Relacionada. Só na tabela fre_cia_aberta_relacao_subordinacao."
+
+[[coluna]]
+nome = "tipo_relacao"
+nome_na_fonte = ["Tipo_Relacao"]
+tipo = "string"
+descricao = "Tipo de Relação. Só na tabela fre_cia_aberta_relacao_subordinacao."
+
+[[coluna]]
+nome = "valor_maior_remuneracao"
+nome_na_fonte = ["Valor_Maior_Remuneracao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor da maior remuneração individual. Só na tabela fre_cia_aberta_remuneracao_maxima_minima_media."
+
+[[coluna]]
+nome = "valor_menor_remuneracao"
+nome_na_fonte = ["Valor_Menor_Remuneracao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor da menor remuneração individual. Só na tabela fre_cia_aberta_remuneracao_maxima_minima_media."
+
+[[coluna]]
+nome = "valor_medio_remuneracao"
+nome_na_fonte = ["Valor_Medio_Remuneracao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor médio de remuneração individual. Só na tabela fre_cia_aberta_remuneracao_maxima_minima_media."
+
+[[coluna]]
+nome = "total_remuneracao"
+nome_na_fonte = ["Total_Remuneracao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Total da remuneração. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "total_remuneracao_orgao"
+nome_na_fonte = ["Total_Remuneracao_Orgao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Total da remuneração do órgão. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "valor_salario"
+nome_na_fonte = ["Salario"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Salário. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "beneficios_diretos_indiretos"
+nome_na_fonte = ["Beneficios_Diretos_Indiretos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Benefícios diretos e indiretos. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "participacoes_comites"
+nome_na_fonte = ["Participacoes_Comites"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Participações em comitês. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "outros_valores_fixos"
+nome_na_fonte = ["Outros_Valores_Fixos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Outros valores fixos. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "descricao_outros_remuneracoes_fixas"
+nome_na_fonte = ["Descricao_Outros_Remuneracoes_Fixas"]
+tipo = "string"
+descricao = "Descrição de outras remunerações fixas. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "valor_bonus"
+nome_na_fonte = ["Bonus"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Bônus. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "participacao_resultados"
+nome_na_fonte = ["Participacao_Resultados"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Participação de resultados. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "participacao_reunioes"
+nome_na_fonte = ["Participacao_Reunioes"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Participação em reuniões. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "outros_valores_variaveis"
+nome_na_fonte = ["Outros_Valores_Variaveis"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Outros valores variáveis. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "comissoes"
+nome_na_fonte = ["Comissoes"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Comissões. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "descricao_outros_remuneracoes_variaveis"
+nome_na_fonte = ["Descricao_Outros_Remuneracoes_Variaveis"]
+tipo = "string"
+descricao = "Descrição de outras remunerações variáveis. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "posicao_emprego"
+nome_na_fonte = ["Pos_emprego"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Pós-Emprego. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "cessacao_cargo"
+nome_na_fonte = ["Cessacao_Cargo"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Cessação do cargo. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "baseada_acoes"
+nome_na_fonte = ["Baseada_Acoes"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Baseada em ações. Só na tabela fre_cia_aberta_remuneracao_total_orgao."
+
+[[coluna]]
+nome = "nome_responsavel"
+nome_na_fonte = ["Nome_Responsavel"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Responsavel). Só na tabela fre_cia_aberta_responsavel."
+
+[[coluna]]
+nome = "cargo_responsavel"
+nome_na_fonte = ["Cargo_Responsavel"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Cargo_Responsavel). Só na tabela fre_cia_aberta_responsavel."
+
+[[coluna]]
+nome = "parte_relacionada"
+nome_na_fonte = ["Parte_Relacionada"]
+tipo = "string"
+descricao = "Parte Relacionada. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "tipo_pessoa"
+nome_na_fonte = ["Tipo_Pessoa"]
+tipo = "string"
+descricao = "Tipo de pessoa. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "documento_parte_relacionada"
+nome_na_fonte = ["Documento_Parte_Relacionada"]
+tipo = "string"
+descricao = "Documento da Parte Relacionada. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "relacao_emissor"
+nome_na_fonte = ["Relacao_Emissor"]
+tipo = "string"
+descricao = "Relação com o emissor. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "data_transacao"
+nome_na_fonte = ["Data_Transacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da transação. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "objeto_contrato"
+nome_na_fonte = ["Objeto_Contrato"]
+tipo = "string"
+descricao = "Objeto do contrato. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "montante_envolvido"
+nome_na_fonte = ["Montante_Envolvido"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Montante envolvido. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "saldo_existente"
+nome_na_fonte = ["Saldo_Existente"]
+tipo = "string"
+descricao = "Saldo existente. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "montante_interesse_parte_relacionada"
+nome_na_fonte = ["Montante_Interesse_Parte_Relacionada"]
+tipo = "string"
+descricao = "Montante correspondente ao interesse da parte relacionada no negócio. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "garantia_seguro"
+nome_na_fonte = ["Garantia_Seguro"]
+tipo = "string"
+descricao = "Garantias e seguros. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "duracao_transacao"
+nome_na_fonte = ["Duracao_Transacao"]
+tipo = "string"
+descricao = "Duração da transação. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "emprestimo_divida"
+nome_na_fonte = ["Emprestimo_Divida"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se a transação é empréstimo ou outro tipo de dívida. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "rescisao"
+nome_na_fonte = ["Rescisao"]
+tipo = "string"
+descricao = "Rescisão. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "natureza_razao_operacao"
+nome_na_fonte = ["Natureza_Razao_Operacao"]
+tipo = "string"
+descricao = "Natureza e razão para operação. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "taxa_juros"
+nome_na_fonte = ["Taxa_Juros"]
+tipo = "string"
+descricao = "Taxa de juros. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "posicao_contratual_emissor"
+nome_na_fonte = ["Posicao_Contratual_Emissor"]
+tipo = "string"
+descricao = "Indica se o emissor é credor ou devedor. Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "especificacao_posicao_contratual_emissor"
+nome_na_fonte = ["Especificacao_Posicao_Contratual_Emissor"]
+tipo = "string"
+descricao = "Especificação quando a posição contratual do emissor for \"Outra\". Só na tabela fre_cia_aberta_transacao_parte_relacionada."
+
+[[coluna]]
+nome = "quantidade_inicial"
+nome_na_fonte = ["Quantidade_Inicial"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Inicial). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "valor_total_inicial"
+nome_na_fonte = ["Valor_Total_Inicial"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Total_Inicial). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "valor_preco_medio_inicial"
+nome_na_fonte = ["Valor_Preco_Medio_Inicial"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Preco_Medio_Inicial). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "valor_total_adquirido"
+nome_na_fonte = ["Valor_Total_Adquirido"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Total_Adquirido). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "valor_preco_medio_adquirido"
+nome_na_fonte = ["Valor_Preco_Medio_Adquirido"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Preco_Medio_Adquirido). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "quantidade_alienada"
+nome_na_fonte = ["Quantidade_Alienada"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Alienada). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "valor_total_alienado"
+nome_na_fonte = ["Valor_Total_Alienado"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Total_Alienado). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "valor_preco_medio_alienado"
+nome_na_fonte = ["Valor_Preco_Medio_Alienado"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Preco_Medio_Alienado). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "quantidade_cancelada"
+nome_na_fonte = ["Quantidade_Cancelada"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Cancelada). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "valor_total_cancelado"
+nome_na_fonte = ["Valor_Total_Cancelado"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Total_Cancelado). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "valor_preco_medio_cancelado"
+nome_na_fonte = ["Valor_Preco_Medio_Cancelado"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Preco_Medio_Cancelado). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "quantidade_final"
+nome_na_fonte = ["Quantidade_Final"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Final). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "valor_total_final"
+nome_na_fonte = ["Valor_Total_Final"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Total_Final). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "valor_preco_medio_final"
+nome_na_fonte = ["Valor_Preco_Medio_Final"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Preco_Medio_Final). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "percentual_relacao_valores_mobiliarios_circulacao"
+nome_na_fonte = ["Percentual_Relacao_Valores_Mobiliarios_Circulacao"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Relacao_Valores_Mobiliarios_Circulacao). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao."
+
+[[coluna]]
+nome = "quantidade_valor_mobiliario"
+nome_na_fonte = ["Quantidade_Valor_Mobiliario"]
+tipo = "int64"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Valor_Mobiliario). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_ultimo_exercicio."
+
+[[coluna]]
+nome = "data_aquisicao"
+nome_na_fonte = ["Data_Aquisicao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Aquisicao). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_ultimo_exercicio."
+
+[[coluna]]
+nome = "percentual_circulacao"
+nome_na_fonte = ["Percentual_Circulacao"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Circulacao). Só na tabela fre_cia_aberta_valor_mobiliario_tesouraria_ultimo_exercicio."
+
+[[coluna]]
+nome = "data_fim_trimestre"
+nome_na_fonte = ["Data_Fim_Trimestre"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Fim_Trimestre). Só na tabela fre_cia_aberta_volume_valor_mobiliario."
+
+[[coluna]]
+nome = "mercado_valor_mobiliario"
+nome_na_fonte = ["Mercado_Valor_Mobiliario"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Mercado_Valor_Mobiliario). Só na tabela fre_cia_aberta_volume_valor_mobiliario."
+
+[[coluna]]
+nome = "entidade_administradora_mercado"
+nome_na_fonte = ["Entidade_Administradora_Mercado"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Entidade_Administradora_Mercado). Só na tabela fre_cia_aberta_volume_valor_mobiliario."
+
+[[coluna]]
+nome = "descricao_outro_valor_mobiliario"
+nome_na_fonte = ["Descricao_Outro_Valor_Mobiliario"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Descricao_Outro_Valor_Mobiliario). Só na tabela fre_cia_aberta_volume_valor_mobiliario."
+
+[[coluna]]
+nome = "valor_volume_negociado"
+nome_na_fonte = ["Valor_Volume_Negociado"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Volume_Negociado). Só na tabela fre_cia_aberta_volume_valor_mobiliario."
+
+[[coluna]]
+nome = "valor_maior_cotacao"
+nome_na_fonte = ["Valor_Maior_Cotacao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Maior_Cotacao). Só na tabela fre_cia_aberta_volume_valor_mobiliario."
+
+[[coluna]]
+nome = "valor_menor_cotacao"
+nome_na_fonte = ["Valor_Menor_Cotacao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Menor_Cotacao). Só na tabela fre_cia_aberta_volume_valor_mobiliario."
+
+[[coluna]]
+nome = "valor_cotacao_media"
+nome_na_fonte = ["Valor_Cotacao_Media"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Cotacao_Media). Só na tabela fre_cia_aberta_volume_valor_mobiliario."
+
+[[coluna]]
+nome = "valor_nominal"
+nome_na_fonte = ["Valor_Nominal"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Nominal). Só na tabela fre_cia_aberta_titulo_exterior."
+
+[[coluna]]
+nome = "condicao_conversibilidade"
+nome_na_fonte = ["Condicao_Conversibilidade"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Condicao_Conversibilidade). Só na tabela fre_cia_aberta_titulo_exterior."
+
+[[coluna]]
+nome = "possibilidade_resgate"
+nome_na_fonte = ["Possibilidade_Resgate"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Possibilidade_Resgate). Só na tabela fre_cia_aberta_titulo_exterior."
+
+[[coluna]]
+nome = "hipotese_calculo_resgate"
+nome_na_fonte = ["Hipotese_Calculo_Resgate"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Hipotese_Calculo_Resgate). Só na tabela fre_cia_aberta_titulo_exterior."
+
+[[coluna]]
+nome = "caracteristicas_divida"
+nome_na_fonte = ["Caracteristicas_Divida"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Caracteristicas_Divida). Só na tabela fre_cia_aberta_titulo_exterior."
+
+[[coluna]]
+nome = "outras_caracteristicas"
+nome_na_fonte = ["Outras_Caracteristicas"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Caracteristicas). Só na tabela fre_cia_aberta_titulo_exterior."
+
+[[coluna]]
+nome = "quantidade_investidor"
+nome_na_fonte = ["Quantidade_Investidor"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Investidor). Só na tabela fre_cia_aberta_titular_valor_mobiliario."
+
+[[coluna]]
+nome = "pais_negociacao"
+nome_na_fonte = ["Pais_Negociacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pais_Negociacao). Só na tabela fre_cia_aberta_mercado_estrangeiro."
+
+[[coluna]]
+nome = "nome_mercado"
+nome_na_fonte = ["Mercado"]
+tipo = "string"
+descricao = "Nome do Mercado. Só na tabela fre_cia_aberta_mercado_estrangeiro."
+
+[[coluna]]
+nome = "administradora"
+nome_na_fonte = ["Administradora"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Administradora). Só na tabela fre_cia_aberta_mercado_estrangeiro."
+
+[[coluna]]
+nome = "data_inicio_listagem"
+nome_na_fonte = ["Data_Inicio_Listagem"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início de listagem. Só na tabela fre_cia_aberta_mercado_estrangeiro."
+
+[[coluna]]
+nome = "percentual"
+nome_na_fonte = ["Percentual"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual). Só na tabela fre_cia_aberta_mercado_estrangeiro."
+
+[[coluna]]
+nome = "descricao_segmento"
+nome_na_fonte = ["Descricao_Segmento"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Descricao_Segmento). Só na tabela fre_cia_aberta_mercado_estrangeiro."
+
+[[coluna]]
+nome = "descricao_proporcao_certificado"
+nome_na_fonte = ["Descricao_Proporcao_Certificado"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Descricao_Proporcao_Certificado). Só na tabela fre_cia_aberta_mercado_estrangeiro."
+
+[[coluna]]
+nome = "descricao_banco_depositario"
+nome_na_fonte = ["Descricao_Banco_Depositario"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Descricao_Banco_Depositario). Só na tabela fre_cia_aberta_mercado_estrangeiro."
+
+[[coluna]]
+nome = "descricao_instituicao_custodiante"
+nome_na_fonte = ["Descricao_Instituicao_Custodiante"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Descricao_Instituicao_Custodiante). Só na tabela fre_cia_aberta_mercado_estrangeiro."
+
+[[coluna]]
+nome = "preco_medio_ponderado_aquisicao"
+nome_na_fonte = ["Preco_Medio_Ponderado_Aquisicao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Preco_Medio_Ponderado_Aquisicao). Só na tabela fre_cia_aberta_acao_entregue."
+
+[[coluna]]
+nome = "preco_medio_ponderado_mercado"
+nome_na_fonte = ["Preco_Medio_Ponderado_Mercado"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Preco_Medio_Ponderado_Mercado). Só na tabela fre_cia_aberta_acao_entregue."
+
+[[coluna]]
+nome = "valor_diferenca_aquisicao_mercado"
+nome_na_fonte = ["Valor_Diferenca_Aquisicao_Mercado"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Diferenca_Aquisicao_Mercado). Só na tabela fre_cia_aberta_acao_entregue."
+
+[[coluna]]
+nome = "codigo_posicao"
+nome_na_fonte = ["Codigo_Posicao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Codigo_Posicao). Só na tabela fre_cia_aberta_empregado_PCD."
+
+[[coluna]]
+nome = "quantidade_norte"
+nome_na_fonte = ["Quantidade_Norte"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Norte). Só na tabela fre_cia_aberta_empregado_posicao_local."
+
+[[coluna]]
+nome = "quantidade_nordeste"
+nome_na_fonte = ["Quantidade_Nordeste"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Nordeste). Só na tabela fre_cia_aberta_empregado_posicao_local."
+
+[[coluna]]
+nome = "quantidade_centro_oeste"
+nome_na_fonte = ["Quantidade_Centro_Oeste"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Centro_Oeste). Só na tabela fre_cia_aberta_empregado_posicao_local."
+
+[[coluna]]
+nome = "quantidade_sudeste"
+nome_na_fonte = ["Quantidade_Sudeste"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Sudeste). Só na tabela fre_cia_aberta_empregado_posicao_local."
+
+[[coluna]]
+nome = "quantidade_sul"
+nome_na_fonte = ["Quantidade_Sul"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Sul). Só na tabela fre_cia_aberta_empregado_posicao_local."
+
+[[coluna]]
+nome = "quantidade_exterior"
+nome_na_fonte = ["Quantidade_Exterior"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Exterior). Só na tabela fre_cia_aberta_empregado_posicao_local."
+
+[[coluna]]
+nome = "valor_diluicao_potencial"
+nome_na_fonte = ["Diluicao_Potencial"]
+tipo = "decimal(18,5)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Diluicao_Potencial). Só na tabela fre_cia_aberta_remuneracao_acao."
+
+[[coluna]]
+nome = "preco_medio_ponderado_opcoes_em_aberto"
+nome_na_fonte = ["Preco_Medio_Ponderado_Opcoes_Em_Aberto"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Preco_Medio_Ponderado_Opcoes_Em_Aberto). Só na tabela fre_cia_aberta_remuneracao_acao."
+
+[[coluna]]
+nome = "preco_medio_ponderado_opcoes_perdidas"
+nome_na_fonte = ["Preco_Medio_Ponderado_Opcoes_Perdidas"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Preco_Medio_Ponderado_Opcoes_Perdidas). Só na tabela fre_cia_aberta_remuneracao_acao."
+
+[[coluna]]
+nome = "preco_medio_ponderado_opcoes_exercidas"
+nome_na_fonte = ["Preco_Medio_Ponderado_Opcoes_Exercidas"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Preco_Medio_Ponderado_Opcoes_Exercidas). Só na tabela fre_cia_aberta_remuneracao_acao."
+
+[[coluna]]
+nome = "valor_bonus_valor_minimo"
+nome_na_fonte = ["Bonus_Valor_Minimo"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Bonus_Valor_Minimo). Só na tabela fre_cia_aberta_remuneracao_variavel."
+
+[[coluna]]
+nome = "valor_bonus_valor_maximo"
+nome_na_fonte = ["Bonus_Valor_Maximo"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Bonus_Valor_Maximo). Só na tabela fre_cia_aberta_remuneracao_variavel."
+
+[[coluna]]
+nome = "valor_bonus_valor_metas_atingidas"
+nome_na_fonte = ["Bonus_Valor_Metas_Atingidas"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Bonus_Valor_Metas_Atingidas). Só na tabela fre_cia_aberta_remuneracao_variavel."
+
+[[coluna]]
+nome = "valor_bonus_valor_efetivo"
+nome_na_fonte = ["Bonus_Valor_Efetivo"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Bonus_Valor_Efetivo). Só na tabela fre_cia_aberta_remuneracao_variavel."
+
+[[coluna]]
+nome = "valor_participacao_valor_minimo"
+nome_na_fonte = ["Participacao_Valor_Minimo"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Participacao_Valor_Minimo). Só na tabela fre_cia_aberta_remuneracao_variavel."
+
+[[coluna]]
+nome = "valor_participacao_valor_maximo"
+nome_na_fonte = ["Participacao_Valor_Maximo"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Participacao_Valor_Maximo). Só na tabela fre_cia_aberta_remuneracao_variavel."
+
+[[coluna]]
+nome = "valor_participacao_valor_metas_atingidas"
+nome_na_fonte = ["Participacao_Valor_Metas_Atingidas"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Participacao_Valor_Metas_Atingidas). Só na tabela fre_cia_aberta_remuneracao_variavel."
+
+[[coluna]]
+nome = "valor_participacao_valor_efetivo"
+nome_na_fonte = ["Participacao_Valor_Efetivo"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Participacao_Valor_Efetivo). Só na tabela fre_cia_aberta_remuneracao_variavel."

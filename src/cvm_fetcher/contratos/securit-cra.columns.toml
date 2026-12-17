@@ -1,0 +1,1420 @@
+# Contrato de colunas do dataset cvm/securit-cra.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "securit-cra"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "cnpj_emissora"
+nome_na_fonte = ["CNPJ_Emissora"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_Emissora)."
+
+[[coluna]]
+nome = "data_referencia_documento"
+nome_na_fonte = ["Data_Referencia"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de referência do documento."
+
+[[coluna]]
+nome = "versao"
+nome_na_fonte = ["Versao"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "versão do documento"
+descricao = "Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação."
+
+[[coluna]]
+nome = "codigo_identificacao_certificado"
+nome_na_fonte = ["Codigo_Identificacao_Certificado"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Codigo_Identificacao_Certificado)."
+
+[[coluna]]
+nome = "data_entrega"
+nome_na_fonte = ["Data_Entrega"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de entrega/recebimento do documento. Só nas tabelas dfin_cra, inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "nome_emissora"
+nome_na_fonte = ["Nome_Emissora"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Emissora). Só na tabela dfin_cra."
+
+[[coluna]]
+nome = "nome_certificado"
+nome_na_fonte = ["Nome_Certificado"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Certificado). Só na tabela dfin_cra."
+
+[[coluna]]
+nome = "link_download"
+nome_na_fonte = ["Link_Download"]
+tipo = "string"
+descricao = "Endereço para download do documento. Só na tabela dfin_cra."
+
+[[coluna]]
+nome = "parecer_auditor"
+nome_na_fonte = ["Parecer_Auditor"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Parecer_Auditor). Só na tabela dfin_cra."
+
+[[coluna]]
+nome = "valor_ativo"
+nome_na_fonte = ["Ativo"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ativo). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_direitos_creditorios"
+nome_na_fonte = ["Direitos_Creditorios"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direitos_Creditorios). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_creditos_a_vencer_sem_parcelas_atraso"
+nome_na_fonte = ["Creditos_A_Vencer_Sem_Parcelas_Atraso"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Creditos_A_Vencer_Sem_Parcelas_Atraso). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_creditos_a_vencer_com_parcelas_atraso"
+nome_na_fonte = ["Creditos_A_Vencer_Com_Parcelas_Atraso"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Creditos_A_Vencer_Com_Parcelas_Atraso). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_creditos_vencidos"
+nome_na_fonte = ["Creditos_Vencidos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Creditos_Vencidos). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_reducao_valor_recuperacao"
+nome_na_fonte = ["Reducao_Valor_Recuperacao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Reducao_Valor_Recuperacao). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_caixa_equivalentes"
+nome_na_fonte = ["Caixa_Equivalentes"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Caixa_Equivalentes). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_caixa_titulos_publicos_federais"
+nome_na_fonte = ["Caixa_Titulos_Publicos_Federais"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Caixa_Titulos_Publicos_Federais). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_caixa_cotas_fundos"
+nome_na_fonte = ["Caixa_Cotas_Fundos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Caixa_Cotas_Fundos). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_caixa_operacoes_compromissadas"
+nome_na_fonte = ["Caixa_Operacoes_Compromissadas"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Caixa_Operacoes_Compromissadas). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_caixa_outros"
+nome_na_fonte = ["Caixa_Outros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Caixa_Outros). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_ativo_derivativos"
+nome_na_fonte = ["Ativo_Derivativos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ativo_Derivativos). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_ativo_contratos_termo"
+nome_na_fonte = ["Ativo_Contratos_Termo"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ativo_Contratos_Termo). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_ativo_futuros"
+nome_na_fonte = ["Ativo_Futuros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ativo_Futuros). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_ativo_opcoes"
+nome_na_fonte = ["Ativo_Opcoes"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ativo_Opcoes). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_ativo_swap"
+nome_na_fonte = ["Ativo_Swap"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Ativo_Swap). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_outros_ativos"
+nome_na_fonte = ["Outros_Ativos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outros_Ativos). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_passivo"
+nome_na_fonte = ["Passivo"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Passivo). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_passivo_derivativos"
+nome_na_fonte = ["Passivo_Derivativos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Passivo_Derivativos). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_passivo_contratos_termo"
+nome_na_fonte = ["Passivo_Contratos_Termo"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Passivo_Contratos_Termo). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_passivo_futuros"
+nome_na_fonte = ["Passivo_Futuros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Passivo_Futuros). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_passivo_opcoes"
+nome_na_fonte = ["Passivo_Opcoes"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Passivo_Opcoes). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_passivo_swap"
+nome_na_fonte = ["Passivo_Swap"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Passivo_Swap). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_atualizado_emissao"
+nome_na_fonte = ["Valor_Atualizado_Emissao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Atualizado_Emissao). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_reducao_valor_emissao"
+nome_na_fonte = ["Reducao_Valor_Emissao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Reducao_Valor_Emissao). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_outros_passivos"
+nome_na_fonte = ["Outros_Passivos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outros_Passivos). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "valor_companhia_securitizadora_emissora"
+nome_na_fonte = ["Companhia_Securitizadora_Emissora"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Companhia_Securitizadora_Emissora). Só na tabela inf_mensal_cra_ativo_passivo."
+
+[[coluna]]
+nome = "tipo"
+nome_na_fonte = ["Tipo"]
+tipo = "string"
+descricao = "Tipo. Só na tabela inf_mensal_cra_cedente_devedor."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. Só na tabela inf_mensal_cra_cedente_devedor."
+
+[[coluna]]
+nome = "percentual"
+nome_na_fonte = ["Percentual"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual). Só na tabela inf_mensal_cra_cedente_devedor."
+
+[[coluna]]
+nome = "classe"
+nome_na_fonte = ["Classe"]
+tipo = "string"
+descricao = "Classe. Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "numero_serie"
+nome_na_fonte = ["Numero_Serie"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "séries"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Numero_Serie). Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "tipo_oferta"
+nome_na_fonte = ["Tipo_Oferta"]
+tipo = "string"
+descricao = "Tipo da Oferta: se primária, secundária ou mista. Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "codigo_cetip"
+nome_na_fonte = ["Codigo_CETIP"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Codigo_CETIP). Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "codigo_isin"
+nome_na_fonte = ["Codigo_ISIN"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Codigo_ISIN). Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "data_vencimento"
+nome_na_fonte = ["Data_Vencimento"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de Vencimento. Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["Situacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Situacao). Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "valor_total_integralizado"
+nome_na_fonte = ["Valor_Total_Integralizado"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Total_Integralizado). Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "taxa_juros"
+nome_na_fonte = ["Taxa_Juros"]
+tipo = "string"
+descricao = "Taxa de juros. Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "pagamento_periodicidade"
+nome_na_fonte = ["Pagamento_Periodicidade"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Periodicidade). Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "pagamento_mes_base"
+nome_na_fonte = ["Pagamento_Mes_Base"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Mes_Base). Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "quantidade_certificados"
+nome_na_fonte = ["Quantidade_Certificados"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Certificados). Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "valor_certificados"
+nome_na_fonte = ["Valor_Certificados"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Valor_Certificados). Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "valor_rendimentos"
+nome_na_fonte = ["Rendimentos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Rendimentos). Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "valor_amortizacoes"
+nome_na_fonte = ["Amortizacoes"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Amortizacoes). Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "rentabilidade"
+nome_na_fonte = ["Rentabilidade"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Rentabilidade). Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "classificacao_risco_atualizacao"
+nome_na_fonte = ["Classificacao_Risco_Atual"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Classificacao_Risco_Atual). Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "indice_subordinacao_minimo"
+nome_na_fonte = ["Indice_Subordinacao_Minimo"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Indice_Subordinacao_Minimo). Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "indice_subordinacao_data_base"
+nome_na_fonte = ["Indice_Subordinacao_Data_Base"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Indice_Subordinacao_Data_Base). Só na tabela inf_mensal_cra_classe."
+
+[[coluna]]
+nome = "valor_mercado_termo_juros"
+nome_na_fonte = ["Mercado_Termo_Juros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Mercado_Termo_Juros). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_mercado_termo_commodities_agricolas"
+nome_na_fonte = ["Mercado_Termo_Commodities_Agricolas"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Mercado_Termo_Commodities_Agricolas). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_mercado_termo_cambio"
+nome_na_fonte = ["Mercado_Termo_Cambio"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Mercado_Termo_Cambio). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_mercado_termo_outros"
+nome_na_fonte = ["Mercado_Termo_Outros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Mercado_Termo_Outros). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_futuros_juros"
+nome_na_fonte = ["Futuros_Juros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Futuros_Juros). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_futuros_commodities_agricolas"
+nome_na_fonte = ["Futuros_Commodities_Agricolas"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Futuros_Commodities_Agricolas). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_futuros_cambio"
+nome_na_fonte = ["Futuros_Cambio"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Futuros_Cambio). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_futuros_outros"
+nome_na_fonte = ["Futuros_Outros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Futuros_Outros). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_opcoes_juros"
+nome_na_fonte = ["Opcoes_Juros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Opcoes_Juros). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_opcoes_commodities_agricolas"
+nome_na_fonte = ["Opcoes_Commodities_Agricolas"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Opcoes_Commodities_Agricolas). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_opcoes_cambio"
+nome_na_fonte = ["Opcoes_Cambio"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Opcoes_Cambio). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_opcoes_outros"
+nome_na_fonte = ["Opcoes_Outros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Opcoes_Outros). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_swap_juros"
+nome_na_fonte = ["Swap_Juros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Swap_Juros). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_swap_commodities_agricolas"
+nome_na_fonte = ["Swap_Commodities_Agricolas"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Swap_Commodities_Agricolas). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_swap_cambio"
+nome_na_fonte = ["Swap_Cambio"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Swap_Cambio). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_swap_outros"
+nome_na_fonte = ["Swap_Outros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Swap_Outros). Só na tabela inf_mensal_cra_derivativos."
+
+[[coluna]]
+nome = "valor_pagamento_despesas"
+nome_na_fonte = ["Pagamento_Despesas"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Despesas). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_despesas_ate30dias"
+nome_na_fonte = ["Pagamento_Despesas_Ate30Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Despesas_Ate30Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_despesas_31a60dias"
+nome_na_fonte = ["Pagamento_Despesas_31a60Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Despesas_31a60Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_despesas_61a90dias"
+nome_na_fonte = ["Pagamento_Despesas_61a90Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Despesas_61a90Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_despesas_91a120dias"
+nome_na_fonte = ["Pagamento_Despesas_91a120Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Despesas_91a120Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_despesas_121a150dias"
+nome_na_fonte = ["Pagamento_Despesas_121a150Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Despesas_121a150Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_despesas_151a180dias"
+nome_na_fonte = ["Pagamento_Despesas_151a180Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Despesas_151a180Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_despesas_181a360dias"
+nome_na_fonte = ["Pagamento_Despesas_181a360Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Despesas_181a360Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_despesas_acima361dias"
+nome_na_fonte = ["Pagamento_Despesas_Acima361Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Despesas_Acima361Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_investidores"
+nome_na_fonte = ["Pagamento_Investidores"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Investidores). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_investidores_ate30dias"
+nome_na_fonte = ["Pagamento_Investidores_Ate30Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Investidores_Ate30Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_investidores_31a60dias"
+nome_na_fonte = ["Pagamento_Investidores_31a60Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Investidores_31a60Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_investidores_61a90dias"
+nome_na_fonte = ["Pagamento_Investidores_61a90Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Investidores_61a90Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_investidores_91a120dias"
+nome_na_fonte = ["Pagamento_Investidores_91a120Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Investidores_91a120Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_investidores_121a150dias"
+nome_na_fonte = ["Pagamento_Investidores_121a150Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Investidores_121a150Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_investidores_151a180dias"
+nome_na_fonte = ["Pagamento_Investidores_151a180Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Investidores_151a180Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_investidores_181a360dias"
+nome_na_fonte = ["Pagamento_Investidores_181a360Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Investidores_181a360Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_pagamento_investidores_acima361dias"
+nome_na_fonte = ["Pagamento_Investidores_Acima361Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamento_Investidores_Acima361Dias). Só na tabela inf_mensal_cra_desembolso."
+
+[[coluna]]
+nome = "valor_parcelas_atraso"
+nome_na_fonte = ["Parcelas_Atraso"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Parcelas_Atraso). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_receber"
+nome_na_fonte = ["Direitos_Creditorios_Receber"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direitos_Creditorios_Receber). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_receber_producao"
+nome_na_fonte = ["Direitos_Creditorios_Receber_Producao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direitos_Creditorios_Receber_Producao). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_receber_comercializacao"
+nome_na_fonte = ["Direitos_Creditorios_Receber_Comercializacao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direitos_Creditorios_Receber_Comercializacao). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_receber_beneficiamento"
+nome_na_fonte = ["Direitos_Creditorios_Receber_Beneficiamento"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direitos_Creditorios_Receber_Beneficiamento). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_receber_industrializacao"
+nome_na_fonte = ["Direitos_Creditorios_Receber_Industrializacao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direitos_Creditorios_Receber_Industrializacao). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_receber_producao_insumos"
+nome_na_fonte = ["Direitos_Creditorios_Receber_Producao_Insumos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direitos_Creditorios_Receber_Producao_Insumos). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_receber_comercializacao_insumos"
+nome_na_fonte = ["Direitos_Creditorios_Receber_Comercializacao_Insumos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direitos_Creditorios_Receber_Comercializacao_Insumos). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_receber_beneficiamento_insumos"
+nome_na_fonte = ["Direitos_Creditorios_Receber_Beneficiamento_Insumos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direitos_Creditorios_Receber_Beneficiamento_Insumos). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_receber_industrializacao_insumos"
+nome_na_fonte = ["Direitos_Creditorios_Receber_Industrializacao_Insumos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direitos_Creditorios_Receber_Industrializacao_Insumos). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_receber_producao_maquinas"
+nome_na_fonte = ["Direitos_Creditorios_Receber_Producao_Maquinas"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direitos_Creditorios_Receber_Producao_Maquinas). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_receber_comercializacao_maquinas"
+nome_na_fonte = ["Direitos_Creditorios_Receber_Comercializacao_Maquinas"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direitos_Creditorios_Receber_Comercializacao_Maquinas). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_receber_beneficiamento_maquinas"
+nome_na_fonte = ["Direitos_Creditorios_Receber_Beneficiamento_Maquinas"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direitos_Creditorios_Receber_Beneficiamento_Maquinas). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_receber_industrializacao_maquinas"
+nome_na_fonte = ["Direitos_Creditorios_Receber_Industrializacao_Maquinas"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Direitos_Creditorios_Receber_Industrializacao_Maquinas). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "concentracao"
+nome_na_fonte = ["Concentracao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Concentracao). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_a_vencer"
+nome_na_fonte = ["A_Vencer"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (A_Vencer). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_a_vencer_ate30dias"
+nome_na_fonte = ["A_Vencer_Ate30Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (A_Vencer_Ate30Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_a_vencer_31a60dias"
+nome_na_fonte = ["A_Vencer_31a60Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (A_Vencer_31a60Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_a_vencer_61a90dias"
+nome_na_fonte = ["A_Vencer_61a90Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (A_Vencer_61a90Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_a_vencer_91a120dias"
+nome_na_fonte = ["A_Vencer_91a120Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (A_Vencer_91a120Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_a_vencer_121a150dias"
+nome_na_fonte = ["A_Vencer_121a150Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (A_Vencer_121a150Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_a_vencer_151a180dias"
+nome_na_fonte = ["A_Vencer_151a180Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (A_Vencer_151a180Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_a_vencer_181a360dias"
+nome_na_fonte = ["A_Vencer_181a360Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (A_Vencer_181a360Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_a_vencer_acima361dias"
+nome_na_fonte = ["A_Vencer_Acima361Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (A_Vencer_Acima361Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_nao_pagos"
+nome_na_fonte = ["Nao_Pagos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nao_Pagos). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_nao_pagos_ate30dias"
+nome_na_fonte = ["Nao_Pagos_Ate30Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nao_Pagos_Ate30Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_nao_pagos_31a60dias"
+nome_na_fonte = ["Nao_Pagos_31a60Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nao_Pagos_31a60Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_nao_pagos_61a90dias"
+nome_na_fonte = ["Nao_Pagos_61a90Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nao_Pagos_61a90Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_nao_pagos_91a120dias"
+nome_na_fonte = ["Nao_Pagos_91a120Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nao_Pagos_91a120Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_nao_pagos_121a150dias"
+nome_na_fonte = ["Nao_Pagos_121a150Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nao_Pagos_121a150Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_nao_pagos_151a180dias"
+nome_na_fonte = ["Nao_Pagos_151a180Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nao_Pagos_151a180Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_nao_pagos_181a360dias"
+nome_na_fonte = ["Nao_Pagos_181a360Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nao_Pagos_181a360Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_nao_pagos_acima361dias"
+nome_na_fonte = ["Nao_Pagos_Acima361Dias"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nao_Pagos_Acima361Dias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_pre_pagamentos"
+nome_na_fonte = ["Pre_Pagamentos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pre_Pagamentos). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_pre_pagamento_lastro"
+nome_na_fonte = ["Pre_Pagamento_Lastro"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pre_Pagamento_Lastro). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "pre_pagamento_impacto"
+nome_na_fonte = ["Pre_Pagamento_Impacto"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pre_Pagamento_Impacto). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_dividas_emissor_securitizadora"
+nome_na_fonte = ["Dividas_Emissor_Securitizadora"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Dividas_Emissor_Securitizadora). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "percentual_coobrigacao_cedentes"
+nome_na_fonte = ["Percentual_Coobrigacao_Cedentes"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Coobrigacao_Cedentes). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "percentual_outras_garantias"
+nome_na_fonte = ["Percentual_Outras_Garantias"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Outras_Garantias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "percentual_garantias_exceto_coobrigacao"
+nome_na_fonte = ["Percentual_Garantias_Exceto_Coobrigacao"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Percentual_Garantias_Exceto_Coobrigacao). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "periodicidade_avaliacao_garantias"
+nome_na_fonte = ["Periodicidade_Avaliacao_Garantias"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Periodicidade_Avaliacao_Garantias). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "duration_carteira"
+nome_na_fonte = ["Duration_Carteira"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Duration_Carteira). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_relacao_total_emissao"
+nome_na_fonte = ["Relacao_Total_Emissao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Relacao_Total_Emissao). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "outras_consideracoes"
+nome_na_fonte = ["Outras_Consideracoes"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Consideracoes). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_maior_devedor"
+nome_na_fonte = ["Maior_Devedor"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Maior_Devedor). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_cinco_maiores_devedores"
+nome_na_fonte = ["Cinco_Maiores_Devedores"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Cinco_Maiores_Devedores). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_dez_maiores_devedores"
+nome_na_fonte = ["Dez_Maiores_Devedores"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Dez_Maiores_Devedores). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_vinte_maiores_devedores"
+nome_na_fonte = ["Vinte_Maiores_Devedores"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Vinte_Maiores_Devedores). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_maior_cedente"
+nome_na_fonte = ["Maior_Cedente"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Maior_Cedente). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_cinco_maiores_cedentes"
+nome_na_fonte = ["Cinco_Maiores_Cedentes"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Cinco_Maiores_Cedentes). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_dez_maiores_cedentes"
+nome_na_fonte = ["Dez_Maiores_Cedentes"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Dez_Maiores_Cedentes). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_vinte_maiores_cedentes"
+nome_na_fonte = ["Vinte_Maiores_Cedentes"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Vinte_Maiores_Cedentes). Só na tabela inf_mensal_cra_direitos_creditorios."
+
+[[coluna]]
+nome = "valor_recebimentos_direitos_creditorios"
+nome_na_fonte = ["Recebimentos_Direitos_Creditorios"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Recebimentos_Direitos_Creditorios). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "valor_pagamentos_despesas"
+nome_na_fonte = ["Pagamentos_Despesas"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamentos_Despesas). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "valor_pagamentos_senior"
+nome_na_fonte = ["Pagamentos_Classe_Senior"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamentos_Classe_Senior). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "valor_pagamentos_senior_amortizacao_principal"
+nome_na_fonte = ["Pagamentos_Classe_Senior_Amortizacao_Principal"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamentos_Classe_Senior_Amortizacao_Principal). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "valor_pagamentos_senior_juros"
+nome_na_fonte = ["Pagamentos_Classe_Senior_Juros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamentos_Classe_Senior_Juros). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "valor_pagamentos_subordinada_mezanino"
+nome_na_fonte = ["Pagamentos_Classe_Subordinada_Mezanino"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamentos_Classe_Subordinada_Mezanino). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "valor_pagamentos_subordinada_mezanino_amortizacao_principal"
+nome_na_fonte = ["Pagamentos_Classe_Subordinada_Mezanino_Amortizacao_Principal"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamentos_Classe_Subordinada_Mezanino_Amortizacao_Principal). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "valor_pagamentos_subordinada_mezanino_juros"
+nome_na_fonte = ["Pagamentos_Classe_Subordinada_Mezanino_Juros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamentos_Classe_Subordinada_Mezanino_Juros). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "valor_pagamentos_subordinada_junior"
+nome_na_fonte = ["Pagamentos_Classe_Subordinada_Junior"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamentos_Classe_Subordinada_Junior). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "valor_pagamentos_subordinada_junior_amortizacao_principal"
+nome_na_fonte = ["Pagamentos_Classe_Subordinada_Junior_Amortizacao_Principal"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamentos_Classe_Subordinada_Junior_Amortizacao_Principal). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "valor_pagamentos_subordinada_junior_juros"
+nome_na_fonte = ["Pagamentos_Classe_Subordinada_Junior_Juros"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pagamentos_Classe_Subordinada_Junior_Juros). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "valor_recebimentos_alienacao_caixa"
+nome_na_fonte = ["Recebimentos_Alienacao_Caixa"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Recebimentos_Alienacao_Caixa). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "valor_aquisicao_caixa"
+nome_na_fonte = ["Aquisicao_Caixa"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Aquisicao_Caixa). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "valor_aquisicao_novos_direitos_creditorios"
+nome_na_fonte = ["Aquisicao_Novos_Direitos_Creditorios"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Aquisicao_Novos_Direitos_Creditorios). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "valor_outros_recebimentos"
+nome_na_fonte = ["Outros_Recebimentos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outros_Recebimentos). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "valor_outros_pagamentos"
+nome_na_fonte = ["Outros_Pagamentos"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outros_Pagamentos). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "variacao_liquida_caixa"
+nome_na_fonte = ["Variacao_Liquida_Caixa"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Variacao_Liquida_Caixa). Só na tabela inf_mensal_cra_fluxo_caixa."
+
+[[coluna]]
+nome = "companhia_emissora"
+nome_na_fonte = ["Companhia_Emissora"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Companhia_Emissora). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "agente_fiduciario"
+nome_na_fonte = ["Agente_Fiduciario"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Agente_Fiduciario). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "cnpj_agente_fiduciario"
+nome_na_fonte = ["CNPJ_Agente_Fiduciario"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_Agente_Fiduciario). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "nome_custodiante"
+nome_na_fonte = ["Custodiante"]
+tipo = "string"
+descricao = "Nome do Custodiante. Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "cnpj_custodiante"
+nome_na_fonte = ["CNPJ_Custodiante"]
+tipo = "string"
+descricao = "CNPJ do Custodiante. Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "instituicao_regime_fiduciario"
+nome_na_fonte = ["Instituicao_Regime_Fiduciario"]
+tipo = "bool"
+verdadeiro = ["Sim"]
+falso = ["Não"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Instituicao_Regime_Fiduciario). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "revolvencia"
+nome_na_fonte = ["Revolvencia"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Revolvencia). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "numero_emissao"
+nome_na_fonte = ["Numero_Emissao"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Numero_Emissao). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "nome_emissao"
+nome_na_fonte = ["Nome_Emissao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Nome_Emissao). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "quantidade_series"
+nome_na_fonte = ["Quantidade_Series"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "séries"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Quantidade_Series). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "data_emissao"
+nome_na_fonte = ["Data_Emissao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de Emissão. Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "tipo_lastro"
+nome_na_fonte = ["Tipo_Lastro"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Lastro). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "detalhamento_lastro"
+nome_na_fonte = ["Detalhamento_Lastro"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Detalhamento_Lastro). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "sobrecolateralizacao"
+nome_na_fonte = ["Sobrecolateralizacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Sobrecolateralizacao). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "outras_caracteristicas_emissao"
+nome_na_fonte = ["Outras_Caracteristicas_Emissao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Outras_Caracteristicas_Emissao). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "cadeia_producao"
+nome_na_fonte = ["Cadeia_Producao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Cadeia_Producao). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "tipo_segmento"
+nome_na_fonte = ["Tipo_Segmento"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Segmento). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "especificacao_tipo_segmento"
+nome_na_fonte = ["Especificacao_Tipo_Segmento"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Especificacao_Tipo_Segmento). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "tipo_retencao_risco"
+nome_na_fonte = ["Tipo_Retencao_Risco"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Retencao_Risco). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "valor_retentor_risco"
+nome_na_fonte = ["Retentor_Risco"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Retentor_Risco). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "agencia_classificadora"
+nome_na_fonte = ["Agencia_Classificadora"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Agencia_Classificadora). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "cnpj_agencia_classificadora"
+nome_na_fonte = ["CNPJ_Agencia_Classificadora"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_Agencia_Classificadora). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "data_ultima_classificacao"
+nome_na_fonte = ["Data_Ultima_Classificacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Ultima_Classificacao). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "recomposicao_indice"
+nome_na_fonte = ["Recomposicao_Indice"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Recomposicao_Indice). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "valor_patrimonio_liquido_emissao"
+nome_na_fonte = ["Patrimonio_Liquido_Emissao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Patrimonio_Liquido_Emissao). Só na tabela inf_mensal_cra_geral."
+
+[[coluna]]
+nome = "desempenho_emissao"
+nome_na_fonte = ["Desempenho_Emissao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Desempenho_Emissao). Só na tabela inf_mensal_cra_geral."

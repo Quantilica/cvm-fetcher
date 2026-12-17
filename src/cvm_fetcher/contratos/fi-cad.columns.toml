@@ -1,0 +1,604 @@
+# Contrato de colunas do dataset cvm/fi-cad.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "fi-cad"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "data_registro"
+nome_na_fonte = ["DT_REG", "Data_Registro"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de registro. Presente em 22 das 23 tabelas do dataset."
+
+[[coluna]]
+nome = "cnpj_fundo"
+nome_na_fonte = ["CNPJ_FUNDO", "CNPJ_Fundo"]
+tipo = "string"
+descricao = "CNPJ do fundo. Presente em 21 das 23 tabelas do dataset."
+
+[[coluna]]
+nome = "denominacao_social"
+nome_na_fonte = ["DENOM_SOCIAL", "Denominacao_Social"]
+tipo = "string"
+descricao = "Denominação Social. Presente em 5 das 23 tabelas do dataset."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["SIT", "Situacao"]
+tipo = "string"
+descricao = "Situação. Presente em 5 das 23 tabelas do dataset."
+
+[[coluna]]
+nome = "data_inicio_situacao"
+nome_na_fonte = ["DT_INI_SIT", "Data_Inicio_Situacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data início da situação. Presente em 5 das 23 tabelas do dataset."
+
+[[coluna]]
+nome = "data_constituicao"
+nome_na_fonte = ["DT_CONST", "Data_Constituicao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de constituição. Só nas tabelas cad_fi, registro_classe, registro_fundo, registro_subclasse."
+
+[[coluna]]
+nome = "codigo_cvm"
+nome_na_fonte = ["CD_CVM", "Codigo_CVM"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código CVM. Só nas tabelas cad_fi, registro_classe, registro_fundo, registro_subclasse."
+
+[[coluna]]
+nome = "forma_condominio"
+nome_na_fonte = ["CONDOM", "Forma_Condominio"]
+tipo = "string"
+descricao = "Forma de condomínio. Só nas tabelas cad_fi, cad_fi_hist_condom, registro_classe, registro_subclasse."
+
+[[coluna]]
+nome = "fundo_exclusivo"
+nome_na_fonte = ["Exclusivo", "FUNDO_EXCLUSIVO"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se é fundo exclusivo. Só nas tabelas cad_fi, cad_fi_hist_exclusivo, registro_classe, registro_subclasse."
+
+[[coluna]]
+nome = "publico_alvo"
+nome_na_fonte = ["PUBLICO_ALVO", "Publico_Alvo"]
+tipo = "string"
+descricao = "Público-alvo. Só nas tabelas cad_fi, cad_fi_hist_publico_alvo, registro_classe, registro_subclasse."
+
+[[coluna]]
+nome = "data_inicio_exercicio_social"
+nome_na_fonte = ["DT_INI_EXERC", "Data_Inicio_Exercicio_Social"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data início do exercício social. Só nas tabelas cad_fi, cad_fi_hist_exerc_social, registro_fundo."
+
+[[coluna]]
+nome = "data_fim_exercicio_social"
+nome_na_fonte = ["DT_FIM_EXERC", "Data_Fim_Exercicio_Social"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data fim do exercício social. Só nas tabelas cad_fi, cad_fi_hist_exerc_social, registro_fundo."
+
+[[coluna]]
+nome = "tributacao_longo_prazo"
+nome_na_fonte = ["TRIB_LPRAZO", "Tributacao_Longo_Prazo"]
+tipo = "string"
+descricao = "Indica se possui tributação de longo prazo. Só nas tabelas cad_fi, cad_fi_hist_trib_lprazo, registro_classe."
+
+[[coluna]]
+nome = "valor_patrimonio_liquido"
+nome_na_fonte = ["Patrimonio_Liquido", "VL_PATRIM_LIQ"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do patrimônio líquido. Só nas tabelas cad_fi, registro_classe, registro_fundo."
+
+[[coluna]]
+nome = "data_patrimonio_liquido"
+nome_na_fonte = ["DT_PATRIM_LIQ", "Data_Patrimonio_Liquido"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do patrimônio líquido. Só nas tabelas cad_fi, registro_classe, registro_fundo."
+
+[[coluna]]
+nome = "nome_diretor"
+nome_na_fonte = ["DIRETOR", "Diretor"]
+tipo = "string"
+descricao = "Nome do Diretor Responsável. Só nas tabelas cad_fi, cad_fi_hist_diretor_resp, registro_fundo."
+
+[[coluna]]
+nome = "cnpj_administrador"
+nome_na_fonte = ["CNPJ_ADMIN", "CNPJ_Administrador"]
+tipo = "string"
+descricao = "CNPJ do Administrador. Só nas tabelas cad_fi, cad_fi_hist_admin, registro_fundo."
+
+[[coluna]]
+nome = "nome_administrador"
+nome_na_fonte = ["ADMIN", "Administrador"]
+tipo = "string"
+descricao = "Nome do Administrador. Só nas tabelas cad_fi, cad_fi_hist_admin, registro_fundo."
+
+[[coluna]]
+nome = "tipo_pessoa_gestor"
+nome_na_fonte = ["PF_PJ_GESTOR", "Tipo_Pessoa_Gestor"]
+tipo = "string"
+descricao = "Indica se o gestor é pessoa física ou jurídica. Só nas tabelas cad_fi, cad_fi_hist_gestor, registro_fundo."
+
+[[coluna]]
+nome = "cpf_cnpj_gestor"
+nome_na_fonte = ["CPF_CNPJ_GESTOR", "CPF_CNPJ_Gestor"]
+tipo = "string"
+descricao = "Informa o código de identificação do gestor pessoa física ou jurídica. Só nas tabelas cad_fi, cad_fi_hist_gestor, registro_fundo."
+
+[[coluna]]
+nome = "nome_gestor"
+nome_na_fonte = ["GESTOR", "Gestor"]
+tipo = "string"
+descricao = "Nome do Gestor. Só nas tabelas cad_fi, cad_fi_hist_gestor, registro_fundo."
+
+[[coluna]]
+nome = "cnpj_auditor"
+nome_na_fonte = ["CNPJ_AUDITOR", "CNPJ_Auditor"]
+tipo = "string"
+descricao = "CNPJ do Auditor. Só nas tabelas cad_fi, cad_fi_hist_auditor, registro_classe."
+
+[[coluna]]
+nome = "nome_auditor"
+nome_na_fonte = ["AUDITOR", "Auditor"]
+tipo = "string"
+descricao = "Nome do Auditor. Só nas tabelas cad_fi, cad_fi_hist_auditor, registro_classe."
+
+[[coluna]]
+nome = "cnpj_custodiante"
+nome_na_fonte = ["CNPJ_CUSTODIANTE", "CNPJ_Custodiante"]
+tipo = "string"
+descricao = "CNPJ do Custodiante. Só nas tabelas cad_fi, cad_fi_hist_custodiante, registro_classe."
+
+[[coluna]]
+nome = "nome_custodiante"
+nome_na_fonte = ["CUSTODIANTE", "Custodiante"]
+tipo = "string"
+descricao = "Nome do Custodiante. Só nas tabelas cad_fi, cad_fi_hist_custodiante, registro_classe."
+
+[[coluna]]
+nome = "cnpj_controlador"
+nome_na_fonte = ["CNPJ_CONTROLADOR", "CNPJ_Controlador"]
+tipo = "string"
+descricao = "CNPJ do Controlador. Só nas tabelas cad_fi, cad_fi_hist_controlador, registro_classe."
+
+[[coluna]]
+nome = "nome_controlador"
+nome_na_fonte = ["CONTROLADOR", "Controlador"]
+tipo = "string"
+descricao = "Nome do Controlador. Só nas tabelas cad_fi, cad_fi_hist_controlador, registro_classe."
+
+[[coluna]]
+nome = "tipo_fundo"
+nome_na_fonte = ["TP_FUNDO", "Tipo_Fundo"]
+tipo = "string"
+descricao = "Tipo de fundo. Só nas tabelas cad_fi, registro_fundo."
+
+[[coluna]]
+nome = "data_cancelamento"
+nome_na_fonte = ["DT_CANCEL", "Data_Cancelamento"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de cancelamento. Só nas tabelas cad_fi, registro_fundo."
+
+[[coluna]]
+nome = "classe"
+nome_na_fonte = ["CLASSE"]
+tipo = "string"
+descricao = "Classe. Só nas tabelas cad_fi, cad_fi_hist_classe."
+
+[[coluna]]
+nome = "data_inicio_classe"
+nome_na_fonte = ["DT_INI_CLASSE"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início na classe. Só nas tabelas cad_fi, cad_fi_hist_classe."
+
+[[coluna]]
+nome = "rentabilidade_fundo"
+nome_na_fonte = ["RENTAB_FUNDO"]
+tipo = "string"
+descricao = "Forma de rentabilidade do fundo (indicador de desempenho). Só nas tabelas cad_fi, cad_fi_hist_rentab."
+
+[[coluna]]
+nome = "fundo_cotas"
+nome_na_fonte = ["FUNDO_COTAS"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se é fundo de cotas. Só nas tabelas cad_fi, cad_fi_hist_fic."
+
+[[coluna]]
+nome = "entidade_investimento"
+nome_na_fonte = ["ENTID_INVEST", "Entidade_Investimento"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o fundo é entidade de investimento. Só nas tabelas cad_fi, registro_classe."
+
+[[coluna]]
+nome = "taxa_performance"
+nome_na_fonte = ["TAXA_PERFM", "VL_TAXA_PERFM"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de performance. Só nas tabelas cad_fi, cad_fi_hist_taxa_perfm."
+
+[[coluna]]
+nome = "informacao_taxa_performance"
+nome_na_fonte = ["DS_TAXA_PERFM", "INF_TAXA_PERFM"]
+tipo = "string"
+descricao = "Informações Adicionais (Taxa de performance). Só nas tabelas cad_fi, cad_fi_hist_taxa_perfm."
+
+[[coluna]]
+nome = "taxa_administracao"
+nome_na_fonte = ["TAXA_ADM"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de administração. Só nas tabelas cad_fi, cad_fi_hist_taxa_adm."
+
+[[coluna]]
+nome = "informacao_taxa_administracao"
+nome_na_fonte = ["INF_TAXA_ADM"]
+tipo = "string"
+descricao = "Informações Adicionais (Taxa de administração). Só nas tabelas cad_fi, cad_fi_hist_taxa_adm."
+
+[[coluna]]
+nome = "permitido_aplicacao_cem_por_cento_exterior"
+nome_na_fonte = ["INVEST_CEMPR_EXTER", "Permitido_Aplicacao_CemPorCento_Exterior"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o fundo pode aplicar 100% dos recursos no exterior. Só nas tabelas cad_fi, registro_classe."
+
+[[coluna]]
+nome = "classificacao_anbima"
+nome_na_fonte = ["CLASSE_ANBIMA", "Classificacao_Anbima"]
+tipo = "string"
+descricao = "Classificação de Fundos regulados ANBIMA. Só nas tabelas cad_fi, registro_classe."
+
+[[coluna]]
+nome = "codigo_registro_fundo"
+nome_na_fonte = ["ID_Registro_Fundo"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (ID_Registro_Fundo). Só nas tabelas registro_classe, registro_fundo."
+
+[[coluna]]
+nome = "codigo_registro_classe"
+nome_na_fonte = ["ID_Registro_Classe"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (ID_Registro_Classe). Só nas tabelas registro_classe, registro_subclasse."
+
+[[coluna]]
+nome = "data_inicio"
+nome_na_fonte = ["Data_Inicio"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Inicio). Só nas tabelas registro_classe, registro_subclasse."
+
+[[coluna]]
+nome = "data_inicio_atividade"
+nome_na_fonte = ["DT_INI_ATIV"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início de atividade. Só na tabela cad_fi."
+
+[[coluna]]
+nome = "data_inicio_administrador"
+nome_na_fonte = ["DT_INI_ADMIN"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_ADMIN). Só na tabela cad_fi_hist_admin."
+
+[[coluna]]
+nome = "data_fim_administrador"
+nome_na_fonte = ["DT_FIM_ADMIN"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_ADMIN). Só na tabela cad_fi_hist_admin."
+
+[[coluna]]
+nome = "data_inicio_auditor"
+nome_na_fonte = ["DT_INI_AUDITOR"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_AUDITOR). Só na tabela cad_fi_hist_auditor."
+
+[[coluna]]
+nome = "data_fim_auditor"
+nome_na_fonte = ["DT_FIM_AUDITOR"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_AUDITOR). Só na tabela cad_fi_hist_auditor."
+
+[[coluna]]
+nome = "data_fim_classe"
+nome_na_fonte = ["DT_FIM_CLASSE"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_CLASSE). Só na tabela cad_fi_hist_classe."
+
+[[coluna]]
+nome = "data_inicio_condominio"
+nome_na_fonte = ["DT_INI_CONDOM"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_CONDOM). Só na tabela cad_fi_hist_condom."
+
+[[coluna]]
+nome = "data_fim_condominio"
+nome_na_fonte = ["DT_FIM_CONDOM"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_CONDOM). Só na tabela cad_fi_hist_condom."
+
+[[coluna]]
+nome = "data_inicio_controlador"
+nome_na_fonte = ["DT_INI_CONTROLADOR"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_CONTROLADOR). Só na tabela cad_fi_hist_controlador."
+
+[[coluna]]
+nome = "data_fim_controlador"
+nome_na_fonte = ["DT_FIM_CONTROLADOR"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_CONTROLADOR). Só na tabela cad_fi_hist_controlador."
+
+[[coluna]]
+nome = "data_inicio_custodiante"
+nome_na_fonte = ["DT_INI_CUSTODIANTE"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_CUSTODIANTE). Só na tabela cad_fi_hist_custodiante."
+
+[[coluna]]
+nome = "data_fim_custodiante"
+nome_na_fonte = ["DT_FIM_CUSTODIANTE"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_CUSTODIANTE). Só na tabela cad_fi_hist_custodiante."
+
+[[coluna]]
+nome = "denominacao_comercial"
+nome_na_fonte = ["DENOM_COMERC"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DENOM_COMERC). Só na tabela cad_fi_hist_denom_comerc."
+
+[[coluna]]
+nome = "data_inicio_denominacao_comercial"
+nome_na_fonte = ["DT_INI_DENOM_COMERC"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_DENOM_COMERC). Só na tabela cad_fi_hist_denom_comerc."
+
+[[coluna]]
+nome = "data_fim_denominacao_comercial"
+nome_na_fonte = ["DT_FIM_DENOM_COMERC"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_DENOM_COMERC). Só na tabela cad_fi_hist_denom_comerc."
+
+[[coluna]]
+nome = "data_inicio_denominacao_social"
+nome_na_fonte = ["DT_INI_DENOM_SOCIAL"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_DENOM_SOCIAL). Só na tabela cad_fi_hist_denom_social."
+
+[[coluna]]
+nome = "data_fim_denominacao_social"
+nome_na_fonte = ["DT_FIM_DENOM_SOCIAL"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_DENOM_SOCIAL). Só na tabela cad_fi_hist_denom_social."
+
+[[coluna]]
+nome = "data_inicio_diretor"
+nome_na_fonte = ["DT_INI_DIRETOR"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_DIRETOR). Só na tabela cad_fi_hist_diretor_resp."
+
+[[coluna]]
+nome = "data_fim_diretor"
+nome_na_fonte = ["DT_FIM_DIRETOR"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_DIRETOR). Só na tabela cad_fi_hist_diretor_resp."
+
+[[coluna]]
+nome = "data_inicio_fundo_exclusivo"
+nome_na_fonte = ["DT_INI_ST_EXCLUSIVO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_ST_EXCLUSIVO). Só na tabela cad_fi_hist_exclusivo."
+
+[[coluna]]
+nome = "data_fim_fundo_exclusivo"
+nome_na_fonte = ["DT_FIM_ST_EXCLUSIVO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_ST_EXCLUSIVO). Só na tabela cad_fi_hist_exclusivo."
+
+[[coluna]]
+nome = "data_inicio_fundo_cotas"
+nome_na_fonte = ["DT_INI_ST_COTAS"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_ST_COTAS). Só na tabela cad_fi_hist_fic."
+
+[[coluna]]
+nome = "data_fim_fundo_cotas"
+nome_na_fonte = ["DT_FIM_ST_COTAS"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_ST_COTAS). Só na tabela cad_fi_hist_fic."
+
+[[coluna]]
+nome = "data_inicio_gestor"
+nome_na_fonte = ["DT_INI_GESTOR"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_GESTOR). Só na tabela cad_fi_hist_gestor."
+
+[[coluna]]
+nome = "data_fim_gestor"
+nome_na_fonte = ["DT_FIM_GESTOR"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_GESTOR). Só na tabela cad_fi_hist_gestor."
+
+[[coluna]]
+nome = "data_inicio_publico_alvo"
+nome_na_fonte = ["DT_INI_PUBLICO_ALVO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_PUBLICO_ALVO). Só na tabela cad_fi_hist_publico_alvo."
+
+[[coluna]]
+nome = "data_fim_publico_alvo"
+nome_na_fonte = ["DT_FIM_PUBLICO_ALVO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_PUBLICO_ALVO). Só na tabela cad_fi_hist_publico_alvo."
+
+[[coluna]]
+nome = "data_inicio_rentabilidade"
+nome_na_fonte = ["DT_INI_RENTAB"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_RENTAB). Só na tabela cad_fi_hist_rentab."
+
+[[coluna]]
+nome = "data_fim_rentabilidade"
+nome_na_fonte = ["DT_FIM_RENTAB"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_RENTAB). Só na tabela cad_fi_hist_rentab."
+
+[[coluna]]
+nome = "data_fim_situacao"
+nome_na_fonte = ["DT_FIM_SIT"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_SIT). Só na tabela cad_fi_hist_sit."
+
+[[coluna]]
+nome = "data_inicio_taxa_administracao"
+nome_na_fonte = ["DT_INI_TAXA_ADM"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_TAXA_ADM). Só na tabela cad_fi_hist_taxa_adm."
+
+[[coluna]]
+nome = "data_inicio_taxa_performance"
+nome_na_fonte = ["DT_INI_TAXA_PERFM"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_TAXA_PERFM). Só na tabela cad_fi_hist_taxa_perfm."
+
+[[coluna]]
+nome = "data_inicio_tributacao_longo_prazo"
+nome_na_fonte = ["DT_INI_ST_TRIB_LPRAZO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_INI_ST_TRIB_LPRAZO). Só na tabela cad_fi_hist_trib_lprazo."
+
+[[coluna]]
+nome = "data_fim_tributacao_longo_prazo"
+nome_na_fonte = ["DT_FIM_ST_TRIB_LPRAZO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (DT_FIM_ST_TRIB_LPRAZO). Só na tabela cad_fi_hist_trib_lprazo."
+
+[[coluna]]
+nome = "cnpj_classe"
+nome_na_fonte = ["CNPJ_Classe"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_Classe). Só na tabela registro_classe."
+
+[[coluna]]
+nome = "tipo_classe"
+nome_na_fonte = ["Tipo_Classe"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Tipo_Classe). Só na tabela registro_classe."
+
+[[coluna]]
+nome = "classificacao"
+nome_na_fonte = ["Classificacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Classificacao). Só na tabela registro_classe."
+
+[[coluna]]
+nome = "indicador_desempenho"
+nome_na_fonte = ["Indicador_Desempenho"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Indicador_Desempenho). Só na tabela registro_classe."
+
+[[coluna]]
+nome = "classe_cotas"
+nome_na_fonte = ["Classe_Cotas"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Classe_Cotas). Só na tabela registro_classe."
+
+[[coluna]]
+nome = "classe_esg"
+nome_na_fonte = ["Classe_ESG"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Classe_ESG). Só na tabela registro_classe."
+
+[[coluna]]
+nome = "data_adaptacao_rcvm175"
+nome_na_fonte = ["Data_Adaptacao_RCVM175"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Data_Adaptacao_RCVM175). Só na tabela registro_fundo."
+
+[[coluna]]
+nome = "codigo_subclasse"
+nome_na_fonte = ["ID_Subclasse"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (ID_Subclasse). Só na tabela registro_subclasse."
+
+[[coluna]]
+nome = "previdenciario"
+nome_na_fonte = ["Previdenciario"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Previdenciario). Só na tabela registro_subclasse."
+
+[[coluna]]
+nome = "exclusivo_inr"
+nome_na_fonte = ["Exclusivo_INR"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Exclusivo_INR). Só na tabela registro_subclasse."
+
+[[coluna]]
+nome = "exclusivo_previdencia_complementar"
+nome_na_fonte = ["Exclusivo_Previdencia_Complementar"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Exclusivo_Previdencia_Complementar). Só na tabela registro_subclasse."

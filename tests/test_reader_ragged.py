@@ -91,7 +91,10 @@ def test_zip_com_varios_csvs_converte_todos_inclusive_o_defeituoso(
     raw = tmp_path / "raw" / "securit-cra"
     raw.mkdir(parents=True)
     with zipfile.ZipFile(raw / "inf_mensal_cra_2026@20261025.zip", "w") as z:
-        z.writestr("inf_mensal_cra_geral_2026.csv", "CNPJ;NOME\n1;A\n2;B\n")
+        z.writestr(
+            "inf_mensal_cra_geral_2026.csv",
+            "CNPJ_Emissora;Nome_Emissora\n1;A\n2;B\n",
+        )
         z.writestr(
             "inf_mensal_cra_cedente_devedor_2026.csv",
             CEDENTE_DEVEDOR.encode("latin-1"),

@@ -73,15 +73,10 @@ def leituras(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> list[str]:
         return _f
 
     monkeypatch.setattr(
-        lake_mod, "_read_csv_with_codes", espia("csv", lake_mod._read_csv_with_codes)
+        lake_mod, "_ler_csv_texto", espia("csv", lake_mod._ler_csv_texto)
     )
     monkeypatch.setattr(
         lake_mod, "decompress_archive", espia("zip", lake_mod.decompress_archive)
-    )
-    monkeypatch.setattr(
-        lake_mod,
-        "_detect_code_overrides",
-        espia("cab", lake_mod._detect_code_overrides),
     )
     monkeypatch.setattr(zipfile, "ZipFile", espia("zipfile", zipfile.ZipFile))
     monkeypatch.setattr(
@@ -198,19 +193,19 @@ def test_zip_interrompido_completa_na_rodada_seguinte(
 ) -> None:
     """Falha no segundo membro na rodada 1; a 2 completa; a 3 pula sem ler o bruto."""
     raw, lake = _bruto(tmp_path), tmp_path / "lake"
-    original = lake_mod._read_csv_with_codes
+    original = lake_mod._ler_csv_texto
 
     def falha_no_b(path, group=None):  # noqa: ANN001, ANN202
         if path.name.endswith("_b.csv"):
             raise RuntimeError("disco cheio")
         return original(path, group)
 
-    monkeypatch.setattr(lake_mod, "_read_csv_with_codes", falha_no_b)
+    monkeypatch.setattr(lake_mod, "_ler_csv_texto", falha_no_b)
     r1 = converter.convert(raw, lake, datasets=["fi-inf-diario"])
     assert (r1.converted, r1.skipped, len(r1.errors)) == (1, 0, 1)
 
     # sem a declaração, o Parquet do primeiro membro viraria pulo permanente
-    monkeypatch.setattr(lake_mod, "_read_csv_with_codes", original)
+    monkeypatch.setattr(lake_mod, "_ler_csv_texto", original)
     leituras.clear()
     r2 = converter.convert(raw, lake, datasets=["fi-inf-diario"])
     assert (r2.converted, r2.skipped, r2.errors) == (1, 1, [])
@@ -226,14 +221,14 @@ def test_erro_deterministico_de_zip_volta_a_cada_build(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     raw, lake = _bruto(tmp_path), tmp_path / "lake"
-    original = lake_mod._read_csv_with_codes
+    original = lake_mod._ler_csv_texto
 
     def falha_no_b(path, group=None):  # noqa: ANN001, ANN202
         if path.name.endswith("_b.csv"):
             raise ValueError("coluna inválida")
         return original(path, group)
 
-    monkeypatch.setattr(lake_mod, "_read_csv_with_codes", falha_no_b)
+    monkeypatch.setattr(lake_mod, "_ler_csv_texto", falha_no_b)
     r1 = converter.convert(raw, lake, datasets=["fi-inf-diario"])
     r2 = converter.convert(raw, lake, datasets=["fi-inf-diario"])
     assert len(r1.errors) == len(r2.errors) == 1
@@ -287,8 +282,12 @@ def test_particao_do_nome_mudou_reconverte(
 def _tags_do_lake(lake: Path) -> set[str]:
     import pyarrow.parquet as pq
 
+    # a tag leva também o sha256 do contrato (``contrato-<12 hex>``): fora da comparação
     return {
-        pq.read_metadata(f).metadata[b"quantilica.converter"].decode()
+        pq.read_metadata(f)
+        .metadata[b"quantilica.converter"]
+        .decode()
+        .split(" contrato-")[0]
         for f in (lake / "cvm" / "fi-inf-diario").rglob("*.parquet")
     }
 

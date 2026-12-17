@@ -1,0 +1,806 @@
+# Contrato de colunas do dataset cvm/fi-perfil.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "fi-perfil"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ_FUNDO", "CNPJ_FUNDO_CLASSE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+
+[[coluna]]
+nome = "denominacao_social"
+nome_na_fonte = ["DENOM_SOCIAL"]
+tipo = "string"
+descricao = "Denominação Social."
+
+[[coluna]]
+nome = "data_competencia"
+nome_na_fonte = ["DT_COMPTC"]
+tipo = "date"
+formato = "ymd"
+chave_cruzamento = true
+descricao = "Data de competência do documento."
+
+[[coluna]]
+nome = "versao"
+nome_na_fonte = ["VERSAO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "versão do documento"
+descricao = "Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação."
+
+[[coluna]]
+nome = "numero_cotistas_pessoa_fisica_pb"
+nome_na_fonte = ["NR_COTST_PF_PB"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas do tipo Pessoa Física Private Banking."
+
+[[coluna]]
+nome = "numero_cotistas_pessoa_fisica_varejo"
+nome_na_fonte = ["NR_COTST_PF_VAREJO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas do tipo Pessoa Física Varejo."
+
+[[coluna]]
+nome = "numero_cotistas_pessoa_juridica_nao_financeira_pb"
+nome_na_fonte = ["NR_COTST_PJ_NAO_FINANC_PB"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas do tipo Pessoa Jurídica Não-Financeira Private Banking."
+
+[[coluna]]
+nome = "numero_cotistas_pessoa_juridica_nao_financeira_varejo"
+nome_na_fonte = ["NR_COTST_PJ_NAO_FINANC_VAREJO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas do tipo Pessoa Jurídica Não-Financeira Varejo."
+
+[[coluna]]
+nome = "numero_cotistas_banco"
+nome_na_fonte = ["NR_COTST_BANCO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas do tipo Banco Comercial."
+
+[[coluna]]
+nome = "numero_cotistas_corretora_distribuicao"
+nome_na_fonte = ["NR_COTST_CORRETORA_DISTRIB"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas do tipo Corretora ou Distribuidora."
+
+[[coluna]]
+nome = "numero_cotistas_pessoa_juridica_financeira"
+nome_na_fonte = ["NR_COTST_PJ_FINANC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas do tipo Outras Pessoas Jurídicas Financeiras."
+
+[[coluna]]
+nome = "numero_cotistas_invnr"
+nome_na_fonte = ["NR_COTST_INVNR"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas do tipo Investidores Não Residentes."
+
+[[coluna]]
+nome = "numero_cotistas_eapc"
+nome_na_fonte = ["NR_COTST_EAPC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas do tipo Entidade Aberta de Previdência Complementar."
+
+[[coluna]]
+nome = "numero_cotistas_efpc"
+nome_na_fonte = ["NR_COTST_EFPC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas do tipo Entidade Fechada de Previdência Complementar."
+
+[[coluna]]
+nome = "numero_cotistas_rpps"
+nome_na_fonte = ["NR_COTST_RPPS"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas do tipo Regime Próprio de Previdência dos Servidores Públicos."
+
+[[coluna]]
+nome = "numero_cotistas_seguradora"
+nome_na_fonte = ["NR_COTST_SEGUR"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas do tipo Sociedade Seguradora ou Resseguradora."
+
+[[coluna]]
+nome = "numero_cotistas_capitalizacao"
+nome_na_fonte = ["NR_COTST_CAPITALIZ"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas do tipo Sociedade de Capitalização e de Arrendamento Mercantil."
+
+[[coluna]]
+nome = "numero_cotistas_fi_clube"
+nome_na_fonte = ["NR_COTST_FI_CLUBE"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas do tipo Fundos e Clubes de Investimento."
+
+[[coluna]]
+nome = "numero_cotistas_distribuicao"
+nome_na_fonte = ["NR_COTST_DISTRIB"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas de Distribuidores do Fundo."
+
+[[coluna]]
+nome = "numero_cotistas_outro"
+nome_na_fonte = ["NR_COTST_OUTRO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "Número de clientes cotistas de outros tipos não relacionados."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_pessoa_fisica_pb"
+nome_na_fonte = ["PR_PL_COTST_PF_PB"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas do tipo Pessoa Física Private Banking."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_pessoa_fisica_varejo"
+nome_na_fonte = ["PR_PL_COTST_PF_VAREJO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas do tipo Pessoa Física Varejo."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_pessoa_juridica_nao_financeira_pb"
+nome_na_fonte = ["PR_PL_COTST_PJ_NAO_FINANC_PB"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas do tipo Pessoa Jurídica Não-Financeira Private Banking."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_pessoa_juridica_nao_financeira_varejo"
+nome_na_fonte = ["PR_PL_COTST_PJ_NAO_FINANC_VAREJO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas do tipo Pessoa Jurídica Não-Financeira Varejo."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_banco"
+nome_na_fonte = ["PR_PL_COTST_BANCO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas do tipo Banco Comercial."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_corretora_distribuicao"
+nome_na_fonte = ["PR_PL_COTST_CORRETORA_DISTRIB"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas do tipo Corretora ou Distribuidora."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_pessoa_juridica_financeira"
+nome_na_fonte = ["PR_PL_COTST_PJ_FINANC"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas do tipo Outras Pessoas Jurídicas Financeiras."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_invnr"
+nome_na_fonte = ["PR_PL_COTST_INVNR"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas do tipo Investidores Não Residentes."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_eapc"
+nome_na_fonte = ["PR_PL_COTST_EAPC"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas do tipo Entidade Aberta de Previdência Complementar."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_efpc"
+nome_na_fonte = ["PR_PL_COTST_EFPC"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas do tipo Entidade Fechada de Previdência Complementar."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_rpps"
+nome_na_fonte = ["PR_PL_COTST_RPPS"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas do tipo Regime Próprio de Previdência dos Servidores Públicos."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_seguradora"
+nome_na_fonte = ["PR_PL_COTST_SEGUR"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas do tipo Sociedade Seguradora ou Resseguradora."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_capitalizacao"
+nome_na_fonte = ["PR_PL_COTST_CAPITALIZ"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas do tipo Sociedade de Capitalização e de Arrendamento Mercantil."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_fi_clube"
+nome_na_fonte = ["PR_PL_COTST_FI_CLUBE"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas do tipo Fundos e Clubes de Investimento."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_distribuicao"
+nome_na_fonte = ["PR_PL_COTST_DISTRIB"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas de Distribuidores do Fundo."
+
+[[coluna]]
+nome = "percentual_pl_cotistas_outro"
+nome_na_fonte = ["PR_PL_COTST_OUTRO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Patrimônio Líquido do fundo detido por clientes cotistas de outros tipos não relacionados."
+
+[[coluna]]
+nome = "voto_administrador_assembleia"
+nome_na_fonte = ["VOTO_ADMIN_ASSEMB"]
+tipo = "string"
+descricao = "Resumo do teor dos votos proferidos pelo administrador ou por seus representantes, nas assembleias gerais e especiais das companhias nas quais o fundo detenha participação."
+
+[[coluna]]
+nome = "justificativa_voto_administrador_assembleia"
+nome_na_fonte = ["JUSTIF_VOTO_ADMIN_ASSEMB"]
+tipo = "string"
+descricao = "Justificativa teor dos votos proferidos pelo administrador ou por seus representantes, ou as razões sumárias para a sua abstenção ou não comparecimento à assembleia geral."
+
+[[coluna]]
+nome = "percentual_var_carteira"
+nome_na_fonte = ["PR_VAR_CARTEIRA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "VAR (Valor em Risco) da carteira, calculado para 21 dias úteis e 95% de confiança (em % do PL)."
+
+[[coluna]]
+nome = "modalidade_var"
+nome_na_fonte = ["MOD_VAR"]
+tipo = "string"
+descricao = "Classe de modelos utilizada para o cálculo do VAR (Valor em Risco)."
+
+[[coluna]]
+nome = "prazo_carteira_titulo"
+nome_na_fonte = ["PRAZO_CARTEIRA_TITULO"]
+tipo = "decimal(18,4)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Prazo médio em meses da carteira de títulos do fundo, no último dia útil do mês de referência (em meses e de acordo com a metodologia regulamentada pela SRF)."
+
+[[coluna]]
+nome = "deliberacao_assembleia"
+nome_na_fonte = ["DELIB_ASSEMB"]
+tipo = "string"
+descricao = "Resumo das principais deliberações aprovadas em assembleia geral de cotistas."
+
+[[coluna]]
+nome = "valor_contrato_compra_dolar"
+nome_na_fonte = ["VL_CONTRATO_COMPRA_DOLAR"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor total dos contratos de compra de US$ liquidados no mês."
+
+[[coluna]]
+nome = "valor_contrato_venda_dolar"
+nome_na_fonte = ["VL_CONTRATO_VENDA_DOLAR"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor total dos contratos de venda de US$ liquidados no mês."
+
+[[coluna]]
+nome = "percentual_variacao_diaria_cota"
+nome_na_fonte = ["PR_VARIACAO_DIARIA_COTA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação diária percentual esperada para o valor da cota do fundo no cenário escolhido."
+
+[[coluna]]
+nome = "fpr"
+nome_na_fonte = ["FPR"]
+tipo = "string"
+descricao = "Fator primitivo de risco (IBOVESPA, JUROS-PRE, CUPOM CAMBIAL, DOLAR, Outros)."
+
+[[coluna]]
+nome = "cenario_fpr_ibovespa"
+nome_na_fonte = ["CENARIO_FPR_IBOVESPA"]
+tipo = "string"
+descricao = "Cenário utilizado (Fator primitivo de risco IBOVESPA)."
+
+[[coluna]]
+nome = "cenario_fpr_juros"
+nome_na_fonte = ["CENARIO_FPR_JUROS"]
+tipo = "string"
+descricao = "Cenário utilizado (Fator primitivo de risco JUROS)."
+
+[[coluna]]
+nome = "cenario_fpr_cupom"
+nome_na_fonte = ["CENARIO_FPR_CUPOM"]
+tipo = "string"
+descricao = "Cenário utilizado (Fator primitivo de risco CUPOM CAMBIAL)."
+
+[[coluna]]
+nome = "cenario_fpr_dolar"
+nome_na_fonte = ["CENARIO_FPR_DOLAR"]
+tipo = "string"
+descricao = "Cenário utilizado (Fator primitivo de risco DOLAR)."
+
+[[coluna]]
+nome = "cenario_fpr_outro"
+nome_na_fonte = ["CENARIO_FPR_OUTRO"]
+tipo = "string"
+descricao = "Cenário utilizado (Fator primitivo de risco Outros)."
+
+[[coluna]]
+nome = "percentual_variacao_diaria_cota_estresse"
+nome_na_fonte = ["PR_VARIACAO_DIARIA_COTA_ESTRESSE"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação diária percentual esperada para o valor da cota do fundo no pior cenário de estresse definido pelo seu administrador."
+
+[[coluna]]
+nome = "percentual_variacao_diaria_patrimonio_liquido_taxa_anual"
+nome_na_fonte = ["PR_VARIACAO_DIARIA_PL_TAXA_ANUAL"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação diária percentual esperada para o patrimônio do fundo caso ocorra uma variação negativa de 1% na taxa anual de juros."
+
+[[coluna]]
+nome = "percentual_variacao_diaria_patrimonio_liquido_taxa_cambio"
+nome_na_fonte = ["PR_VARIACAO_DIARIA_PL_TAXA_CAMBIO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação diária percentual esperada para o patrimônio do fundo caso ocorra uma variação negativa de 1% na taxa de cambio (US$/Real)."
+
+[[coluna]]
+nome = "percentual_variacao_diaria_patrimonio_liquido_ibovespa"
+nome_na_fonte = ["PR_VARIACAO_DIARIA_PL_IBOVESPA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação diária percentual esperada para o patrimônio do fundo caso ocorra uma variação negativa de 1% no preço das ações (IBOVESPA)."
+
+[[coluna]]
+nome = "fator_risco_outro"
+nome_na_fonte = ["FATOR_RISCO_OUTRO"]
+tipo = "string"
+descricao = "Fator de risco dos outros tipos de fatores que não sejam juros, câmbio ou bolsa."
+
+[[coluna]]
+nome = "percentual_variacao_diaria_outro"
+nome_na_fonte = ["PR_VARIACAO_DIARIA_OUTRO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação diária percentual esperada para o patrimônio do fundo caso ocorra uma variação negativa de 1% no principal fator de risco a que o fundo está exposto, caso não seja juros, câmbio ou bolsa."
+
+[[coluna]]
+nome = "percentual_colateral_derivativos"
+nome_na_fonte = ["PR_COLATERAL_DERIV"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Valor do Colateral depositado como garantia dos contratos derivativos de balcão mantidos pelo fundo (em % do PL)."
+
+[[coluna]]
+nome = "fator_risco_nocional"
+nome_na_fonte = ["FATOR_RISCO_NOCIONAL"]
+tipo = "string"
+descricao = "Fator de risco nocional (IBOVESPA, JUROS-PRE, CUPOM CAMBIAL, DOLAR, Outros)."
+
+[[coluna]]
+nome = "valor_fator_risco_nocional_long_ibovespa"
+nome_na_fonte = ["VL_FATOR_RISCO_NOCIONAL_LONG_IBOVESPA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do fator de risco nocional Long (Fator de risco nocional IBOVESPA)."
+
+[[coluna]]
+nome = "valor_fator_risco_nocional_long_juros"
+nome_na_fonte = ["VL_FATOR_RISCO_NOCIONAL_LONG_JUROS"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do fator de risco nocional Long (Fator de risco nocional JUROS)."
+
+[[coluna]]
+nome = "valor_fator_risco_nocional_long_cupom"
+nome_na_fonte = ["VL_FATOR_RISCO_NOCIONAL_LONG_CUPOM"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do fator de risco nocional Long (Fator de risco nocional CUPOM CAMBIAL)."
+
+[[coluna]]
+nome = "valor_fator_risco_nocional_long_dolar"
+nome_na_fonte = ["VL_FATOR_RISCO_NOCIONAL_LONG_DOLAR"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do fator de risco nocional Long (Fator de risco nocional DOLAR)."
+
+[[coluna]]
+nome = "valor_fator_risco_nocional_long_outro"
+nome_na_fonte = ["VL_FATOR_RISCO_NOCIONAL_LONG_OUTRO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do fator de risco nocional Long (Fator de risco nocional Outros)."
+
+[[coluna]]
+nome = "valor_fator_risco_nocional_short_ibovespa"
+nome_na_fonte = ["VL_FATOR_RISCO_NOCIONAL_SHORT_IBOVESPA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do fator de risco nocional Short (Fator de risco nocional IBOVESPA)."
+
+[[coluna]]
+nome = "valor_fator_risco_nocional_short_juros"
+nome_na_fonte = ["VL_FATOR_RISCO_NOCIONAL_SHORT_JUROS"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do fator de risco nocional Short (Fator de risco nocional JUROS)."
+
+[[coluna]]
+nome = "valor_fator_risco_nocional_short_cupom"
+nome_na_fonte = ["VL_FATOR_RISCO_NOCIONAL_SHORT_CUPOM"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do fator de risco nocional Short (Fator de risco nocional CUPOM CAMBIAL)."
+
+[[coluna]]
+nome = "valor_fator_risco_nocional_short_dolar"
+nome_na_fonte = ["VL_FATOR_RISCO_NOCIONAL_SHORT_DOLAR"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do fator de risco nocional Short (Fator de risco nocional DOLAR)."
+
+[[coluna]]
+nome = "valor_fator_risco_nocional_short_outro"
+nome_na_fonte = ["VL_FATOR_RISCO_NOCIONAL_SHORT_OUTRO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do fator de risco nocional Short (Fator de risco nocional Outros)."
+
+[[coluna]]
+nome = "tipo_pessoa_comitente_1"
+nome_na_fonte = ["PF_PJ_COMITENTE_1"]
+tipo = "string"
+descricao = "Tipo de pessoa do comitente."
+
+[[coluna]]
+nome = "cpf_cnpj_comitente_1"
+nome_na_fonte = ["CPF_CNPJ_COMITENTE_1"]
+tipo = "string"
+descricao = "CNPJ do comitente."
+
+[[coluna]]
+nome = "comitente_ligado_1"
+nome_na_fonte = ["COMITENTE_LIGADO_1"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o comitente é parte relacionada ao administrador ou gestor do fundo."
+
+[[coluna]]
+nome = "percentual_comitente_1"
+nome_na_fonte = ["PR_COMITENTE_1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Valor da parte do comitente (em % do PL)."
+
+[[coluna]]
+nome = "tipo_pessoa_comitente_2"
+nome_na_fonte = ["PF_PJ_COMITENTE_2"]
+tipo = "string"
+descricao = "Tipo de pessoa do comitente."
+
+[[coluna]]
+nome = "cpf_cnpj_comitente_2"
+nome_na_fonte = ["CPF_CNPJ_COMITENTE_2"]
+tipo = "string"
+descricao = "CNPJ do comitente."
+
+[[coluna]]
+nome = "comitente_ligado_2"
+nome_na_fonte = ["COMITENTE_LIGADO_2"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o comitente é parte relacionada ao administrador ou gestor do fundo."
+
+[[coluna]]
+nome = "percentual_comitente_2"
+nome_na_fonte = ["PR_COMITENTE_2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Valor da parte do comitente (em % do PL)."
+
+[[coluna]]
+nome = "tipo_pessoa_comitente_3"
+nome_na_fonte = ["PF_PJ_COMITENTE_3"]
+tipo = "string"
+descricao = "Tipo de pessoa do comitente."
+
+[[coluna]]
+nome = "cpf_cnpj_comitente_3"
+nome_na_fonte = ["CPF_CNPJ_COMITENTE_3"]
+tipo = "string"
+descricao = "CNPJ do comitente."
+
+[[coluna]]
+nome = "comitente_ligado_3"
+nome_na_fonte = ["COMITENTE_LIGADO_3"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o comitente é parte relacionada ao administrador ou gestor do fundo."
+
+[[coluna]]
+nome = "percentual_comitente_3"
+nome_na_fonte = ["PR_COMITENTE_3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Valor da parte do comitente (em % do PL)."
+
+[[coluna]]
+nome = "percentual_ativo_emissor_ligado"
+nome_na_fonte = ["PR_ATIVO_EMISSOR_LIGADO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Valor total dos ativos de emissão de partes relacionadas em estoque (em % do PL)."
+
+[[coluna]]
+nome = "tipo_pessoa_emissor_1"
+nome_na_fonte = ["PF_PJ_EMISSOR_1"]
+tipo = "string"
+descricao = "Tipo de pessoa do emissor."
+
+[[coluna]]
+nome = "cpf_cnpj_emissor_1"
+nome_na_fonte = ["CPF_CNPJ_EMISSOR_1"]
+tipo = "string"
+descricao = "CNPJ do emissor."
+
+[[coluna]]
+nome = "emissor_ligado_1"
+nome_na_fonte = ["EMISSOR_LIGADO_1"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o emissor é parte relacionada ao administrador ou gestor do fundo."
+
+[[coluna]]
+nome = "percentual_emissor_1"
+nome_na_fonte = ["PR_EMISSOR_1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Valor da parte do emissor (em % do PL)."
+
+[[coluna]]
+nome = "tipo_pessoa_emissor_2"
+nome_na_fonte = ["PF_PJ_EMISSOR_2"]
+tipo = "string"
+descricao = "Tipo de pessoa do emissor."
+
+[[coluna]]
+nome = "cpf_cnpj_emissor_2"
+nome_na_fonte = ["CPF_CNPJ_EMISSOR_2"]
+tipo = "string"
+descricao = "CNPJ do emissor."
+
+[[coluna]]
+nome = "emissor_ligado_2"
+nome_na_fonte = ["EMISSOR_LIGADO_2"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o emissor é parte relacionada ao administrador ou gestor do fundo."
+
+[[coluna]]
+nome = "percentual_emissor_2"
+nome_na_fonte = ["PR_EMISSOR_2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Valor da parte do emissor (em % do PL)."
+
+[[coluna]]
+nome = "tipo_pessoa_emissor_3"
+nome_na_fonte = ["PF_PJ_EMISSOR_3"]
+tipo = "string"
+descricao = "Tipo de pessoa do emissor."
+
+[[coluna]]
+nome = "cpf_cnpj_emissor_3"
+nome_na_fonte = ["CPF_CNPJ_EMISSOR_3"]
+tipo = "string"
+descricao = "CNPJ do emissor."
+
+[[coluna]]
+nome = "emissor_ligado_3"
+nome_na_fonte = ["EMISSOR_LIGADO_3"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o emissor é parte relacionada ao administrador ou gestor do fundo."
+
+[[coluna]]
+nome = "percentual_emissor_3"
+nome_na_fonte = ["PR_EMISSOR_3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Valor da parte do emissor (em % do PL)."
+
+[[coluna]]
+nome = "percentual_ativo_credito_privado"
+nome_na_fonte = ["PR_ATIVO_CRED_PRIV"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Valor do total de ativos de crédito privado em estoque (em % do PL)."
+
+[[coluna]]
+nome = "vedacao_taxa_performance"
+nome_na_fonte = ["VEDAC_TAXA_PERFM"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se é vedada no regulamento a cobrança de taxa de performance quando o valor da cota do fundo for inferior ao seu valor por ocasião da última cobrança efetuada."
+
+[[coluna]]
+nome = "data_cota_taxa_performance"
+nome_na_fonte = ["DT_COTA_TAXA_PERFM"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da cota de fundo quando da última cobrança de taxa de performance efetuada."
+
+[[coluna]]
+nome = "valor_cota_taxa_performance"
+nome_na_fonte = ["VL_COTA_TAXA_PERFM"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$ por cota"
+descricao = "Valor da cota de fundo quando da última cobrança de taxa de performance efetuada."
+
+[[coluna]]
+nome = "valor_direito_distribuicao"
+nome_na_fonte = ["VL_DIREITO_DISTRIB"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Montante distribuído diretamente aos clientes, referente a direitos a dividendos, juros sobre capital próprio ou outros rendimentos."
+
+[[coluna]]
+nome = "numero_cotistas_entidade_previd_complemento"
+nome_na_fonte = ["NR_COTST_ENTID_PREVID_COMPL"]
+tipo = "string"
+descricao = "Número de cotistas de entidade de previdência complementar."
+
+[[coluna]]
+nome = "percentual_cotistas_entidade_previd_complemento"
+nome_na_fonte = ["PR_COTST_ENTID_PREVID_COMPL"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de Cotistas de Entidade de Previdência Complementar."
+
+[[coluna]]
+nome = "percentual_patrimonio_liquido_maior_cotistas"
+nome_na_fonte = ["PR_PATRIM_LIQ_MAIOR_COTST"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual patrimônio líquido do maior cotista."
+
+[[coluna]]
+nome = "numero_dias_cinquenta_por_cento"
+nome_na_fonte = ["NR_DIA_CINQU_PERC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "dias"
+descricao = "Número de dias cinquenta percentual."
+
+[[coluna]]
+nome = "numero_dias_cem_por_cento"
+nome_na_fonte = ["NR_DIA_CEM_PERC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "dias"
+descricao = "Número de dias cem percentual."
+
+[[coluna]]
+nome = "situacao_liquidez"
+nome_na_fonte = ["ST_LIQDEZ"]
+tipo = "string"
+descricao = "Indica liquidez."
+
+[[coluna]]
+nome = "percentual_patrimonio_liquido_convertido_caixa"
+nome_na_fonte = ["PR_PATRIM_LIQ_CONVTD_CAIXA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual patrimônio líquido convertido em caixa."
+
+[[coluna]]
+nome = "tipo_fundo_classe"
+nome_na_fonte = ["TP_FUNDO_CLASSE"]
+tipo = "string"
+descricao = "Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras."

@@ -1,0 +1,125 @@
+# Contrato de colunas do dataset cvm/cia-cgvn.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "cia-cgvn"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ_Companhia"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+
+[[coluna]]
+nome = "data_referencia_documento"
+nome_na_fonte = ["Data_Referencia"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de referência do documento."
+
+[[coluna]]
+nome = "versao"
+nome_na_fonte = ["Versao"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "versão do documento"
+descricao = "Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação."
+
+[[coluna]]
+nome = "nome_empresarial"
+nome_na_fonte = ["Nome_Empresarial"]
+tipo = "string"
+descricao = "Nome da empresa."
+
+[[coluna]]
+nome = "codigo_documento"
+nome_na_fonte = ["ID_Documento"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código numérico do documento na CVM, que liga as tabelas de um mesmo documento."
+
+[[coluna]]
+nome = "codigo_cvm"
+nome_na_fonte = ["Codigo_CVM"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código CVM. Só na tabela cgvn_cia_aberta."
+
+[[coluna]]
+nome = "categoria"
+nome_na_fonte = ["Categoria"]
+tipo = "string"
+descricao = "Categoria. Só na tabela cgvn_cia_aberta."
+
+[[coluna]]
+nome = "data_entrega"
+nome_na_fonte = ["Data_Entrega"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de entrega/recebimento do documento. Só na tabela cgvn_cia_aberta."
+
+[[coluna]]
+nome = "link_download"
+nome_na_fonte = ["Link_Download"]
+tipo = "string"
+descricao = "Endereço para download do documento. Só na tabela cgvn_cia_aberta."
+
+[[coluna]]
+nome = "data_inicio_exercicio_social"
+nome_na_fonte = ["Data_Inicio_Exercicio_Social"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início do Exercício Social. Só na tabela cgvn_cia_aberta."
+
+[[coluna]]
+nome = "data_fim_exercicio_social"
+nome_na_fonte = ["Data_Fim_Exercicio_Social"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data fim do Exercício Social. Só na tabela cgvn_cia_aberta."
+
+[[coluna]]
+nome = "motivo_reapresentacao"
+nome_na_fonte = ["Motivo_Reapresentacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Motivo_Reapresentacao). Só na tabela cgvn_cia_aberta."
+
+[[coluna]]
+nome = "codigo_item"
+nome_na_fonte = ["ID_Item"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (ID_Item). Só na tabela cgvn_cia_aberta_praticas."
+
+[[coluna]]
+nome = "capitulo"
+nome_na_fonte = ["Capitulo"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Capitulo). Só na tabela cgvn_cia_aberta_praticas."
+
+[[coluna]]
+nome = "principio"
+nome_na_fonte = ["Principio"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Principio). Só na tabela cgvn_cia_aberta_praticas."
+
+[[coluna]]
+nome = "pratica_recomendada"
+nome_na_fonte = ["Pratica_Recomendada"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pratica_Recomendada). Só na tabela cgvn_cia_aberta_praticas."
+
+[[coluna]]
+nome = "pratica_adotada"
+nome_na_fonte = ["Pratica_Adotada"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Pratica_Adotada). Só na tabela cgvn_cia_aberta_praticas."
+
+[[coluna]]
+nome = "explicacao"
+nome_na_fonte = ["Explicacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (Explicacao). Só na tabela cgvn_cia_aberta_praticas."

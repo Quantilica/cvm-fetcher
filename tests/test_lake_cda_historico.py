@@ -13,12 +13,7 @@ pytest.importorskip("duckdb")
 import polars as pl  # noqa: E402
 
 from cvm_fetcher import lake  # noqa: E402
-from cvm_fetcher.lake import SOURCE_ID, converter, resolve_group  # noqa: E402
-from cvm_fetcher.tipos import (  # noqa: E402
-    TIPOS_POR_DATASET,
-    RegraDeTipo,
-    tipo_overrides,
-)
+from cvm_fetcher.lake import SOURCE_ID, contrato, converter, resolve_group  # noqa: E402
 
 HIST = "fi-cda-historico"
 
@@ -87,10 +82,14 @@ def test_anual_vai_para_ano_sem_mes(tmp_path: Path) -> None:
     blc1 = pl.read_parquet(dataset_dir / "ano=2021" / nomes[0])
     assert blc1.height == 2
     # códigos como texto, sem perder o zero à esquerda
-    assert blc1["CPF_CNPJ_EMISSOR"].to_list() == ["00012345678", "12345678000190"]
-    assert blc1.schema["CPF_CNPJ_EMISSOR"] == pl.String
-    assert blc1.schema["CNPJ_FUNDO"] == pl.String
-    assert blc1.schema["CD_ISIN"] == pl.String
+    assert blc1["cpf_cnpj_emissor"].to_list() == ["00012345678", "12345678000190"]
+    assert blc1.schema["cpf_cnpj_emissor"] == pl.String
+    assert blc1.schema["cnpj"] == pl.String
+    assert blc1.schema["codigo_isin"] == pl.String
+    assert (
+        blc1.schema["quantidade_posicao_final"].is_decimal()
+        or blc1.schema["quantidade_posicao_final"].is_float()
+    )
 
 
 def test_anos_ficam_em_particoes_separadas(tmp_path: Path) -> None:
@@ -137,25 +136,26 @@ def test_tipos_e_valores_iguais_aos_do_fi_cda_mensal(
     for tabela in ("cda_fi_blc_1", "cda_fi_pl"):
         a = pl.read_parquet(next(anual.glob(f"*__{tabela}_2021.parquet")))
         m = pl.read_parquet(next(mensal.glob(f"*__{tabela}_202301.parquet")))
-        assert a.schema == m.schema
-        assert a.equals(m)
+        comuns = [c for c in a.columns if c in m.columns]
+        assert len(comuns) >= 30  # o contrato do histórico é um subconjunto do mensal
+        assert a.select(comuns).schema == m.select(comuns).schema
+        assert a.select(comuns).equals(m.select(comuns))
     # a acentuação sobrevive à troca de encoding
     blc1 = pl.read_parquet(next(anual.glob("*__cda_fi_blc_1_2021.parquet")))
-    assert blc1["TP_APLIC"].to_list() == ["Títulos Públicos"] * 2
+    assert blc1["tipo_aplicacao"].to_list() == ["Títulos Públicos"] * 2
 
 
-def test_regras_de_tipo_do_fi_cda_valem_para_o_historico(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    cabecalho = ["CNPJ_FUNDO", "QT_POS_FINAL", "VL_MERC_POS_FINAL"]
-    assert tipo_overrides(HIST, cabecalho) == tipo_overrides("fi-cda", cabecalho)
-    # uma regra nova do fi-cda é herdada pelo histórico
-    regra = RegraDeTipo(__import__("re").compile(r"(QT|VL)_[A-Z_]+"), pl.Float64)
-    monkeypatch.setitem(TIPOS_POR_DATASET, "fi-cda", (regra,))
-    esperado = {"QT_POS_FINAL": pl.Float64, "VL_MERC_POS_FINAL": pl.Float64}
-    assert tipo_overrides("fi-cda", cabecalho) == esperado
-    assert tipo_overrides(HIST, cabecalho) == esperado
-    assert tipo_overrides("cia-cad", cabecalho) == {}
+def test_contrato_do_historico_tem_os_mesmos_tipos_do_fi_cda() -> None:
+    """As colunas que os dois datasets compartilham têm o mesmo tipo, formato e nome."""
+    hist = {f.name: f for f in contrato(HIST).fields}
+    mensal = {f.name: f for f in contrato("fi-cda").fields}
+    comuns = set(hist) & set(mensal)
+    assert len(comuns) >= 50
+    for nome in comuns:
+        assert hist[nome].tipo == mensal[nome].tipo, nome
+        assert hist[nome].formato == mensal[nome].formato, nome
+        # o mensal traz também os cabeçalhos da era posterior a 2023-11
+        assert set(hist[nome].nome_na_fonte) <= set(mensal[nome].nome_na_fonte), nome
 
 
 def test_nao_extrai_o_zip_inteiro(
@@ -240,14 +240,18 @@ def test_aspas_no_texto_e_linha_com_ponto_e_virgula_a_mais(tmp_path: Path) -> No
     a = pl.read_parquet(
         dataset_dir / "ano=2021" / f"{HIST}_2021__cda_fi_blc_9_2021.parquet"
     )
-    assert a["DENOM_SOCIAL"].to_list() == ['FUNDO "ALFA', "FUNDO BETA"]
+    assert a["denominacao_social"].to_list() == ['FUNDO "ALFA', "FUNDO BETA"]
     b = pl.read_parquet(
         dataset_dir / "ano=2022" / f"{HIST}_2022__cda_fi_blc_9_2022.parquet"
     )
     assert b.height == 3
     # a linha com campo a mais é reparada (o ``;`` fica num campo de texto), não
     # descartada: nenhum valor se perde
-    assert b["VL_PATRIM_LIQ"].to_list() == [10.5, 20.5, 30.5]
+    assert [float(v) for v in b["valor_patrimonio_liquido"].to_list()] == [
+        10.5,
+        20.5,
+        30.5,
+    ]
     linha = b.row(1)
     assert any(";" in str(v) for v in linha)
     assert "FUNDO B" in "".join(map(str, linha)) and "SERIE 1" in "".join(
@@ -322,35 +326,6 @@ def test_fallback_em_memoria_abaixo_do_limite_repara(tmp_path: Path) -> None:
     assert blc9.height == 2
 
 
-def _revisao_gravada(parquet: Path) -> int:
-    import pyarrow.parquet as pq
-
-    meta = pq.read_metadata(parquet).metadata or {}
-    return int(meta.get(b"quantilica.converter_revision", b"0"))
-
-
-def test_historico_acompanha_a_revisao_do_fi_cda(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """Subir a revisão do ``fi-cda`` reconverte também o histórico, sem ``force``."""
-    raw = tmp_path / "raw"
-    _anual(raw)
-    alvo = tmp_path / "lake" / SOURCE_ID / HIST / "ano=2021"
-    pl_pq = alvo / f"{HIST}_2021__cda_fi_pl_2021.parquet"
-    monkeypatch.setitem(lake.REVISAO_DO_CONVERSOR, "fi-cda", 3)
-    res, _ = _converter(raw, tmp_path / "lake")
-    assert res.converted == 3
-    assert _revisao_gravada(pl_pq) == 3
-    # sem mudança: nada a fazer
-    res, _ = _converter(raw, tmp_path / "lake")
-    assert (res.converted, res.skipped) == (0, 3)
-    # a revisão do fi-cda sobe: o histórico reconverte sozinho
-    monkeypatch.setitem(lake.REVISAO_DO_CONVERSOR, "fi-cda", 4)
-    res, _ = _converter(raw, tmp_path / "lake")
-    assert (res.converted, res.errors) == (3, [])
-    assert _revisao_gravada(pl_pq) == 4
-
-
 def test_temporario_leva_o_nome_do_membro_e_a_pasta_do_scratch(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -359,11 +334,11 @@ def test_temporario_leva_o_nome_do_membro_e_a_pasta_do_scratch(
     vistos: list[tuple[str, str, str]] = []
     original = lake._escrever_csv_em_fluxo
 
-    def _espia(writer, zip_path, csv_path, group, **kwargs):
+    def _espia(writer, zip_path, csv_path, contract, **kwargs):
         vistos.append(
             (csv_path.name, csv_path.parent.name, str(csv_path.parent.parent))
         )
-        return original(writer, zip_path, csv_path, group, **kwargs)
+        return original(writer, zip_path, csv_path, contract, **kwargs)
 
     monkeypatch.setattr(lake, "_escrever_csv_em_fluxo", _espia)
     raw = tmp_path / "raw"

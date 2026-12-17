@@ -1,0 +1,3051 @@
+# Contrato de colunas do dataset cvm/fidc-inf-mensal.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "fidc-inf-mensal"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_fundo_classe"
+nome_na_fonte = ["TP_FUNDO_CLASSE"]
+tipo = "string"
+descricao = "Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ_FUNDO_CLASSE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+
+[[coluna]]
+nome = "denominacao_social"
+nome_na_fonte = ["DENOM_SOCIAL"]
+tipo = "string"
+descricao = "Denominação Social."
+
+[[coluna]]
+nome = "data_competencia"
+nome_na_fonte = ["DT_COMPTC"]
+tipo = "date"
+formato = "ymd"
+chave_cruzamento = true
+descricao = "Data de competência do documento."
+
+[[coluna]]
+nome = "classe_serie_tab_x"
+nome_na_fonte = ["TAB_X_CLASSE_SERIE"]
+tipo = "string"
+descricao = "(X) Classe/Série. Presente em 5 das 18 tabelas do dataset."
+
+[[coluna]]
+nome = "quantidade_cota_tab_x"
+nome_na_fonte = ["TAB_X_QT_COTA"]
+tipo = "decimal(25,8)"
+separador_decimal = "."
+unidade = "cotas"
+descricao = "(X) Quantidade de Cotas. Só nas tabelas inf_mensal_fidc_tab_X_2, inf_mensal_fidc_tab_X_4."
+
+[[coluna]]
+nome = "valor_passivo_tab_iii"
+nome_na_fonte = ["TAB_III_VL_PASSIVO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(Tabela III) Passivo. Só na tabela inf_mensal_fidc_tab_III."
+
+[[coluna]]
+nome = "valor_pagar_tab_iii_a"
+nome_na_fonte = ["TAB_III_A_VL_PAGAR"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(III.a) Valores a pagar. Só na tabela inf_mensal_fidc_tab_III."
+
+[[coluna]]
+nome = "valor_curto_prazo_tab_iii_a1"
+nome_na_fonte = ["TAB_III_A1_VL_CPRAZO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(III.a.1) Curto Prazo. Só na tabela inf_mensal_fidc_tab_III."
+
+[[coluna]]
+nome = "valor_longo_prazo_tab_iii_a2"
+nome_na_fonte = ["TAB_III_A2_VL_LPRAZO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(III.a.2) Longo Prazo. Só na tabela inf_mensal_fidc_tab_III."
+
+[[coluna]]
+nome = "valor_posicao_derivativos_tab_iii_b"
+nome_na_fonte = ["TAB_III_B_VL_POSICAO_DERIV"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(III.b) Posições Mantidas em Mercado de Derivativos. Só na tabela inf_mensal_fidc_tab_III."
+
+[[coluna]]
+nome = "valor_termo_tab_iii_b1"
+nome_na_fonte = ["TAB_III_B1_VL_TERMO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(III.b.1) Mercado a termo (Posições vendidas). Só na tabela inf_mensal_fidc_tab_III."
+
+[[coluna]]
+nome = "valor_opcao_tab_iii_b2"
+nome_na_fonte = ["TAB_III_B2_VL_OPCAO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(III.b.2) Mercado de Opções (Posições Lançadas). Só na tabela inf_mensal_fidc_tab_III."
+
+[[coluna]]
+nome = "valor_futuro_tab_iii_b3"
+nome_na_fonte = ["TAB_III_B3_VL_FUTURO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(III.b.3) Mercado Futuro (Ajustes Negativos). Só na tabela inf_mensal_fidc_tab_III."
+
+[[coluna]]
+nome = "valor_swap_pagar_tab_iii_b4"
+nome_na_fonte = ["TAB_III_B4_VL_SWAP_PAGAR"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(III.b.4) Diferencial de Swap a Pagar. Só na tabela inf_mensal_fidc_tab_III."
+
+[[coluna]]
+nome = "valor_carteira_tab_ii"
+nome_na_fonte = ["TAB_II_VL_CARTEIRA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(Tabela II) Carteira por Segmento. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_industrial_tab_ii_a"
+nome_na_fonte = ["TAB_II_A_VL_INDUST"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.a) Industrial. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_imobiliario_tab_ii_b"
+nome_na_fonte = ["TAB_II_B_VL_IMOBIL"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.b) Mercado Imobiliário (não financeiro - ver itens f6 e f7). Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_comercial_tab_ii_c"
+nome_na_fonte = ["TAB_II_C_VL_COMERC"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.c) Comercial. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_comercial_tab_ii_c1"
+nome_na_fonte = ["TAB_II_C1_VL_COMERC"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.c.1) Comercial. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_varejo_tab_ii_c2"
+nome_na_fonte = ["TAB_II_C2_VL_VAREJO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.c.2) Comercial - Varejo. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_arrendamento_tab_ii_c3"
+nome_na_fonte = ["TAB_II_C3_VL_ARREND"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.c.3) Arrendamento Mercantil. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_servico_tab_ii_d"
+nome_na_fonte = ["TAB_II_D_VL_SERV"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.d) Serviços. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_servico_tab_ii_d1"
+nome_na_fonte = ["TAB_II_D1_VL_SERV"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.d.1) Serviços. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_servico_publico_tab_ii_d2"
+nome_na_fonte = ["TAB_II_D2_VL_SERV_PUBLICO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.d.2) Serviços Públicos (eletricidade, telefonia, transporte, saneamento, etc). Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_servico_educacao_tab_ii_d3"
+nome_na_fonte = ["TAB_II_D3_VL_SERV_EDUC"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.d.3) Serviços Educacionais. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_entretenimento_tab_ii_d4"
+nome_na_fonte = ["TAB_II_D4_VL_ENTRET"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.d.4) Entretenimento. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_agronegocio_tab_ii_e"
+nome_na_fonte = ["TAB_II_E_VL_AGRONEG"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.e) Agronegócio. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_financeiro_tab_ii_f"
+nome_na_fonte = ["TAB_II_F_VL_FINANC"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.f) Financeiro. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_credito_pessoa_tab_ii_f1"
+nome_na_fonte = ["TAB_II_F1_VL_CRED_PESSOA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.f.1) Crédito Pessoal. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_credito_pessoa_consignado_tab_ii_f2"
+nome_na_fonte = ["TAB_II_F2_VL_CRED_PESSOA_CONSIG"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.f.2) Crédito Pessoal Consignado. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_credito_corp_tab_ii_f3"
+nome_na_fonte = ["TAB_II_F3_VL_CRED_CORP"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.f.3) Direitos Crédito Corporativo. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_midmarket_tab_ii_f4"
+nome_na_fonte = ["TAB_II_F4_VL_MIDMARKET"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.f.4) Middle Market. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_veiculo_tab_ii_f5"
+nome_na_fonte = ["TAB_II_F5_VL_VEICULO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.f.5) Veículos. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_imobiliario_empresa_tab_ii_f6"
+nome_na_fonte = ["TAB_II_F6_VL_IMOBIL_EMPRESA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.f.6) Carteira Imobiliária - Empresarial. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_imobiliario_resid_tab_ii_f7"
+nome_na_fonte = ["TAB_II_F7_VL_IMOBIL_RESID"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.f.7) Carteira Imobiliária - Residencial. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_outro_tab_ii_f8"
+nome_na_fonte = ["TAB_II_F8_VL_OUTRO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.f.8) Outros. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_credito_tab_ii_g"
+nome_na_fonte = ["TAB_II_G_VL_CREDITO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.g) Cartão de Crédito. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_factor_tab_ii_h"
+nome_na_fonte = ["TAB_II_H_VL_FACTOR"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.h) Factoring. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_pessoa_tab_ii_h1"
+nome_na_fonte = ["TAB_II_H1_VL_PESSOA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.h.1) Factoring - Pessoal (Perfil do Sacado). Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_corp_tab_ii_h2"
+nome_na_fonte = ["TAB_II_H2_VL_CORP"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.h.2) Factoring - Corporativo (Perfil do Sacado). Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_setor_publico_tab_ii_i"
+nome_na_fonte = ["TAB_II_I_VL_SETOR_PUBLICO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.i) Setor Público (art. 1º, §1º, II, ICVM 444). Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_precatorios_tab_ii_i1"
+nome_na_fonte = ["TAB_II_I1_VL_PRECAT"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.i.1) Precatórios. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_tributarios_tab_ii_i2"
+nome_na_fonte = ["TAB_II_I2_VL_TRIBUT"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.i.2) Créditos Tributários. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_royalties_tab_ii_i3"
+nome_na_fonte = ["TAB_II_I3_VL_ROYALTIES"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.i.3) Royalties. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_outro_tab_ii_i4"
+nome_na_fonte = ["TAB_II_I4_VL_OUTRO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.i.4) Outros. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_judicial_tab_ii_j"
+nome_na_fonte = ["TAB_II_J_VL_JUDICIAL"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.j) Ações Judiciais (art. 1º, §1º, III, ICVM 444). Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_marca_tab_ii_k"
+nome_na_fonte = ["TAB_II_K_VL_MARCA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(II.k) Propriedade Intelectual e Marcas & Patentes. Só na tabela inf_mensal_fidc_tab_II."
+
+[[coluna]]
+nome = "valor_patrimonio_liquido_tab_iv_a"
+nome_na_fonte = ["TAB_IV_A_VL_PL"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(IV.a) Valor do Patrimônio Líquido. Só na tabela inf_mensal_fidc_tab_IV."
+
+[[coluna]]
+nome = "valor_patrimonio_liquido_medio_tab_iv_b"
+nome_na_fonte = ["TAB_IV_B_VL_PL_MEDIO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(IV.b) Valor do Patrimônio Líquido Médio (últimos três meses). Só na tabela inf_mensal_fidc_tab_IV."
+
+[[coluna]]
+nome = "taxa_desconto_compra_minimo_tab_ix_a1_1_1"
+nome_na_fonte = ["TAB_IX_A1_1_1_COMPRA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.a.1.1.1) Direitos Creditórios com Aquisição Substancial dos Riscos e Benefícios | Taxa desconto (da aquisição) | Compra | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_media_tab_ix_a1_1_2"
+nome_na_fonte = ["TAB_IX_A1_1_2_COMPRA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.a.1.1.2) Direitos Creditórios com Aquisição Substancial dos Riscos e Benefícios | Taxa desconto (da aquisição) | Compra | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_maximo_tab_ix_a1_1_3"
+nome_na_fonte = ["TAB_IX_A1_1_3_COMPRA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.a.1.1.3) Direitos Creditórios com Aquisição Substancial dos Riscos e Benefícios | Taxa desconto (da aquisição) | Compra | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_minimo_tab_ix_a1_2_1"
+nome_na_fonte = ["TAB_IX_A1_2_1_VENDA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.a.1.2.1) Direitos Creditórios com Aquisição Substancial dos Riscos e Benefícios | Taxa desconto (da aquisição) | Venda | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_media_tab_ix_a1_2_2"
+nome_na_fonte = ["TAB_IX_A1_2_2_VENDA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.a.1.2.2) Direitos Creditórios com Aquisição Substancial dos Riscos e Benefícios | Taxa desconto (da aquisição) | Venda | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_maximo_tab_ix_a1_2_3"
+nome_na_fonte = ["TAB_IX_A1_2_3_VENDA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.a.1.2.3) Direitos Creditórios com Aquisição Substancial dos Riscos e Benefícios | Taxa desconto (da aquisição) | Venda | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_minimo_tab_ix_a2_1_1"
+nome_na_fonte = ["TAB_IX_A2_1_1_COMPRA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.a.2.1.1) Direitos Creditórios com Aquisição Substancial dos Riscos e Benefícios | Taxa de Juros(dos direitos creditórios) | Compra | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_media_tab_ix_a2_1_2"
+nome_na_fonte = ["TAB_IX_A2_1_2_COMPRA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.a.2.1.2) Direitos Creditórios com Aquisição Substancial dos Riscos e Benefícios | Taxa de Juros(dos direitos creditórios) | Compra | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_maximo_tab_ix_a2_1_3"
+nome_na_fonte = ["TAB_IX_A2_1_3_COMPRA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.a.2.1.3) Direitos Creditórios com Aquisição Substancial dos Riscos e Benefícios | Taxa de Juros(dos direitos creditórios) | Compra | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_minimo_tab_ix_a2_2_1"
+nome_na_fonte = ["TAB_IX_A2_2_1_VENDA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.a.2.2.1) Direitos Creditórios com Aquisição Substancial dos Riscos e Benefícios | Taxa de Juros(dos direitos creditórios) | Venda | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_media_tab_ix_a2_2_2"
+nome_na_fonte = ["TAB_IX_A2_2_2_VENDA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.a.2.2.2) Direitos Creditórios com Aquisição Substancial dos Riscos e Benefícios | Taxa de Juros(dos direitos creditórios) | Venda | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_maximo_tab_ix_a2_2_3"
+nome_na_fonte = ["TAB_IX_A2_2_3_VENDA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.a.2.2.3) Direitos Creditórios com Aquisição Substancial dos Riscos e Benefícios | Taxa de Juros(dos direitos creditórios) | Venda | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_minimo_tab_ix_b1_1_1"
+nome_na_fonte = ["TAB_IX_B1_1_1_COMPRA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.b.1.1.1) Direitos Creditórios sem Aquisição Substancial dos Riscos e Benefícios | Taxa desconto (da aquisição) | Compra | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_media_tab_ix_b1_1_2"
+nome_na_fonte = ["TAB_IX_B1_1_2_COMPRA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.b.1.1.2) Direitos Creditórios sem Aquisição Substancial dos Riscos e Benefícios | Taxa desconto (da aquisição) | Compra | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_maximo_tab_ix_b1_1_3"
+nome_na_fonte = ["TAB_IX_B1_1_3_COMPRA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.b.1.1.3) Direitos Creditórios sem Aquisição Substancial dos Riscos e Benefícios | Taxa desconto (da aquisição) | Compra | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_minimo_tab_ix_b1_2_1"
+nome_na_fonte = ["TAB_IX_B1_2_1_VENDA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.b.1.2.1) Direitos Creditórios sem Aquisição Substancial dos Riscos e Benefícios | Taxa desconto (da aquisição) | Venda | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_media_tab_ix_b1_2_2"
+nome_na_fonte = ["TAB_IX_B1_2_2_VENDA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.b.1.2.2) Direitos Creditórios sem Aquisição Substancial dos Riscos e Benefícios | Taxa desconto (da aquisição) | Venda | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_maximo_tab_ix_b1_2_3"
+nome_na_fonte = ["TAB_IX_B1_2_3_VENDA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.b.1.2.3) Direitos Creditórios sem Aquisição Substancial dos Riscos e Benefícios | Taxa desconto (da aquisição) | Venda | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_minimo_tab_ix_b2_1_1"
+nome_na_fonte = ["TAB_IX_B2_1_1_COMPRA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.b.2.1.1) Direitos Creditórios sem Aquisição Substancial dos Riscos e Benefícios | Taxa de Juros(dos direitos creditórios) | Compra | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_media_tab_ix_b2_1_2"
+nome_na_fonte = ["TAB_IX_B2_1_2_COMPRA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.b.2.1.2) Direitos Creditórios sem Aquisição Substancial dos Riscos e Benefícios | Taxa de Juros(dos direitos creditórios) | Compra | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_maximo_tab_ix_b2_1_3"
+nome_na_fonte = ["TAB_IX_B2_1_3_COMPRA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.b.2.1.3) Direitos Creditórios sem Aquisição Substancial dos Riscos e Benefícios | Taxa de Juros(dos direitos creditórios) | Compra | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_minimo_tab_ix_b2_2_1"
+nome_na_fonte = ["TAB_IX_B2_2_1_VENDA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.b.2.2.1) Direitos Creditórios sem Aquisição Substancial dos Riscos e Benefícios | Taxa de Juros(dos direitos creditórios) | Venda | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_media_tab_ix_b2_2_2"
+nome_na_fonte = ["TAB_IX_B2_2_2_VENDA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.b.2.2.2) Direitos Creditórios sem Aquisição Substancial dos Riscos e Benefícios | Taxa de Juros(dos direitos creditórios) | Venda | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_maximo_tab_ix_b2_2_3"
+nome_na_fonte = ["TAB_IX_B2_2_3_VENDA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.b.2.2.3) Direitos Creditórios sem Aquisição Substancial dos Riscos e Benefícios | Taxa de Juros(dos direitos creditórios) | Venda | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_minimo_tab_ix_c1_1_1"
+nome_na_fonte = ["TAB_IX_C1_1_1_COMPRA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.c.1.1.1) Valores Mobiliários | Taxa desconto (da aquisição) | Compra | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_media_tab_ix_c1_1_2"
+nome_na_fonte = ["TAB_IX_C1_1_2_COMPRA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.c.1.1.2) Valores Mobiliários | Taxa desconto (da aquisição) | Compra | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_maximo_tab_ix_c1_1_3"
+nome_na_fonte = ["TAB_IX_C1_1_3_COMPRA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.c.1.1.3) Valores Mobiliários | Taxa desconto (da aquisição) | Compra | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_minimo_tab_ix_c1_2_1"
+nome_na_fonte = ["TAB_IX_C1_2_1_VENDA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.c.1.2.1) Valores Mobiliários | Taxa desconto (da aquisição) | Venda | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_media_tab_ix_c1_2_2"
+nome_na_fonte = ["TAB_IX_C1_2_2_VENDA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.c.1.2.2) Valores Mobiliários | Taxa desconto (da aquisição) | Venda | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_maximo_tab_ix_c1_2_3"
+nome_na_fonte = ["TAB_IX_C1_2_3_VENDA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.c.1.2.3) Valores Mobiliários | Taxa desconto (da aquisição) | Venda | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_minimo_tab_ix_c2_1_1"
+nome_na_fonte = ["TAB_IX_C2_1_1_COMPRA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.c.2.1.1) Valores Mobiliários | Taxa de Juros | Compra | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_media_tab_ix_c2_1_2"
+nome_na_fonte = ["TAB_IX_C2_1_2_COMPRA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.c.2.1.2) Valores Mobiliários | Taxa de Juros | Compra | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_maximo_tab_ix_c2_1_3"
+nome_na_fonte = ["TAB_IX_C2_1_3_COMPRA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.c.2.1.3) Valores Mobiliários | Taxa de Juros | Compra | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_minimo_tab_ix_c2_2_1"
+nome_na_fonte = ["TAB_IX_C2_2_1_VENDA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.c.2.2.1) Valores Mobiliários | Taxa de Juros | Venda | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_media_tab_ix_c2_2_2"
+nome_na_fonte = ["TAB_IX_C2_2_2_VENDA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.c.2.2.2) Valores Mobiliários | Taxa de Juros | Venda | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_maximo_tab_ix_c2_2_3"
+nome_na_fonte = ["TAB_IX_C2_2_3_VENDA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.c.2.2.3) Valores Mobiliários | Taxa de Juros | Venda | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_minimo_tab_ix_d1_1_1"
+nome_na_fonte = ["TAB_IX_D1_1_1_COMPRA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.d.1.1.1) Títulos Públicos Federais | Taxa desconto (da aquisição) | Compra | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_media_tab_ix_d1_1_2"
+nome_na_fonte = ["TAB_IX_D1_1_2_COMPRA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.d.1.1.2) Títulos Públicos Federais | Taxa desconto (da aquisição) | Compra | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_maximo_tab_ix_d1_1_3"
+nome_na_fonte = ["TAB_IX_D1_1_3_COMPRA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.d.1.1.3) Títulos Públicos Federais | Taxa desconto (da aquisição) | Compra | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_minimo_tab_ix_d1_2_1"
+nome_na_fonte = ["TAB_IX_D1_2_1_VENDA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.d.1.2.1) Títulos Públicos Federais | Taxa desconto (da aquisição) | Venda | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_media_tab_ix_d1_2_2"
+nome_na_fonte = ["TAB_IX_D1_2_2_VENDA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.d.1.2.2) Títulos Públicos Federais | Taxa desconto (da aquisição) | Venda | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_maximo_tab_ix_d1_2_3"
+nome_na_fonte = ["TAB_IX_D1_2_3_VENDA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.d.1.2.3) Títulos Públicos Federais | Taxa desconto (da aquisição) | Venda | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_minimo_tab_ix_d2_1_1"
+nome_na_fonte = ["TAB_IX_D2_1_1_COMPRA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.d.2.1.1) Títulos Públicos Federais | Taxa de Juros | Compra | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_media_tab_ix_d2_1_2"
+nome_na_fonte = ["TAB_IX_D2_1_2_COMPRA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.d.2.1.2) Títulos Públicos Federais | Taxa de Juros | Compra | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_maximo_tab_ix_d2_1_3"
+nome_na_fonte = ["TAB_IX_D2_1_3_COMPRA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.d.2.1.3) Títulos Públicos Federais | Taxa de Juros | Compra | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_minimo_tab_ix_d2_2_1"
+nome_na_fonte = ["TAB_IX_D2_2_1_VENDA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.d.2.2.1) Títulos Públicos Federais | Taxa de Juros | Venda | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_media_tab_ix_d2_2_2"
+nome_na_fonte = ["TAB_IX_D2_2_2_VENDA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.d.2.2.2) Títulos Públicos Federais | Taxa de Juros | Venda | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_maximo_tab_ix_d2_2_3"
+nome_na_fonte = ["TAB_IX_D2_2_3_VENDA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.d.2.2.3) Títulos Públicos Federais | Taxa de Juros | Venda | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_minimo_tab_ix_e1_1_1"
+nome_na_fonte = ["TAB_IX_E1_1_1_COMPRA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.e.1.1.1) Certificados de Depósitos Bancários | Taxa desconto (da aquisição) | Compra | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_media_tab_ix_e1_1_2"
+nome_na_fonte = ["TAB_IX_E1_1_2_COMPRA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.e.1.1.2) Certificados de Depósitos Bancários | Taxa desconto (da aquisição) | Compra | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_maximo_tab_ix_e1_1_3"
+nome_na_fonte = ["TAB_IX_E1_1_3_COMPRA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.e.1.1.3) Certificados de Depósitos Bancários | Taxa desconto (da aquisição) | Compra | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_minimo_tab_ix_e1_2_1"
+nome_na_fonte = ["TAB_IX_E1_2_1_VENDA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.e.1.2.1) Certificados de Depósitos Bancários | Taxa desconto (da aquisição) | Venda | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_media_tab_ix_e1_2_2"
+nome_na_fonte = ["TAB_IX_E1_2_2_VENDA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.e.1.2.2) Certificados de Depósitos Bancários | Taxa desconto (da aquisição) | Venda | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_maximo_tab_ix_e1_2_3"
+nome_na_fonte = ["TAB_IX_E1_2_3_VENDA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.e.1.2.3) Certificados de Depósitos Bancários | Taxa desconto (da aquisição) | Venda | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_minimo_tab_ix_e2_1_1"
+nome_na_fonte = ["TAB_IX_E2_1_1_COMPRA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.e.2.1.1) Certificados de Depósitos Bancários | Taxa de Juros | Compra | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_media_tab_ix_e2_1_2"
+nome_na_fonte = ["TAB_IX_E2_1_2_COMPRA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.e.2.1.2) Certificados de Depósitos Bancários | Taxa de Juros | Compra | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_maximo_tab_ix_e2_1_3"
+nome_na_fonte = ["TAB_IX_E2_1_3_COMPRA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.e.2.1.3) Certificados de Depósitos Bancários | Taxa de Juros | Compra | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_minimo_tab_ix_e2_2_1"
+nome_na_fonte = ["TAB_IX_E2_2_1_VENDA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.e.2.2.1) Certificados de Depósitos Bancários | Taxa de Juros | Venda | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_media_tab_ix_e2_2_2"
+nome_na_fonte = ["TAB_IX_E2_2_2_VENDA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.e.2.2.2) Certificados de Depósitos Bancários | Taxa de Juros | Venda | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_maximo_tab_ix_e2_2_3"
+nome_na_fonte = ["TAB_IX_E2_2_3_VENDA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.e.2.2.3) Certificados de Depósitos Bancários | Taxa de Juros | Venda | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_minimo_tab_ix_f1_1_1"
+nome_na_fonte = ["TAB_IX_F1_1_1_COMPRA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.f.1.1.1) Outros Ativos Financeiros de Renda Fixa | Taxa desconto (da aquisição) | Compra | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_media_tab_ix_f1_1_2"
+nome_na_fonte = ["TAB_IX_F1_1_2_COMPRA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.f.1.1.2) Outros Ativos Financeiros de Renda Fixa | Taxa desconto (da aquisição) | Compra | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_maximo_tab_ix_f1_1_3"
+nome_na_fonte = ["TAB_IX_F1_1_3_COMPRA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.f.1.1.3) Outros Ativos Financeiros de Renda Fixa | Taxa desconto (da aquisição) | Compra | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_minimo_tab_ix_f1_2_1"
+nome_na_fonte = ["TAB_IX_F1_2_1_VENDA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.f.1.2.1) Outros Ativos Financeiros de Renda Fixa | Taxa desconto (da aquisição) | Venda | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_media_tab_ix_f1_2_2"
+nome_na_fonte = ["TAB_IX_F1_2_2_VENDA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.f.1.2.2) Outros Ativos Financeiros de Renda Fixa | Taxa desconto (da aquisição) | Venda | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_maximo_tab_ix_f1_2_3"
+nome_na_fonte = ["TAB_IX_F1_2_3_VENDA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.f.1.2.3) Outros Ativos Financeiros de Renda Fixa | Taxa desconto (da aquisição) | Venda | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_minimo_tab_ix_f2_1_1"
+nome_na_fonte = ["TAB_IX_F2_1_1_COMPRA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.f.2.1.1) Outros Ativos Financeiros de Renda Fixa | Taxa de Juros | Compra | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_media_tab_ix_f2_1_2"
+nome_na_fonte = ["TAB_IX_F2_1_2_COMPRA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.f.2.1.2) Outros Ativos Financeiros de Renda Fixa | Taxa de Juros | Compra | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_compra_maximo_tab_ix_f2_1_3"
+nome_na_fonte = ["TAB_IX_F2_1_3_COMPRA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.f.2.1.3) Outros Ativos Financeiros de Renda Fixa | Taxa de Juros | Compra | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_minimo_tab_ix_f2_2_1"
+nome_na_fonte = ["TAB_IX_F2_2_1_VENDA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.f.2.2.1) Outros Ativos Financeiros de Renda Fixa | Taxa de Juros | Venda | Mínina. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_media_tab_ix_f2_2_2"
+nome_na_fonte = ["TAB_IX_F2_2_2_VENDA_MEDIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.f.2.2.2) Outros Ativos Financeiros de Renda Fixa | Taxa de Juros | Venda | Média (Ponderada). Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "taxa_desconto_venda_maximo_tab_ix_f2_2_3"
+nome_na_fonte = ["TAB_IX_F2_2_3_VENDA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(IX.f.2.2.3) Outros Ativos Financeiros de Renda Fixa | Taxa de Juros | Venda | Máxima. Só na tabela inf_mensal_fidc_tab_IX."
+
+[[coluna]]
+nome = "classe_unica"
+nome_na_fonte = ["CLASSE_UNICA"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CLASSE_UNICA). Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cnpj_administrador"
+nome_na_fonte = ["CNPJ_ADMIN"]
+tipo = "string"
+descricao = "CNPJ do Administrador. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "nome_administrador"
+nome_na_fonte = ["ADMIN"]
+tipo = "string"
+descricao = "Nome do Administrador. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "classe"
+nome_na_fonte = ["CLASSE"]
+tipo = "string"
+descricao = "Classe. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cnpj_classe"
+nome_na_fonte = ["CNPJ_CLASSE"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (CNPJ_CLASSE). Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "condominio"
+nome_na_fonte = ["CONDOM"]
+tipo = "string"
+descricao = "Forma de condomínio. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "fundo_exclusivo"
+nome_na_fonte = ["FUNDO_EXCLUSIVO"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se é fundo exclusivo. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cotistas_interesse"
+nome_na_fonte = ["COTST_INTERESSE"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se todos os cotistas são vinculados por interesse único e indissociável. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "prazo_conversao_cota"
+nome_na_fonte = ["PRAZO_CONVERSAO_COTA"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Prazo mínimo entre a data do pedido de resgate e a correspondente conversão em quantidade de cotas. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "tipo_prazo_conversao_cota"
+nome_na_fonte = ["TP_PRAZO_CONVERSAO_COTA"]
+tipo = "string"
+descricao = "Tipo do prazo para conversão em quantidade de cotas. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "prazo_pagto_resgate"
+nome_na_fonte = ["PRAZO_PAGTO_RESGATE"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Prazo para o pagamento do resgate após a conversão em quantidade de cotas. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "tipo_prazo_pagto_resgate"
+nome_na_fonte = ["TP_PRAZO_PAGTO_RESGATE"]
+tipo = "string"
+descricao = "Tipo do prazo para o pagamento do resgate. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_ativo_tab_i"
+nome_na_fonte = ["TAB_I_VL_ATIVO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(Tabela I) Ativo. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_disp_tab_i1"
+nome_na_fonte = ["TAB_I1_VL_DISP"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.1) Disponibilidades. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_carteira_tab_i2"
+nome_na_fonte = ["TAB_I2_VL_CARTEIRA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2) Carteira. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_risco_tab_i2a"
+nome_na_fonte = ["TAB_I2A_VL_DIRCRED_RISCO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.a) Direitos Creditórios com Aquisição Substancial dos Riscos e Benefícios. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_a_vencer_adimplente_tab_i2a1"
+nome_na_fonte = ["TAB_I2A1_VL_CRED_VENC_AD"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.a.1) Créditos Existentes a Vencer e Adimplentes. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_a_vencer_inadimplente_tab_i2a2"
+nome_na_fonte = ["TAB_I2A2_VL_CRED_VENC_INAD"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.a.2) Créditos Existentes a Vencer com Parcelas Inadimplentes. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_total_parcelas_inadimplentes_tab_i2a21"
+nome_na_fonte = ["TAB_I2A21_VL_TOTAL_PARCELA_INAD"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.a.2.1) Valor Total das Parcelas Inadimplentes. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_inadimplente_tab_i2a3"
+nome_na_fonte = ["TAB_I2A3_VL_CRED_INAD"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.a.3) Créditos Existentes Inadimplentes. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_direitos_creditorios_performance_tab_i2a4"
+nome_na_fonte = ["TAB_I2A4_VL_CRED_DIRCRED_PERFM"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.a.4) Créditos Referentes a Direitos Creditórios a Performar. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_vencido_pendente_tab_i2a5"
+nome_na_fonte = ["TAB_I2A5_VL_CRED_VENCIDO_PENDENTE"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.a.5) Créditos que estejam vencidos e pendentes de pagamento quando da sua cessão para o fundo. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_emp_recuperacao_tab_i2a6"
+nome_na_fonte = ["TAB_I2A6_VL_CRED_EMP_RECUP"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.a.6) Créditos Originados de Empresas em Processo de Recuperação Judicial ou Extrajudicial. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_receita_publica_tab_i2a7"
+nome_na_fonte = ["TAB_I2A7_VL_CRED_RECEITA_PUBLICA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.a.7) Créditos decorrentes de receitas públicas originárias ou derivadas da União, Estados, Distrito Federal e Municípios, suas Autarquias e Fundações. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_acao_judic_tab_i2a8"
+nome_na_fonte = ["TAB_I2A8_VL_CRED_ACAO_JUDIC"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.a.8) Créditos que resultem de ações judiciais em curso, constituam seu objeto de litígio ou tenham sido judicialmente penhorados ou dados em garantia. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_fator_risco_tab_i2a9"
+nome_na_fonte = ["TAB_I2A9_VL_CRED_FATOR_RISCO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.a.9) Créditos cuja constituição ou validade jurídica da cessão para o fundo seja considerada um fator preponderante de risco. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_diverso_tab_i2a10"
+nome_na_fonte = ["TAB_I2A10_VL_CRED_DIVERSO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.a.10) Outros créditos, de natureza diversa, não enquadráveis no disposto no inciso I do art. 2º da ICVM 356. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_reducao_recuperacao_tab_i2a11"
+nome_na_fonte = ["TAB_I2A11_VL_REDUCAO_RECUP"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.a.11) Provisão para Redução no Valor de Recuperação (-). Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_1_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_CPF_CNPJ_CEDENTE_1"]
+tipo = "string"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 1 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_1_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_PR_CEDENTE_1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 1 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_2_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_CPF_CNPJ_CEDENTE_2"]
+tipo = "string"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 2 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_2_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_PR_CEDENTE_2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 2 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_3_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_CPF_CNPJ_CEDENTE_3"]
+tipo = "string"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 3 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_3_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_PR_CEDENTE_3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 3 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_4_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_CPF_CNPJ_CEDENTE_4"]
+tipo = "string"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 4 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_4_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_PR_CEDENTE_4"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 4 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_5_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_CPF_CNPJ_CEDENTE_5"]
+tipo = "string"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 5 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_5_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_PR_CEDENTE_5"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 5 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_6_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_CPF_CNPJ_CEDENTE_6"]
+tipo = "string"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 6 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_6_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_PR_CEDENTE_6"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 6 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_7_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_CPF_CNPJ_CEDENTE_7"]
+tipo = "string"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 7 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_7_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_PR_CEDENTE_7"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 7 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_8_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_CPF_CNPJ_CEDENTE_8"]
+tipo = "string"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 8 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_8_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_PR_CEDENTE_8"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 8 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_9_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_CPF_CNPJ_CEDENTE_9"]
+tipo = "string"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 9 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_9_tab_i2a12"
+nome_na_fonte = ["TAB_I2A12_PR_CEDENTE_9"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.a.12) Direitos Creditórios: Cedente 9 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_sem_risco_tab_i2b"
+nome_na_fonte = ["TAB_I2B_VL_DIRCRED_SEM_RISCO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.b) Direitos Creditórios sem Aquisição Substancial dos Riscos e Benefícios. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_a_vencer_adimplente_tab_i2b1"
+nome_na_fonte = ["TAB_I2B1_VL_CRED_VENC_AD"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.b.1) Créditos Existentes a Vencer e Adimplentes (ICVM 576). Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_a_vencer_inadimplente_tab_i2b2"
+nome_na_fonte = ["TAB_I2B2_VL_CRED_VENC_INAD"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.b.2) Créditos Existentes a Vencer com Parcelas Inadimplentes. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_total_parcelas_inadimplentes_tab_i2b21"
+nome_na_fonte = ["TAB_I2B21_VL_TOTAL_PARCELA_INAD"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.b.2.1) Valor Total das Parcelas Inadimplentes. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_inadimplente_tab_i2b3"
+nome_na_fonte = ["TAB_I2B3_VL_CRED_INAD"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.b.3) Créditos Existentes Inadimplentes. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_direitos_creditorios_performance_tab_i2b4"
+nome_na_fonte = ["TAB_I2B4_VL_CRED_DIRCRED_PERFM"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.b.4) Créditos Referentes a Direitos Creditórios a Performar. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_vencido_pendente_tab_i2b5"
+nome_na_fonte = ["TAB_I2B5_VL_CRED_VENCIDO_PENDENTE"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.b.5) Créditos que estejam vencidos e pendentes de pagamento quando da sua cessão para o fundo. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_emp_recuperacao_tab_i2b6"
+nome_na_fonte = ["TAB_I2B6_VL_CRED_EMP_RECUP"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.b.6) Créditos Originados de Empresas em Processo de Recuperação Judicial ou Extrajudicial. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_receita_publica_tab_i2b7"
+nome_na_fonte = ["TAB_I2B7_VL_CRED_RECEITA_PUBLICA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.b.7) Créditos decorrentes de receitas públicas originárias ou derivadas da União, Estados, Distrito Federal e Municípios, suas Autarquias e Fundações. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_acao_judic_tab_i2b8"
+nome_na_fonte = ["TAB_I2B8_VL_CRED_ACAO_JUDIC"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.b.8) Créditos que resultem de ações judiciais em curso, constituam seu objeto de litígio ou tenham sido judicialmente penhorados ou dados em garantia. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_fator_risco_tab_i2b9"
+nome_na_fonte = ["TAB_I2B9_VL_CRED_FATOR_RISCO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.b.9) Créditos cuja constituição ou validade jurídica da cessão para o fundo seja considerada um fator preponderante de risco. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_credito_diverso_tab_i2b10"
+nome_na_fonte = ["TAB_I2B10_VL_CRED_DIVERSO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.b.10) Outros créditos, de natureza diversa, não enquadráveis no disposto no inciso I do art. 2º da ICVM 356. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_reducao_recuperacao_tab_i2b11"
+nome_na_fonte = ["TAB_I2B11_VL_REDUCAO_RECUP"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.b.11) Provisão para Redução no Valor de Recuperação (-). Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_1_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_CPF_CNPJ_CEDENTE_1"]
+tipo = "string"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 1 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_1_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_PR_CEDENTE_1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 1 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_2_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_CPF_CNPJ_CEDENTE_2"]
+tipo = "string"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 2 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_2_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_PR_CEDENTE_2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 2 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_3_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_CPF_CNPJ_CEDENTE_3"]
+tipo = "string"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 3 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_3_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_PR_CEDENTE_3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 3 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_4_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_CPF_CNPJ_CEDENTE_4"]
+tipo = "string"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 4 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_4_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_PR_CEDENTE_4"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 4 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_5_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_CPF_CNPJ_CEDENTE_5"]
+tipo = "string"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 5 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_5_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_PR_CEDENTE_5"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 5 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_6_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_CPF_CNPJ_CEDENTE_6"]
+tipo = "string"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 6 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_6_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_PR_CEDENTE_6"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 6 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_7_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_CPF_CNPJ_CEDENTE_7"]
+tipo = "string"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 7 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_7_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_PR_CEDENTE_7"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 7 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_8_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_CPF_CNPJ_CEDENTE_8"]
+tipo = "string"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 8 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_8_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_PR_CEDENTE_8"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 8 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cpf_cnpj_cedente_9_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_CPF_CNPJ_CEDENTE_9"]
+tipo = "string"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 9 - CPF ou CNPJ. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "percentual_cedente_9_tab_i2b12"
+nome_na_fonte = ["TAB_I2B12_PR_CEDENTE_9"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "(I.2.b.12) Direitos Creditórios: Cedente 9 - Valor do Percentual de Participação. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_valores_mobiliarios_tab_i2c"
+nome_na_fonte = ["TAB_I2C_VL_VLMOB"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.c) Valores Mobiliários. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_debenture_tab_i2c1"
+nome_na_fonte = ["TAB_I2C1_VL_DEBENTURE"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.c.1) Debêntures. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_cri_tab_i2c2"
+nome_na_fonte = ["TAB_I2C2_VL_CRI"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.c.2) CRI. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_nao_padronizado_comercial_tab_i2c3"
+nome_na_fonte = ["TAB_I2C3_VL_NP_COMERC"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.c.3) Notas Promissórias Comerciais. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_letra_financeiro_tab_i2c4"
+nome_na_fonte = ["TAB_I2C4_VL_LETRA_FINANC"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.c.4) Letras Financeiras. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_cota_fundo_icvm555_tab_i2c5"
+nome_na_fonte = ["TAB_I2C5_VL_COTA_FUNDO_ICVM555"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$ por cota"
+descricao = "(I.2.c.5) Cotas de Fundos da ICVM 555. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_cota_fif_tab_i2c5"
+nome_na_fonte = ["TAB_I2C5_VL_COTA_FIF"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$ por cota"
+descricao = "(I.2.c.5) Classes de Cotas dos FIF - Anexo I da RCVM 175. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_outro_tab_i2c6"
+nome_na_fonte = ["TAB_I2C6_VL_OUTRO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.c.6) Outros. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_titulo_publico_fed_tab_i2d"
+nome_na_fonte = ["TAB_I2D_VL_TITPUB_FED"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.d) Títulos Públicos Federais. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_cdb_tab_i2e"
+nome_na_fonte = ["TAB_I2E_VL_CDB"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.e) Certificados de Depósitos Bancários. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_operacao_comprom_tab_i2f"
+nome_na_fonte = ["TAB_I2F_VL_OPER_COMPROM"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.f) Aplicações em Operações Compromissadas. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_outro_rf_tab_i2g"
+nome_na_fonte = ["TAB_I2G_VL_OUTRO_RF"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.g) Outros Ativos Financeiros de Renda Fixa. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_cota_fidc_tab_i2h"
+nome_na_fonte = ["TAB_I2H_VL_COTA_FIDC"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$ por cota"
+descricao = "(I.2.h) Cotas de Fundos de Investimento em Direitos Creditórios. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_cota_fidc_nao_padronizado_tab_i2i"
+nome_na_fonte = ["TAB_I2I_VL_COTA_FIDC_NP"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$ por cota"
+descricao = "(I.2.i) Cotas de Fundos de Investimento em Direitos Creditórios Não Padronizados. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_contrato_futuro_tab_i2j"
+nome_na_fonte = ["TAB_I2J_VL_CONTRATO_FUTURO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2.j) Warrants, Contrato de Compra e Venda de Produtos, Mercadorias e/ou Serviços para Entrega ou Prestação Futura. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "debenture_cri_tab_i2"
+nome_na_fonte = ["TAB_I2_DEBENTURE_CRI"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(I.2) (-) Provisões sobre Debêntures, CRI, Notas Promissórias e Letras Financeiras. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "cota_fidc_tab_i2"
+nome_na_fonte = ["TAB_I2_COTA_FIDC"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(I.2) (-) Provisões sobre Cotas de Fundos de Investimento em Direitos Creditórios. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_outro_ativo_tab_i2"
+nome_na_fonte = ["TAB_I2_VL_OUTRO_ATIVO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.2) (-) Provisões sobre outros ativos. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_posicao_derivativos_tab_i3"
+nome_na_fonte = ["TAB_I3_VL_POSICAO_DERIV"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.3) Posições Mantidas em Mercados de Derivativos. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_mercado_termo_tab_i3a"
+nome_na_fonte = ["TAB_I3A_VL_MERCADO_TERMO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.3.a) Mercado a Termo - Posições Compradas. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_mercado_opcao_tab_i3b"
+nome_na_fonte = ["TAB_I3B_VL_MERCADO_OPCAO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.3.b) Mercado de Opções - Posições Titulares. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_mercado_futuro_tab_i3c"
+nome_na_fonte = ["TAB_I3C_VL_MERCADO_FUTURO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.3.c) Mercado Futuro - Ajustes Positivos. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_difer_swap_tab_i3d"
+nome_na_fonte = ["TAB_I3D_VL_DIFER_SWAP"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.3.d) Diferencial de Swap a Receber. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_cobertura_tab_i3e"
+nome_na_fonte = ["TAB_I3E_VL_COBERTURA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.3.e) Coberturas Prestadas. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_deposito_margem_tab_i3f"
+nome_na_fonte = ["TAB_I3F_VL_DEPOSITO_MARGEM"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.3.f) Depósitos de Margem. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_outro_ativo_tab_i4"
+nome_na_fonte = ["TAB_I4_VL_OUTRO_ATIVO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.4) Outros Ativos. Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_curto_prazo_tab_i4a"
+nome_na_fonte = ["TAB_I4A_VL_CPRAZO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.4.a) Curto Prazo (realização em até 12 meses da data do informe). Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "valor_longo_prazo_tab_i4b"
+nome_na_fonte = ["TAB_I4B_VL_LPRAZO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(I.4.b) Longo Prazo (realização após 12 meses da data do informe). Só na tabela inf_mensal_fidc_tab_I."
+
+[[coluna]]
+nome = "sequencial"
+nome_na_fonte = ["SEQUENCIAL"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (SEQUENCIAL). Só na tabela inf_mensal_fidc_tab_VIII."
+
+[[coluna]]
+nome = "valor"
+nome_na_fonte = ["VALOR"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (VALOR). Só na tabela inf_mensal_fidc_tab_VIII."
+
+[[coluna]]
+nome = "quantidade_direitos_creditorios_risco_tab_vii_a1_1"
+nome_na_fonte = ["TAB_VII_A1_1_QT_DIRCRED_RISCO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "(VII.a.1.1) Aquisições | Direitos Creditórios com Aquisição Substancial dos Riscos e Benefícios | Quantidade. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_risco_tab_vii_a1_2"
+nome_na_fonte = ["TAB_VII_A1_2_VL_DIRCRED_RISCO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VII.a.1.2) Aquisições | Direitos Creditórios com Aquisição Substancial dos Riscos e Benefícios | Valor. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "quantidade_direitos_creditorios_sem_risco_tab_vii_a2_1"
+nome_na_fonte = ["TAB_VII_A2_1_QT_DIRCRED_SEM_RISCO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "(VII.a.2.1) Aquisições | Direitos Creditórios sem Aquisição Substancial dos Riscos e Benefícios | Quantidade. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_sem_risco_tab_vii_a2_2"
+nome_na_fonte = ["TAB_VII_A2_2_VL_DIRCRED_SEM_RISCO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VII.a.2.2) Aquisições | Direitos Creditórios sem Aquisição Substancial dos Riscos e Benefícios | Valor. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "quantidade_dircredito_a_vencer_adimplente_tab_vii_a3_1"
+nome_na_fonte = ["TAB_VII_A3_1_QT_DIRCRED_VENC_AD"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "(VII.a.3.1) Aquisições | Direitos Creditórios a Vencer e com parcela(s) Adimplentes | Quantidade. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_dircredito_a_vencer_adimplente_tab_vii_a3_2"
+nome_na_fonte = ["TAB_VII_A3_2_VL_DIRCRED_VENC_AD"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VII.a.3.2) Aquisições | Direitos Creditórios a Vencer e com parcela(s) Adimplentes | Valor. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "quantidade_dircredito_a_vencer_inadimplente_tab_vii_a4_1"
+nome_na_fonte = ["TAB_VII_A4_1_QT_DIRCRED_VENC_INAD"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "(VII.a.4.1) Aquisições | Direitos Creditórios a Vencer com Parcelas Inadimplentes | Quantidade. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_dircredito_a_vencer_inadimplente_tab_vii_a4_2"
+nome_na_fonte = ["TAB_VII_A4_2_VL_DIRCRED_VENC_INAD"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VII.a.4.2) Aquisições | Direitos Creditórios a Vencer com Parcelas Inadimplentes | Valor. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "quantidade_dircredito_inadimplente_tab_vii_a5_1"
+nome_na_fonte = ["TAB_VII_A5_1_QT_DIRCRED_INAD"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "(VII.a.5.1) Aquisições | Direitos Creditórios Inadimplentes | Quantidade. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_dircredito_inadimplente_tab_vii_a5_2"
+nome_na_fonte = ["TAB_VII_A5_2_VL_DIRCRED_INAD"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VII.a.5.2) Aquisições | Direitos Creditórios Inadimplentes | Valor. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "quantidade_cedente_tab_vii_b1_1"
+nome_na_fonte = ["TAB_VII_B1_1_QT_CEDENTE"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "(VII.b.1.1) Alienações | Para o Cedente e Partes Relacionadas aos Cedentes | Quantidade. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_cedente_tab_vii_b1_2"
+nome_na_fonte = ["TAB_VII_B1_2_VL_CEDENTE"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VII.b.1.2) Alienações | Para o Cedente e Partes Relacionadas aos Cedentes | Valor. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_contabil_cedente_tab_vii_b1_3"
+nome_na_fonte = ["TAB_VII_B1_3_VL_CONTAB_CEDENTE"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VII.b.1.3) Alienações | Para o Cedente e Partes Relacionadas aos Cedentes | Valor Contábil. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "quantidade_prestador_tab_vii_b2_1"
+nome_na_fonte = ["TAB_VII_B2_1_QT_PREST"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "(VII.b.2.1) Alienações | Para os Prestadores de Serviços e Partes Relacionadas aos Prestadores de Serviços | Quantidade. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_prestador_tab_vii_b2_2"
+nome_na_fonte = ["TAB_VII_B2_2_VL_PREST"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VII.b.2.2) Alienações | Para os Prestadores de Serviços e Partes Relacionadas aos Prestadores de Serviços | Valor. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_contabil_prestador_tab_vii_b2_3"
+nome_na_fonte = ["TAB_VII_B2_3_VL_CONTAB_PREST"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VII.b.2.3) Alienações | Para os Prestadores de Serviços e Partes Relacionadas aos Prestadores de Serviços | Valor Contábil. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "quantidade_terceiro_tab_vii_b3_1"
+nome_na_fonte = ["TAB_VII_B3_1_QT_TERCEIRO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "(VII.b.3.1) Alienações | Para Terceiros | Quantidade. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_terceiro_tab_vii_b3_2"
+nome_na_fonte = ["TAB_VII_B3_2_VL_TERCEIRO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VII.b.3.2) Alienações | Para Terceiros | Valor. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_contabil_terceiro_tab_vii_b3_3"
+nome_na_fonte = ["TAB_VII_B3_3_VL_CONTAB_TERCEIRO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VII.b.3.3) Alienações | Para Terceiros | Valor Contábil. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "quantidade_subst_tab_vii_c_1"
+nome_na_fonte = ["TAB_VII_C_1_QT_SUBST"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "(VII.c.1) Substituições | Quantidade. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_subst_tab_vii_c_2"
+nome_na_fonte = ["TAB_VII_C_2_VL_SUBST"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VII.c.2) Substituições | Valor. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_contabil_subst_tab_vii_c_3"
+nome_na_fonte = ["TAB_VII_C_3_VL_CONTAB_SUBST"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VII.c.3) Substituições | Valor Contábil. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "quantidade_recompra_tab_vii_d_1"
+nome_na_fonte = ["TAB_VII_D_1_QT_RECOMPRA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "unidades"
+descricao = "(VII.d.1) Recompras | Quantidade. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_recompra_tab_vii_d_2"
+nome_na_fonte = ["TAB_VII_D_2_VL_RECOMPRA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VII.d.2) Recompras | Valor. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_contabil_recompra_tab_vii_d_3"
+nome_na_fonte = ["TAB_VII_D_3_VL_CONTAB_RECOMPRA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VII.d.3) Recompras | Valor Contábil. Só na tabela inf_mensal_fidc_tab_VII."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_prazo_tab_vi_a"
+nome_na_fonte = ["TAB_VI_A_VL_DIRCRED_PRAZO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.a) Por Prazo de Vencimento (R$). Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_30_tab_vi_a1"
+nome_na_fonte = ["TAB_VI_A1_VL_PRAZO_VENC_30"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.a.1) Até 30 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_60_tab_vi_a2"
+nome_na_fonte = ["TAB_VI_A2_VL_PRAZO_VENC_60"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.a.2) De 31 a 60 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_90_tab_vi_a3"
+nome_na_fonte = ["TAB_VI_A3_VL_PRAZO_VENC_90"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.a.3) De 61 a 90 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_120_tab_vi_a4"
+nome_na_fonte = ["TAB_VI_A4_VL_PRAZO_VENC_120"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.a.4) De 91 a 120 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_150_tab_vi_a5"
+nome_na_fonte = ["TAB_VI_A5_VL_PRAZO_VENC_150"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.a.5) De 121 a 150 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_180_tab_vi_a6"
+nome_na_fonte = ["TAB_VI_A6_VL_PRAZO_VENC_180"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.a.6) De 151 a 180 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_360_tab_vi_a7"
+nome_na_fonte = ["TAB_VI_A7_VL_PRAZO_VENC_360"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.a.7) De 181 a 360 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_720_tab_vi_a8"
+nome_na_fonte = ["TAB_VI_A8_VL_PRAZO_VENC_720"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.a.8) De 361 a 720 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_1080_tab_vi_a9"
+nome_na_fonte = ["TAB_VI_A9_VL_PRAZO_VENC_1080"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.a.9) De 721 a 1080 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_maior_1080_tab_vi_a10"
+nome_na_fonte = ["TAB_VI_A10_VL_PRAZO_VENC_MAIOR_1080"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.a.10) Acima de 1080 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_dircredito_inadimplente_tab_vi_b"
+nome_na_fonte = ["TAB_VI_B_VL_DIRCRED_INAD"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.b) Inadimplentes (Valor das Parcelas Inadimplentes, em R$). Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_inadimplente_30_tab_vi_b1"
+nome_na_fonte = ["TAB_VI_B1_VL_INAD_30"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.b.1) Vencidos e não Pagos entre 1 e 30 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_inadimplente_60_tab_vi_b2"
+nome_na_fonte = ["TAB_VI_B2_VL_INAD_60"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.b.2) Vencidos e não Pagos entre 31 e 60 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_inadimplente_90_tab_vi_b3"
+nome_na_fonte = ["TAB_VI_B3_VL_INAD_90"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.b.3) Vencidos e não Pagos entre 61 e 90 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_inadimplente_120_tab_vi_b4"
+nome_na_fonte = ["TAB_VI_B4_VL_INAD_120"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.b.4) Vencidos e não Pagos entre 91 e 120 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_inadimplente_150_tab_vi_b5"
+nome_na_fonte = ["TAB_VI_B5_VL_INAD_150"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.b.5) Vencidos e não Pagos entre 121 e 150 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_inadimplente_180_tab_vi_b6"
+nome_na_fonte = ["TAB_VI_B6_VL_INAD_180"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.b.6) Vencidos e não Pagos entre 151 e 180 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_inadimplente_360_tab_vi_b7"
+nome_na_fonte = ["TAB_VI_B7_VL_INAD_360"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.b.7) Vencidos e não Pagos entre 181 e 360 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_inadimplente_720_tab_vi_b8"
+nome_na_fonte = ["TAB_VI_B8_VL_INAD_720"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.b.8) Vencidos e não Pagos entre 361 e 720 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_inadimplente_1080_tab_vi_b9"
+nome_na_fonte = ["TAB_VI_B9_VL_INAD_1080"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.b.9) Vencidos e não Pagos entre 721 e 1080 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_inadimplente_maior_1080_tab_vi_b10"
+nome_na_fonte = ["TAB_VI_B10_VL_INAD_MAIOR_1080"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.b.10) Vencidos e não Pagos acima de 1080 dias. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_antecipado_tab_vi_c"
+nome_na_fonte = ["TAB_VI_C_VL_DIRCRED_ANTECIPADO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.c) Pagos Antecipadamente (R$). Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_antecipado_30_tab_vi_c1"
+nome_na_fonte = ["TAB_VI_C1_VL_ANTECIPADO_30"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.c.1) Pagos Antecipadamente entre 1 e 30 dias do vencimento. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_antecipado_60_tab_vi_c2"
+nome_na_fonte = ["TAB_VI_C2_VL_ANTECIPADO_60"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.c.2) Pagos Antecipadamente entre 31 e 60 dias do vencimento. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_antecipado_90_tab_vi_c3"
+nome_na_fonte = ["TAB_VI_C3_VL_ANTECIPADO_90"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.c.3) Pagos Antecipadamente entre 61 e 90 dias do vencimento. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_antecipado_120_tab_vi_c4"
+nome_na_fonte = ["TAB_VI_C4_VL_ANTECIPADO_120"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.c.4) Pagos Antecipadamente entre 91 e 120 dias do vencimento. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_antecipado_150_tab_vi_c5"
+nome_na_fonte = ["TAB_VI_C5_VL_ANTECIPADO_150"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.c.5) Pagos Antecipadamente entre 121 e 150 dias do vencimento. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_antecipado_180_tab_vi_c6"
+nome_na_fonte = ["TAB_VI_C6_VL_ANTECIPADO_180"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.c.6) Pagos Antecipadamente entre 151 e 180 dias do vencimento. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_antecipado_360_tab_vi_c7"
+nome_na_fonte = ["TAB_VI_C7_VL_ANTECIPADO_360"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.c.7) Pagos Antecipadamente entre 181 e 360 dias do vencimento. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_antecipado_720_tab_vi_c8"
+nome_na_fonte = ["TAB_VI_C8_VL_ANTECIPADO_720"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.c.8) Pagos Antecipadamente entre 361 e 720 dias do vencimento. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_antecipado_1080_tab_vi_c9"
+nome_na_fonte = ["TAB_VI_C9_VL_ANTECIPADO_1080"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.c.9) Pagos Antecipadamente entre 721 e 1080 dias do vencimento. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_antecipado_maior_1080_tab_vi_c10"
+nome_na_fonte = ["TAB_VI_C10_VL_ANTECIPADO_MAIOR_1080"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(VI.c.10) Pagos Antecipadamente acima de 1080 dias do vencimento. Só na tabela inf_mensal_fidc_tab_VI."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_prazo_tab_v_a"
+nome_na_fonte = ["TAB_V_A_VL_DIRCRED_PRAZO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.a) Por Prazo de Vencimento (R$). Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_30_tab_v_a1"
+nome_na_fonte = ["TAB_V_A1_VL_PRAZO_VENC_30"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.a.1) Até 30 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_60_tab_v_a2"
+nome_na_fonte = ["TAB_V_A2_VL_PRAZO_VENC_60"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.a.2) De 31 a 60 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_90_tab_v_a3"
+nome_na_fonte = ["TAB_V_A3_VL_PRAZO_VENC_90"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.a.3) De 61 a 90 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_120_tab_v_a4"
+nome_na_fonte = ["TAB_V_A4_VL_PRAZO_VENC_120"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.a.4) De 91 a 120 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_150_tab_v_a5"
+nome_na_fonte = ["TAB_V_A5_VL_PRAZO_VENC_150"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.a.5) De 121 a 150 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_180_tab_v_a6"
+nome_na_fonte = ["TAB_V_A6_VL_PRAZO_VENC_180"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.a.6) De 151 a 180 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_360_tab_v_a7"
+nome_na_fonte = ["TAB_V_A7_VL_PRAZO_VENC_360"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.a.7) De 181 a 360 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_720_tab_v_a8"
+nome_na_fonte = ["TAB_V_A8_VL_PRAZO_VENC_720"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.a.8) De 361 a 720 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_1080_tab_v_a9"
+nome_na_fonte = ["TAB_V_A9_VL_PRAZO_VENC_1080"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.a.9) De 721 a 1080 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_prazo_vencimento_maior_1080_tab_v_a10"
+nome_na_fonte = ["TAB_V_A10_VL_PRAZO_VENC_MAIOR_1080"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.a.10) Acima de 1080 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_dircredito_inadimplente_tab_v_b"
+nome_na_fonte = ["TAB_V_B_VL_DIRCRED_INAD"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.b) Inadimplentes (Valor das Parcelas Inadimplentes, em R$). Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_inadimplente_30_tab_v_b1"
+nome_na_fonte = ["TAB_V_B1_VL_INAD_30"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.b.1) Vencidos e não Pagos entre 1 e 30 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_inadimplente_60_tab_v_b2"
+nome_na_fonte = ["TAB_V_B2_VL_INAD_60"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.b.2) Vencidos e não Pagos entre 31 e 60 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_inadimplente_90_tab_v_b3"
+nome_na_fonte = ["TAB_V_B3_VL_INAD_90"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.b.3) Vencidos e não Pagos entre 61 e 90 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_inadimplente_120_tab_v_b4"
+nome_na_fonte = ["TAB_V_B4_VL_INAD_120"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.b.4) Vencidos e não Pagos entre 91 e 120 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_inadimplente_150_tab_v_b5"
+nome_na_fonte = ["TAB_V_B5_VL_INAD_150"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.b.5) Vencidos e não Pagos entre 121 e 150 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_inadimplente_180_tab_v_b6"
+nome_na_fonte = ["TAB_V_B6_VL_INAD_180"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.b.6) Vencidos e não Pagos entre 151 e 180 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_inadimplente_360_tab_v_b7"
+nome_na_fonte = ["TAB_V_B7_VL_INAD_360"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.b.7) Vencidos e não Pagos entre 181 e 360 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_inadimplente_720_tab_v_b8"
+nome_na_fonte = ["TAB_V_B8_VL_INAD_720"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.b.8) Vencidos e não Pagos entre 361 e 720 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_inadimplente_1080_tab_v_b9"
+nome_na_fonte = ["TAB_V_B9_VL_INAD_1080"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.b.9) Vencidos e não Pagos entre 721 e 1080 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_inadimplente_maior_1080_tab_v_b10"
+nome_na_fonte = ["TAB_V_B10_VL_INAD_MAIOR_1080"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.b.10) Vencidos e não Pagos acima de 1080 dias. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_direitos_creditorios_antecipado_tab_v_c"
+nome_na_fonte = ["TAB_V_C_VL_DIRCRED_ANTECIPADO"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.c) Pagos Antecipadamente (R$). Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_antecipado_30_tab_v_c1"
+nome_na_fonte = ["TAB_V_C1_VL_ANTECIPADO_30"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.c.1) Pagos Antecipadamente entre 1 e 30 dias do vencimento. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_antecipado_60_tab_v_c2"
+nome_na_fonte = ["TAB_V_C2_VL_ANTECIPADO_60"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.c.2) Pagos Antecipadamente entre 31 e 60 dias do vencimento. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_antecipado_90_tab_v_c3"
+nome_na_fonte = ["TAB_V_C3_VL_ANTECIPADO_90"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.c.3) Pagos Antecipadamente entre 61 e 90 dias do vencimento. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_antecipado_120_tab_v_c4"
+nome_na_fonte = ["TAB_V_C4_VL_ANTECIPADO_120"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.c.4) Pagos Antecipadamente entre 91 e 120 dias do vencimento. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_antecipado_150_tab_v_c5"
+nome_na_fonte = ["TAB_V_C5_VL_ANTECIPADO_150"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.c.5) Pagos Antecipadamente entre 121 e 150 dias do vencimento. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_antecipado_180_tab_v_c6"
+nome_na_fonte = ["TAB_V_C6_VL_ANTECIPADO_180"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.c.6) Pagos Antecipadamente entre 151 e 180 dias do vencimento. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_antecipado_360_tab_v_c7"
+nome_na_fonte = ["TAB_V_C7_VL_ANTECIPADO_360"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.c.7) Pagos Antecipadamente entre 181 e 360 dias do vencimento. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_antecipado_720_tab_v_c8"
+nome_na_fonte = ["TAB_V_C8_VL_ANTECIPADO_720"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.c.8) Pagos Antecipadamente entre 361 e 720 dias do vencimento. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_antecipado_1080_tab_v_c9"
+nome_na_fonte = ["TAB_V_C9_VL_ANTECIPADO_1080"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.c.9) Pagos Antecipadamente entre 721 e 1080 dias do vencimento. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "valor_antecipado_maior_1080_tab_v_c10"
+nome_na_fonte = ["TAB_V_C10_VL_ANTECIPADO_MAIOR_1080"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(V.c.10) Pagos Antecipadamente acima de 1080 dias do vencimento. Só na tabela inf_mensal_fidc_tab_V."
+
+[[coluna]]
+nome = "numero_cotistas_senior_pessoa_fisica_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_PF"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Pessoa física. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_senior_pessoa_juridica_nao_financeira_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_PJ_NAO_FINANC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Pessoa jurídica não-financeira. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_senior_banco_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_BANCO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Banco comercial. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_senior_corretora_distribuicao_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_CORRETORA_DISTRIB"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Corretora ou distribuidora. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_senior_pessoa_juridica_financeira_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_PJ_FINANC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Outras pessoas jurídicas financeiras. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_senior_invnr_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_INVNR"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Investidores não residentes. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_senior_eapc_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_EAPC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Entidade aberta de previdência complementar. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_senior_efpc_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_EFPC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Entidade fechada de previdência complementar. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_senior_rpps_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_RPPS"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Regime próprio de previdência dos servidores públicos. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_senior_seguradora_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_SEGUR"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Sociedade seguradora ou resseguradora. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_senior_capitalizacao_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_CAPITALIZ"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Sociedade de capitalização e de arrendamento mercantil. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_senior_cota_fidc_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_COTA_FIDC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Fundos de investimento em cotas de FIDC. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_senior_fii_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_FII"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Fundos de investimento imobiliário. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_senior_outro_fi_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_OUTRO_FI"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Outros fundos de investimento. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_senior_clube_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_CLUBE"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Clubes de investimento. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_senior_outro_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SENIOR_OUTRO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.1) Número de Cotistas (Classe Sênior) - Outros. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_pessoa_fisica_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_PF"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Pessoa física. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_pessoa_juridica_nao_financeira_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_PJ_NAO_FINANC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Pessoa jurídica não-financeira. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_banco_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_BANCO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Banco comercial. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_corretora_distribuicao_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_CORRETORA_DISTRIB"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Corretora ou distribuidora. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_pessoa_juridica_financeira_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_PJ_FINANC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Outras pessoas jurídicas financeiras. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_invnr_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_INVNR"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Investidores não residentes. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_eapc_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_EAPC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Entidade aberta de previdência complementar. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_efpc_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_EFPC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Entidade fechada de previdência complementar. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_rpps_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_RPPS"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Regime próprio de previdência dos servidores públicos. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_seguradora_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_SEGUR"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Sociedade seguradora ou resseguradora. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_capitalizacao_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_CAPITALIZ"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Sociedade de capitalização e de arrendamento mercantil. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_cota_fidc_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_COTA_FIDC"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Fundos de investimento em cotas de FIDC. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_fii_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_FII"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Fundos de investimento imobiliário. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_outro_fi_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_OUTRO_FI"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Outros fundos de investimento. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_clube_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_CLUBE"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Clubes de investimento. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "numero_cotistas_subord_outro_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST_SUBORD_OUTRO"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1.2) Número de Cotistas (Classe Subordinada) - Outros. Só na tabela inf_mensal_fidc_tab_X_1_1."
+
+[[coluna]]
+nome = "codigo_subclasse"
+nome_na_fonte = ["ID_SUBCLASSE"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (ID_SUBCLASSE). Só na tabela inf_mensal_fidc_tab_X_1."
+
+[[coluna]]
+nome = "numero_cotistas_tab_x"
+nome_na_fonte = ["TAB_X_NR_COTST"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotistas"
+descricao = "(X.1) Número de Cotistas. Só na tabela inf_mensal_fidc_tab_X_1."
+
+[[coluna]]
+nome = "scr_risco_devedor_aa_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_AA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - AA. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_devedor_a_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_A"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - A. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_devedor_b_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_B"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - B. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_devedor_c_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_C"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - C. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_devedor_d_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_D"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - D. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_devedor_e_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_E"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - E. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_devedor_f_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_F"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - F. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_devedor_g_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_G"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - G. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_devedor_h_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_DEVEDOR_H"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.1) Valor Total dos direitos creditórios reportados ao SCR com base nas classificações de riscos dos devedores - H. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_operacao_aa_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_AA"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - AA. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_operacao_a_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_A"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - A. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_operacao_b_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_B"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - B. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_operacao_c_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_C"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - C. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_operacao_d_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_D"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - D. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_operacao_e_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_E"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - E. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_operacao_f_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_F"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - F. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_operacao_g_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_G"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - G. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "scr_risco_operacao_h_tab_x"
+nome_na_fonte = ["TAB_X_SCR_RISCO_OPER_H"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.8.2) Valor total dos direitos creditórios reportados ao SCR com base nas classificações de risco das operações - H. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "debito_tributarios_tab_x"
+nome_na_fonte = ["TAB_X_DEBITO_TRIBUT"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "(X.9.1) Valor total dos direitos creditórios cedidos por cedentes que possuem débitos tributários inscritos em dívida Ativa da União. Só na tabela inf_mensal_fidc_tab_X."
+
+[[coluna]]
+nome = "valor_cota_tab_x"
+nome_na_fonte = ["TAB_X_VL_COTA"]
+tipo = "decimal(21,8)"
+separador_decimal = "."
+unidade = "R$ por cota"
+descricao = "(X.2) Valor da Cota. Só na tabela inf_mensal_fidc_tab_X_2."
+
+[[coluna]]
+nome = "valor_rentabilidade_mes_tab_x"
+nome_na_fonte = ["TAB_X_VL_RENTAB_MES"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(X.3) Rentabilidade Apurada no Mês. Só na tabela inf_mensal_fidc_tab_X_3."
+
+[[coluna]]
+nome = "tipo_operacao_tab_x"
+nome_na_fonte = ["TAB_X_TP_OPER"]
+tipo = "string"
+descricao = "(X.4) Tipo de Operação. Só na tabela inf_mensal_fidc_tab_X_4."
+
+[[coluna]]
+nome = "valor_total_tab_x"
+nome_na_fonte = ["TAB_X_VL_TOTAL"]
+tipo = "decimal(21,8)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(X.4) Valor Total. Só na tabela inf_mensal_fidc_tab_X_4."
+
+[[coluna]]
+nome = "valor_liquidez_0_tab_x"
+nome_na_fonte = ["TAB_X_VL_LIQUIDEZ_0"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(X.5) Ativos com liquidez imediata. Só na tabela inf_mensal_fidc_tab_X_5."
+
+[[coluna]]
+nome = "valor_liquidez_30_tab_x"
+nome_na_fonte = ["TAB_X_VL_LIQUIDEZ_30"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(X.5) Ativos que podem ser liquidados em até 30 dias. Só na tabela inf_mensal_fidc_tab_X_5."
+
+[[coluna]]
+nome = "valor_liquidez_60_tab_x"
+nome_na_fonte = ["TAB_X_VL_LIQUIDEZ_60"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(X.5) Ativos que podem ser liquidados em até 60 dias. Só na tabela inf_mensal_fidc_tab_X_5."
+
+[[coluna]]
+nome = "valor_liquidez_90_tab_x"
+nome_na_fonte = ["TAB_X_VL_LIQUIDEZ_90"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(X.5) Ativos que podem ser liquidados em até 90 dias. Só na tabela inf_mensal_fidc_tab_X_5."
+
+[[coluna]]
+nome = "valor_liquidez_180_tab_x"
+nome_na_fonte = ["TAB_X_VL_LIQUIDEZ_180"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(X.5) Ativos que podem ser liquidados em até 180 dias. Só na tabela inf_mensal_fidc_tab_X_5."
+
+[[coluna]]
+nome = "valor_liquidez_360_tab_x"
+nome_na_fonte = ["TAB_X_VL_LIQUIDEZ_360"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(X.5) Ativos que podem ser liquidados em até 360 dias. Só na tabela inf_mensal_fidc_tab_X_5."
+
+[[coluna]]
+nome = "valor_liquidez_maior_360_tab_x"
+nome_na_fonte = ["TAB_X_VL_LIQUIDEZ_MAIOR_360"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "(X.5) Ativos que podem ser liquidados em mais de 360 dias. Só na tabela inf_mensal_fidc_tab_X_5."
+
+[[coluna]]
+nome = "percentual_desempenho_esperado_tab_x"
+nome_na_fonte = ["TAB_X_PR_DESEMP_ESPERADO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (TAB_X_PR_DESEMP_ESPERADO). Só na tabela inf_mensal_fidc_tab_X_6."
+
+[[coluna]]
+nome = "percentual_desempenho_real_tab_x"
+nome_na_fonte = ["TAB_X_PR_DESEMP_REAL"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (TAB_X_PR_DESEMP_REAL). Só na tabela inf_mensal_fidc_tab_X_6."
+
+[[coluna]]
+nome = "valor_garantia_direitos_creditorios_tab_x"
+nome_na_fonte = ["TAB_X_VL_GARANTIA_DIRCRED"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (TAB_X_VL_GARANTIA_DIRCRED). Só na tabela inf_mensal_fidc_tab_X_7."
+
+[[coluna]]
+nome = "percentual_garantia_direitos_creditorios_tab_x"
+nome_na_fonte = ["TAB_X_PR_GARANTIA_DIRCRED"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (TAB_X_PR_GARANTIA_DIRCRED). Só na tabela inf_mensal_fidc_tab_X_7."

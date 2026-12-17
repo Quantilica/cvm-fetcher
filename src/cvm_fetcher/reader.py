@@ -31,6 +31,7 @@ def read_csv_smart(
     path: Path,
     *,
     schema_overrides: dict[str, Any] | None = None,
+    texto: bool = False,
 ) -> pl.DataFrame:
     """Ler CSV da CVM com separador ``;`` e fallback de encoding.
 
@@ -42,11 +43,17 @@ def read_csv_smart(
         path: Arquivo CSV.
         schema_overrides: Mapeamento opcional de coluna para tipo Polars
             (ex: pl.String).
+        texto: Lê todas as colunas como texto (``pl.String``), sem inferir tipo
+            nenhum: é o estágio de leitura do lake tipado, em que o contrato de
+            colunas dá os tipos (``schema_overrides`` não vale nesse modo).
 
     Returns:
         pl.DataFrame: Conteúdo do CSV (tenta UTF-8, depois latin-1).
     """
     errors = []
+    comprimento = 0 if texto else None
+    if texto:
+        schema_overrides = None
     # Esquema inferido do arquivo inteiro: na CDA, ``CD_SELIC`` é numérico nas
     # primeiras linhas e traz texto ("PDD") mais adiante.
     # A CVM não delimita campos com aspas: elas fazem parte do texto ("Spin-off" da
@@ -59,13 +66,13 @@ def read_csv_smart(
                     separator=";",
                     encoding=encoding,
                     quote_char=quote,
-                    infer_schema_length=None,
+                    infer_schema_length=comprimento,
                     schema_overrides=schema_overrides,
                 )
             except Exception as exc:  # noqa: BLE001 - próxima combinação
                 errors.append(exc)
     if any(_RAGGED in str(exc) for exc in errors):
-        return _read_ragged(path, schema_overrides=schema_overrides)
+        return _read_ragged(path, schema_overrides=schema_overrides, texto=texto)
     raise errors[-1]
 
 
@@ -98,6 +105,7 @@ def _fits(kind: str, value: str) -> bool:
 def _read_ragged(
     path: Path,
     schema_overrides: dict[str, Any] | None = None,
+    texto: bool = False,
 ) -> pl.DataFrame:
     """Ler um CSV com linhas de campos a mais, juntando o excesso ao campo de texto.
 
@@ -174,7 +182,7 @@ def _read_ragged(
                 io.BytesIO(data),
                 separator=";",
                 quote_char=quote,
-                infer_schema_length=None,
+                infer_schema_length=0 if texto else None,
                 schema_overrides=schema_overrides,
             )
             break

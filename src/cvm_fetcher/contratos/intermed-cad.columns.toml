@@ -1,0 +1,209 @@
+# Contrato de colunas do dataset cvm/intermed-cad.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "intermed-cad"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_participacao"
+nome_na_fonte = ["TP_PARTIC"]
+tipo = "string"
+descricao = "Tipo de participante."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras."
+
+[[coluna]]
+nome = "denominacao_social"
+nome_na_fonte = ["DENOM_SOCIAL"]
+tipo = "string"
+descricao = "Denominação Social."
+
+[[coluna]]
+nome = "data_registro"
+nome_na_fonte = ["DT_REG"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de registro."
+
+[[coluna]]
+nome = "denominacao_comercial"
+nome_na_fonte = ["DENOM_COMERC"]
+tipo = "string"
+descricao = "Denominação Comercial. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "data_cancelamento"
+nome_na_fonte = ["DT_CANCEL"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de cancelamento. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "motivo_cancelamento"
+nome_na_fonte = ["MOTIVO_CANCEL"]
+tipo = "string"
+descricao = "Motivo de cancelamento. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["SIT"]
+tipo = "string"
+descricao = "Situação. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "data_inicio_situacao"
+nome_na_fonte = ["DT_INI_SIT"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data início da situação. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "codigo_cvm"
+nome_na_fonte = ["CD_CVM"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código CVM. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "setor_atividade"
+nome_na_fonte = ["SETOR_ATIV"]
+tipo = "string"
+descricao = "Setor de atividade. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "controle_acionario"
+nome_na_fonte = ["CONTROLE_ACIONARIO"]
+tipo = "string"
+descricao = "Controle Acionário. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "valor_patrimonio_liquido"
+nome_na_fonte = ["VL_PATRIM_LIQ"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do patrimônio líquido. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "data_patrimonio_liquido"
+nome_na_fonte = ["DT_PATRIM_LIQ"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do patrimônio líquido. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "tipo_endereco"
+nome_na_fonte = ["TP_ENDER"]
+tipo = "string"
+descricao = "Tipo de endereço. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "logradouro"
+nome_na_fonte = ["LOGRADOURO"]
+tipo = "string"
+descricao = "Logradouro. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "complemento"
+nome_na_fonte = ["COMPL"]
+tipo = "string"
+descricao = "Complemento de endereço. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "bairro"
+nome_na_fonte = ["BAIRRO"]
+tipo = "string"
+descricao = "Bairro. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["MUN"]
+tipo = "string"
+descricao = "Nome do município. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Unidade da Federação. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "nome_pais"
+nome_na_fonte = ["PAIS"]
+tipo = "string"
+descricao = "País. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "cep"
+nome_na_fonte = ["CEP"]
+tipo = "string"
+descricao = "CEP. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "ddd_telefone"
+nome_na_fonte = ["DDD_TEL"]
+tipo = "string"
+descricao = "Código de DDD (Telefone). Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "telefone"
+nome_na_fonte = ["TEL"]
+tipo = "string"
+descricao = "Telefone. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "ddd_fax"
+nome_na_fonte = ["DDD_FAX"]
+tipo = "string"
+descricao = "Código de DDD (FAX). Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "fax"
+nome_na_fonte = ["FAX"]
+tipo = "string"
+descricao = "FAX. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "email"
+nome_na_fonte = ["EMAIL"]
+tipo = "string"
+descricao = "Endereço de e-mail. Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "site_web"
+nome_na_fonte = ["SITE_WEB"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna na fonte (SITE_WEB). Só na tabela cad_intermed."
+
+[[coluna]]
+nome = "tipo_responsavel"
+nome_na_fonte = ["TP_RESP"]
+tipo = "string"
+descricao = "Tipo de responsável. Só na tabela cad_intermed_resp."
+
+[[coluna]]
+nome = "responsavel"
+nome_na_fonte = ["RESP"]
+tipo = "string"
+descricao = "Nome do Responsável. Só na tabela cad_intermed_resp."
+
+[[coluna]]
+nome = "data_inicio_responsavel"
+nome_na_fonte = ["DT_INI_RESP"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data início de atuação do responsável. Só na tabela cad_intermed_resp."
+
+[[coluna]]
+nome = "email_responsavel"
+nome_na_fonte = ["EMAIL_RESP"]
+tipo = "string"
+descricao = "Endereço de e-mail do responsável. Só na tabela cad_intermed_resp."
