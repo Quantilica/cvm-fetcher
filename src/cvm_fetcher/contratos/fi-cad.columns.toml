@@ -4,7 +4,7 @@
 
 [dataset]
 id = "fi-cad"
-contract_version = 3
+contract_version = 4
 colunas_extras = "erro"
 
 [[coluna]]
@@ -18,9 +18,10 @@ descricao = "Data de registro. Presente em 22 das 23 tabelas do dataset."
 nome = "cnpj_fundo"
 nome_na_fonte = ["CNPJ_FUNDO", "CNPJ_Fundo"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
-descricao = "CNPJ do fundo. Presente em 21 das 23 tabelas do dataset. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto)."
+minimo = 11
+descricao = "CNPJ do fundo. Presente em 21 das 23 tabelas do dataset. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "denominacao_social"
@@ -120,9 +121,10 @@ descricao = "Nome do Diretor Responsável. Só nas tabelas cad_fi, cad_fi_hist_d
 nome = "cnpj_administrador"
 nome_na_fonte = ["CNPJ_ADMIN", "CNPJ_Administrador"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
-descricao = "CNPJ do Administrador. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas cad_fi, cad_fi_hist_admin, registro_fundo."
+minimo = 11
+descricao = "CNPJ do Administrador. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas cad_fi, cad_fi_hist_admin, registro_fundo. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "nome_administrador"
@@ -152,9 +154,10 @@ descricao = "Nome do Gestor. Só nas tabelas cad_fi, cad_fi_hist_gestor, registr
 nome = "cnpj_auditor"
 nome_na_fonte = ["CNPJ_AUDITOR", "CNPJ_Auditor"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
-descricao = "CNPJ do Auditor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas cad_fi, cad_fi_hist_auditor, registro_classe."
+minimo = 11
+descricao = "CNPJ do Auditor. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas cad_fi, cad_fi_hist_auditor, registro_classe. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "nome_auditor"
@@ -166,9 +169,10 @@ descricao = "Nome do Auditor. Só nas tabelas cad_fi, cad_fi_hist_auditor, regis
 nome = "cnpj_custodiante"
 nome_na_fonte = ["CNPJ_CUSTODIANTE", "CNPJ_Custodiante"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
-descricao = "CNPJ do Custodiante. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas cad_fi, cad_fi_hist_custodiante, registro_classe."
+minimo = 11
+descricao = "CNPJ do Custodiante. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas cad_fi, cad_fi_hist_custodiante, registro_classe. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "nome_custodiante"
@@ -180,9 +184,10 @@ descricao = "Nome do Custodiante. Só nas tabelas cad_fi, cad_fi_hist_custodiant
 nome = "cnpj_controlador"
 nome_na_fonte = ["CNPJ_CONTROLADOR", "CNPJ_Controlador"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
-descricao = "CNPJ do Controlador. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas cad_fi, cad_fi_hist_controlador, registro_classe."
+minimo = 11
+descricao = "CNPJ do Controlador. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas cad_fi, cad_fi_hist_controlador, registro_classe. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "nome_controlador"
@@ -540,9 +545,10 @@ descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: dt fim 
 nome = "cnpj_classe"
 nome_na_fonte = ["CNPJ_Classe"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj classe. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela registro_classe."
+minimo = 11
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj classe. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela registro_classe. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "tipo_classe"

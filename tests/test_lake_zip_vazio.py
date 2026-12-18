@@ -69,7 +69,7 @@ def test_ofertas_zip_novo_com_membro_a_mais_reconverte(tmp_path: Path) -> None:
     (raw / "oferta_distribuicao@20261206.zip").unlink()
     _zip_ofertas(
         raw / "oferta_distribuicao@20261214.zip",
-        {**dois, "oferta_plataforma_crowdfunding.csv": "CNPJ_Ofertante\n1\n"},
+        {**dois, "oferta_plataforma_crowdfunding.csv": "CNPJ_Ofertante\n00000000000191\n"},
     )
     res = converter.convert(tmp_path / "raw", tmp_path / "lake", datasets=["ofertas"])
     assert not res.errors, res.errors
@@ -138,7 +138,7 @@ def test_zip_com_nome_de_membro_invalido_e_erro_so_dele(tmp_path: Path) -> None:
     cad = tmp_path / "raw" / "cia-cad"
     cad.mkdir()
     (cad / "cad_cia_aberta@20261201.csv").write_text(
-        "CNPJ_CIA\n1\n", encoding="latin-1"
+        "CNPJ_CIA\n00000000000191\n", encoding="latin-1"
     )
 
     res = converter.convert(tmp_path / "raw", tmp_path / "lake")

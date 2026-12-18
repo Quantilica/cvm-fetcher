@@ -4,7 +4,7 @@
 
 [dataset]
 id = "fi-cda"
-contract_version = 3
+contract_version = 4
 colunas_extras = "erro"
 
 [[coluna]]
@@ -17,10 +17,11 @@ descricao = "Tipo do fundo ou da classe de cotas, como a fonte publica. Até 202
 nome = "cnpj"
 nome_na_fonte = ["CNPJ_FUNDO", "CNPJ_FUNDO_CLASSE"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
+minimo = 11
 chave_cruzamento = true
-descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove)."
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "denominacao_social"
@@ -308,9 +309,10 @@ descricao = "Data de emissão. Só na tabela cda_fi_BLC_1."
 nome = "cnpj_fundo_cota"
 nome_na_fonte = ["CNPJ_FUNDO_CLASSE_COTA", "CNPJ_FUNDO_COTA"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj fundo classe cota. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela cda_fi_BLC_2."
+minimo = 11
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj fundo classe cota. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela cda_fi_BLC_2. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "nome_fundo_cota"
@@ -347,9 +349,10 @@ descricao = "Data fim da vigência. Só na tabela cda_fi_BLC_4."
 nome = "cnpj_emissor"
 nome_na_fonte = ["CNPJ_EMISSOR"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
-descricao = "CNPJ do emissor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela cda_fi_BLC_5."
+minimo = 11
+descricao = "CNPJ do emissor. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela cda_fi_BLC_5. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "titulo_cetip"
@@ -371,9 +374,10 @@ descricao = "Indica se o título possui garantia ou seguro. Só na tabela cda_fi
 nome = "cnpj_instituicao_financeira_coobrigacao"
 nome_na_fonte = ["CNPJ_INSTITUICAO_FINANC_COOBR"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
-descricao = "CNPJ da instituição financeira com coobrigação. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela cda_fi_BLC_6."
+minimo = 11
+descricao = "CNPJ da instituição financeira com coobrigação. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela cda_fi_BLC_6. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "investimento_coletivo"

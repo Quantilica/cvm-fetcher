@@ -4,17 +4,18 @@
 
 [dataset]
 id = "fip-inf"
-contract_version = 3
+contract_version = 4
 colunas_extras = "erro"
 
 [[coluna]]
 nome = "cnpj"
 nome_na_fonte = ["CNPJ_FUNDO", "CNPJ_FUNDO_CLASSE"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
+minimo = 11
 chave_cruzamento = true
-descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove)."
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "denominacao_social"

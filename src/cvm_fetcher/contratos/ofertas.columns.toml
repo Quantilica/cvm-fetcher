@@ -4,16 +4,17 @@
 
 [dataset]
 id = "ofertas"
-contract_version = 3
+contract_version = 4
 colunas_extras = "erro"
 
 [[coluna]]
 nome = "cnpj_emissor"
 nome_na_fonte = ["CNPJ_Emissor"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
-descricao = "CNPJ do emissor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto)."
+minimo = 11
+descricao = "CNPJ do emissor. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "nome_emissor"
@@ -25,9 +26,10 @@ descricao = "Nome do Emissor."
 nome = "cnpj_lider"
 nome_na_fonte = ["CNPJ_Lider"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
-descricao = "CNPJ do Líder. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto)."
+minimo = 11
+descricao = "CNPJ do Líder. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "nome_lider"
@@ -51,9 +53,10 @@ descricao = "Tipo da Oferta: se primária, secundária ou mista. Só nas tabelas
 nome = "cnpj_ofertante"
 nome_na_fonte = ["CNPJ_Ofertante"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
-descricao = "CNPJ do Ofertante. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas oferta_distribuicao, oferta_plataforma_crowdfunding."
+minimo = 11
+descricao = "CNPJ do Ofertante. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só nas tabelas oferta_distribuicao, oferta_plataforma_crowdfunding. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "nome_ofertante"

@@ -82,7 +82,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `situacao` | `SIT` | texto | Situação. | — | — |
 | `data_inicio_situacao` | `DT_INI_SIT` | data | Data início da situação. | — | — |
 | `nome_agente_fiduc` | `AGENTE_FIDUC` | texto | Nome do Agente Fiduciário. Só na tabela cad_agente_fiduc_pf. | — | — |
-| `cnpj` | `CNPJ` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Só na tabela cad_agente_fiduc_pj. | — | — |
+| `cnpj` | `CNPJ` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Só na tabela cad_agente_fiduc_pj. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | — |
 | `denominacao_social` | `DENOM_SOCIAL` | texto | Denominação Social. Só na tabela cad_agente_fiduc_pj. | — | — |
 | `logradouro` | `LOGRADOURO` | texto | Logradouro. Só na tabela cad_agente_fiduc_pj. | — | — |
 | `complemento` | `COMPL` | texto | Complemento de endereço. Só na tabela cad_agente_fiduc_pj. | — | — |
@@ -90,7 +90,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `nome_municipio` | `MUN` | texto | Nome do município. Só na tabela cad_agente_fiduc_pj. | — | — |
 | `sigla_uf` | `UF` | texto | Sigla da unidade da federação (duas letras), como a fonte publica. Só na tabela cad_agente_fiduc_pj. | — | — |
 | `nome_pais` | `PAIS` | texto | País. Só na tabela cad_agente_fiduc_pj. | — | — |
-| `cep` | `CEP` | texto | CEP do endereço, só dígitos, com 8 posições: a CVM não completa os zeros à esquerda (um CEP que começa por 0 vem com 7 dígitos), e o conversor os repõe. Só na tabela cad_agente_fiduc_pj. | — | — |
+| `cep` | `CEP` | texto | CEP do endereço, só dígitos, com 8 posições: a CVM não completa os zeros à esquerda (um CEP que começa por 0 vem com 7 dígitos), e o conversor os repõe. Só na tabela cad_agente_fiduc_pj. Com menos de 7 dígitos (erro de digitação na fonte) vira nulo e conta em `quantilica.cast_nulls`. | — | — |
 | `ddd_telefone` | `DDD_TEL` | texto | Código de DDD (Telefone). Só na tabela cad_agente_fiduc_pj. | — | — |
 | `telefone` | `TEL` | texto | Telefone. Só na tabela cad_agente_fiduc_pj. | — | — |
 
@@ -107,7 +107,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
 - **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`logradouro`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
 - **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 16 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
-- **CNPJ, CPF e CEP só com dígitos.** `cnpj`, `cep` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte).
+- **CNPJ, CPF e CEP sem máscara.** `cnpj`, `cep` saem sem máscara e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo. O CNPJ aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; o CPF e o CEP, só dígitos. Só se repõe o zero que se perdeu: CNPJ de 11 a 13 dígitos e CEP de 7 dígitos; valor sem dígito, com letra num CPF ou CEP, curto demais (CNPJ com menos de 11 caracteres, CEP com menos de 7 dígitos) ou com mais que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte).
 
 ## Exemplos
 

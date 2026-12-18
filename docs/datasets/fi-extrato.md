@@ -155,7 +155,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj` | `CNPJ_FUNDO` / `CNPJ_FUNDO_CLASSE` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). | — | 2015 a 2026 |
+| `cnpj` | `CNPJ_FUNDO` / `CNPJ_FUNDO_CLASSE` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | 2015 a 2026 |
 | `denominacao_social` | `DENOM_SOCIAL` | texto | Denominação Social. | — | 2015 a 2026 |
 | `data_competencia` | `DT_COMPTC` | data | Data de competência do documento. | — | 2015 a 2026 |
 | `condominio` | `CONDOM` | texto | Forma de condomínio. | — | 2015 a 2026 |
@@ -289,7 +289,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 - **Várias versões por fundo.** Um fundo aparece em várias datas de competência no mesmo ano: para o extrato vigente, tome a maior `data_competencia` de cada CNPJ.
 - **Taxas com valores absurdos.** `taxa_administracao` do arquivo de 2026 chega a 262.600 (mediana de 0,09); trate valores muito acima de 100 como erro de preenchimento antes de agregar.
 - **Colunas quase vazias.** `prazo_atualizacao_cota`, `quantidade_dia_resgate_cotas`, `taxa_ingresso_real` e `taxa_ingresso_pr` têm mais de 98% de nulos no arquivo de 2026; os limites de aplicação (`PR_*_MIN`, `PR_*_MAX`) valem como declarados no regulamento, não como posição da carteira.
-- **CNPJ, CPF e CEP só com dígitos.** `cnpj` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte).
+- **CNPJ, CPF e CEP sem máscara.** `cnpj` saem sem máscara e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo. O CNPJ aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; o CPF e o CEP, só dígitos. Só se repõe o zero que se perdeu: CNPJ de 11 a 13 dígitos e CEP de 7 dígitos; valor sem dígito, com letra num CPF ou CEP, curto demais (CNPJ com menos de 11 caracteres, CEP com menos de 7 dígitos) ou com mais que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte).
 
 ## Exemplos
 

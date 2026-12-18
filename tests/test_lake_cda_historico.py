@@ -295,7 +295,7 @@ def _mal_formado_grande() -> str:
     """CSV com uma linha de ``;`` a mais, que só a leitura em memória repara."""
     return (
         "TP_FUNDO;CNPJ_FUNDO;DENOM_SOCIAL;VL_PATRIM_LIQ\n"
-        "FI;00.000.000/0001-91;FUNDO A;10.5\n"
+        "FI;00.000.000/0001-91;FUNDO A DE INVESTIMENTO LONGO;10.5\n"
         "FI;11.111.111/0001-11;FUNDO B; SERIE 1;20.5\n"
     )
 

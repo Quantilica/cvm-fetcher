@@ -4,16 +4,17 @@
 
 [dataset]
 id = "fiagro-inf-mensal"
-contract_version = 3
+contract_version = 4
 colunas_extras = "erro"
 
 [[coluna]]
 nome = "cnpj_classe"
 nome_na_fonte = ["CNPJ_Classe"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj classe. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto)."
+minimo = 11
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj classe. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "nome_classe"
@@ -55,9 +56,10 @@ descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: classe 
 nome = "cnpj_administrador"
 nome_na_fonte = ["CNPJ_Administrador"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj administrador. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela inf_mensal_fiagro."
+minimo = 11
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj administrador. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela inf_mensal_fiagro. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "nome_administrador"
@@ -156,9 +158,10 @@ descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome ge
 nome = "cnpj_gestor"
 nome_na_fonte = ["CNPJ_Gestor"]
 tipo = "string"
-limpeza = "digitos"
+limpeza = "alfanumerico"
 tamanho = 14
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj gestor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela inf_mensal_fiagro."
+minimo = 11
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj gestor. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela inf_mensal_fiagro. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
 
 [[coluna]]
 nome = "numero_cotistas"

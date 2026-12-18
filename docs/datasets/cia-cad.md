@@ -73,7 +73,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj` | `CNPJ_CIA` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), só dígitos, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). | — | — |
+| `cnpj` | `CNPJ_CIA` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | — |
 | `denominacao_social` | `DENOM_SOCIAL` | texto | Denominação Social. | — | — |
 | `denominacao_comercial` | `DENOM_COMERC` | texto | Denominação Comercial. | — | — |
 | `data_registro` | `DT_REG` | data | Data de registro. | — | — |
@@ -97,7 +97,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `nome_municipio` | `MUN` | texto | Nome do município. | — | — |
 | `sigla_uf` | `UF` | texto | Sigla da unidade da federação (duas letras), como a fonte publica. | — | — |
 | `nome_pais` | `PAIS` | texto | País. | — | — |
-| `cep` | `CEP` | texto | CEP do endereço, só dígitos, com 8 posições: a CVM não completa os zeros à esquerda (um CEP que começa por 0 vem com 7 dígitos), e o conversor os repõe. | — | — |
+| `cep` | `CEP` | texto | CEP do endereço, só dígitos, com 8 posições: a CVM não completa os zeros à esquerda (um CEP que começa por 0 vem com 7 dígitos), e o conversor os repõe. Com menos de 7 dígitos (erro de digitação na fonte) vira nulo e conta em `quantilica.cast_nulls`. | — | — |
 | `ddd_telefone` | `DDD_TEL` | texto | Código de DDD (Telefone). | — | — |
 | `telefone` | `TEL` | texto | Telefone. | — | — |
 | `ddd_fax` | `DDD_FAX` | texto | Código de DDD (FAX). | — | — |
@@ -112,13 +112,13 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `nome_municipio_responsavel` | `MUN_RESP` | texto | Nome do município do responsável. | — | — |
 | `sigla_uf_responsavel` | `UF_RESP` | texto | Unidade da Federação do responsável. | — | — |
 | `nome_pais_responsavel` | `PAIS_RESP` | texto | País do responsável. | — | — |
-| `cep_responsavel` | `CEP_RESP` | texto | CEP do endereço do responsável, só dígitos, com 8 posições (o conversor repõe os zeros à esquerda que a fonte não completa). | — | — |
+| `cep_responsavel` | `CEP_RESP` | texto | CEP do endereço do responsável, só dígitos, com 8 posições (o conversor repõe os zeros à esquerda que a fonte não completa). Com menos de 7 dígitos (erro de digitação na fonte) vira nulo e conta em `quantilica.cast_nulls`. | — | — |
 | `ddd_telefone_responsavel` | `DDD_TEL_RESP` | texto | Código de DDD (Telefone) do responsável. | — | — |
 | `telefone_responsavel` | `TEL_RESP` | texto | Telefone do responsável. | — | — |
 | `ddd_fax_responsavel` | `DDD_FAX_RESP` | texto | Código de DDD (FAX) do responsável. | — | — |
 | `fax_responsavel` | `FAX_RESP` | texto | FAX do responsável. | — | — |
 | `email_responsavel` | `EMAIL_RESP` | texto | Endereço de e-mail do responsável. | — | — |
-| `cnpj_auditor` | `CNPJ_AUDITOR` | texto | CNPJ do Auditor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). | — | — |
+| `cnpj_auditor` | `CNPJ_AUDITOR` | texto | CNPJ do Auditor. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | — |
 | `nome_auditor` | `AUDITOR` | texto | Nome do Auditor. | — | — |
 
 ## No lake
@@ -135,7 +135,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 - A CVM mantém no cadastro também as companhias com registro cancelado (`situacao` = `CANCELADA`: 1.917 de 2.680 em 2026-11-15); filtre pela situação antes de contar companhias em atividade.
 - Esta tabela é o retrato do dia: não guarda histórico de mudanças de situação, setor ou auditor. Para uma série, guarde as versões do bruto.
 - **Dados de contato e identificação.** Há colunas de endereço, telefone, e-mail ou CPF (`logradouro`, ...); parte pode ser de pessoa física. O fetcher e o lake preservam o que a fonte publica.
-- **CNPJ, CPF e CEP só com dígitos.** `cnpj`, `cep`, `cep_responsavel`, `cnpj_auditor` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte).
+- **CNPJ, CPF e CEP sem máscara.** `cnpj`, `cep`, `cep_responsavel`, `cnpj_auditor` saem sem máscara e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo. O CNPJ aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; o CPF e o CEP, só dígitos. Só se repõe o zero que se perdeu: CNPJ de 11 a 13 dígitos e CEP de 7 dígitos; valor sem dígito, com letra num CPF ou CEP, curto demais (CNPJ com menos de 11 caracteres, CEP com menos de 7 dígitos) ou com mais que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte).
 
 ## Exemplos
 

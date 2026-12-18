@@ -58,7 +58,7 @@ def _exemplo(campo: Field) -> str:
     tipo = campo.tipo or ""
     nome = campo.name
     if tipo == "string":
-        if campo.limpeza == "digitos":  # a fonte publica com máscara
+        if campo.limpeza in ("digitos", "alfanumerico"):  # a fonte publica com máscara
             return {14: "11.111.111/0001-11", 11: "123.456.789-09", 8: "01.001-000"}[
                 campo.tamanho
             ]
@@ -105,7 +105,7 @@ def _valor_esperado(campo: Field):
     if tipo.startswith("decimal"):
         casas = int(tipo[len("decimal(") : -1].split(",")[1])
         return Decimal("12.5") if casas else Decimal("12")
-    if tipo == "string" and campo.limpeza == "digitos":
+    if tipo == "string" and campo.limpeza in ("digitos", "alfanumerico"):
         return "".join(c for c in _exemplo(campo) if c.isdigit())
     if tipo == "date":
         return date(2024, 5, 2) if _formato(campo) != "aaaamm" else date(2024, 5, 1)
@@ -163,7 +163,7 @@ def test_contrato_valido_e_conforme(dataset: str) -> None:
     c.check_definition()
     assert isinstance(c, DataContract) and c.conformado
     assert c.dataset_id == dataset
-    assert c.version == (3 if any(f.limpeza for f in c.fields) else 2)
+    assert c.version == (4 if any(f.limpeza for f in c.fields) else 2)
     nomes = [f.name for f in c.fields]
     assert len(nomes) == len(set(nomes))
     for f in c.fields:
@@ -287,6 +287,38 @@ def test_cnpj_cpf_e_cep_vazio_ou_curto_ficam_nulo_ou_com_zeros(tmp_path: Path) -
     tabela = pq.read_table(_parquets(tmp_path / "lake", "cia-cad")[0]).to_pylist()
     assert [r["cnpj_auditor"] for r in tabela] == [None, "00123456789012"]
     assert [r["cep_responsavel"] for r in tabela] == ["01001000", "60115170"]
+
+
+def test_cnpj_alfanumerico_cnpj_e_cep_curtos(tmp_path: Path) -> None:
+    cab = "CNPJ_CIA;CNPJ_AUDITOR;CEP_RESP"
+    linhas = [
+        "12.ABC.345/01DE-35;12.abc.345/01de-35;28020",  # letras; CEP de 5 dígitos
+        "11111111000111;3000167000101;1001000",  # 13 dígitos; CEP de 7
+        "11111111000111;167000101;60.115-170",  # 9 dígitos: não é CNPJ
+    ]
+    corpo = "\n".join(linhas + ["11111111000111;11111111000111;60115170"] * 997)
+    raw = _bruto(tmp_path, "cia-cad", {"x.csv": f"{cab}\n{corpo}\n"})
+
+    res = converter.convert(raw, tmp_path / "lake")
+
+    assert not res.errors, res.errors  # 2 falhas em 1000 linhas: dentro do limite
+    tabela = pq.read_table(_parquets(tmp_path / "lake", "cia-cad")[0]).to_pylist()
+    assert [r["cnpj"] for r in tabela[:3]] == [
+        "12ABC34501DE35",
+        "11111111000111",
+        "11111111000111",
+    ]
+    assert [r["cnpj_auditor"] for r in tabela[:3]] == [
+        "12ABC34501DE35",
+        "03000167000101",
+        None,
+    ]
+    assert [r["cep_responsavel"] for r in tabela[:3]] == [None, "01001000", "60115170"]
+    meta = pq.read_schema(_parquets(tmp_path / "lake", "cia-cad")[0]).metadata
+    assert json.loads(meta[b"quantilica.cast_nulls"]) == {
+        "cnpj_auditor": 1,
+        "cep_responsavel": 1,
+    }
 
 
 def test_cnpj_com_digitos_a_mais_derruba_o_arquivo_acima_do_limite(

@@ -156,7 +156,7 @@ def test_cadastro_com_varios_snapshots_converte_so_o_mais_novo(
             raw / f"cad_adm_cart@202610{day}.zip",
             {
                 "cad_adm_cart_pf.csv": f"ADMIN;SIT\nPESSOA;{nome}\n",
-                "cad_adm_cart_pj.csv": f"CNPJ;SIT\n2;{nome}\n",
+                "cad_adm_cart_pj.csv": f"CNPJ;SIT\n11111111000111;{nome}\n",
             },
         )
     lake = tmp_path / "lake"
@@ -182,7 +182,7 @@ def test_historico_com_snapshots_na_mesma_particao(tmp_path: Path) -> None:
         raw / "fi_entrega_documento_2026-09@20261027.zip",
         {
             "fi_entrega_documento_202609.csv": (
-                "CNPJ_Fundo_Classe;Tipo_Documento\n1;velho\n"
+                "CNPJ_Fundo_Classe;Tipo_Documento\n00000000000191;velho\n"
             )
         },
     )
@@ -190,7 +190,7 @@ def test_historico_com_snapshots_na_mesma_particao(tmp_path: Path) -> None:
         raw / "fi_entrega_documento_2026-09@20261029.zip",
         {
             "fi_entrega_documento_202609.csv": (
-                "CNPJ_Fundo_Classe;Tipo_Documento\n1;novo\n"
+                "CNPJ_Fundo_Classe;Tipo_Documento\n00000000000191;novo\n"
             )
         },
     )
@@ -198,7 +198,7 @@ def test_historico_com_snapshots_na_mesma_particao(tmp_path: Path) -> None:
         raw / "fi_entrega_documento_2026-08@20261024.zip",
         {
             "fi_entrega_documento_202608.csv": (
-                "CNPJ_Fundo_Classe;Tipo_Documento\n2;unico\n"
+                "CNPJ_Fundo_Classe;Tipo_Documento\n11111111000111;unico\n"
             )
         },
     )
@@ -220,11 +220,11 @@ def test_snapshot_novo_substitui_o_anterior_uma_vez(tmp_path: Path) -> None:
     """Quando sai um snapshot novo, ele é convertido uma vez e depois pulado."""
     raw = tmp_path / "raw" / "cia-cad"
     raw.mkdir(parents=True)
-    (raw / "cad_cia_aberta@20261027.csv").write_text("CNPJ_CIA;SIT\n1;A\n")
+    (raw / "cad_cia_aberta@20261027.csv").write_text("CNPJ_CIA;SIT\n00000000000191;A\n")
     lake = tmp_path / "lake"
     assert converter.convert(tmp_path / "raw", lake).converted == 1
 
-    (raw / "cad_cia_aberta@20261028.csv").write_text("CNPJ_CIA;SIT\n1;B\n")
+    (raw / "cad_cia_aberta@20261028.csv").write_text("CNPJ_CIA;SIT\n00000000000191;B\n")
     res = converter.convert(tmp_path / "raw", lake)
     assert (res.converted, res.skipped) == (1, 1)
     res = converter.convert(tmp_path / "raw", lake)

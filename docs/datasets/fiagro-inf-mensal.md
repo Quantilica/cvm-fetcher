@@ -193,13 +193,13 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj_classe` | `CNPJ_Classe` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj classe. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). | — | 2025-05 a 2026-11 |
+| `cnpj_classe` | `CNPJ_Classe` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj classe. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | 2025-05 a 2026-11 |
 | `nome_classe` | `Nome_Classe` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome classe. | — | 2025-05 a 2026-11 |
 | `data_referencia_documento` | `Data_Referencia` | data | Data de referência do documento. | — | 2025-05 a 2026-11 |
 | `data_entrega` | `Data_Entrega` | data | Data de entrega/recebimento do documento. Só na tabela inf_mensal_fiagro. | — | 2025-05 a 2026-11 |
 | `versao` | `Versao` | inteiro | Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação. Só na tabela inf_mensal_fiagro. | versão do documento | 2025-05 a 2026-11 |
 | `classe_unica` | `Classe_Unica` | lógico | Sem descrição no dicionário da CVM; pelo nome da coluna: classe unica. Só na tabela inf_mensal_fiagro. | — | 2025-05 a 2026-11 |
-| `cnpj_administrador` | `CNPJ_Administrador` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj administrador. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela inf_mensal_fiagro. | — | 2025-05 a 2026-11 |
+| `cnpj_administrador` | `CNPJ_Administrador` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj administrador. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela inf_mensal_fiagro. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | 2025-05 a 2026-11 |
 | `nome_administrador` | `Nome_Administrador` | texto | Nome do administrador. Só na tabela inf_mensal_fiagro. | — | 2025-05 a 2026-11 |
 | `data_registro` | `Data_Registro` | data | Sem descrição no dicionário da CVM; pelo nome da coluna: data registro. Só na tabela inf_mensal_fiagro. | — | 2025-05 a 2026-11 |
 | `publico_alvo` | `Publico_Alvo` | texto | Público-alvo. Só na tabela inf_mensal_fiagro. | — | 2025-05 a 2026-11 |
@@ -215,7 +215,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `servico_atendimento_cotista` | `Servico_Atendimento_Cotista` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: servico atendimento cotista. Só na tabela inf_mensal_fiagro. | — | 2025-05 a 2026-11 |
 | `site` | `Site` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: site. Só na tabela inf_mensal_fiagro. | — | 2025-05 a 2026-11 |
 | `nome_gestor` | `Nome_Gestor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome gestor. Só na tabela inf_mensal_fiagro. | — | 2025-05 a 2026-11 |
-| `cnpj_gestor` | `CNPJ_Gestor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj gestor. Só dígitos, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela inf_mensal_fiagro. | — | 2025-05 a 2026-11 |
+| `cnpj_gestor` | `CNPJ_Gestor` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj gestor. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela inf_mensal_fiagro. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | 2025-05 a 2026-11 |
 | `numero_cotistas` | `Numero_Cotistas` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas. Só na tabela inf_mensal_fiagro. | cotistas | 2025-05 a 2026-11 |
 | `numero_cotistas_pessoa_natural` | `Numero_Cotistas_Pessoa_Natural` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas pessoa natural. Só na tabela inf_mensal_fiagro. | cotistas | 2025-05 a 2026-11 |
 | `numero_cotistas_pessoa_juridica_nao_financeira` | `Numero_Cotistas_Pessoa_Juridica_Nao_Financeira` | inteiro | Sem descrição no dicionário da CVM; pelo nome da coluna: numero cotistas pessoa juridica nao financeira. Só na tabela inf_mensal_fiagro. | cotistas | 2025-05 a 2026-11 |
@@ -342,12 +342,12 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 ## Cuidados de uso
 
 - **A CVM reenvia os arquivos todo dia.** Os arquivos do ano ou mês corrente mudam entre atualizações (reapresentações, correções e novos documentos); reconverta antes de fechar um período.
-- **CNPJ só com dígitos.** `cnpj_classe`, `cnpj_administrador` e `cnpj_gestor` já vinham sem máscara; o contrato mantém os 14 dígitos (zero à esquerda reposto, se faltar).
+- **CNPJ sem máscara.** `cnpj_classe`, `cnpj_administrador` e `cnpj_gestor` já vinham sem máscara; o contrato mantém os 14 dígitos (zero à esquerda reposto, se faltar).
 - **Reapresentações.** Uma classe pode ter mais de uma linha na mesma competência (`versao`, `data_entrega`); escolha a maior `versao` antes de somar.
 - **Texto com espaços nas pontas.** `nome_gestor` traz espaços no início ou no fim de alguns valores; aplique `trim` antes de agrupar.
 - **Competência como data do primeiro dia do mês.** `data_referencia_documento` vem como `AAAA-MM-01` (por exemplo, 2026-10-01 no arquivo de 2026-10), não como o último dia do mês.
 - **Colunas de outras tabelas ficam nulas.** O Parquet de cada tabela traz as 136 colunas do dataset, e as que a tabela não tem saem nulas (`quantilica.missing_columns` no rodapé); a coluna "Descrição" da tabela Variáveis diz em que tabelas cada coluna existe. Ao ler um arquivo só, descarte as colunas que são todas nulas.
-- **CNPJ, CPF e CEP só com dígitos.** `cnpj_classe`, `cnpj_administrador`, `cnpj_gestor` saem só com dígitos e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo; valor sem dígito ou com mais dígitos que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte).
+- **CNPJ, CPF e CEP sem máscara.** `cnpj_classe`, `cnpj_administrador`, `cnpj_gestor` saem sem máscara e com o comprimento do identificador (CNPJ 14, CPF 11, CEP 8): a fonte publica a máscara (`NN.NNN.NNN/NNNN-NN`) em parte das tabelas e perde o zero à esquerda em outras, e o conversor remove a máscara e repõe o zero. Valor vazio fica nulo. O CNPJ aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; o CPF e o CEP, só dígitos. Só se repõe o zero que se perdeu: CNPJ de 11 a 13 dígitos e CEP de 7 dígitos; valor sem dígito, com letra num CPF ou CEP, curto demais (CNPJ com menos de 11 caracteres, CEP com menos de 7 dígitos) ou com mais que o comprimento vira nulo e é contado em `quantilica.cast_nulls` (acima de 0,1% o arquivo não converte).
 
 ## Exemplos
 
