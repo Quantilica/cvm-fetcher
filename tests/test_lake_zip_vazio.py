@@ -69,7 +69,10 @@ def test_ofertas_zip_novo_com_membro_a_mais_reconverte(tmp_path: Path) -> None:
     (raw / "oferta_distribuicao@20261206.zip").unlink()
     _zip_ofertas(
         raw / "oferta_distribuicao@20261214.zip",
-        {**dois, "oferta_plataforma_crowdfunding.csv": "CNPJ_Ofertante\n00000000000191\n"},
+        {
+            **dois,
+            "oferta_plataforma_crowdfunding.csv": "CNPJ_Ofertante\n00000000000191\n",
+        },
     )
     res = converter.convert(tmp_path / "raw", tmp_path / "lake", datasets=["ofertas"])
     assert not res.errors, res.errors
