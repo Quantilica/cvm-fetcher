@@ -39,7 +39,8 @@ analysis = [
     # PENDENTE (release): o conversor usa o contrato de colunas tipado
     # (DataContract.from_toml e write_polars(contract=)), que ainda não está numa versão
     # publicada do quantilica-analytics; subir este piso (e o do quantilica-core, por
-    # SCHEMA_VERSION) para a versão que o trouxer.
+    # SCHEMA_VERSION) para a versão que o trouxer. O contrato de `fii-inf-anual` também usa
+    # `remover_sufixo` (coluna `idade`), que só entra com o analytics posterior ao 0.23.0.
     "quantilica-analytics>=0.18.0",
     "polars>=1.30.0",
 ]
