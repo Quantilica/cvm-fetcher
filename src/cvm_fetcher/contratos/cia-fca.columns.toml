@@ -4,7 +4,7 @@
 
 [dataset]
 id = "cia-fca"
-contract_version = 4
+contract_version = 5
 colunas_extras = "erro"
 
 [[coluna]]
@@ -299,7 +299,7 @@ descricao = "CPF do responsável. Só na tabela fca_cia_aberta_dri."
 nome = "nome_uf"
 nome_na_fonte = ["UF"]
 tipo = "string"
-descricao = "Unidade da Federação. Só na tabela fca_cia_aberta_dri."
+descricao = "Unidade da Federação por extenso (`São Paulo`; também `Brasil`), como a fonte publica, sem sigla. Só na tabela fca_cia_aberta_dri."
 
 [[coluna]]
 nome = "caixa_postal"

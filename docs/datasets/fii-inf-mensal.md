@@ -164,7 +164,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj` | `CNPJ_Fundo` / `CNPJ_Fundo_Classe` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | 2016 a 2026 |
+| `cnpj` | `CNPJ_Fundo` / `CNPJ_Fundo_Classe` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. No `fi-cad` corresponde a `cnpj_fundo` quando a coluna da fonte é CNPJ_Fundo (o CNPJ do fundo, modelo anterior à RCVM 175) e a `cnpj_classe` quando é CNPJ_Fundo_Classe (o CNPJ da classe de cotas, depois da RCVM 175). | — | 2016 a 2026 |
 | `data_referencia_documento` | `Data_Referencia` | data | Data de referência do documento. | — | 2016 a 2026 |
 | `versao` | `Versao` | inteiro | Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação. | versão do documento | 2016 a 2026 |
 | `quantidade_cotas_emitidas` | `Cotas_Emitidas` / `Quantidade_Cotas_Emitidas` | número | Sem descrição no dicionário da CVM; pelo nome da coluna: cotas emitidas. Só nas tabelas inf_mensal_fii_complemento, inf_mensal_fii_geral. | cotas | 2016 a 2026 |
@@ -275,7 +275,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `telefone3` | `Telefone3` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone3. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
 | `site` | `Site` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: site. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
 | `email` | `Email` | texto | Endereço de e-mail. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
-| `tipo_fundo_classe` | `Tipo_Fundo_Classe` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. Só na tabela inf_mensal_fii_geral. | — | 2016 a 2026 |
+| `tipo_fundo_classe` | `Tipo_Fundo_Classe` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. Só na tabela inf_mensal_fii_geral. No `fi-cad` corresponde a `tipo_classe` (a coluna da fonte é Tipo_Fundo_Classe: o tipo da classe). | — | 2016 a 2026 |
 
 ## No lake
 - Dataset `cvm/fii-inf-mensal`, particionado por `ano`; um arquivo Parquet por CSV (membro do ZIP), com o nome `<arquivo>__<csv>.parquet` quando o bruto é um ZIP.

@@ -4,14 +4,14 @@
 
 [dataset]
 id = "fi-inf-diario"
-contract_version = 4
+contract_version = 5
 colunas_extras = "erro"
 
 [[coluna]]
 nome = "tipo_fundo_classe"
 nome_na_fonte = ["TP_FUNDO", "TP_FUNDO_CLASSE"]
 tipo = "string"
-descricao = "Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras."
+descricao = "Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. No `fi-cad` corresponde a `tipo_fundo` quando a coluna da fonte é TP_FUNDO (o tipo do fundo, modelo anterior à RCVM 175) e a `tipo_classe` quando é TP_FUNDO_CLASSE (o tipo da classe, depois da RCVM 175)."
 
 [[coluna]]
 nome = "cnpj"
@@ -21,7 +21,7 @@ limpeza = "alfanumerico"
 tamanho = 14
 minimo = 11
 chave_cruzamento = true
-descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. No `fi-cad` corresponde a `cnpj_fundo` quando a coluna da fonte é CNPJ_FUNDO (o CNPJ do fundo, modelo anterior à RCVM 175) e a `cnpj_classe` quando é CNPJ_FUNDO_CLASSE (o CNPJ da classe de cotas, depois da RCVM 175)."
 
 [[coluna]]
 nome = "data_competencia"

@@ -172,6 +172,33 @@ REVISADOS_NO_RETROFIT = frozenset(
 )
 
 
+# Datasets cujo contrato subiu mais uma versão na revisão dos nomes e das descrições
+# (documento de cedente e devedor, UF, correspondência com o fi-cad).
+REVISADOS_NOS_NOMES = frozenset(
+    {
+        "cia-fca",
+        "cia-fre",
+        "fi-balancete",
+        "fi-cad",
+        "fi-cda",
+        "fi-cda-historico",
+        "fi-entrega",
+        "fi-extrato",
+        "fi-inf-diario",
+        "fi-lamina",
+        "fi-perfil",
+        "fidc-inf-mensal",
+        "fii-dfin",
+        "fii-inf-anual",
+        "fii-inf-mensal",
+        "fii-inf-trim",
+        "fip-inf",
+        "securit-cra",
+        "securit-cri",
+    }
+)
+
+
 @pytest.mark.parametrize("dataset", DATASETS)
 def test_contrato_valido_e_conforme(dataset: str) -> None:
     c = contrato(dataset)
@@ -179,7 +206,9 @@ def test_contrato_valido_e_conforme(dataset: str) -> None:
     assert isinstance(c, DataContract) and c.conformado
     assert c.dataset_id == dataset
     base = 4 if any(f.limpeza for f in c.fields) else 2
-    assert c.version == base + (dataset in REVISADOS_NO_RETROFIT)
+    assert c.version == (
+        base + (dataset in REVISADOS_NO_RETROFIT) + (dataset in REVISADOS_NOS_NOMES)
+    )
     nomes = [f.name for f in c.fields]
     assert len(nomes) == len(set(nomes))
     for f in c.fields:
@@ -675,3 +704,59 @@ def test_contagens_das_ligadas_da_oferta_sao_numericas(tmp_path: Path) -> None:
     )
     assert linhas[0]["numero_socios_administradores_ligados"] == 2
     assert cast_nulls == {}
+
+
+# --- nomes que dizem o que a coluna guarda (documento, UF) ---------------------------
+
+
+def _coluna(dataset: str, nome: str) -> Field:
+    achadas = [f for f in contrato(dataset).fields if f.name == nome]
+    assert len(achadas) == 1, (dataset, nome)
+    return achadas[0]
+
+
+@pytest.mark.parametrize("dataset", ["securit-cri", "securit-cra"])
+def test_documento_de_cedente_e_devedor_nao_e_cnpj_nem_chave(dataset: str) -> None:
+    nomes = {f.name for f in contrato(dataset).fields}
+    assert "cnpj" not in nomes
+    f = _coluna(dataset, "documento_cedente_devedor")
+    assert list(f.nome_na_fonte) == ["CNPJ"]
+    assert f.tipo == "string" and not f.limpeza  # texto, sem limpeza
+    assert not f.chave_cruzamento
+    texto = f.description or ""
+    assert "CNPJ, CPF ou texto livre" in texto and "cedente" in texto
+
+
+def test_uf_do_fre_mistura_sigla_e_nome_e_o_fca_so_nome() -> None:
+    nomes = {f.name for f in contrato("cia-fre").fields}
+    assert "uf_sigla_ou_nome" in nomes and "nome_uf" not in nomes
+    texto = _coluna("cia-fre", "uf_sigla_ou_nome").description or ""
+    assert "sigla" in texto and "por extenso" in texto
+    fca = _coluna("cia-fca", "nome_uf").description or ""
+    assert "por extenso" in fca
+
+
+@pytest.mark.parametrize("dataset", ["fii-inf-anual", "fii-inf-trim", "fii-inf-mensal"])
+def test_estado_do_fii_e_sigla_uf(dataset: str) -> None:
+    nomes = {f.name for f in contrato(dataset).fields}
+    assert "estado" not in nomes
+    f = _coluna(dataset, "sigla_uf")
+    assert list(f.nome_na_fonte) == ["Estado"] and "duas letras" in (
+        f.description or ""
+    )
+
+
+def test_descricoes_dizem_a_correspondencia_com_o_fi_cad() -> None:
+    assert "cnpj_fundo" in (_coluna("fi-inf-diario", "cnpj").description or "")
+    assert "cnpj_classe" in (_coluna("fi-inf-diario", "cnpj").description or "")
+    assert "tipo_classe" in (
+        _coluna("fi-extrato", "tipo_fundo_classe").description or ""
+    )
+    assert "`cnpj`" in (_coluna("fi-cad", "cnpj_fundo").description or "")
+    assert "`cnpj`" in (_coluna("fi-cad", "cnpj_classe").description or "")
+    assert "classe_anbima" in (
+        _coluna("fi-cad", "classificacao_anbima").description or ""
+    )
+    assert "classificacao_anbima" in (
+        _coluna("fi-extrato", "classe_anbima").description or ""
+    )

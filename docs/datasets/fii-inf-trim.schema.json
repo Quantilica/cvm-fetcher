@@ -831,7 +831,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "estado",
+      "nome": "sigla_uf",
       "tipos": [
         "string"
       ],

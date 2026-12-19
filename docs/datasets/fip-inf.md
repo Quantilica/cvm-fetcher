@@ -127,7 +127,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj` | `CNPJ_FUNDO` / `CNPJ_FUNDO_CLASSE` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | 2015 a 2024 |
+| `cnpj` | `CNPJ_FUNDO` / `CNPJ_FUNDO_CLASSE` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. No `fi-cad` corresponde a `cnpj_fundo` quando a coluna da fonte é CNPJ_FUNDO (o CNPJ do fundo, modelo anterior à RCVM 175) e a `cnpj_classe` quando é CNPJ_FUNDO_CLASSE (o CNPJ da classe de cotas, depois da RCVM 175). | — | 2015 a 2024 |
 | `denominacao_social` | `DENOM_SOCIAL` | texto | Denominação Social. | — | 2015 a 2024 |
 | `data_competencia` | `DT_COMPTC` | data | Data de competência do documento. | — | 2015 a 2024 |
 | `valor_patrimonio_liquido` | `VL_PATRIM_LIQ` | decimal | Valor do patrimônio líquido. | R$ | 2015 a 2024 |
@@ -181,7 +181,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `valor_quota_classe` | `VL_QUOTA_CLASSE` | decimal | Valor da cota da classe. | R$ por cota | 2015 a 2024 |
 | `direito_polit_classe` | `DIREITO_POLIT_CLASSE` | lógico | Indica se a classe de cotas possui direitos políticos especiais. | — | 2015 a 2024 |
 | `direito_economico_classe` | `DIREITO_ECON_CLASSE` | lógico | Indica se a classe de cotas possui distintos direitos econômico-financeiros. | — | 2015 a 2024 |
-| `tipo_fundo_classe` | `TP_FUNDO_CLASSE` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. Só na tabela inf_quadrimestral_fip. | — | 2015 a 2024 |
+| `tipo_fundo_classe` | `TP_FUNDO_CLASSE` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. Só na tabela inf_quadrimestral_fip. No `fi-cad` corresponde a `tipo_classe` (a coluna da fonte é TP_FUNDO_CLASSE: o tipo da classe). | — | 2015 a 2024 |
 
 ## No lake
 - Dataset `cvm/fip-inf`, particionado por `ano`; um arquivo Parquet por CSV (membro do ZIP), com o nome `<arquivo>__<csv>.parquet` quando o bruto é um ZIP.

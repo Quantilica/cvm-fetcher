@@ -142,7 +142,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `tipo_responsavel` | `Tipo_Responsavel` | texto | Tipo de responsável. Só na tabela fca_cia_aberta_dri. | — | 2010 a 2026 |
 | `responsavel` | `Responsavel` | texto | Responsável. Só na tabela fca_cia_aberta_dri. | — | 2010 a 2026 |
 | `cpf_responsavel` | `CPF_Responsavel` | texto | CPF do responsável. Só na tabela fca_cia_aberta_dri. | — | 2010 a 2026 |
-| `nome_uf` | `UF` | texto | Unidade da Federação. Só na tabela fca_cia_aberta_dri. | — | 2010 a 2026 |
+| `nome_uf` | `UF` | texto | Unidade da Federação por extenso (`São Paulo`; também `Brasil`), como a fonte publica, sem sigla. Só na tabela fca_cia_aberta_dri. | — | 2010 a 2026 |
 | `caixa_postal` | `Caixa_Postal` | texto | Caixa Postal. Só na tabela fca_cia_aberta_endereco. | — | 2010 a 2026 |
 | `escriturador` | `Escriturador` | texto | Escriturador. Só na tabela fca_cia_aberta_escriturador. | — | 2010 a 2026 |
 | `cnpj_escriturador` | `CNPJ_Escriturador` | texto | CNPJ do Escriturador. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela fca_cia_aberta_escriturador. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | 2010 a 2026 |

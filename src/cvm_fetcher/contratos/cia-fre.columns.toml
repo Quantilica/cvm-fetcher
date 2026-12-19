@@ -4,7 +4,7 @@
 
 [dataset]
 id = "cia-fre"
-contract_version = 5
+contract_version = 6
 colunas_extras = "erro"
 
 [[coluna]]
@@ -391,10 +391,10 @@ tipo = "string"
 descricao = "País. Só nas tabelas fre_cia_aberta_ativo_imobilizado, fre_cia_aberta_auditor_responsavel."
 
 [[coluna]]
-nome = "nome_uf"
+nome = "uf_sigla_ou_nome"
 nome_na_fonte = ["UF"]
 tipo = "string"
-descricao = "Unidade da Federação. Só nas tabelas fre_cia_aberta_ativo_imobilizado, fre_cia_aberta_auditor_responsavel."
+descricao = "Unidade da Federação, como a fonte publica, em dois formatos conforme a tabela: a sigla de duas letras (`SP`, `RS`) em fre_cia_aberta_ativo_imobilizado e o nome por extenso (`São Paulo`; também `Brasil`) em fre_cia_aberta_auditor_responsavel. Os valores não são normalizados: separe pela tabela de origem ou converta os dois formatos antes de comparar. Só nas tabelas fre_cia_aberta_ativo_imobilizado, fre_cia_aberta_auditor_responsavel."
 
 [[coluna]]
 nome = "nome_municipio"

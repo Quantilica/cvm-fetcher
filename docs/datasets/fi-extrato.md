@@ -155,7 +155,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj` | `CNPJ_FUNDO` / `CNPJ_FUNDO_CLASSE` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | 2015 a 2026 |
+| `cnpj` | `CNPJ_FUNDO` / `CNPJ_FUNDO_CLASSE` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. No `fi-cad` corresponde a `cnpj_fundo` quando a coluna da fonte é CNPJ_FUNDO (o CNPJ do fundo, modelo anterior à RCVM 175) e a `cnpj_classe` quando é CNPJ_FUNDO_CLASSE (o CNPJ da classe de cotas, depois da RCVM 175). | — | 2015 a 2026 |
 | `denominacao_social` | `DENOM_SOCIAL` | texto | Denominação Social. | — | 2015 a 2026 |
 | `data_competencia` | `DT_COMPTC` | data | Data de competência do documento. | — | 2015 a 2026 |
 | `condominio` | `CONDOM` | texto | Forma de condomínio. | — | 2015 a 2026 |
@@ -165,7 +165,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `prazo` | `PRAZO` | texto | Detalhamento sobre o prazo. | — | 2015 a 2026 |
 | `publico_alvo` | `PUBLICO_ALVO` | texto | Público-alvo. | — | 2015 a 2026 |
 | `registro_anbima` | `REG_ANBIMA` | lógico | Indica se o fundo é registrado na ANBIMA. | — | 2015 a 2026 |
-| `classe_anbima` | `CLASSE_ANBIMA` | texto | Classificação de Fundos regulados ANBIMA. | — | 2015 a 2026 |
+| `classe_anbima` | `CLASSE_ANBIMA` | texto | Classificação de Fundos regulados ANBIMA. É a mesma informação de `classificacao_anbima` do `fi-cad` (coluna CLASSE_ANBIMA da fonte nos dois). | — | 2015 a 2026 |
 | `distribuicao` | `DISTRIB` | texto | Forma de distribuição. | — | 2015 a 2026 |
 | `polit_investimento` | `POLIT_INVEST` | texto | Política de investimento. | — | 2015 a 2026 |
 | `percentual_aplicacao_maximo_fundo_ligado` | `APLIC_MAX_FUNDO_LIGADO` | número | Percentual máximo de aplicação em cotas de fundos de investimento com o mesmo administrador, gestor ou empresas a eles ligadas. | % | 2015 a 2026 |
@@ -271,7 +271,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `percentual_cota_fip_maximo` | `PR_COTA_FIP_MAX` | número | Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FIP (art. 109, §8º, ICVM 555). | % | 2015 a 2026 |
 | `percentual_cota_fic_fip_minimo` | `PR_COTA_FICFIP_MIN` | número | Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FICFIP (art. 109, §8º, ICVM 555). | % | 2015 a 2026 |
 | `percentual_cota_fic_fip_maximo` | `PR_COTA_FICFIP_MAX` | número | Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FICFIP (art. 109, §8º, ICVM 555). | % | 2015 a 2026 |
-| `tipo_fundo_classe` | `TP_FUNDO_CLASSE` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. | — | 2015 a 2026 |
+| `tipo_fundo_classe` | `TP_FUNDO_CLASSE` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. No `fi-cad` corresponde a `tipo_classe` (a coluna da fonte é TP_FUNDO_CLASSE: o tipo da classe). | — | 2015 a 2026 |
 
 ## No lake
 - Dataset `cvm/fi-extrato`, particionado por `ano`; um arquivo Parquet por CSV (membro do ZIP), com o nome `<arquivo>__<csv>.parquet` quando o bruto é um ZIP.

@@ -4,7 +4,7 @@
 
 [dataset]
 id = "fi-cad"
-contract_version = 4
+contract_version = 5
 colunas_extras = "erro"
 
 [[coluna]]
@@ -21,7 +21,7 @@ tipo = "string"
 limpeza = "alfanumerico"
 tamanho = 14
 minimo = 11
-descricao = "CNPJ do fundo. Presente em 21 das 23 tabelas do dataset. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
+descricao = "CNPJ do fundo. Presente em 21 das 23 tabelas do dataset. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. Corresponde ao `cnpj` dos datasets de informes de fundos quando a coluna da fonte deles é CNPJ_FUNDO (até 2023-11); depois da RCVM 175 o `cnpj` dos informes é o da classe de cotas e corresponde a `cnpj_classe`."
 
 [[coluna]]
 nome = "denominacao_social"
@@ -199,7 +199,7 @@ descricao = "Nome do Controlador. Só nas tabelas cad_fi, cad_fi_hist_controlado
 nome = "tipo_fundo"
 nome_na_fonte = ["TP_FUNDO", "Tipo_Fundo"]
 tipo = "string"
-descricao = "Tipo de fundo. Só nas tabelas cad_fi, registro_fundo."
+descricao = "Tipo de fundo. Só nas tabelas cad_fi, registro_fundo. Corresponde ao `tipo_fundo_classe` dos datasets de informes de fundos cuja coluna da fonte é TP_FUNDO (até 2023-11); depois da RCVM 175 o tipo da classe é `tipo_classe`."
 
 [[coluna]]
 nome = "data_cancelamento"
@@ -283,7 +283,7 @@ descricao = "Indica se o fundo pode aplicar 100% dos recursos no exterior. Só n
 nome = "classificacao_anbima"
 nome_na_fonte = ["CLASSE_ANBIMA", "Classificacao_Anbima"]
 tipo = "string"
-descricao = "Classificação de Fundos regulados ANBIMA. Só nas tabelas cad_fi, registro_classe."
+descricao = "Classificação de Fundos regulados ANBIMA. Só nas tabelas cad_fi, registro_classe. É a mesma informação de `classe_anbima` do `fi-extrato` (coluna CLASSE_ANBIMA da fonte nos dois); o nome do fi-cad vem de Classificacao_Anbima, da tabela registro_classe."
 
 [[coluna]]
 nome = "codigo_registro_fundo"
@@ -548,13 +548,13 @@ tipo = "string"
 limpeza = "alfanumerico"
 tamanho = 14
 minimo = 11
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj classe. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela registro_classe. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj classe. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela registro_classe. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. Corresponde ao `cnpj` dos datasets de informes de fundos cuja coluna da fonte é CNPJ_FUNDO_CLASSE (de 2023-12 em diante)."
 
 [[coluna]]
 nome = "tipo_classe"
 nome_na_fonte = ["Tipo_Classe"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tipo classe. Só na tabela registro_classe."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tipo classe. Só na tabela registro_classe. Corresponde ao `tipo_fundo_classe` dos datasets de informes de fundos cuja coluna da fonte é TP_FUNDO_CLASSE (de 2023-12 em diante)."
 
 [[coluna]]
 nome = "classificacao"

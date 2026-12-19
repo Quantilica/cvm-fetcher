@@ -4,7 +4,7 @@
 
 [dataset]
 id = "securit-cra"
-contract_version = 4
+contract_version = 5
 colunas_extras = "erro"
 
 [[coluna]]
@@ -291,11 +291,10 @@ tipo = "string"
 descricao = "Tipo. Só na tabela inf_mensal_cra_cedente_devedor."
 
 [[coluna]]
-nome = "cnpj"
+nome = "documento_cedente_devedor"
 nome_na_fonte = ["CNPJ"]
 tipo = "string"
-chave_cruzamento = true
-descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), como a fonte publica: com a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas e só com dígitos em outras. Só na tabela inf_mensal_cra_cedente_devedor."
+descricao = "CNPJ, CPF ou texto livre que a fonte grava para o cedente ou o devedor (a coluna `tipo` diz qual dos dois), exatamente como a fonte publica: sem limpeza nem conversão, com e sem máscara, e com valores que não são documento (`0`, `Não há`, números de outros tamanhos). Só na tabela inf_mensal_cra_cedente_devedor."
 
 [[coluna]]
 nome = "percentual"

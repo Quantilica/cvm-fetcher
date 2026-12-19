@@ -303,7 +303,7 @@
       "periodo_fim": "2026"
     },
     {
-      "nome": "cnpj",
+      "nome": "documento_cedente_devedor",
       "tipos": [
         "string"
       ],

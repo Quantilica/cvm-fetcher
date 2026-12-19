@@ -173,7 +173,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnpj` | `CNPJ_Fundo` / `CNPJ_Fundo_Classe` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | 2016 a 2026 |
+| `cnpj` | `CNPJ_Fundo` / `CNPJ_Fundo_Classe` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. No `fi-cad` corresponde a `cnpj_fundo` quando a coluna da fonte é CNPJ_Fundo (o CNPJ do fundo, modelo anterior à RCVM 175) e a `cnpj_classe` quando é CNPJ_Fundo_Classe (o CNPJ da classe de cotas, depois da RCVM 175). | — | 2016 a 2026 |
 | `data_referencia_documento` | `Data_Referencia` | data | Data de referência do documento. | — | 2016 a 2026 |
 | `versao` | `Versao` | inteiro | Versão do documento: a CVM reenvia o mesmo documento (mesma entidade e data de referência) com versão maior quando há reapresentação. | versão do documento | 2016 a 2026 |
 | `email` | `Email` | texto | Endereço de e-mail. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_geral, inf_anual_fii_representante_cotista. | — | 2016 a 2026 |
@@ -326,13 +326,13 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `complemento` | `Complemento` | texto | Complemento. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
 | `bairro` | `Bairro` | texto | Bairro. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
 | `nome_municipio` | `Cidade` | texto | Cidade. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
-| `estado` | `Estado` | texto | Estado. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `sigla_uf` | `Estado` | texto | Sigla da unidade da federação (duas letras), como a fonte publica. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
 | `cep` | `CEP` | texto | CEP do endereço, só dígitos e sem hífen, como a fonte publica: a CVM não completa os zeros à esquerda (um CEP que começa por 0 pode vir com 7 dígitos). Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
 | `telefone1` | `Telefone1` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone1. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
 | `telefone2` | `Telefone2` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone2. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
 | `telefone3` | `Telefone3` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: telefone3. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
 | `site` | `Site` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: site. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
-| `tipo_fundo_classe` | `Tipo_Fundo_Classe` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. Só na tabela inf_anual_fii_geral. | — | 2016 a 2026 |
+| `tipo_fundo_classe` | `Tipo_Fundo_Classe` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. Só na tabela inf_anual_fii_geral. No `fi-cad` corresponde a `tipo_classe` (a coluna da fonte é Tipo_Fundo_Classe: o tipo da classe). | — | 2016 a 2026 |
 | `nome_prestador` | `Nome_Prestador` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nome prestador. Só na tabela inf_anual_fii_prestador_servico. | — | 2016 a 2026 |
 | `cnpj_prestador` | `CNPJ_Prestador` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj prestador. Só na tabela inf_anual_fii_prestador_servico. | — | 2016 a 2026 |
 | `endereco` | `Endereco` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: endereco. Só na tabela inf_anual_fii_prestador_servico. | — | 2016 a 2026 |
