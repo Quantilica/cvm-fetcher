@@ -4,7 +4,7 @@
 
 [dataset]
 id = "cia-fre"
-contract_version = 4
+contract_version = 5
 colunas_extras = "erro"
 
 [[coluna]]
@@ -172,14 +172,18 @@ descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data de
 [[coluna]]
 nome = "conversibilidade"
 nome_na_fonte = ["Conversibilidade"]
-tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: conversibilidade. Só nas tabelas fre_cia_aberta_direito_acao, fre_cia_aberta_outro_valor_mobiliario, fre_cia_aberta_titulo_exterior."
+tipo = "bool"
+verdadeiro = ["S", "Sim"]
+falso = ["N", "Não"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: conversibilidade. Só nas tabelas fre_cia_aberta_direito_acao, fre_cia_aberta_outro_valor_mobiliario, fre_cia_aberta_titulo_exterior. A fonte grava `Sim`/`Não` ou `S`/`N`, juntos na mesma coluna: `Sim` e `S` são verdadeiro; `Não` e `N`, falso."
 
 [[coluna]]
 nome = "restricao_circulacao"
 nome_na_fonte = ["Restricao_Circulacao"]
-tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: restricao circulacao. Só nas tabelas fre_cia_aberta_direito_acao, fre_cia_aberta_outro_valor_mobiliario, fre_cia_aberta_titulo_exterior."
+tipo = "bool"
+verdadeiro = ["S", "Sim"]
+falso = ["N", "Não"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: restricao circulacao. Só nas tabelas fre_cia_aberta_direito_acao, fre_cia_aberta_outro_valor_mobiliario, fre_cia_aberta_titulo_exterior. A fonte grava `Sim`/`Não` ou `S`/`N`, juntos na mesma coluna: `Sim` e `S` são verdadeiro; `Não` e `N`, falso."
 
 [[coluna]]
 nome = "descricao_restricao_circulacao"
@@ -450,8 +454,10 @@ descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: condica
 [[coluna]]
 nome = "resgatavel"
 nome_na_fonte = ["Resgatavel"]
-tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resgatavel. Só nas tabelas fre_cia_aberta_direito_acao, fre_cia_aberta_outro_valor_mobiliario."
+tipo = "bool"
+verdadeiro = ["S", "Sim"]
+falso = ["N", "Não"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: resgatavel. Só nas tabelas fre_cia_aberta_direito_acao, fre_cia_aberta_outro_valor_mobiliario. A fonte grava `Sim`/`Não` ou `S`/`N`, juntos na mesma coluna: `Sim` e `S` são verdadeiro; `Não` e `N`, falso."
 
 [[coluna]]
 nome = "hipotese_resgate_formula_calculo"

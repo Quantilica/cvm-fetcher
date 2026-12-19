@@ -249,7 +249,7 @@
     {
       "nome": "cepac",
       "tipos": [
-        "string"
+        "decimal128(18, 2)"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"

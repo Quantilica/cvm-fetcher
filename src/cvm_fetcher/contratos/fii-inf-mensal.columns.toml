@@ -4,7 +4,7 @@
 
 [dataset]
 id = "fii-inf-mensal"
-contract_version = 4
+contract_version = 5
 colunas_extras = "erro"
 
 [[coluna]]
@@ -251,8 +251,10 @@ descricao = "Cotas de Sociedades que se enquadre entre as atividades permitidas 
 [[coluna]]
 nome = "cepac"
 nome_na_fonte = ["CEPAC"]
-tipo = "string"
-descricao = "Certificados de Potencial Adicional de Construção. Só na tabela inf_mensal_fii_ativo_passivo."
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Certificados de Potencial Adicional de Construção, em reais (como as demais linhas do ativo). Só na tabela inf_mensal_fii_ativo_passivo."
 
 [[coluna]]
 nome = "valor_cri"

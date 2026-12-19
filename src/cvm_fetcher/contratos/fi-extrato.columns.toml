@@ -4,7 +4,7 @@
 
 [dataset]
 id = "fi-extrato"
-contract_version = 4
+contract_version = 5
 colunas_extras = "erro"
 
 [[coluna]]
@@ -202,7 +202,9 @@ descricao = "Tipo de prazo para o efetivo pagamento dos resgates."
 [[coluna]]
 nome = "taxa_saida_pagto_resgate"
 nome_na_fonte = ["TAXA_SAIDA_PAGTO_RESGATE"]
-tipo = "string"
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
 descricao = "Indica se, para o efetivo pagamento dos resgates, há cobrança de taxa de saída."
 
 [[coluna]]

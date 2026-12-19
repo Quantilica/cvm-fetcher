@@ -73,7 +73,7 @@
     {
       "nome": "idade",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"
@@ -265,7 +265,7 @@
     {
       "nome": "valor_justo",
       "tipos": [
-        "string"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2026"

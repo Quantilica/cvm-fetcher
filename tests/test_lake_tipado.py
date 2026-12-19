@@ -157,13 +157,29 @@ def test_todo_dataset_tem_contrato_empacotado() -> None:
     assert arquivos == set(DATASETS)  # nenhum contrato órfão, nenhum dataset sem
 
 
+# Datasets cujo contrato subiu uma versão ao receber tipo em colunas que ficavam texto.
+REVISADOS_NO_RETROFIT = frozenset(
+    {
+        "cia-fre",
+        "fi-cda",
+        "fi-cda-historico",
+        "fi-extrato",
+        "fii-inf-anual",
+        "fii-inf-mensal",
+        "fii-inf-trim",
+        "ofertas",
+    }
+)
+
+
 @pytest.mark.parametrize("dataset", DATASETS)
 def test_contrato_valido_e_conforme(dataset: str) -> None:
     c = contrato(dataset)
     c.check_definition()
     assert isinstance(c, DataContract) and c.conformado
     assert c.dataset_id == dataset
-    assert c.version == (4 if any(f.limpeza for f in c.fields) else 2)
+    base = 4 if any(f.limpeza for f in c.fields) else 2
+    assert c.version == base + (dataset in REVISADOS_NO_RETROFIT)
     nomes = [f.name for f in c.fields]
     assert len(nomes) == len(set(nomes))
     for f in c.fields:
@@ -458,3 +474,204 @@ def test_cnpj_da_sociedade_do_fre_tem_coluna_propria(tmp_path: Path) -> None:
     assert linha["cnpj"] == "00000000000191"
     assert linha["cnpj_sociedade"] == "22.222.222/0001-22"  # como a fonte publica
     assert linha["razao_social"] == "SOCIEDADE X"
+
+
+def _converte_colunas(
+    tmp_path: Path,
+    dataset: str,
+    membro: str,
+    colunas: dict[str, list[str]],
+) -> tuple[list[dict], dict[str, int], pq.ParquetFile]:
+    """Converte um CSV só com as colunas dadas (nome no lake -> valores da fonte).
+
+    Usa o primeiro cabeçalho de cada coluna no contrato; devolve as linhas, os
+    ``cast_nulls`` do rodapé e o arquivo Parquet.
+    """
+    c = contrato(dataset)
+    por_nome = {f.name: f for f in c.fields}
+    cab = ";".join(por_nome[n].nome_na_fonte[0] for n in colunas)
+    n_linhas = len(next(iter(colunas.values())))
+    corpo = [";".join(colunas[n][i] for n in colunas) for i in range(n_linhas)]
+    raw = _bruto(tmp_path, dataset, {membro: "\n".join([cab, *corpo]) + "\n"})
+    res = converter.convert(raw, tmp_path / "lake")
+    assert not res.errors, res.errors
+    pf = pq.ParquetFile(_parquets(tmp_path / "lake", dataset)[0])
+    meta = pf.schema_arrow.metadata
+    cast_nulls = json.loads(meta.get(b"quantilica.cast_nulls") or b"{}")
+    return pf.read().to_pylist(), cast_nulls, pf
+
+
+@pytest.mark.parametrize(
+    ("dataset", "membro", "coluna", "fonte", "esperado"),
+    [
+        (
+            "fi-cda",
+            "cda_fi_BLC_7_202405.csv",
+            "investimento_coletivo",
+            ["S", "N", "s", "S"],
+            [True, False, True, True],
+        ),
+        (
+            "fi-cda",
+            "cda_fi_BLC_7_202405.csv",
+            "investimento_coletivo_gestor",
+            ["N", "S"],
+            [False, True],
+        ),
+        (
+            "fi-cda-historico",
+            "cda_fi_BLC_7_2021.csv",
+            "investimento_coletivo",
+            ["S", "N"],
+            [True, False],
+        ),
+        (
+            "fi-extrato",
+            "extrato_fi_2024.csv",
+            "taxa_saida_pagto_resgate",
+            ["N", "S"],
+            [False, True],
+        ),
+        (
+            "fii-inf-anual",
+            "inf_anual_fii_ativo_valor_contabil_2024.csv",
+            "valor_justo",
+            ["S", "N"],
+            [True, False],
+        ),
+        (
+            "cia-fre",
+            "fre_cia_aberta_direito_acao_2024.csv",
+            "conversibilidade",
+            ["Sim", "Não", "S", "N"],
+            [True, False, True, False],
+        ),
+        (
+            "cia-fre",
+            "fre_cia_aberta_direito_acao_2024.csv",
+            "restricao_circulacao",
+            ["Não", "Sim"],
+            [False, True],
+        ),
+        (
+            "cia-fre",
+            "fre_cia_aberta_direito_acao_2024.csv",
+            "resgatavel",
+            ["Sim", "S"],
+            [True, True],
+        ),
+    ],
+)
+def test_sinalizadores_que_a_fonte_traz_como_sim_nao_ou_s_n_viram_logico(
+    tmp_path: Path,
+    dataset: str,
+    membro: str,
+    coluna: str,
+    fonte: list[str],
+    esperado: list[bool],
+) -> None:
+    linhas, cast_nulls, pf = _converte_colunas(
+        tmp_path, dataset, membro, {coluna: fonte}
+    )
+    assert str(pf.schema_arrow.field(coluna).type) == "bool"
+    assert [linha[coluna] for linha in linhas] == esperado
+    assert cast_nulls == {}
+
+
+def test_sinalizador_com_texto_que_nao_e_sim_nem_nao_derruba_o_arquivo(
+    tmp_path: Path,
+) -> None:
+    """``Talvez`` não é nem verdadeiro nem falso: falha de cast, não nulo silencioso."""
+    c = contrato("fi-extrato")
+    campo = next(f for f in c.fields if f.name == "taxa_saida_pagto_resgate")
+    texto = f"{campo.nome_na_fonte[0]}\nTalvez\n"
+    raw = _bruto(tmp_path, "fi-extrato", {"extrato_fi_2024.csv": texto})
+    res = converter.convert(raw, tmp_path / "lake")
+    assert res.converted == 0
+    assert "taxa_saida_pagto_resgate" in res.errors[0]
+    assert "Talvez" in res.errors[0]
+
+
+def test_idade_aceita_o_sufixo_anos_e_nao_informada_vira_nulo(tmp_path: Path) -> None:
+    linhas, cast_nulls, pf = _converte_colunas(
+        tmp_path,
+        "fii-inf-anual",
+        "inf_anual_fii_diretor_responsavel_2024.csv",
+        {"idade": ["41 anos", "40 Anos", "43 ANOS", "45", "N/A", "-"]},
+    )
+    assert str(pf.schema_arrow.field("idade").type) == "int32"
+    assert [linha["idade"] for linha in linhas] == [41, 40, 43, 45, None, None]
+    assert cast_nulls == {}  # N/A e - são sentinelas declaradas, não falhas de cast
+
+
+def test_idade_com_texto_que_nao_e_idade_derruba_o_arquivo(tmp_path: Path) -> None:
+    c = contrato("fii-inf-anual")
+    campo = next(f for f in c.fields if f.name == "idade")
+    texto = f"{campo.nome_na_fonte[0]}\nquarenta anos\n"
+    raw = _bruto(
+        tmp_path,
+        "fii-inf-anual",
+        {"inf_anual_fii_diretor_responsavel_2024.csv": texto},
+    )
+    res = converter.convert(raw, tmp_path / "lake")
+    assert res.converted == 0
+    assert "idade" in res.errors[0]
+
+
+def test_area_do_fii_fica_texto_porque_traz_virgula_unidade_e_rotulo(
+    tmp_path: Path,
+) -> None:
+    """Uma coluna numérica só aceita um separador decimal: o valor com vírgula, unidade
+    ou rótulo não pode virar nulo, então ``area`` segue como a fonte publica."""
+    valores = ["10.35", "1.1616e+006", "58,87 m²", "Área (m2): 11.363,84"]
+    linhas, cast_nulls, pf = _converte_colunas(
+        tmp_path,
+        "fii-inf-trim",
+        "inf_trimestral_fii_imovel_2024.csv",
+        {"area": valores},
+    )
+    assert str(pf.schema_arrow.field("area").type) == "string"
+    assert [linha["area"] for linha in linhas] == valores
+    assert cast_nulls == {}
+
+
+def test_cepac_do_informe_mensal_e_decimal_em_reais(tmp_path: Path) -> None:
+    linhas, cast_nulls, pf = _converte_colunas(
+        tmp_path,
+        "fii-inf-mensal",
+        "inf_mensal_fii_ativo_passivo_2024.csv",
+        {"cepac": ["0", "175000", "5886840024.89"]},
+    )
+    assert str(pf.schema_arrow.field("cepac").type) == "decimal128(18, 2)"
+    assert [linha["cepac"] for linha in linhas] == [
+        Decimal("0"),
+        Decimal("175000"),
+        Decimal("5886840024.89"),
+    ]
+    assert cast_nulls == {}
+
+
+def test_contagens_das_ligadas_da_oferta_sao_numericas(tmp_path: Path) -> None:
+    colunas = {
+        "numero_demais_pessoa_juridica_ligadas": ["0", "3"],
+        "quantidade_demais_pessoa_juridica_ligadas": ["0.0000", "1000.0000"],
+        "numero_socios_administradores_ligados": ["2", "0"],
+        "quantidade_socios_administradores_ligados": ["3000.0000", "0.0000"],
+        "quantidade_clientes_socios_administradores_ligados": ["4", "0"],
+    }
+    linhas, cast_nulls, pf = _converte_colunas(
+        tmp_path, "ofertas", "oferta_distribuicao.csv", colunas
+    )
+    tipos = {n: str(pf.schema_arrow.field(n).type) for n in colunas}
+    assert tipos == {
+        "numero_demais_pessoa_juridica_ligadas": "int32",
+        "quantidade_demais_pessoa_juridica_ligadas": "decimal128(18, 4)",
+        "numero_socios_administradores_ligados": "int32",
+        "quantidade_socios_administradores_ligados": "decimal128(18, 4)",
+        "quantidade_clientes_socios_administradores_ligados": "int32",
+    }
+    assert linhas[1]["quantidade_demais_pessoa_juridica_ligadas"] == Decimal(
+        "1000.0000"
+    )
+    assert linhas[0]["numero_socios_administradores_ligados"] == 2
+    assert cast_nulls == {}

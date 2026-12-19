@@ -4,7 +4,7 @@
 
 [dataset]
 id = "ofertas"
-contract_version = 4
+contract_version = 5
 colunas_extras = "erro"
 
 [[coluna]]
@@ -459,13 +459,17 @@ descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: qtd dem
 [[coluna]]
 nome = "numero_demais_pessoa_juridica_ligadas"
 nome_na_fonte = ["Nr_Demais_Pessoa_Juridica_Emissora_Partic_Consorcio"]
-tipo = "string"
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
 descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nr demais pessoa juridica emissora partic consorcio. Só na tabela oferta_distribuicao."
 
 [[coluna]]
 nome = "quantidade_demais_pessoa_juridica_ligadas"
 nome_na_fonte = ["Qtd_Demais_Pessoa_Juridica_Emissora_Partic_Consorcio"]
-tipo = "string"
+tipo = "decimal(18,4)"
+separador_decimal = "."
+unidade = "unidades"
 descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: qtd demais pessoa juridica emissora partic consorcio. Só na tabela oferta_distribuicao."
 
 [[coluna]]
@@ -487,13 +491,17 @@ descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: qtd dem
 [[coluna]]
 nome = "numero_socios_administradores_ligados"
 nome_na_fonte = ["Nr_Soc_Adm_Emp_Prop_Demais_Pess_Jurid_Emiss_Partic_Consorcio"]
-tipo = "string"
+tipo = "int32"
+separador_decimal = "."
+unidade = "unidades"
 descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nr soc adm emp prop demais pess jurid emiss partic consorcio. Só na tabela oferta_distribuicao."
 
 [[coluna]]
 nome = "quantidade_socios_administradores_ligados"
 nome_na_fonte = ["Qdt_Soc_Adm_Emp_Prop_Demais_Pess_Jurid_Emiss_Partic_Consorcio"]
-tipo = "string"
+tipo = "decimal(18,4)"
+separador_decimal = "."
+unidade = "unidades"
 descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: qdt soc adm emp prop demais pess jurid emiss partic consorcio. Só na tabela oferta_distribuicao."
 
 [[coluna]]
@@ -555,7 +563,9 @@ descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: qtd cli
 [[coluna]]
 nome = "quantidade_clientes_socios_administradores_ligados"
 nome_na_fonte = ["Qtd_Cli_Soc_Adm_Emp_Prop_Demais_Pess_Jurid_Emiss_Partic_Consorcio"]
-tipo = "string"
+tipo = "int32"
+separador_decimal = "."
+unidade = "clientes"
 descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: qtd cli soc adm emp prop demais pess jurid emiss partic consorcio. Só na tabela oferta_distribuicao."
 
 [[coluna]]

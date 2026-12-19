@@ -4,7 +4,7 @@
 
 [dataset]
 id = "fii-inf-anual"
-contract_version = 4
+contract_version = 5
 colunas_extras = "erro"
 
 [[coluna]]
@@ -71,8 +71,12 @@ descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: percent
 [[coluna]]
 nome = "idade"
 nome_na_fonte = ["Idade"]
-tipo = "string"
-descricao = "Idade. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista."
+tipo = "int32"
+separador_decimal = "."
+remover_sufixo = ["anos", "Anos", "ANOS"]
+sentinelas = ["N/A", "-"]
+unidade = "ano"
+descricao = "Idade. Só nas tabelas inf_anual_fii_diretor_responsavel, inf_anual_fii_representante_cotista. A fonte traz o número, às vezes seguido de `anos` (`41 anos`, `40 Anos`, `43 ANOS`), e o sufixo é removido; `N/A` e `-` (idade não informada) viram nulo."
 
 [[coluna]]
 nome = "cpf"
@@ -230,8 +234,10 @@ descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: valor. 
 [[coluna]]
 nome = "valor_justo"
 nome_na_fonte = ["Valor_Justo"]
-tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: valor justo. Só na tabela inf_anual_fii_ativo_valor_contabil."
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: valor justo. Só na tabela inf_anual_fii_ativo_valor_contabil. `S` é verdadeiro e `N`, falso."
 
 [[coluna]]
 nome = "percentual_valorizacao_desvalorizacao"

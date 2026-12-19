@@ -4,7 +4,7 @@
 
 [dataset]
 id = "fii-inf-trim"
-contract_version = 4
+contract_version = 5
 colunas_extras = "erro"
 
 [[coluna]]
@@ -42,7 +42,7 @@ descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: enderec
 nome = "area"
 nome_na_fonte = ["Area"]
 tipo = "string"
-descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: area. Presente em 6 das 16 tabelas do dataset."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: area. Presente em 6 das 16 tabelas do dataset. Em metros quadrados, mas fica texto: quase todo valor é número com ponto decimal (`10.35`, ou o double impresso `1.1616e+006`), porém cerca de 20 linhas trazem vírgula decimal, unidade ou rótulo (`58,87 m²`, `Área (m2): 11.363,84`, `115,1900`), e uma coluna numérica só aceita um separador decimal; converter anularia esses valores (2,7% do arquivo de aquisição de imóveis de 2019)."
 
 [[coluna]]
 nome = "outras_caracteristicas_relevantes"

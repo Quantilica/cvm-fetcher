@@ -193,7 +193,7 @@
     {
       "nome": "conversibilidade",
       "tipos": [
-        "string"
+        "bool"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -201,7 +201,7 @@
     {
       "nome": "restricao_circulacao",
       "tipos": [
-        "string"
+        "bool"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"
@@ -521,7 +521,7 @@
     {
       "nome": "resgatavel",
       "tipos": [
-        "string"
+        "bool"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2026"

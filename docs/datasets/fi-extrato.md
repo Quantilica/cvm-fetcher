@@ -182,7 +182,7 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 | `quantidade_dia_resgate_cotas` | `QT_DIA_RESGATE_COTAS` | inteiro | Dias de carência para o resgate de cotas. | cotas | 2015 a 2026 |
 | `quantidade_dia_pagto_resgate` | `QT_DIA_PAGTO_RESGATE` | inteiro | Prazo para o efetivo pagamento dos resgates, contado a partir da data do pedido. | dias | 2015 a 2026 |
 | `tipo_dia_pagto_resgate` | `TP_DIA_PAGTO_RESGATE` | texto | Tipo de prazo para o efetivo pagamento dos resgates. | — | 2015 a 2026 |
-| `taxa_saida_pagto_resgate` | `TAXA_SAIDA_PAGTO_RESGATE` | texto | Indica se, para o efetivo pagamento dos resgates, há cobrança de taxa de saída. | — | 2015 a 2026 |
+| `taxa_saida_pagto_resgate` | `TAXA_SAIDA_PAGTO_RESGATE` | lógico | Indica se, para o efetivo pagamento dos resgates, há cobrança de taxa de saída. | — | 2015 a 2026 |
 | `taxa_administracao` | `TAXA_ADM` | número | Taxa de administração. | % | 2015 a 2026 |
 | `taxa_custodia_maximo` | `TAXA_CUSTODIA_MAX` | número | Taxa máxima de custódia. | % | 2015 a 2026 |
 | `existe_taxa_performance` | `EXISTE_TAXA_PERFM` | lógico | Indica se o fundo cobra taxa de performance. | — | 2015 a 2026 |

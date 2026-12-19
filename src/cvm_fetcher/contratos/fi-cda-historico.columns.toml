@@ -4,7 +4,7 @@
 
 [dataset]
 id = "fi-cda-historico"
-contract_version = 4
+contract_version = 5
 colunas_extras = "erro"
 
 [[coluna]]
@@ -376,14 +376,18 @@ descricao = "CNPJ da instituição financeira com coobrigação. Sem máscara, c
 [[coluna]]
 nome = "investimento_coletivo"
 nome_na_fonte = ["INVEST_COLETIVO"]
-tipo = "string"
-descricao = "Indica se é veículo de investimento coletivo. Só na tabela cda_fi_BLC_7."
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se é veículo de investimento coletivo. Só na tabela cda_fi_BLC_7. `S` (também `s`) é verdadeiro e `N`, falso."
 
 [[coluna]]
 nome = "investimento_coletivo_gestor"
 nome_na_fonte = ["INVEST_COLETIVO_GESTOR"]
-tipo = "string"
-descricao = "Indica se a gestão da carteira do veículo de investimento coletivo conta com influência, direta ou indireta, do gestor. Só na tabela cda_fi_BLC_7."
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se a gestão da carteira do veículo de investimento coletivo conta com influência, direta ou indireta, do gestor. Só na tabela cda_fi_BLC_7. `S` (também `s`) é verdadeiro e `N`, falso."
 
 [[coluna]]
 nome = "codigo_ativo_bv_mercado"

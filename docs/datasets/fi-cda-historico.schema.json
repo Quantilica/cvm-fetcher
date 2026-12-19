@@ -425,7 +425,7 @@
     {
       "nome": "investimento_coletivo",
       "tipos": [
-        "string"
+        "bool"
       ],
       "periodo_inicio": "2021",
       "periodo_fim": "2022"
@@ -433,7 +433,7 @@
     {
       "nome": "investimento_coletivo_gestor",
       "tipos": [
-        "string"
+        "bool"
       ],
       "periodo_inicio": "2021",
       "periodo_fim": "2022"
