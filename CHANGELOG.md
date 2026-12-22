@@ -7,6 +7,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-22
+
 ### Adicionado
 
 - **Contrato de colunas por dataset** (`src/cvm_fetcher/contratos/<dataset_id>.columns.toml`, empacotado com o fetcher e lido por `cvm_fetcher.lake.contrato()`): nome por extenso de cada coluna no lake, cabeçalho(s) na fonte (com os sinônimos de cada era), tipo, formato, marcadores que viram nulo, descrição (do dicionário `META` da CVM) e unidade, para os 32 datasets (2.985 colunas somadas; cada contrato é a união das colunas das tabelas do dataset: `cia-fre` 382 colunas em 61 tabelas, `fidc-inf-mensal` 388 em 18, `securit-cri` 263 em 12). A tabela Variáveis das páginas em `docs/datasets/` passa a derivar dele.
