@@ -412,12 +412,15 @@ def test_coluna_que_o_arquivo_nao_tem_fica_nula(tmp_path: Path) -> None:
     assert not res.errors, res.errors
     arquivo = _parquets(tmp_path / "lake", "cia-dfp")[0]
     pf = pq.ParquetFile(arquivo)
-    assert pf.schema_arrow.names == [f.name for f in c.fields]
+    # Colunas ausentes na era não são gravadas como colunas de nulos: ficam em
+    # quantilica.missing_columns no rodapé.
+    assert pf.schema_arrow.names == ["cnpj", "data_referencia_documento"]
     linha = pf.read().to_pylist()[0]
     assert linha["cnpj"] == "11111111000111"
-    assert linha["valor_conta"] is None
-    assert str(pf.schema_arrow.field("valor_conta").type).startswith("decimal128")
-    assert b"valor_conta" in pf.schema_arrow.metadata[b"quantilica.missing_columns"]
+    meta = pf.metadata.metadata or {}
+    missing = json.loads(meta[b"quantilica.missing_columns"])
+    assert "valor_conta" in missing
+    assert len(missing) == len(c.fields) - 2
 
 
 def test_alterar_o_contrato_reconverte_o_zip(
@@ -525,7 +528,7 @@ def _converte_colunas(
     res = converter.convert(raw, tmp_path / "lake")
     assert not res.errors, res.errors
     pf = pq.ParquetFile(_parquets(tmp_path / "lake", dataset)[0])
-    meta = pf.schema_arrow.metadata
+    meta = pf.metadata.metadata or {}
     cast_nulls = json.loads(meta.get(b"quantilica.cast_nulls") or b"{}")
     return pf.read().to_pylist(), cast_nulls, pf
 
