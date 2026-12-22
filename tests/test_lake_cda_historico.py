@@ -137,7 +137,8 @@ def test_tipos_e_valores_iguais_aos_do_fi_cda_mensal(
         a = pl.read_parquet(next(anual.glob(f"*__{tabela}_2021.parquet")))
         m = pl.read_parquet(next(mensal.glob(f"*__{tabela}_202301.parquet")))
         comuns = [c for c in a.columns if c in m.columns]
-        assert len(comuns) >= 30  # o contrato do histórico é um subconjunto do mensal
+        assert comuns == a.columns
+        assert len(comuns) >= 5
         assert a.select(comuns).schema == m.select(comuns).schema
         assert a.select(comuns).equals(m.select(comuns))
     # a acentuação sobrevive à troca de encoding

@@ -31,17 +31,12 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "quantilica-core>=0.19.0",
+    "quantilica-core>=0.38.0",
 ]
 
 [project.optional-dependencies]
 analysis = [
-    # PENDENTE (release): o conversor usa o contrato de colunas tipado
-    # (DataContract.from_toml e write_polars(contract=)), que ainda não está numa versão
-    # publicada do quantilica-analytics; subir este piso (e o do quantilica-core, por
-    # SCHEMA_VERSION) para a versão que o trouxer. O contrato de `fii-inf-anual` também usa
-    # `remover_sufixo` (coluna `idade`), que só entra com o analytics posterior ao 0.23.0.
-    "quantilica-analytics>=0.18.0",
+    "quantilica-analytics>=0.24.0",
     "polars>=1.30.0",
 ]
 
@@ -71,7 +66,7 @@ dev = [
     # ``pending_publication`` na entrada do catálogo (404 do período corrente
     # vira "ainda não publicado"); o convert do lake vem do 0.13.0.
     "quantilica-cli>=0.30.0",
-    "quantilica-core[docs]>=0.19.0",
+    "quantilica-core[docs]>=0.38.0",
     "typer>=0.15.0",
     "rich>=13.0.0",
 ]
