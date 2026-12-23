@@ -214,16 +214,28 @@ def _nome_temporario(nome_no_zip: str) -> str:
 
 
 def _leitura_em_fluxo_ok(csv_path: Path, quote: str | None) -> bool:
-    """O CSV é lido inteiro, com todas as colunas, sem erro de leitura em fluxo.
+    """Confere se todas as linhas do CSV têm o mesmo número de campos do cabeçalho.
 
-    Uma consulta que lê todas as colunas confere o número de campos de cada linha
-    (uma linha com ``;`` a mais é erro); uma que lê só algumas não.
+    Só é chamada quando a leitura em fluxo já falhou: detecta linhas com ``;`` a
+    mais que deslocam valores para outra coluna sem depender do motor do Polars.
     """
+    import csv
+
+    quoting = csv.QUOTE_NONE if quote is None else csv.QUOTE_MINIMAL
+    kwargs: dict[str, Any] = {"delimiter": ";", "quoting": quoting}
+    if quote is not None:
+        kwargs["quotechar"] = quote
     try:
-        pl.scan_csv(
-            csv_path, separator=";", quote_char=quote, infer_schema=False
-        ).select(pl.all().len()).collect(engine="streaming")
-    except pl.exceptions.PolarsError:
+        with csv_path.open("r", encoding="utf-8", newline="") as fh:
+            reader = csv.reader(fh, **kwargs)
+            header = next(reader, None)
+            if header is None:
+                return True
+            esperado = len(header)
+            for row in reader:
+                if row and len(row) != esperado:
+                    return False
+    except (csv.Error, OSError, UnicodeDecodeError):
         return False
     return True
 
