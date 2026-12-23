@@ -7,6 +7,12 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.8.3] - 2026-12-22
+
+### Corrigido
+
+- `fi-cda-historico`: detecta linhas com `;` a mais diretamente com `csv.reader` no caminho de erro (compatível com Polars 2.x).
+
 ## [0.8.2] - 2026-12-22
 
 ### Corrigido
