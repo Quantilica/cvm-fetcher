@@ -7,6 +7,12 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-22
+
+### Corrigido
+
+- `fi-cda-historico`: verifica toda a cadeia `__cause__` do erro ao decidir o fallback em memória para CSV irregular.
+
 ## [0.8.1] - 2026-12-22
 
 ### Corrigido
