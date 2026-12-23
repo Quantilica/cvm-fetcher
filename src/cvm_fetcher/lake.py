@@ -264,13 +264,13 @@ def _escrever_csv_em_fluxo(
             # lê, e a contagem de falhas do contrato lê só algumas, então a linha
             # irregular vira "valor que não converte" (campos deslocados) em vez de
             # erro de leitura.
-            origem: BaseException = exc
-            while origem.__cause__ is not None:
-                origem = origem.__cause__
-            if isinstance(origem, pl.exceptions.PolarsError):
+            cadeia: list[BaseException] = [exc]
+            while cadeia[-1].__cause__ is not None:
+                cadeia.append(cadeia[-1].__cause__)
+            if any(isinstance(e, pl.exceptions.PolarsError) for e in cadeia):
                 pass
-            elif isinstance(
-                origem, (TiposError, LakeError)
+            elif any(
+                isinstance(e, (TiposError, LakeError)) for e in cadeia
             ) and not _leitura_em_fluxo_ok(csv_path, quote):
                 pass
             else:
