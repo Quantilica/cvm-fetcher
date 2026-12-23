@@ -269,9 +269,9 @@ def _escrever_csv_em_fluxo(
                 origem = origem.__cause__
             if isinstance(origem, pl.exceptions.PolarsError):
                 pass
-            elif isinstance(origem, TiposError) and not _leitura_em_fluxo_ok(
-                csv_path, quote
-            ):
+            elif isinstance(
+                origem, (TiposError, LakeError)
+            ) and not _leitura_em_fluxo_ok(csv_path, quote):
                 pass
             else:
                 raise
