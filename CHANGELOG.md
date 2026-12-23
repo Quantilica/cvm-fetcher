@@ -7,6 +7,12 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-22
+
+### Corrigido
+
+- `fi-cda-historico`: fallback em memória para CSV irregular agora também dispara quando o erro de contrato vem diretamente como `LakeError`.
+
 ## [0.8.0] - 2026-12-22
 
 ### Adicionado
