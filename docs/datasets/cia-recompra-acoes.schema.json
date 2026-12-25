@@ -1,0 +1,111 @@
+{
+  "fonte": "cvm",
+  "dataset": "cia-recompra-acoes",
+  "gerado_em": "2026-12-25T11:46:56+00:00",
+  "particoes": [],
+  "colunas": [
+    {
+      "nome": "codigo_programa",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "cnpj",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "nome_companhia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_deliberacao",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "data_final_prazo",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "situacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_operacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "motivo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "finalidade_compra",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "quantidade_acoes_ordinarias",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "quantidade_acoes_preferenciais",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "cnpj_intermediario",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "intermediario",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_acao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "classe_acao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "quantidade_circulacao",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "quantidade_operacao",
+      "tipos": [
+        "int64"
+      ]
+    }
+  ],
+  "arquivos": 3
+}

@@ -206,6 +206,11 @@ CONTRATOS_NOVOS = frozenset(
         "fi-extrato-vigente",
         "fi-inf-diario-historico",
         "fidc-inf-mensal-historico",
+        "cia-recompra-acoes",
+        "cia-vlmo",
+        "fi-compl",
+        "fi-eventual",
+        "securit-ots",
     }
 )
 

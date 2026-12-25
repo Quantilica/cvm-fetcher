@@ -2,7 +2,7 @@
 
 O `cvm-fetcher` coleta os dados abertos da Comissão de Valores Mobiliários (CVM), o regulador do mercado de capitais brasileiro, e os converte para o lake em Parquet particionado por ano (e mês, quando o nome do arquivo traz o hífen). Os dados cobrem os cadastros de participantes do mercado, as companhias abertas (demonstrações financeiras, formulários e documentos), os fundos de investimento (cadastro, informe diário, carteiras, balancetes), os fundos estruturados (FIAGRO, FIDC, FII, FIP), as ofertas públicas e a securitização.
 
-O fetcher declara **36 datasets**, um por conjunto de dados do portal; muitos reúnem várias tabelas (um CSV por tabela dentro de cada ZIP).
+O fetcher declara **41 datasets**, um por conjunto de dados do portal; muitos reúnem várias tabelas (um CSV por tabela dentro de cada ZIP).
 
 ## Cadastros de participantes do mercado
 
@@ -26,6 +26,8 @@ O fetcher declara **36 datasets**, um por conjunto de dados do portal; muitos re
 | `cia-fca` | Formulário Cadastral (FCA) das companhias abertas: dados gerais, endereços, auditor, escriturador, valores mobiliários, canais de divulgação e outros dados cadastrais, em tabelas separadas | 17 | [cia-fca](datasets/cia-fca.md) |
 | `cia-fre` | Formulário de Referência (FRE) das companhias abertas: capital social, administração, remuneração, empregados, partes relacionadas e outros itens do formulário, em cerca de 50 tabelas | 17 | [cia-fre](datasets/cia-fre.md) |
 | `cia-ipe` | Informações Periódicas e Eventuais (IPE): a lista dos documentos que as companhias abertas entregam (fatos relevantes, comunicados, atas, avisos), com assunto, categoria e link | 24 | [cia-ipe](datasets/cia-ipe.md) |
+| `cia-recompra-acoes` | Programas de recompra de ações das companhias abertas, em andamento e encerrados: companhia, deliberação, prazo, finalidade, quantidades e corretoras contratadas, em três tabelas | 1 | [cia-recompra-acoes](datasets/cia-recompra-acoes.md) |
+| `cia-vlmo` | Valores mobiliários negociados e detidos por administradores, conselheiros, controladores e pessoas ligadas (VLMO, art. 11 da Resolução CVM 44), por tipo de cargo: o documento entregue e as posições e movimentações | 9 | [cia-vlmo](datasets/cia-vlmo.md) |
 
 ## Fundos de investimento
 
@@ -35,8 +37,10 @@ O fetcher declara **36 datasets**, um por conjunto de dados do portal; muitos re
 | `fi-balancete` | Balancetes mensais dos fundos de investimento: o saldo de cada conta do plano contábil do fundo, no fim de cada mês | 264 | [fi-balancete](datasets/fi-balancete.md) |
 | `fi-cda` | Composição e Diversificação das Aplicações (CDA) dos fundos: as posições de cada fundo por tipo de ativo (títulos públicos, ações, cotas de fundos, derivativos e outros), em tabelas separadas | 47 | [fi-cda](datasets/fi-cda.md) |
 | `fi-cda-historico` | Composição e Diversificação das Aplicações (CDA) dos fundos nos arquivos anuais anteriores a 2023 (2005 a 2022), no mesmo leiaute do `fi-cda` até 2023-11, em 6 a 10 tabelas conforme o ano; partição só por `ano` | 18 | [fi-cda-historico](datasets/fi-cda-historico.md) |
+| `fi-compl` | Formulário de Informações Complementares dos fundos, entregue de 2018-01 a 2019-04 (série encerrada): apresentações, política de voto, riscos, tributação e prestadores, em quatro tabelas por mês | 16 | [fi-compl](datasets/fi-compl.md) |
 | `fi-entrega` | Registro das entregas de documentos pelos fundos de investimento: o documento, a competência, a data prevista e a data de entrega | 23 | [fi-entrega](datasets/fi-entrega.md) |
 | `fi-entrega-historico` | Registro das entregas de documentos pelos fundos de investimento nos arquivos anuais de 2021 a 2024, anteriores ao `fi-entrega` mensal: o documento, a competência e a data de entrega, em duas tabelas por mês; partição só por `ano` | 4 | [fi-entrega-historico](datasets/fi-entrega-historico.md) |
+| `fi-eventual` | Documentos eventuais, demonstrações financeiras e demonstrativos trimestrais entregues pelos fundos (regulamentos, prospectos, atas, fatos relevantes e outros), com o link do arquivo; um CSV por ano desde 2005 | 22 | [fi-eventual](datasets/fi-eventual.md) |
 | `fi-extrato` | Extrato anual das informações dos fundos de investimento: dados cadastrais e de estrutura do fundo no ano de referência | 12 | [fi-extrato](datasets/fi-extrato.md) |
 | `fi-extrato-vigente` | Último extrato de cada fundo ou classe, em um arquivo único regravado todo dia (uma linha por CNPJ), com as mesmas colunas do `fi-extrato`; sem partição | 1 | [fi-extrato-vigente](datasets/fi-extrato-vigente.md) |
 | `fi-inf-diario` | Informe diário dos fundos de investimento: o valor da cota, o patrimônio líquido, a captação, os resgates e o número de cotistas de cada fundo em cada dia útil | 71 | [fi-inf-diario](datasets/fi-inf-diario.md) |
@@ -64,6 +68,7 @@ O fetcher declara **36 datasets**, um por conjunto de dados do portal; muitos re
 | `ofertas` | Ofertas públicas de distribuição de valores mobiliários registradas na CVM: o ofertante, o valor, o coordenador e as características da oferta, nos regimes anterior e posterior à Resolução CVM 160, em três tabelas de leiautes diferentes (`oferta_distribuicao`, `oferta_resolucao_160` e `oferta_plataforma_crowdfunding`) | 1 | [ofertas](datasets/ofertas.md) |
 | `securit-cra` | Securitização de Certificados de Recebíveis do Agronegócio (CRA): as demonstrações financeiras anuais das securitizadoras (`dfin_cra`) e o informe mensal de cada CRA (`inf_mensal_cra`), em tabelas separadas | 16 | [securit-cra](datasets/securit-cra.md) |
 | `securit-cri` | Securitização de Certificados de Recebíveis Imobiliários (CRI): as demonstrações financeiras anuais das securitizadoras (`dfin_cri`) e o informe mensal de cada CRI (`inf_mensal_cri`), em tabelas separadas | 17 | [securit-cri](datasets/securit-cri.md) |
+| `securit-ots` | Informe mensal das emissões de securitização de outros títulos (Suplemento G da Resolução CVM 60), em oito tabelas: dados gerais, ativo e passivo, classes, cedentes e devedores, derivativos, desembolsos, direitos creditórios e fluxo de caixa | 4 | [securit-ots](datasets/securit-ots.md) |
 
 ## Como a CVM publica
 

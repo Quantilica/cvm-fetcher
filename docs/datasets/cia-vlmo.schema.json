@@ -1,0 +1,211 @@
+{
+  "fonte": "cvm",
+  "dataset": "cia-vlmo",
+  "gerado_em": "2026-12-25T11:46:55+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "cnpj",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "nome_companhia",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "data_referencia_documento",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "versao",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "codigo_cvm",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "categoria",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "tipo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "data_entrega",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "tipo_apresentacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "motivo_reapresentacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "protocolo_entrega",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "link_download",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "tipo_empresa",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "empresa",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "tipo_cargo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "tipo_movimentacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "descricao_movimentacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "tipo_operacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "tipo_ativo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "caracteristica_valor_mobiliario",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "intermediario",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "data_movimentacao",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "quantidade",
+      "tipos": [
+        "int64"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "preco_unitario",
+      "tipos": [
+        "decimal128(18, 10)"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "volume",
+      "tipos": [
+        "decimal128(21, 10)"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2026"
+    }
+  ],
+  "arquivos": 18
+}

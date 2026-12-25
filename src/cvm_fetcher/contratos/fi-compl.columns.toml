@@ -1,0 +1,196 @@
+# Contrato de colunas do dataset cvm/fi-compl.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "fi-compl"
+contract_version = 1
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_fundo_classe"
+nome_na_fonte = ["TP_FUNDO"]
+tipo = "string"
+descricao = "Tipo de fundo."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ_FUNDO"]
+tipo = "string"
+limpeza = "alfanumerico"
+tamanho = 14
+minimo = 11
+chave_cruzamento = true
+descricao = "CNPJ do fundo. CNPJ da entidade a que o registro se refere, sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
+
+[[coluna]]
+nome = "data_competencia"
+nome_na_fonte = ["DT_COMPTC"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de competência do documento."
+
+[[coluna]]
+nome = "periodicidade_minima_divulgacao_carteira"
+nome_na_fonte = ["PERIODO_MIN_DIVULG_CART"]
+tipo = "string"
+descricao = "Periodicidade mínima para divulgação da composição da carteira do fundo. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "riscos_carteira"
+nome_na_fonte = ["RISCO_CART"]
+tipo = "string"
+descricao = "Exposição, em ordem de relevância, dos fatores de riscos inerentes à composição da carteira do fundo. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "gestor_vota_assembleias"
+nome_na_fonte = ["VOTO_GESTOR"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o gestor vota ou não em assembleias dos ativos que compõem a carteira. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "politica_voto"
+nome_na_fonte = ["POLIT_VOTO"]
+tipo = "string"
+descricao = "Política relativa ao exercício de direito do voto. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "tributacao_fundo_cotistas"
+nome_na_fonte = ["TRIBUT_FUNDO_COTST"]
+tipo = "string"
+descricao = "Descrição da tributação aplicável ao fundo e a seus cotistas, contemplando a política a ser adotada pelo administrador quanto ao tratamento tributário perseguido. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "politica_administracao_risco"
+nome_na_fonte = ["POLIT_ADM_RISCO"]
+tipo = "string"
+descricao = "Política de administração de risco, em especial dos métodos utilizados pelo administrador para gerenciar os riscos a que o fundo se encontra sujeito, inclusive risco de liquidez. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "possui_agencia_classificacao_risco"
+nome_na_fonte = ["ST_AG_RISCO"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se existe ou não agência de classificação de rating. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "cnpj_agencia_classificacao_risco"
+nome_na_fonte = ["CNPJ_AG_RISCO"]
+tipo = "string"
+limpeza = "alfanumerico"
+tamanho = 14
+minimo = 11
+descricao = "CNPJ da agência de classificação de risco. CNPJ da entidade a que o registro se refere, sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "nome_agencia_classificacao_risco"
+nome_na_fonte = ["AG_RISCO"]
+tipo = "string"
+descricao = "Nome da agência de classificação de risco. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "grau_risco"
+nome_na_fonte = ["GRAU_RISCO"]
+tipo = "string"
+descricao = "Grau de risco atribuído. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "disclaimer_agencia_classificacao_risco"
+nome_na_fonte = ["DISCLAIMER_AG_RISCO"]
+tipo = "string"
+descricao = "Padronização do disclaimer relativo à advertência sobre a manutenção do serviço de classificação de risco. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "apresentacao_administrador"
+nome_na_fonte = ["APRES_ADMIN"]
+tipo = "string"
+descricao = "Apresentação do administrador. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "apresentacao_gestor"
+nome_na_fonte = ["APRES_GESTOR"]
+tipo = "string"
+descricao = "Apresentação do gestor de recursos. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "distribuidor_oferta_fundos_ligados"
+nome_na_fonte = ["DISTRIB_LIGADO"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o distribuidor oferta para o público alvo do fundo, preponderantemente, fundos geridos por um único gestor ou por gestoras ligadas a um mesmo grupo econômico. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "politica_distribuicao_cotas"
+nome_na_fonte = ["POLIT_DISTRIB"]
+tipo = "string"
+descricao = "Política de distribuição de cotas. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "informacao_autorregulacao_anbima"
+nome_na_fonte = ["INF_AUTORREGULACAO_ANBIMA"]
+tipo = "string"
+descricao = "Informações sobre autorregulação ANBIMA. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "outras_informacoes_relevantes"
+nome_na_fonte = ["OUTRO_INF"]
+tipo = "string"
+descricao = "Demais informações relevantes. Só na tabela compl_fi."
+
+[[coluna]]
+nome = "meio_divulgacao"
+nome_na_fonte = ["MEIO_INF"]
+tipo = "string"
+descricao = "Meio de divulgação das informações. Só na tabela compl_fi_inf."
+
+[[coluna]]
+nome = "local_divulgacao"
+nome_na_fonte = ["LOCAL_INF"]
+tipo = "string"
+descricao = "Local de divulgação das informações. Só na tabela compl_fi_inf."
+
+[[coluna]]
+nome = "forma_divulgacao"
+nome_na_fonte = ["FORMA_INF"]
+tipo = "string"
+descricao = "Forma de divulgação das informações. Só na tabela compl_fi_inf."
+
+[[coluna]]
+nome = "meio_solicitacao_informacao_cotista"
+nome_na_fonte = ["MEIO_INF_COTST"]
+tipo = "string"
+descricao = "Meio de solicitação de informações pelo cotista. Só na tabela compl_fi_inf_cotst."
+
+[[coluna]]
+nome = "descricao_responsavel_solicitacao_informacao_cotista"
+nome_na_fonte = ["DS_RESP_INF_COTST"]
+tipo = "string"
+descricao = "Descrição do responsável referente ao local, meio e forma de solicitação de informações pelo cotista. Só na tabela compl_fi_inf_cotst."
+
+[[coluna]]
+nome = "local_solicitacao_informacao_cotista"
+nome_na_fonte = ["LOCAL_INF_COTST"]
+tipo = "string"
+descricao = "Local de solicitação de informações pelo cotista. Só na tabela compl_fi_inf_cotst."
+
+[[coluna]]
+nome = "forma_solicitacao_informacao_cotista"
+nome_na_fonte = ["FORMA_INF_COTST"]
+tipo = "string"
+descricao = "Forma de solicitação de informações pelo cotista. Só na tabela compl_fi_inf_cotst."
+
+[[coluna]]
+nome = "descricao_servico_prestado"
+nome_na_fonte = ["DS_SERV_PREST"]
+tipo = "string"
+descricao = "Descrição do serviço prestado. Só na tabela compl_fi_prest."
+
+[[coluna]]
+nome = "nome_prestador_servico"
+nome_na_fonte = ["NM_PREST_SERV"]
+tipo = "string"
+descricao = "Nome do prestador do serviço. Só na tabela compl_fi_prest."

@@ -1,0 +1,127 @@
+# Contrato de colunas do dataset cvm/cia-recompra-acoes.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "cia-recompra-acoes"
+contract_version = 1
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_programa"
+nome_na_fonte = ["ID_Programa"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: código programa."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ_Companhia"]
+tipo = "string"
+limpeza = "alfanumerico"
+tamanho = 14
+minimo = 11
+chave_cruzamento = true
+descricao = "CNPJ da companhia. CNPJ da entidade a que o registro se refere, sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. Só na tabela cia_aberta_recompra_acoes."
+
+[[coluna]]
+nome = "nome_companhia"
+nome_na_fonte = ["Nome_Companhia"]
+tipo = "string"
+descricao = "Nome da Companhia. Só na tabela cia_aberta_recompra_acoes."
+
+[[coluna]]
+nome = "data_deliberacao"
+nome_na_fonte = ["Data_Deliberacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data deliberação. Só na tabela cia_aberta_recompra_acoes."
+
+[[coluna]]
+nome = "data_final_prazo"
+nome_na_fonte = ["Data_Final_Prazo"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data final prazo. Só na tabela cia_aberta_recompra_acoes."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["Situacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: situação. Só na tabela cia_aberta_recompra_acoes."
+
+[[coluna]]
+nome = "tipo_operacao"
+nome_na_fonte = ["Tipo_Operacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tipo operação. Só na tabela cia_aberta_recompra_acoes."
+
+[[coluna]]
+nome = "motivo"
+nome_na_fonte = ["Motivo"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: motivo. Só na tabela cia_aberta_recompra_acoes."
+
+[[coluna]]
+nome = "finalidade_compra"
+nome_na_fonte = ["Finalidade_Compra"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: finalidade compra. Só na tabela cia_aberta_recompra_acoes."
+
+[[coluna]]
+nome = "quantidade_acoes_ordinarias"
+nome_na_fonte = ["Quantidade_Acoes_Ordinarias"]
+tipo = "int64"
+separador_decimal = "."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade ações ordinárias. Só na tabela cia_aberta_recompra_acoes."
+unidade = "ações"
+
+[[coluna]]
+nome = "quantidade_acoes_preferenciais"
+nome_na_fonte = ["Quantidade_Acoes_Preferenciais"]
+tipo = "int64"
+separador_decimal = "."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade ações preferenciais. Só na tabela cia_aberta_recompra_acoes."
+unidade = "ações"
+
+[[coluna]]
+nome = "cnpj_intermediario"
+nome_na_fonte = ["CNPJ_Intermediario"]
+tipo = "string"
+limpeza = "alfanumerico"
+tamanho = 14
+minimo = 11
+descricao = "CNPJ da entidade a que o registro se refere, sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. Só na tabela cia_aberta_recompra_acoes_intermediarios."
+
+[[coluna]]
+nome = "intermediario"
+nome_na_fonte = ["Intermediario"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: intermediário. Só na tabela cia_aberta_recompra_acoes_intermediarios."
+
+[[coluna]]
+nome = "tipo_acao"
+nome_na_fonte = ["Tipo_Acao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tipo ação. Só na tabela cia_aberta_recompra_acoes_quantidades."
+
+[[coluna]]
+nome = "classe_acao"
+nome_na_fonte = ["Classe_Acao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: classe ação. Só na tabela cia_aberta_recompra_acoes_quantidades."
+
+[[coluna]]
+nome = "quantidade_circulacao"
+nome_na_fonte = ["Quantidade_Circulacao"]
+tipo = "int64"
+separador_decimal = "."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade circulacao. Só na tabela cia_aberta_recompra_acoes_quantidades."
+unidade = "ações"
+
+[[coluna]]
+nome = "quantidade_operacao"
+nome_na_fonte = ["Quantidade_Operacao"]
+tipo = "int64"
+separador_decimal = "."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade operação. Só na tabela cia_aberta_recompra_acoes_quantidades."
+unidade = "ações"

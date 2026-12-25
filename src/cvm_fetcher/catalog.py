@@ -57,7 +57,16 @@ MACRO_ALIASES: dict[str, list[str]] = {
         "adm-cart-cad",
         "agente-fiduc-cad",
     ],
-    "cias": ["cia-dfp", "cia-itr", "cia-fre", "cia-fca", "cia-ipe", "cia-cgvn"],
+    "cias": [
+        "cia-dfp",
+        "cia-itr",
+        "cia-fre",
+        "cia-fca",
+        "cia-ipe",
+        "cia-cgvn",
+        "cia-vlmo",
+        "cia-recompra-acoes",
+    ],
     "fundos": [
         "fi-inf-diario",
         "fi-inf-diario-historico",
@@ -70,6 +79,8 @@ MACRO_ALIASES: dict[str, list[str]] = {
         "fi-balancete",
         "fi-entrega",
         "fi-entrega-historico",
+        "fi-eventual",
+        "fi-compl",
     ],
     "estruturados": [
         "fii-inf-mensal",
@@ -81,7 +92,7 @@ MACRO_ALIASES: dict[str, list[str]] = {
         "fiagro-inf-mensal",
         "fip-inf",
     ],
-    "ofertas": ["ofertas", "securit-cra", "securit-cri"],
+    "ofertas": ["ofertas", "securit-cra", "securit-cri", "securit-ots"],
 }
 
 # Alias "fundos-estruturados" para o macro-domínio de estruturados — mantido como

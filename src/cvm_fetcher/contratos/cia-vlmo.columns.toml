@@ -1,0 +1,173 @@
+# Contrato de colunas do dataset cvm/cia-vlmo.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "cia-vlmo"
+contract_version = 1
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ_Companhia"]
+tipo = "string"
+limpeza = "alfanumerico"
+tamanho = 14
+minimo = 11
+chave_cruzamento = true
+descricao = "CNPJ da companhia. CNPJ da entidade a que o registro se refere, sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
+
+[[coluna]]
+nome = "nome_companhia"
+nome_na_fonte = ["Nome_Companhia"]
+tipo = "string"
+descricao = "Nome da Companhia."
+
+[[coluna]]
+nome = "data_referencia_documento"
+nome_na_fonte = ["Data_Referencia"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de referência do documento."
+
+[[coluna]]
+nome = "versao"
+nome_na_fonte = ["Versao"]
+tipo = "int32"
+separador_decimal = "."
+descricao = "Versão do documento."
+unidade = "versão do documento"
+
+[[coluna]]
+nome = "codigo_cvm"
+nome_na_fonte = ["Codigo_CVM"]
+tipo = "string"
+descricao = "Código CVM. Só na tabela vlmo_cia_aberta."
+
+[[coluna]]
+nome = "categoria"
+nome_na_fonte = ["Categoria"]
+tipo = "string"
+descricao = "Categoria. Só na tabela vlmo_cia_aberta."
+
+[[coluna]]
+nome = "tipo"
+nome_na_fonte = ["Tipo"]
+tipo = "string"
+descricao = "Tipo. Só na tabela vlmo_cia_aberta."
+
+[[coluna]]
+nome = "data_entrega"
+nome_na_fonte = ["Data_Entrega"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de entrega/recebimento do documento. Só na tabela vlmo_cia_aberta."
+
+[[coluna]]
+nome = "tipo_apresentacao"
+nome_na_fonte = ["Tipo_Apresentacao"]
+tipo = "string"
+descricao = "Tipo de Apresentação. Só na tabela vlmo_cia_aberta."
+
+[[coluna]]
+nome = "motivo_reapresentacao"
+nome_na_fonte = ["Motivo_Reapresentacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: motivo reapresentação. Só na tabela vlmo_cia_aberta."
+
+[[coluna]]
+nome = "protocolo_entrega"
+nome_na_fonte = ["Protocolo_Entrega"]
+tipo = "string"
+descricao = "Protocolo de Entrega. Só na tabela vlmo_cia_aberta."
+
+[[coluna]]
+nome = "link_download"
+nome_na_fonte = ["Link_Download"]
+tipo = "string"
+descricao = "Endereço para download do documento. Só na tabela vlmo_cia_aberta."
+
+[[coluna]]
+nome = "tipo_empresa"
+nome_na_fonte = ["Tipo_Empresa"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tipo empresa. Só na tabela vlmo_cia_aberta_con."
+
+[[coluna]]
+nome = "empresa"
+nome_na_fonte = ["Empresa"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: empresa. Só na tabela vlmo_cia_aberta_con."
+
+[[coluna]]
+nome = "tipo_cargo"
+nome_na_fonte = ["Tipo_Cargo"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tipo cargo. Só na tabela vlmo_cia_aberta_con."
+
+[[coluna]]
+nome = "tipo_movimentacao"
+nome_na_fonte = ["Tipo_Movimentacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tipo movimentação. Só na tabela vlmo_cia_aberta_con."
+
+[[coluna]]
+nome = "descricao_movimentacao"
+nome_na_fonte = ["Descricao_Movimentacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: descrição movimentação. Só na tabela vlmo_cia_aberta_con."
+
+[[coluna]]
+nome = "tipo_operacao"
+nome_na_fonte = ["Tipo_Operacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tipo operação. Só na tabela vlmo_cia_aberta_con."
+
+[[coluna]]
+nome = "tipo_ativo"
+nome_na_fonte = ["Tipo_Ativo"]
+tipo = "string"
+descricao = "Tipo de Ativo (Valor Mobiliário). Só na tabela vlmo_cia_aberta_con."
+
+[[coluna]]
+nome = "caracteristica_valor_mobiliario"
+nome_na_fonte = ["Caracteristica_Valor_Mobiliario"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: característica valor mobiliario. Só na tabela vlmo_cia_aberta_con."
+
+[[coluna]]
+nome = "intermediario"
+nome_na_fonte = ["Intermediario"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: intermediário. Só na tabela vlmo_cia_aberta_con."
+
+[[coluna]]
+nome = "data_movimentacao"
+nome_na_fonte = ["Data_Movimentacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data movimentação. Só na tabela vlmo_cia_aberta_con."
+
+[[coluna]]
+nome = "quantidade"
+nome_na_fonte = ["Quantidade"]
+tipo = "int64"
+separador_decimal = "."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: quantidade. Só na tabela vlmo_cia_aberta_con."
+unidade = "valores mobiliários"
+
+[[coluna]]
+nome = "preco_unitario"
+nome_na_fonte = ["Preco_Unitario"]
+tipo = "decimal(18,10)"
+separador_decimal = "."
+descricao = "Preço Unitário. Só na tabela vlmo_cia_aberta_con."
+unidade = "R$"
+
+[[coluna]]
+nome = "volume"
+nome_na_fonte = ["Volume"]
+tipo = "decimal(21,10)"
+separador_decimal = "."
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: volume. Só na tabela vlmo_cia_aberta_con."
+unidade = "R$"

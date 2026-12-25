@@ -1,7 +1,8 @@
 """Catálogo de ofertas públicas e securitização.
 
 Macro-domínio ``mercado``: ofertas públicas de distribuição de valores
-mobiliários (oferta_distribuicao) e informes de securitização (CRA e CRI).
+mobiliários (oferta_distribuicao) e informes de securitização (CRA, CRI e outros
+títulos).
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ _DFIN_CRA_START = 2019
 _DFIN_CRI_START = 2018
 _INF_MENSAL_CRA_START = 2019
 _INF_MENSAL_CRI_START = 2019
+_INF_MENSAL_OTS_START = 2023
 
 
 @functools.cache
@@ -72,10 +74,19 @@ def _entries_for(today: dt.date) -> dict[str, list[DatasetEntry]]:
         ),
     ]
 
+    _OTS: list[DatasetEntry] = annual_datasets(
+        "securit-ots",
+        slug="securit-ots",
+        path_pattern="SECURIT/DOC/INF_MENSAL_OTS/DADOS/inf_mensal_ots_{year}.zip",
+        start_year=_INF_MENSAL_OTS_START,
+        description="Informe mensal das emissões de outros títulos de securitização.",
+    )
+
     return {
         "ofertas": _OFERTAS,
         "securit-cra": _CRA,
         "securit-cri": _CRI,
+        "securit-ots": _OTS,
     }
 
 
@@ -98,6 +109,13 @@ GROUPS: dict[str, GroupInfo] = {
         id="securit-cri",
         name="Securitização — CRI",
         description="Certificados de Recebíveis Imobiliários.",
+        macro=macro,
+        partition="annual",
+    ),
+    "securit-ots": GroupInfo(
+        id="securit-ots",
+        name="Securitização: Outros Títulos",
+        description="Informe mensal de outros títulos de securitização (anual).",
         macro=macro,
         partition="annual",
     ),

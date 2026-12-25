@@ -124,9 +124,9 @@ def test_plano_sync_total_sem_duplicatas() -> None:
     assert not duplicated, f"Entradas duplicadas no plano do sync: {duplicated}"
     # O plano total equivale ao catálogo canônico (mesma soma dos módulos).
     assert len(plan) == len(list_datasets(None))
-    assert len(sdk_list_datasets("ofertas")) == len(list_datasets("ofertas")) - len(
-        list_datasets("securit-cra")
-    ) - len(list_datasets("securit-cri"))
+    assert len(sdk_list_datasets("ofertas")) == len(list_datasets("ofertas")) - sum(
+        len(list_datasets(g)) for g in ("securit-cra", "securit-cri", "securit-ots")
+    )
 
 
 def test_sync_dry_run_total_une_entries(tmp_path: Path, fake_http: Any) -> None:

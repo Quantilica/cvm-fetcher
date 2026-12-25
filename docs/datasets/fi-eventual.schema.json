@@ -1,0 +1,99 @@
+{
+  "fonte": "cvm",
+  "dataset": "fi-eventual",
+  "gerado_em": "2026-12-25T11:46:56+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "tipo_fundo_classe",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "cnpj",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "denominacao_social",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "data_competencia",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "data_recebimento",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "tipo_documento",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "nome_arquivo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "codigo_documento",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "link_arquivo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "resultado_auditoria",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "codigo_subclasse",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    }
+  ],
+  "arquivos": 3
+}

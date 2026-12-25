@@ -57,6 +57,8 @@ _EXPECTED_GROUPS = {
     "cia-fca",
     "cia-ipe",
     "cia-cgvn",
+    "cia-vlmo",
+    "cia-recompra-acoes",
     # fundos
     "fi-inf-diario",
     "fi-inf-diario-historico",
@@ -69,6 +71,8 @@ _EXPECTED_GROUPS = {
     "fi-balancete",
     "fi-entrega",
     "fi-entrega-historico",
+    "fi-eventual",
+    "fi-compl",
     # estruturados
     "fii-inf-mensal",
     "fii-inf-trim",
@@ -82,6 +86,7 @@ _EXPECTED_GROUPS = {
     "ofertas",
     "securit-cra",
     "securit-cri",
+    "securit-ots",
 }
 
 
@@ -148,7 +153,12 @@ def test_list_canonical_datasets_nao_expande_alias() -> None:
     )
     # "ofertas" é simultaneamente grupo canônico e macro-alias: as duas
     # leituras são legítimas e deliberadamente diferentes.
-    assert expand_group("ofertas") == ["ofertas", "securit-cra", "securit-cri"]
+    assert expand_group("ofertas") == [
+        "ofertas",
+        "securit-cra",
+        "securit-cri",
+        "securit-ots",
+    ]
     assert len(list_datasets("ofertas")) > len(list_canonical_datasets("ofertas"))
     # Aliases (simples ou macro) não são ids canônicos.
     for alias in ("cadastros", "oferta", "grupo-inexistente"):
@@ -466,3 +476,39 @@ def test_extrato_vigente_e_um_arquivo_estatico_sem_ano() -> None:
     assert entrada.id == "fi-extrato-vigente"
     # os anuais seguem em ``fi-extrato``: o vigente não é um deles
     assert all("extrato_fi_" in e.url for e in list_canonical_datasets("fi-extrato"))
+
+
+def test_vlmo_anual_desde_2018_e_recompra_sem_ano() -> None:
+    vlmo = list_canonical_datasets("cia-vlmo")
+    assert [e.year for e in vlmo][0] == 2018
+    assert {e.id for e in vlmo} == {"cia-vlmo"} and {e.ext for e in vlmo} == {"zip"}
+    assert (
+        vlmo[0].url
+        == f"{CVM_BASE_URL}/CIA_ABERTA/DOC/VLMO/DADOS/vlmo_cia_aberta_2018.zip"
+    )
+    (recompra,) = list_canonical_datasets("cia-recompra-acoes")
+    assert recompra.url.endswith(
+        "CIA_ABERTA/EVENTOS/RECOMPRA_ACOES/DADOS/cia_aberta_recompra_acoes.zip"
+    )
+    assert recompra.partition == "static"
+
+
+def test_eventual_anual_e_compl_mensal_encerrado() -> None:
+    eventual = list_canonical_datasets("fi-eventual")
+    assert eventual[0].url.endswith("FI/DOC/EVENTUAL/DADOS/eventual_fi_2005.csv")
+    assert [e.year for e in eventual] == list(range(2005, eventual[-1].year + 1))
+    compl = list_canonical_datasets("fi-compl")
+    assert [(e.year, e.month) for e in compl] == [
+        *((2018, m) for m in range(1, 13)),
+        *((2019, m) for m in range(1, 5)),
+    ]
+    assert compl[0].url.endswith("FI/DOC/COMPL/DADOS/compl_fi_201801.zip")
+    assert not any(e.pending_publication for e in compl)  # série encerrada
+
+
+def test_securit_ots_entra_no_macro_alias_de_ofertas() -> None:
+    ots = list_canonical_datasets("securit-ots")
+    assert ots[0].url.endswith(
+        "SECURIT/DOC/INF_MENSAL_OTS/DADOS/inf_mensal_ots_2023.zip"
+    )
+    assert "securit-ots" in MACRO_ALIASES["ofertas"]

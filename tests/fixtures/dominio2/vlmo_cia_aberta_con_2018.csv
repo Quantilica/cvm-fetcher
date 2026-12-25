@@ -1,0 +1,6 @@
+CNPJ_Companhia;Nome_Companhia;Data_Referencia;Versao;Tipo_Empresa;Empresa;Tipo_Cargo;Tipo_Movimentacao;Descricao_Movimentacao;Tipo_Operacao;Tipo_Ativo;Caracteristica_Valor_Mobiliario;Intermediario;Data_Movimentacao;Quantidade;Preco_Unitario;Volume
+00.000.000/0001-91;BANCO DO BRASIL S.A.;2018-12-01;2;Companhia;BCO BRASIL S.A.;Controlador ou Vinculado;Saldo Inicial;;Crédito;Ações;ON;;;1453493742;;
+00.000.000/0001-91;BANCO DO BRASIL S.A.;2018-12-01;2;Companhia;BCO BRASIL S.A.;Conselho de Administração ou Vinculado;Saldo Inicial;;Crédito;Ações;ON;;;7608;;
+00.000.000/0001-91;BANCO DO BRASIL S.A.;2018-12-01;2;Companhia;BCO BRASIL S.A.;Conselho de Administração ou Vinculado;Venda à vista;;Débito;Ações;ON;ConcordiS.A. CVMCC;2018-12-14;227;44.0000000000;9988.0000000000
+00.000.000/0001-91;BANCO DO BRASIL S.A.;2018-12-01;2;Companhia;BCO BRASIL S.A.;Diretor ou Vinculado;Saldo Inicial;;Crédito;Ações;ON;;;169421;;
+00.000.000/0001-91;BANCO DO BRASIL S.A.;2018-12-01;2;Companhia;BCO BRASIL S.A.;Diretor ou Vinculado;Desligamento/saída;;Débito;Ações;ON;;2018-12-20;31254;0.0000000000;0.0000000000

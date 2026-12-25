@@ -1,0 +1,244 @@
+{
+  "fonte": "cvm",
+  "dataset": "fi-compl",
+  "gerado_em": "2026-12-25T11:46:56+00:00",
+  "particoes": [
+    "ano",
+    "mes"
+  ],
+  "colunas": [
+    {
+      "nome": "tipo_fundo_classe",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "cnpj",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "data_competencia",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "periodicidade_minima_divulgacao_carteira",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "riscos_carteira",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "gestor_vota_assembleias",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "politica_voto",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "tributacao_fundo_cotistas",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "politica_administracao_risco",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "possui_agencia_classificacao_risco",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "cnpj_agencia_classificacao_risco",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "nome_agencia_classificacao_risco",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "grau_risco",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "disclaimer_agencia_classificacao_risco",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "apresentacao_administrador",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "apresentacao_gestor",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "distribuidor_oferta_fundos_ligados",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "politica_distribuicao_cotas",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "informacao_autorregulacao_anbima",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "outras_informacoes_relevantes",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "meio_divulgacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "local_divulgacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "forma_divulgacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "meio_solicitacao_informacao_cotista",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "descricao_responsavel_solicitacao_informacao_cotista",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "local_solicitacao_informacao_cotista",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "forma_solicitacao_informacao_cotista",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "descricao_servico_prestado",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    },
+    {
+      "nome": "nome_prestador_servico",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018-01",
+      "periodo_fim": "2019-04"
+    }
+  ],
+  "arquivos": 64
+}

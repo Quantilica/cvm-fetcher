@@ -32,6 +32,10 @@ _PERFIL_START = (2019, 1)
 _BALANCETE_START = (2015, 1)
 _ENTREGA_START = (2025, 1)
 _EXTRATO_START = 2015
+_EVENTUAL_START = 2005
+# O formulário de informações complementares foi exigido de 01/2018 a 04/2019.
+_COMPL_START = (2018, 1)
+_COMPL_END = (2019, 4)
 # Subpastas ``HIST/`` (anos fechados, que a CVM não reenvia): o balancete mensal de
 # 2005 a 2014 e a lâmina mensal de 2014 a 2018 seguem o mesmo leiaute e a mesma
 # partição (``ano=``/``mes=``) das séries vivas, então entram no mesmo grupo. O
@@ -193,6 +197,39 @@ def _entries_for(today: dt.date) -> dict[str, list[DatasetEntry]]:
         description="Entregas de documentos dos fundos, anuais de 2021 a 2024.",
     )
 
+    _EVENTUAL: list[DatasetEntry] = annual_datasets(
+        "fi-eventual",
+        slug="fi-eventual",
+        path_pattern="FI/DOC/EVENTUAL/DADOS/eventual_fi_{year}.csv",
+        start_year=_EVENTUAL_START,
+        description="Documentos eventuais dos fundos (atas, demonstrações, outros).",
+    )
+
+    # Série encerrada (a entrega do formulário deixou de ser exigida em 04/2019):
+    # um ZIP por mês, sem ano corrente a acompanhar.
+    _COMPL: list[DatasetEntry] = [
+        *monthly_datasets(
+            "fi-compl",
+            slug="fi-compl",
+            path_pattern="FI/DOC/COMPL/DADOS/compl_fi_{year}{month:02d}.zip",
+            start_year=_COMPL_START[0],
+            end_year=_COMPL_START[0],
+            months=tuple(range(_COMPL_START[1], 13)),
+            pending_grace_days=None,
+            description="Formulário de informações complementares dos fundos.",
+        ),
+        *monthly_datasets(
+            "fi-compl",
+            slug="fi-compl",
+            path_pattern="FI/DOC/COMPL/DADOS/compl_fi_{year}{month:02d}.zip",
+            start_year=_COMPL_END[0],
+            end_year=_COMPL_END[0],
+            months=tuple(range(1, _COMPL_END[1] + 1)),
+            pending_grace_days=None,
+            description="Formulário de informações complementares dos fundos.",
+        ),
+    ]
+
     return {
         "fi-inf-diario": _INF_DIARIO,
         "fi-inf-diario-historico": _INF_DIARIO_HIST_ENTRIES,
@@ -205,6 +242,8 @@ def _entries_for(today: dt.date) -> dict[str, list[DatasetEntry]]:
         "fi-balancete": _BALANCETE,
         "fi-entrega": _ENTREGA,
         "fi-entrega-historico": _ENTREGA_HIST_ENTRIES,
+        "fi-eventual": _EVENTUAL,
+        "fi-compl": _COMPL,
     }
 
 
@@ -282,6 +321,26 @@ GROUPS: dict[str, GroupInfo] = {
         id="fi-entrega",
         name="Entregas de Documentos",
         description="Controle de entregas de documentos por fundos (mensal).",
+        macro=macro,
+        partition="monthly",
+    ),
+    "fi-eventual": GroupInfo(
+        id="fi-eventual",
+        name="Documentos Eventuais dos Fundos",
+        description=(
+            "Documentos eventuais, demonstrações financeiras e demonstrativos "
+            "trimestrais entregues pelos fundos (anual, CSV)."
+        ),
+        macro=macro,
+        partition="annual",
+    ),
+    "fi-compl": GroupInfo(
+        id="fi-compl",
+        name="Formulário de Informações Complementares",
+        description=(
+            "Formulário de informações complementares dos fundos, "
+            "exigido de 2018-01 a 2019-04 (mensal em ZIP)."
+        ),
         macro=macro,
         partition="monthly",
     ),

@@ -4,7 +4,9 @@ Macro-domínio ``cias``: DFP (demonstrações financeiras padronizadas),
 ITR (informações trimestrais), FRE (formulário de referência — demonstrações
 financeiras e remuneração), FCA (formulário cadastral), IPE (informações
 periódicas e eventuais) e CGVN (consultas de governança).
-Todos particionados anualmente em ZIPs no espelho da CVM.
+Particionados anualmente em ZIPs no espelho da CVM, mais os valores mobiliários
+negociados e detidos por administradores (VLMO, anual) e os programas de recompra de
+ações (arquivo único).
 """
 
 from __future__ import annotations
@@ -12,7 +14,11 @@ from __future__ import annotations
 import datetime as dt
 import functools
 
-from ._catalog_base import ANNUAL_DFP_PENDING_GRACE_DAYS, annual_datasets
+from ._catalog_base import (
+    ANNUAL_DFP_PENDING_GRACE_DAYS,
+    annual_datasets,
+    static_dataset,
+)
 from .contracts import DatasetEntry, GroupInfo
 
 macro = "cias"
@@ -24,6 +30,7 @@ _FRE_START = 2010
 _FCA_START = 2010
 _IPE_START = 2003
 _CGVN_START = 2018
+_VLMO_START = 2018
 
 
 @functools.cache
@@ -78,6 +85,27 @@ def _entries_for(today: dt.date) -> dict[str, list[DatasetEntry]]:
             start_year=_CGVN_START,
             description="Consultas e Junta de Governança Corporativa (CGVN).",
         ),
+        "cia-vlmo": annual_datasets(
+            "cia-vlmo",
+            slug="cia-vlmo",
+            path_pattern="CIA_ABERTA/DOC/VLMO/DADOS/vlmo_cia_aberta_{year}.zip",
+            start_year=_VLMO_START,
+            description=(
+                "Valores mobiliários negociados e detidos por administradores "
+                "e pessoas ligadas (VLMO)."
+            ),
+        ),
+        "cia-recompra-acoes": [
+            static_dataset(
+                "cia-recompra-acoes",
+                slug="cia-recompra-acoes",
+                path=(
+                    "CIA_ABERTA/EVENTOS/RECOMPRA_ACOES/DADOS/"
+                    "cia_aberta_recompra_acoes.zip"
+                ),
+                description="Programas de recompra de ações de companhias abertas.",
+            ),
+        ],
     }
 
 
@@ -116,6 +144,23 @@ GROUPS: dict[str, GroupInfo] = {
         description="Publicações como IPOs e fatos relevantes.",
         macro=macro,
         partition="annual",
+    ),
+    "cia-vlmo": GroupInfo(
+        id="cia-vlmo",
+        name="Valores Mobiliários Negociados e Detidos (VLMO)",
+        description=(
+            "Posições e negociações de valores mobiliários da companhia por "
+            "administradores, conselheiros e pessoas ligadas (anual)."
+        ),
+        macro=macro,
+        partition="annual",
+    ),
+    "cia-recompra-acoes": GroupInfo(
+        id="cia-recompra-acoes",
+        name="Programas de Recompra de Ações",
+        description="Programas de recompra de ações de companhias abertas.",
+        macro=macro,
+        partition="static",
     ),
     "cia-cgvn": GroupInfo(
         id="cia-cgvn",
