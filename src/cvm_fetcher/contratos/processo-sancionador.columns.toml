@@ -1,0 +1,83 @@
+# Contrato de colunas do dataset cvm/processo-sancionador.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "processo-sancionador"
+contract_version = 1
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "numero_unico_processo"
+nome_na_fonte = ["NUP"]
+tipo = "string"
+descricao = "Número Único de Protocolo ou Número Único de Processo."
+
+[[coluna]]
+nome = "objeto"
+nome_na_fonte = ["Objeto"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: objeto. Só na tabela processo_sancionador."
+
+[[coluna]]
+nome = "ementa"
+nome_na_fonte = ["Ementa"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: ementa. Só na tabela processo_sancionador."
+
+[[coluna]]
+nome = "data_abertura"
+nome_na_fonte = ["Data_Abertura"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data abertura. Só na tabela processo_sancionador."
+
+[[coluna]]
+nome = "componente_organizacional_instrucao"
+nome_na_fonte = ["Componente_Organizacional_Instrucao"]
+tipo = "string"
+descricao = "Componente Organizacional encarregado da instrução do processo. Só na tabela processo_sancionador."
+
+[[coluna]]
+nome = "fase_atual"
+nome_na_fonte = ["Fase_Atual"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: fase atual. Só na tabela processo_sancionador."
+
+[[coluna]]
+nome = "subfase_atual"
+nome_na_fonte = ["Subfase_Atual"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: subfase atual. Só na tabela processo_sancionador."
+
+[[coluna]]
+nome = "local_atual"
+nome_na_fonte = ["Local_Atual"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: local atual. Só na tabela processo_sancionador."
+
+[[coluna]]
+nome = "data_ultima_movimentacao"
+nome_na_fonte = ["Data_Ultima_Movimentacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data última movimentação. Só na tabela processo_sancionador."
+
+[[coluna]]
+nome = "nome_acusado"
+nome_na_fonte = ["Nome_Acusado"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome acusado. Só na tabela processo_sancionador_acusado."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["Situacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: situação. Só na tabela processo_sancionador_acusado."
+
+[[coluna]]
+nome = "data_situacao"
+nome_na_fonte = ["Data_Situacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data situação. Só na tabela processo_sancionador_acusado."

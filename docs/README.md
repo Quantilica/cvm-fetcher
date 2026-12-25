@@ -2,7 +2,7 @@
 
 O `cvm-fetcher` coleta os dados abertos da Comissão de Valores Mobiliários (CVM), o regulador do mercado de capitais brasileiro, e os converte para o lake em Parquet particionado por ano (e mês, quando o nome do arquivo traz o hífen). Os dados cobrem os cadastros de participantes do mercado, as companhias abertas (demonstrações financeiras, formulários e documentos), os fundos de investimento (cadastro, informe diário, carteiras, balancetes), os fundos estruturados (FIAGRO, FIDC, FII, FIP), as ofertas públicas e a securitização.
 
-O fetcher declara **50 datasets**, um por conjunto de dados do portal; muitos reúnem várias tabelas (um CSV por tabela dentro de cada ZIP).
+O fetcher declara **56 datasets**, um por conjunto de dados do portal; muitos reúnem várias tabelas (um CSV por tabela dentro de cada ZIP).
 
 ## Cadastros de participantes do mercado
 
@@ -78,6 +78,22 @@ O fetcher declara **50 datasets**, um por conjunto de dados do portal; muitos re
 | `securit-cra` | Securitização de Certificados de Recebíveis do Agronegócio (CRA): as demonstrações financeiras anuais das securitizadoras (`dfin_cra`) e o informe mensal de cada CRA (`inf_mensal_cra`), em tabelas separadas | 16 | [securit-cra](datasets/securit-cra.md) |
 | `securit-cri` | Securitização de Certificados de Recebíveis Imobiliários (CRI): as demonstrações financeiras anuais das securitizadoras (`dfin_cri`) e o informe mensal de cada CRI (`inf_mensal_cri`), em tabelas separadas | 17 | [securit-cri](datasets/securit-cri.md) |
 | `securit-ots` | Informe mensal das emissões de securitização de outros títulos (Suplemento G da Resolução CVM 60), em oito tabelas: dados gerais, ativo e passivo, classes, cedentes e devedores, derivativos, desembolsos, direitos creditórios e fluxo de caixa | 4 | [securit-ots](datasets/securit-ots.md) |
+
+## Fundos estruturados: pasta `FIE` (balancetes, balanço e medidas)
+
+| Dataset | O que é | Arquivos no catálogo | Página |
+|---|---|---|---|
+| `fie-balancete` | Balancete mensal dos fundos estruturados (FAPI, FIIM, FMAI, FMP-FGTS e FMP-FGTS CL): o saldo de cada conta do plano COFI, desde 2024-01 | 36 | [fie-balancete](datasets/fie-balancete.md) |
+| `fie-balancete-historico` | O mesmo balancete nos arquivos anuais de 2005 a 2023 (planos COSIF e COFI); partição só por `ano` | 19 | [fie-balancete-historico](datasets/fie-balancete-historico.md) |
+| `fie-balanco` | Balanço semestral dos fundos estruturados (FI-FGTS, FIIM, FIP, FMAI, FMIEE, FMP-FGTS e FUNCINE), de 2005 a 2020 (série encerrada) | 16 | [fie-balanco](datasets/fie-balanco.md) |
+| `fie-medidas` | Patrimônio líquido e número de cotistas de cada fundo estruturado (FIP, FIDC, FII e outros) por mês, desde 2017-01 | 120 | [fie-medidas](datasets/fie-medidas.md) |
+
+## Processos da CVM
+
+| Dataset | O que é | Arquivos no catálogo | Página |
+|---|---|---|---|
+| `processo-administrativo` | Processos administrativos públicos da CVM (SEI!) e seus interessados, em duas tabelas | 1 | [processo-administrativo](datasets/processo-administrativo.md) |
+| `processo-sancionador` | Processos administrativos sancionadores (PAS) que já chegaram à fase de citação e seus acusados, em duas tabelas | 1 | [processo-sancionador](datasets/processo-sancionador.md) |
 
 ## Como a CVM publica
 

@@ -1,0 +1,59 @@
+{
+  "fonte": "cvm",
+  "dataset": "fie-balanco",
+  "gerado_em": "2026-12-25T11:59:44+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "tipo_fundo_classe",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "cnpj",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "data_competencia",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "plano_conta_balanco",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "codigo_conta_balanco",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "valor_saldo_balanco",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2020"
+    }
+  ],
+  "arquivos": 3
+}

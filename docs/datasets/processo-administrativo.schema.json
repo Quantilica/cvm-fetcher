@@ -1,0 +1,51 @@
+{
+  "fonte": "cvm",
+  "dataset": "processo-administrativo",
+  "gerado_em": "2026-12-25T11:59:45+00:00",
+  "particoes": [],
+  "colunas": [
+    {
+      "nome": "numero_unico_processo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_geracao",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "unidade_geradora",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_completo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "situacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "unidade_andamento_aberto",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "nome_interessado",
+      "tipos": [
+        "string"
+      ]
+    }
+  ],
+  "arquivos": 2
+}

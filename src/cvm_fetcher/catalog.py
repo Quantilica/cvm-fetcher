@@ -1,7 +1,8 @@
 """Catálogo unificado dos datasets da CVM.
 
-Agrega os 5 macro-domínios canônicos (``cadastros``, ``cias``, ``fundos``,
-``estruturados`` e ``mercado``) com grupo canônico, aliases e macro-aliases.
+Agrega os 7 macro-domínios canônicos (``cadastros``, ``cias``, ``fundos``,
+``estruturados``, ``mercado``, ``fie`` e ``processo``) com grupo canônico, aliases e
+macro-aliases.
 
 - GROUPS: grupo canônico → GroupInfo (metadados + entradas resolvidas por
   :func:`list_datasets`).
@@ -13,7 +14,13 @@ Agrega os 5 macro-domínios canônicos (``cadastros``, ``cias``, ``fundos``,
 
 from __future__ import annotations
 
-from . import catalog_cadastros, catalog_cias, catalog_fundos
+from . import (
+    catalog_cadastros,
+    catalog_cias,
+    catalog_fie,
+    catalog_fundos,
+    catalog_processo,
+)
 from . import catalog_estruturados as _estruturados
 from . import catalog_mercado as _mercado
 from ._catalog_base import CVM_BASE_URL, dataset_url
@@ -39,6 +46,8 @@ _MODULES = [
     catalog_fundos,
     _estruturados,
     _mercado,
+    catalog_fie,
+    catalog_processo,
 ]
 
 GROUPS: dict[str, GroupInfo] = {
@@ -102,6 +111,8 @@ MACRO_ALIASES: dict[str, list[str]] = {
         "fip-inf",
     ],
     "ofertas": ["ofertas", "securit-cra", "securit-cri", "securit-ots"],
+    "fie": ["fie-balancete", "fie-balancete-historico", "fie-balanco", "fie-medidas"],
+    "processo": ["processo-sancionador", "processo-administrativo"],
 }
 
 # Alias "fundos-estruturados" para o macro-domínio de estruturados — mantido como

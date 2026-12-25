@@ -18,8 +18,10 @@ from cvm_fetcher import (
     catalog_cadastros,
     catalog_cias,
     catalog_estruturados,
+    catalog_fie,
     catalog_fundos,
     catalog_mercado,
+    catalog_processo,
 )
 from cvm_fetcher.catalog import GROUPS, list_canonical_datasets
 
@@ -32,6 +34,8 @@ _MODULOS = (
     catalog_estruturados,
     catalog_fundos,
     catalog_mercado,
+    catalog_fie,
+    catalog_processo,
 )
 
 #: Sem ano final a acompanhar: cadastros (arquivo único, regerado pela fonte), ofertas
@@ -39,7 +43,9 @@ _MODULOS = (
 #: ``HIST/`` (séries encerradas: o CDA até 2022, o informe diário até 2020, as entregas
 #: até 2024 e o informe mensal de FIDC até 2024; depois delas as séries mensais), o
 #: formulário complementar (série encerrada em 2019-04), a recompra de ações e os
-#: cadastros novos (arquivo único cada).
+#: cadastros novos (arquivo único cada), o balancete anual dos fundos estruturados (até
+#: 2023), o balanço semestral deles (série encerrada em 2020) e os dois processos
+#: (arquivo único cada).
 SEM_PERIODO_CORRENTE = {
     "cia-cad",
     "fi-cad",
@@ -66,6 +72,10 @@ SEM_PERIODO_CORRENTE = {
     "crowdfunding-cad",
     "emissor-cepac-cad",
     "invnr-cad",
+    "fie-balancete-historico",
+    "fie-balanco",
+    "processo-sancionador",
+    "processo-administrativo",
 }
 
 

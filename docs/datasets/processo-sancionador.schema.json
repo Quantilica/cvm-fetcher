@@ -1,0 +1,81 @@
+{
+  "fonte": "cvm",
+  "dataset": "processo-sancionador",
+  "gerado_em": "2026-12-25T11:59:45+00:00",
+  "particoes": [],
+  "colunas": [
+    {
+      "nome": "numero_unico_processo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "objeto",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "ementa",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_abertura",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "componente_organizacional_instrucao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "fase_atual",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "subfase_atual",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "local_atual",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_ultima_movimentacao",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "nome_acusado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "situacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_situacao",
+      "tipos": [
+        "date32[day]"
+      ]
+    }
+  ],
+  "arquivos": 2
+}

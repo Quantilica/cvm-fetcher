@@ -1,0 +1,60 @@
+{
+  "fonte": "cvm",
+  "dataset": "fie-medidas",
+  "gerado_em": "2026-12-25T11:59:44+00:00",
+  "particoes": [
+    "ano",
+    "mes"
+  ],
+  "colunas": [
+    {
+      "nome": "tipo_fundo_classe",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "cnpj",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "denominacao_social",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "data_competencia",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2017-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "valor_patrimonio_liquido",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2017-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "numero_cotistas",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2017-01",
+      "periodo_fim": "2026-11"
+    }
+  ],
+  "arquivos": 3
+}

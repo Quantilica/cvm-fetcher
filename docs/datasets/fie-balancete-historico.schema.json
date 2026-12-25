@@ -1,0 +1,59 @@
+{
+  "fonte": "cvm",
+  "dataset": "fie-balancete-historico",
+  "gerado_em": "2026-12-25T11:59:44+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "tipo_fundo_classe",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "cnpj",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "data_competencia",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "plano_conta_balancete",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "codigo_conta_balancete",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "valor_saldo_balancete",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2023"
+    }
+  ],
+  "arquivos": 3
+}

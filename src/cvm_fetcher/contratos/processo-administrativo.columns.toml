@@ -1,0 +1,51 @@
+# Contrato de colunas do dataset cvm/processo-administrativo.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "processo-administrativo"
+contract_version = 1
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "numero_unico_processo"
+nome_na_fonte = ["NUP"]
+tipo = "string"
+descricao = "Número Único de Protocolo ou Número Único de Processo."
+
+[[coluna]]
+nome = "data_geracao"
+nome_na_fonte = ["Data_Geracao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data geracao. Só na tabela processo_administrativo."
+
+[[coluna]]
+nome = "unidade_geradora"
+nome_na_fonte = ["Unidade_Geradora"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: unidade geradora. Só na tabela processo_administrativo."
+
+[[coluna]]
+nome = "tipo_completo"
+nome_na_fonte = ["Tipo_Completo"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tipo completo. Só na tabela processo_administrativo."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["Situacao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: situação. Só na tabela processo_administrativo."
+
+[[coluna]]
+nome = "unidade_andamento_aberto"
+nome_na_fonte = ["Unidade_Andamento_Aberto"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: unidade andamento aberto. Só na tabela processo_administrativo."
+
+[[coluna]]
+nome = "nome_interessado"
+nome_na_fonte = ["Nome_Interessado"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: nome interessado. Só na tabela processo_administrativo_interessado."

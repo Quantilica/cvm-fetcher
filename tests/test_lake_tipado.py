@@ -220,6 +220,12 @@ CONTRATOS_NOVOS = frozenset(
         "crowdfunding-cad",
         "emissor-cepac-cad",
         "invnr-cad",
+        "fie-balancete",
+        "fie-balancete-historico",
+        "fie-balanco",
+        "fie-medidas",
+        "processo-sancionador",
+        "processo-administrativo",
     }
 )
 

@@ -12,8 +12,10 @@ from cvm_fetcher import (
     catalog_cadastros,
     catalog_cias,
     catalog_estruturados,
+    catalog_fie,
     catalog_fundos,
     catalog_mercado,
+    catalog_processo,
 )
 from cvm_fetcher._catalog_base import (
     CVM_BASE_URL,
@@ -38,6 +40,8 @@ _DOMAIN_MODULES = (
     catalog_fundos,
     catalog_estruturados,
     catalog_mercado,
+    catalog_fie,
+    catalog_processo,
 )
 
 _EXPECTED_GROUPS = {
@@ -96,6 +100,14 @@ _EXPECTED_GROUPS = {
     "securit-cra",
     "securit-cri",
     "securit-ots",
+    # fie
+    "fie-balancete",
+    "fie-balancete-historico",
+    "fie-balanco",
+    "fie-medidas",
+    # processo
+    "processo-sancionador",
+    "processo-administrativo",
 }
 
 
@@ -116,6 +128,8 @@ def test_macro_aliases_cover_every_group() -> None:
     assert set(MACRO_ALIASES["fundos"]) == set(catalog_fundos.GROUPS)
     assert set(MACRO_ALIASES["estruturados"]) == set(catalog_estruturados.GROUPS)
     assert set(MACRO_ALIASES["ofertas"]) == set(catalog_mercado.GROUPS)
+    assert set(MACRO_ALIASES["fie"]) == set(catalog_fie.GROUPS)
+    assert set(MACRO_ALIASES["processo"]) == set(catalog_processo.GROUPS)
     # "fundos-estruturados" segue como alias canônico retrocompatível.
     assert GROUP_ALIASES["fundos-estruturados"] == MACRO_ALIASES["estruturados"]
 
@@ -558,3 +572,34 @@ def test_cadastros_novos_sao_estaticos_e_seguem_a_norma(
     assert destino.parent.name == grupo and destino.name.startswith(f"{grupo}@")
     identifiers = pytest.importorskip("quantilica.core.identifiers")
     assert identifiers.check_dataset_id(grupo, source_id="cvm") == []
+
+
+def test_fie_balancete_mensal_historico_anual_balanco_encerrado_e_medidas() -> None:
+    mensal = list_canonical_datasets("fie-balancete")
+    assert (mensal[0].year, mensal[0].month) == (2024, 1)
+    assert mensal[0].url.endswith("FIE/DOC/BALANCETE/DADOS/balancete_fie_202401.zip")
+    hist = list_canonical_datasets("fie-balancete-historico")
+    assert [e.year for e in hist] == list(range(2005, 2024))
+    assert all("/BALANCETE/DADOS/HIST/" in e.url for e in hist)
+    # o histórico (``ano=``) e o mensal (``ano=``/``mes=``) são grupos distintos
+    assert max(e.year for e in hist) < min(e.year for e in mensal)
+    balanco = list_canonical_datasets("fie-balanco")
+    assert [e.year for e in balanco] == list(range(2005, 2021))  # série encerrada
+    assert not any(e.pending_publication for e in hist + balanco)
+    medidas = list_canonical_datasets("fie-medidas")
+    assert (medidas[0].year, medidas[0].month) == (2017, 1)
+    assert medidas[0].url.endswith("FIE/MEDIDAS/DADOS/medidas_mes_fie_201701.csv")
+    assert {e.ext for e in medidas} == {"csv"}
+
+
+def test_processos_sao_arquivos_unicos_em_zip() -> None:
+    (sancionador,) = list_canonical_datasets("processo-sancionador")
+    (administrativo,) = list_canonical_datasets("processo-administrativo")
+    assert sancionador.url.endswith(
+        "PROCESSO/SANCIONADOR/DADOS/processo_sancionador.zip"
+    )
+    assert administrativo.url.endswith(
+        "PROCESSO/ADMINISTRATIVO/DADOS/processo_administrativo.zip"
+    )
+    assert {sancionador.partition, administrativo.partition} == {"static"}
+    assert GROUPS["processo-sancionador"].macro == "processo"
