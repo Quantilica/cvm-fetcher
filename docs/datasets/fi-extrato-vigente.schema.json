@@ -1,0 +1,711 @@
+{
+  "fonte": "cvm",
+  "dataset": "fi-extrato-vigente",
+  "gerado_em": "2026-12-25T11:39:17+00:00",
+  "particoes": [],
+  "colunas": [
+    {
+      "nome": "cnpj",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "denominacao_social",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_competencia",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "condominio",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "negociacao_mercado",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "nome_mercado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_prazo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "prazo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "publico_alvo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "registro_anbima",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "classe_anbima",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "distribuicao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "polit_investimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "percentual_aplicacao_maximo_fundo_ligado",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "resultado_carteira_incorporacao_patrimonio_liquido",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "fundo_cotas",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "fundo_espelho",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "valor_aplicacao_minimo",
+      "tipos": [
+        "decimal128(18, 2)"
+      ]
+    },
+    {
+      "nome": "atualizacao_diaria_cota",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "prazo_atualizacao_cota",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "cota_emissao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "cota_patrimonio_liquido",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "quantidade_dia_conversao_cota",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_dia_pagto_cota",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_dia_resgate_cotas",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_dia_pagto_resgate",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "tipo_dia_pagto_resgate",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "taxa_saida_pagto_resgate",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "taxa_administracao",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "taxa_custodia_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "existe_taxa_performance",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "taxa_performance",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "parametro_taxa_performance",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "percentual_indice_referencia_taxa_performance",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "valor_cupom",
+      "tipos": [
+        "decimal128(18, 6)"
+      ]
+    },
+    {
+      "nome": "calculo_taxa_performance",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "informacao_taxa_performance",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "existe_taxa_ingresso",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "taxa_ingresso_real",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "taxa_ingresso_pr",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "existe_taxa_saida",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "taxa_saida_real",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "taxa_saida_pr",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "operacao_derivativos",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "finalidade_operacao_derivativos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "operacao_vl_superior_patrimonio_liquido",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "fator_operacao_vl_superior_patrimonio_liquido",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "contraparte_ligado",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "investimento_exterior",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "valor_aplicacao_maximo_ativo_exterior",
+      "tipos": [
+        "decimal128(18, 2)"
+      ]
+    },
+    {
+      "nome": "ativo_credito_privado",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "valor_aplicacao_maximo_ativo_credito_privado",
+      "tipos": [
+        "decimal128(18, 2)"
+      ]
+    },
+    {
+      "nome": "percentual_instituicao_financeira_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_instituicao_financeira_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cia_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cia_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_fi_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_fi_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_uniao_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_uniao_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_administrador_gestor_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_administrador_gestor_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_emissor_outro_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_emissor_outro_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fi_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fi_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fic_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fic_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fi_qualificado_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fi_qualificado_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fic_qualificado_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fic_qualificado_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fi_profissional_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fi_profissional_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fic_profissional_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fic_profissional_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fii_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fii_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fidc_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fidc_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fic_fidc_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fic_fidc_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fidc_nao_padronizado_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fidc_nao_padronizado_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fic_fidc_nao_padronizado_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fic_fidc_nao_padronizado_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_etf_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_etf_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cri_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cri_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_titulo_publico_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_titulo_publico_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_ouro_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_ouro_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_titulo_instituicao_financeira_bacen_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_titulo_instituicao_financeira_bacen_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_valores_mobiliarios_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_valores_mobiliarios_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_acao_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_acao_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_debenture_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_debenture_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_nao_padronizado_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_nao_padronizado_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_comprom_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_comprom_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_derivativos_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_derivativos_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_ativo_outro_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_ativo_outro_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fmiee_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fmiee_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fip_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fip_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fic_fip_minimo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "percentual_cota_fic_fip_maximo",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "tipo_fundo_classe",
+      "tipos": [
+        "string"
+      ]
+    }
+  ],
+  "arquivos": 1
+}

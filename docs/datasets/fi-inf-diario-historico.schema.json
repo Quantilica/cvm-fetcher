@@ -1,0 +1,83 @@
+{
+  "fonte": "cvm",
+  "dataset": "fi-inf-diario-historico",
+  "gerado_em": "2026-12-25T11:39:17+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "tipo_fundo_classe",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2000",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "cnpj",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2000",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "data_competencia",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2000",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "valor_total",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2000",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "valor_quota",
+      "tipos": [
+        "decimal128(25, 12)"
+      ],
+      "periodo_inicio": "2000",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "valor_patrimonio_liquido",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2000",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "valor_captacao_dia",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2000",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "valor_resgate_dia",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2000",
+      "periodo_fim": "2020"
+    },
+    {
+      "nome": "numero_cotistas",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2000",
+      "periodo_fim": "2020"
+    }
+  ],
+  "arquivos": 25
+}

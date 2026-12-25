@@ -1,0 +1,99 @@
+{
+  "fonte": "cvm",
+  "dataset": "fi-entrega-historico",
+  "gerado_em": "2026-12-25T11:39:20+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "tipo_fundo_classe",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2021",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cnpj",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2021",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "codigo_subclasse",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2021",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "tipo_documento",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2021",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "data_inicio_competencia",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2021",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "data_fim_competencia",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2021",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "codigo_documento",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2021",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "data_hora_entrega",
+      "tipos": [
+        "timestamp[us]"
+      ],
+      "periodo_inicio": "2021",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "tipo_apresentacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2021",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "ativo",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2021",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "sistema_origem",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2021",
+      "periodo_fim": "2024"
+    }
+  ],
+  "arquivos": 72
+}

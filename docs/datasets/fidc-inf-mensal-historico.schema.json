@@ -1,0 +1,3259 @@
+{
+  "fonte": "cvm",
+  "dataset": "fidc-inf-mensal-historico",
+  "gerado_em": "2026-12-25T11:39:22+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "cnpj",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "denominacao_social",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "data_competencia",
+      "tipos": [
+        "date32[day]"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cnpj_administrador",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nome_administrador",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "condominio",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "fundo_exclusivo",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cotistas_interesse",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_ativo_tab_i",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_disp_tab_i1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_carteira_tab_i2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_direitos_creditorios_risco_tab_i2a",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_a_vencer_adimplente_tab_i2a1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_a_vencer_inadimplente_tab_i2a2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_total_parcelas_inadimplentes_tab_i2a21",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_inadimplente_tab_i2a3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_direitos_creditorios_performance_tab_i2a4",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_vencido_pendente_tab_i2a5",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_emp_recuperacao_tab_i2a6",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_receita_publica_tab_i2a7",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_acao_judic_tab_i2a8",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_fator_risco_tab_i2a9",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_diverso_tab_i2a10",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_reducao_recuperacao_tab_i2a11",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_direitos_creditorios_sem_risco_tab_i2b",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_valores_mobiliarios_tab_i2c",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_debenture_tab_i2c1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_cri_tab_i2c2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_nao_padronizado_comercial_tab_i2c3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_letra_financeiro_tab_i2c4",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_cota_fundo_icvm555_tab_i2c5",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_outro_tab_i2c6",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_titulo_publico_fed_tab_i2d",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_cdb_tab_i2e",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_operacao_comprom_tab_i2f",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_outro_rf_tab_i2g",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_cota_fidc_tab_i2h",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_cota_fidc_nao_padronizado_tab_i2i",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_contrato_futuro_tab_i2j",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_posicao_derivativos_tab_i3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_mercado_termo_tab_i3a",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_mercado_opcao_tab_i3b",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_mercado_futuro_tab_i3c",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_difer_swap_tab_i3d",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_cobertura_tab_i3e",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_deposito_margem_tab_i3f",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_outro_ativo_tab_i4",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_curto_prazo_tab_i4a",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_longo_prazo_tab_i4b",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_1_tab_i2b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "percentual_cedente_1_tab_i2b1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_2_tab_i2b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "percentual_cedente_2_tab_i2b1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_3_tab_i2b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "percentual_cedente_3_tab_i2b1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_4_tab_i2b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "percentual_cedente_4_tab_i2b1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_5_tab_i2b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "percentual_cedente_5_tab_i2b1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_6_tab_i2b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "percentual_cedente_6_tab_i2b1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_7_tab_i2b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "percentual_cedente_7_tab_i2b1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_8_tab_i2b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "percentual_cedente_8_tab_i2b1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_9_tab_i2b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "percentual_cedente_9_tab_i2b1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2019"
+    },
+    {
+      "nome": "valor_carteira_tab_ii",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_industrial_tab_ii_a",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_imobiliario_tab_ii_b",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_comercial_tab_ii_c",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_comercial_tab_ii_c1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_varejo_tab_ii_c2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_arrendamento_tab_ii_c3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_servico_tab_ii_d",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_servico_tab_ii_d1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_servico_publico_tab_ii_d2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_servico_educacao_tab_ii_d3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_entretenimento_tab_ii_d4",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_agronegocio_tab_ii_e",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_financeiro_tab_ii_f",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_pessoa_tab_ii_f1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_pessoa_consignado_tab_ii_f2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_corp_tab_ii_f3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_midmarket_tab_ii_f4",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_veiculo_tab_ii_f5",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_imobiliario_empresa_tab_ii_f6",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_imobiliario_resid_tab_ii_f7",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_outro_tab_ii_f8",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_tab_ii_g",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_factor_tab_ii_h",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_pessoa_tab_ii_h1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_corp_tab_ii_h2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_setor_publico_tab_ii_i",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_precatorios_tab_ii_i1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_tributarios_tab_ii_i2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_royalties_tab_ii_i3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_outro_tab_ii_i4",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_judicial_tab_ii_j",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_marca_tab_ii_k",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_passivo_tab_iii",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_pagar_tab_iii_a",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_curto_prazo_tab_iii_a1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_longo_prazo_tab_iii_a2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_posicao_derivativos_tab_iii_b",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_termo_tab_iii_b1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_opcao_tab_iii_b2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_futuro_tab_iii_b3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_swap_pagar_tab_iii_b4",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_patrimonio_liquido_tab_iv_a",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_patrimonio_liquido_medio_tab_iv_b",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_minimo_tab_ix_a1_1_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_media_tab_ix_a1_1_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_maximo_tab_ix_a1_1_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_minimo_tab_ix_a1_2_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_media_tab_ix_a1_2_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_maximo_tab_ix_a1_2_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_minimo_tab_ix_a2_1_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_media_tab_ix_a2_1_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_maximo_tab_ix_a2_1_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_minimo_tab_ix_a2_2_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_media_tab_ix_a2_2_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_maximo_tab_ix_a2_2_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_minimo_tab_ix_b1_1_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_media_tab_ix_b1_1_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_maximo_tab_ix_b1_1_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_minimo_tab_ix_b1_2_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_media_tab_ix_b1_2_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_maximo_tab_ix_b1_2_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_minimo_tab_ix_b2_1_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_media_tab_ix_b2_1_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_maximo_tab_ix_b2_1_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_minimo_tab_ix_b2_2_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_media_tab_ix_b2_2_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_maximo_tab_ix_b2_2_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_minimo_tab_ix_c1_1_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_media_tab_ix_c1_1_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_maximo_tab_ix_c1_1_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_minimo_tab_ix_c1_2_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_media_tab_ix_c1_2_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_maximo_tab_ix_c1_2_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_minimo_tab_ix_c2_1_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_media_tab_ix_c2_1_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_maximo_tab_ix_c2_1_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_minimo_tab_ix_c2_2_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_media_tab_ix_c2_2_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_maximo_tab_ix_c2_2_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_minimo_tab_ix_d1_1_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_media_tab_ix_d1_1_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_maximo_tab_ix_d1_1_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_minimo_tab_ix_d1_2_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_media_tab_ix_d1_2_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_maximo_tab_ix_d1_2_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_minimo_tab_ix_d2_1_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_media_tab_ix_d2_1_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_maximo_tab_ix_d2_1_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_minimo_tab_ix_d2_2_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_media_tab_ix_d2_2_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_maximo_tab_ix_d2_2_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_minimo_tab_ix_e1_1_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_media_tab_ix_e1_1_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_maximo_tab_ix_e1_1_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_minimo_tab_ix_e1_2_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_media_tab_ix_e1_2_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_maximo_tab_ix_e1_2_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_minimo_tab_ix_e2_1_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_media_tab_ix_e2_1_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_maximo_tab_ix_e2_1_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_minimo_tab_ix_e2_2_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_media_tab_ix_e2_2_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_maximo_tab_ix_e2_2_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_minimo_tab_ix_f1_1_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_media_tab_ix_f1_1_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_maximo_tab_ix_f1_1_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_minimo_tab_ix_f1_2_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_media_tab_ix_f1_2_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_maximo_tab_ix_f1_2_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_minimo_tab_ix_f2_1_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_media_tab_ix_f2_1_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_compra_maximo_tab_ix_f2_1_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_minimo_tab_ix_f2_2_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_media_tab_ix_f2_2_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "taxa_desconto_venda_maximo_tab_ix_f2_2_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_direitos_creditorios_prazo_tab_v_a",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_30_tab_v_a1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_60_tab_v_a2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_90_tab_v_a3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_120_tab_v_a4",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_150_tab_v_a5",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_180_tab_v_a6",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_360_tab_v_a7",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_720_tab_v_a8",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_1080_tab_v_a9",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_maior_1080_tab_v_a10",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_dircredito_inadimplente_tab_v_b",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_30_tab_v_b1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_60_tab_v_b2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_90_tab_v_b3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_120_tab_v_b4",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_150_tab_v_b5",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_180_tab_v_b6",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_360_tab_v_b7",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_720_tab_v_b8",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_1080_tab_v_b9",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_maior_1080_tab_v_b10",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_direitos_creditorios_antecipado_tab_v_c",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_30_tab_v_c1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_60_tab_v_c2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_90_tab_v_c3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_120_tab_v_c4",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_150_tab_v_c5",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_180_tab_v_c6",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_360_tab_v_c7",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_720_tab_v_c8",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_1080_tab_v_c9",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_maior_1080_tab_v_c10",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_direitos_creditorios_prazo_tab_vi_a",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_30_tab_vi_a1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_60_tab_vi_a2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_90_tab_vi_a3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_120_tab_vi_a4",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_150_tab_vi_a5",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_180_tab_vi_a6",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_360_tab_vi_a7",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_720_tab_vi_a8",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_1080_tab_vi_a9",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prazo_vencimento_maior_1080_tab_vi_a10",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_dircredito_inadimplente_tab_vi_b",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_30_tab_vi_b1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_60_tab_vi_b2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_90_tab_vi_b3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_120_tab_vi_b4",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_150_tab_vi_b5",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_180_tab_vi_b6",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_360_tab_vi_b7",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_720_tab_vi_b8",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_1080_tab_vi_b9",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_inadimplente_maior_1080_tab_vi_b10",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_direitos_creditorios_antecipado_tab_vi_c",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_30_tab_vi_c1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_60_tab_vi_c2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_90_tab_vi_c3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_120_tab_vi_c4",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_150_tab_vi_c5",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_180_tab_vi_c6",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_360_tab_vi_c7",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_720_tab_vi_c8",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_1080_tab_vi_c9",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_antecipado_maior_1080_tab_vi_c10",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "quantidade_direitos_creditorios_risco_tab_vii_a1_1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_direitos_creditorios_risco_tab_vii_a1_2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "quantidade_direitos_creditorios_sem_risco_tab_vii_a2_1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_direitos_creditorios_sem_risco_tab_vii_a2_2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "quantidade_dircredito_a_vencer_adimplente_tab_vii_a3_1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_dircredito_a_vencer_adimplente_tab_vii_a3_2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "quantidade_dircredito_a_vencer_inadimplente_tab_vii_a4_1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_dircredito_a_vencer_inadimplente_tab_vii_a4_2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "quantidade_dircredito_inadimplente_tab_vii_a5_1",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_dircredito_inadimplente_tab_vii_a5_2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "quantidade_cedente_tab_vii_b1_1",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_cedente_tab_vii_b1_2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_contabil_cedente_tab_vii_b1_3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "quantidade_prestador_tab_vii_b2_1",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_prestador_tab_vii_b2_2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_contabil_prestador_tab_vii_b2_3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "quantidade_terceiro_tab_vii_b3_1",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_terceiro_tab_vii_b3_2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_contabil_terceiro_tab_vii_b3_3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "quantidade_subst_tab_vii_c_1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_subst_tab_vii_c_2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_contabil_subst_tab_vii_c_3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "quantidade_recompra_tab_vii_d_1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_recompra_tab_vii_d_2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_contabil_recompra_tab_vii_d_3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "tipo_fundo_classe",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "sequencial",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "classe_serie_tab_x",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "quantidade_cota_tab_x",
+      "tipos": [
+        "decimal128(25, 8)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_cota_tab_x",
+      "tipos": [
+        "decimal128(21, 8)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_rentabilidade_mes_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "tipo_operacao_tab_x",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_total_tab_x",
+      "tipos": [
+        "decimal128(21, 8)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_liquidez_0_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_liquidez_30_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_liquidez_60_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_liquidez_90_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_liquidez_180_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_liquidez_360_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_liquidez_maior_360_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_desempenho_esperado_tab_x",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_desempenho_real_tab_x",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "prazo_conversao_cota",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "tipo_prazo_conversao_cota",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "prazo_pagto_resgate",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "tipo_prazo_pagto_resgate",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_1_tab_i2a12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_1_tab_i2a12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_2_tab_i2a12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_2_tab_i2a12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_3_tab_i2a12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_3_tab_i2a12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_4_tab_i2a12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_4_tab_i2a12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_5_tab_i2a12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_5_tab_i2a12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_6_tab_i2a12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_6_tab_i2a12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_7_tab_i2a12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_7_tab_i2a12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_8_tab_i2a12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_8_tab_i2a12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_9_tab_i2a12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_9_tab_i2a12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_a_vencer_adimplente_tab_i2b1",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_a_vencer_inadimplente_tab_i2b2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_total_parcelas_inadimplentes_tab_i2b21",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_inadimplente_tab_i2b3",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_direitos_creditorios_performance_tab_i2b4",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_vencido_pendente_tab_i2b5",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_emp_recuperacao_tab_i2b6",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_receita_publica_tab_i2b7",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_acao_judic_tab_i2b8",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_fator_risco_tab_i2b9",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_credito_diverso_tab_i2b10",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_reducao_recuperacao_tab_i2b11",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_1_tab_i2b12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_1_tab_i2b12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_2_tab_i2b12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_2_tab_i2b12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_3_tab_i2b12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_3_tab_i2b12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_4_tab_i2b12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_4_tab_i2b12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_5_tab_i2b12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_5_tab_i2b12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_6_tab_i2b12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_6_tab_i2b12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_7_tab_i2b12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_7_tab_i2b12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_8_tab_i2b12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_8_tab_i2b12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cpf_cnpj_cedente_9_tab_i2b12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_cedente_9_tab_i2b12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_debenture_cri_tab_i2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "quantidade_cota_fidc_tab_i2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_outro_ativo_tab_i2",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_pessoa_fisica_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_pessoa_juridica_nao_financeira_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_banco_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_corretora_distribuicao_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_pessoa_juridica_financeira_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_invnr_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_eapc_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_efpc_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_rpps_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_seguradora_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_capitalizacao_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_cota_fidc_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_fii_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_outro_fi_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_clube_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_senior_outro_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_pessoa_fisica_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_pessoa_juridica_nao_financeira_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_banco_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_corretora_distribuicao_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_pessoa_juridica_financeira_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_invnr_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_eapc_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_efpc_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_rpps_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_seguradora_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_capitalizacao_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_cota_fidc_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_fii_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_outro_fi_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_clube_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_cotistas_subord_outro_tab_x",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_garantia_direitos_creditorios_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "percentual_garantia_direitos_creditorios_tab_x",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "classe_unica",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "classe",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "cnpj_classe",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_cota_fif_tab_i2c5",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2020",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "codigo_subclasse",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_devedor_aa_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_devedor_a_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_devedor_b_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_devedor_c_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_devedor_d_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_devedor_e_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_devedor_f_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_devedor_g_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_devedor_h_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_operacao_aa_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_operacao_a_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_operacao_b_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_operacao_c_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_operacao_d_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_operacao_e_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_operacao_f_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_operacao_g_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_scr_risco_operacao_h_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "valor_debito_tributarios_tab_x",
+      "tipos": [
+        "decimal128(18, 2)"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2024"
+    }
+  ],
+  "arquivos": 2299
+}

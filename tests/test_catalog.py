@@ -59,19 +59,23 @@ _EXPECTED_GROUPS = {
     "cia-cgvn",
     # fundos
     "fi-inf-diario",
+    "fi-inf-diario-historico",
     "fi-cda",
     "fi-cda-historico",
     "fi-extrato",
+    "fi-extrato-vigente",
     "fi-lamina",
     "fi-perfil",
     "fi-balancete",
     "fi-entrega",
+    "fi-entrega-historico",
     # estruturados
     "fii-inf-mensal",
     "fii-inf-trim",
     "fii-inf-anual",
     "fii-dfin",
     "fidc-inf-mensal",
+    "fidc-inf-mensal-historico",
     "fiagro-inf-mensal",
     "fip-inf",
     # mercado
@@ -348,17 +352,18 @@ def test_monthly_window_future_months_excluded() -> None:
     assert all(e.month is not None for e in custom)
 
 
-def test_cda_historico_anual_2021_2022() -> None:
+def test_cda_historico_anual_2005_2022() -> None:
     """O CDA anterior a 2023 é um grupo anual próprio, em ``HIST/``."""
     entries = list_canonical_datasets("fi-cda-historico")
-    assert [e.year for e in entries] == [2021, 2022]
+    assert [e.year for e in entries] == list(range(2005, 2023))
     assert {e.month for e in entries} == {None}
     assert {e.partition for e in entries} == {"annual"}
     assert {e.group for e in entries} == {"fi-cda-historico"}
     assert {e.id for e in entries} == {"fi-cda-historico"}
     assert {e.ext for e in entries} == {"zip"}
     assert [e.url for e in entries] == [
-        f"{CVM_BASE_URL}/FI/DOC/CDA/DADOS/HIST/cda_fi_{ano}.zip" for ano in (2021, 2022)
+        f"{CVM_BASE_URL}/FI/DOC/CDA/DADOS/HIST/cda_fi_{ano}.zip"
+        for ano in range(2005, 2023)
     ]
     # anos fechados: o 404 nunca é "ainda não publicado"
     assert not any(e.pending_publication for e in entries)
@@ -382,7 +387,82 @@ def test_cda_historico_obedece_a_norma_de_identificadores(tmp_path: Path) -> Non
     caminho = DataRepository(tmp_path).path_for_entry(entry)
     # pasta do bruto == id do dataset == prefixo do arquivo
     assert caminho.parent.name == "fi-cda-historico"
-    assert caminho.name.startswith("fi-cda-historico_2021@")
+    assert caminho.name.startswith("fi-cda-historico_2005@")
     # o módulo de identificadores só existe nos cores mais novos que o piso
     identifiers = pytest.importorskip("quantilica.core.identifiers")
     assert identifiers.check_dataset_id("fi-cda-historico", source_id="cvm") == []
+
+
+def test_balancete_e_lamina_estendem_para_tras_na_subpasta_hist() -> None:
+    """Os anos fechados de ``HIST/`` entram no mesmo grupo mensal."""
+    balancete = list_canonical_datasets("fi-balancete")
+    hist = [e for e in balancete if "/HIST/" in e.url]
+    assert [(e.year, e.month) for e in hist] == [
+        (a, m) for a in range(2005, 2015) for m in range(1, 13)
+    ]
+    assert (
+        hist[0].url
+        == f"{CVM_BASE_URL}/FI/DOC/BALANCETE/DADOS/HIST/balancete_fi_200501.zip"
+    )
+    assert not any(e.pending_publication for e in hist)
+    assert {e.id for e in balancete} == {"balancete_fi"}
+    assert min((e.year, e.month) for e in balancete if "/HIST/" not in e.url) == (
+        2015,
+        1,
+    )
+    lamina = list_canonical_datasets("fi-lamina")
+    hist = [e for e in lamina if "/HIST/" in e.url]
+    assert [(e.year, e.month) for e in hist] == [
+        (a, m) for a in range(2014, 2019) for m in range(1, 13)
+    ]
+    assert min((e.year, e.month) for e in lamina if "/HIST/" not in e.url) == (2019, 1)
+
+
+@pytest.mark.parametrize(
+    ("grupo", "primeiro", "ultimo", "pasta"),
+    [
+        (
+            "fi-inf-diario-historico",
+            2000,
+            2020,
+            "FI/DOC/INF_DIARIO/DADOS/HIST/inf_diario_fi_{}.zip",
+        ),
+        (
+            "fi-entrega-historico",
+            2021,
+            2024,
+            "FI/DOC/ENTREGA/DADOS/HIST/fi_entrega_documento_{}.zip",
+        ),
+        (
+            "fidc-inf-mensal-historico",
+            2013,
+            2024,
+            "FIDC/DOC/INF_MENSAL/DADOS/HIST/inf_mensal_fidc_{}.zip",
+        ),
+    ],
+)
+def test_historicos_anuais_sao_grupos_proprios(
+    grupo: str, primeiro: int, ultimo: int, pasta: str
+) -> None:
+    """Anuais de ``HIST/`` ficam à parte das séries mensais (partição só por ano)."""
+    entradas = list_canonical_datasets(grupo)
+    assert [e.year for e in entradas] == list(range(primeiro, ultimo + 1))
+    assert {e.month for e in entradas} == {None}
+    assert {e.id for e in entradas} == {grupo}  # prefixo do arquivo = pasta (norma)
+    assert [e.url for e in entradas] == [
+        f"{CVM_BASE_URL}/{pasta.format(a)}" for a in range(primeiro, ultimo + 1)
+    ]
+    assert not any(e.pending_publication for e in entradas)
+    assert GROUPS[grupo].partition == "annual"
+    assert (
+        grupo in MACRO_ALIASES["fundos" if grupo.startswith("fi-") else "estruturados"]
+    )
+
+
+def test_extrato_vigente_e_um_arquivo_estatico_sem_ano() -> None:
+    (entrada,) = list_canonical_datasets("fi-extrato-vigente")
+    assert entrada.url == f"{CVM_BASE_URL}/FI/DOC/EXTRATO/DADOS/extrato_fi.csv"
+    assert (entrada.year, entrada.month, entrada.partition) == (None, None, "static")
+    assert entrada.id == "fi-extrato-vigente"
+    # os anuais seguem em ``fi-extrato``: o vigente não é um deles
+    assert all("extrato_fi_" in e.url for e in list_canonical_datasets("fi-extrato"))

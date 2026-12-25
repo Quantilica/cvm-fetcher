@@ -1,0 +1,910 @@
+# Contrato de colunas do dataset cvm/fi-extrato-vigente.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "fi-extrato-vigente"
+contract_version = 1
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ_FUNDO", "CNPJ_FUNDO_CLASSE"]
+tipo = "string"
+limpeza = "alfanumerico"
+tamanho = 14
+minimo = 11
+chave_cruzamento = true
+descricao = "CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. No `fi-cad` corresponde a `cnpj_fundo` quando a coluna da fonte é CNPJ_FUNDO (o CNPJ do fundo, modelo anterior à RCVM 175) e a `cnpj_classe` quando é CNPJ_FUNDO_CLASSE (o CNPJ da classe de cotas, depois da RCVM 175)."
+
+[[coluna]]
+nome = "denominacao_social"
+nome_na_fonte = ["DENOM_SOCIAL"]
+tipo = "string"
+descricao = "Denominação Social."
+
+[[coluna]]
+nome = "data_competencia"
+nome_na_fonte = ["DT_COMPTC"]
+tipo = "date"
+formato = "ymd"
+chave_cruzamento = true
+descricao = "Data de competência do documento."
+
+[[coluna]]
+nome = "condominio"
+nome_na_fonte = ["CONDOM"]
+tipo = "string"
+descricao = "Forma de condomínio."
+
+[[coluna]]
+nome = "negociacao_mercado"
+nome_na_fonte = ["NEGOC_MERC"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se as cotas do fundo são admitidas à negociação em mercado organizado."
+
+[[coluna]]
+nome = "nome_mercado"
+nome_na_fonte = ["MERCADO"]
+tipo = "string"
+descricao = "Nome do Mercado."
+
+[[coluna]]
+nome = "tipo_prazo"
+nome_na_fonte = ["TP_PRAZO"]
+tipo = "string"
+descricao = "Tipo de prazo."
+
+[[coluna]]
+nome = "prazo"
+nome_na_fonte = ["PRAZO"]
+tipo = "string"
+descricao = "Detalhamento sobre o prazo."
+
+[[coluna]]
+nome = "publico_alvo"
+nome_na_fonte = ["PUBLICO_ALVO"]
+tipo = "string"
+descricao = "Público-alvo."
+
+[[coluna]]
+nome = "registro_anbima"
+nome_na_fonte = ["REG_ANBIMA"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o fundo é registrado na ANBIMA."
+
+[[coluna]]
+nome = "classe_anbima"
+nome_na_fonte = ["CLASSE_ANBIMA"]
+tipo = "string"
+descricao = "Classificação de Fundos regulados ANBIMA. É a mesma informação de `classificacao_anbima` do `fi-cad` (coluna CLASSE_ANBIMA da fonte nos dois)."
+
+[[coluna]]
+nome = "distribuicao"
+nome_na_fonte = ["DISTRIB"]
+tipo = "string"
+descricao = "Forma de distribuição."
+
+[[coluna]]
+nome = "polit_investimento"
+nome_na_fonte = ["POLIT_INVEST"]
+tipo = "string"
+descricao = "Política de investimento."
+
+[[coluna]]
+nome = "percentual_aplicacao_maximo_fundo_ligado"
+nome_na_fonte = ["APLIC_MAX_FUNDO_LIGADO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual máximo de aplicação em cotas de fundos de investimento com o mesmo administrador, gestor ou empresas a eles ligadas."
+
+[[coluna]]
+nome = "resultado_carteira_incorporacao_patrimonio_liquido"
+nome_na_fonte = ["RESULT_CART_INCORP_PL"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se os resultados atrelados à carteira de ativos (dividendos, JSCP, etc) são incorporados ao patrimônio líquido do fundo."
+
+[[coluna]]
+nome = "fundo_cotas"
+nome_na_fonte = ["FUNDO_COTAS"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se é fundo de cotas."
+
+[[coluna]]
+nome = "fundo_espelho"
+nome_na_fonte = ["FUNDO_ESPELHO"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se é fundo-espelho."
+
+[[coluna]]
+nome = "valor_aplicacao_minimo"
+nome_na_fonte = ["APLIC_MIN"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Aplicação mínima."
+
+[[coluna]]
+nome = "atualizacao_diaria_cota"
+nome_na_fonte = ["ATUALIZ_DIARIA_COTA"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o valor da cota será atualizado e informado diariamente."
+
+[[coluna]]
+nome = "prazo_atualizacao_cota"
+nome_na_fonte = ["PRAZO_ATUALIZ_COTA"]
+tipo = "string"
+descricao = "Prazo de atualização do valor da cota."
+
+[[coluna]]
+nome = "cota_emissao"
+nome_na_fonte = ["COTA_EMISSAO"]
+tipo = "string"
+descricao = "Valor da cota utilizado na emissão de cotas."
+
+[[coluna]]
+nome = "cota_patrimonio_liquido"
+nome_na_fonte = ["COTA_PL"]
+tipo = "string"
+descricao = "Patrimônio Líquido base para o cálculo do valor da cota."
+
+[[coluna]]
+nome = "quantidade_dia_conversao_cota"
+nome_na_fonte = ["QT_DIA_CONVERSAO_COTA"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotas"
+descricao = "Prazo em dias úteis para conversão de cotas após o pedido de resgate."
+
+[[coluna]]
+nome = "quantidade_dia_pagto_cota"
+nome_na_fonte = ["QT_DIA_PAGTO_COTA"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotas"
+descricao = "Prazo em dias úteis para pagamento de resgates após a conversão de cotas."
+
+[[coluna]]
+nome = "quantidade_dia_resgate_cotas"
+nome_na_fonte = ["QT_DIA_RESGATE_COTAS"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "cotas"
+descricao = "Dias de carência para o resgate de cotas."
+
+[[coluna]]
+nome = "quantidade_dia_pagto_resgate"
+nome_na_fonte = ["QT_DIA_PAGTO_RESGATE"]
+tipo = "int32"
+separador_decimal = "."
+unidade = "dias"
+descricao = "Prazo para o efetivo pagamento dos resgates, contado a partir da data do pedido."
+
+[[coluna]]
+nome = "tipo_dia_pagto_resgate"
+nome_na_fonte = ["TP_DIA_PAGTO_RESGATE"]
+tipo = "string"
+descricao = "Tipo de prazo para o efetivo pagamento dos resgates."
+
+[[coluna]]
+nome = "taxa_saida_pagto_resgate"
+nome_na_fonte = ["TAXA_SAIDA_PAGTO_RESGATE"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se, para o efetivo pagamento dos resgates, há cobrança de taxa de saída."
+
+[[coluna]]
+nome = "taxa_administracao"
+nome_na_fonte = ["TAXA_ADM"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de administração."
+
+[[coluna]]
+nome = "taxa_custodia_maximo"
+nome_na_fonte = ["TAXA_CUSTODIA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa máxima de custódia."
+
+[[coluna]]
+nome = "existe_taxa_performance"
+nome_na_fonte = ["EXISTE_TAXA_PERFM"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o fundo cobra taxa de performance."
+
+[[coluna]]
+nome = "taxa_performance"
+nome_na_fonte = ["TAXA_PERFM"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de performance."
+
+[[coluna]]
+nome = "parametro_taxa_performance"
+nome_na_fonte = ["PARAM_TAXA_PERFM"]
+tipo = "string"
+descricao = "Parâmetro utilizado para cobrança de taxa de performance."
+
+[[coluna]]
+nome = "percentual_indice_referencia_taxa_performance"
+nome_na_fonte = ["PR_INDICE_REFER_TAXA_PERFM"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual do Índice de Referência (Taxa de performance)."
+
+[[coluna]]
+nome = "valor_cupom"
+nome_na_fonte = ["VL_CUPOM"]
+tipo = "decimal(18,6)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do Cupom."
+
+[[coluna]]
+nome = "calculo_taxa_performance"
+nome_na_fonte = ["CALC_TAXA_PERFM"]
+tipo = "string"
+descricao = "Método de cálculo da taxa de performance."
+
+[[coluna]]
+nome = "informacao_taxa_performance"
+nome_na_fonte = ["INF_TAXA_PERFM"]
+tipo = "string"
+descricao = "Informações Adicionais (Taxa de performance)."
+
+[[coluna]]
+nome = "existe_taxa_ingresso"
+nome_na_fonte = ["EXISTE_TAXA_INGRESSO"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o fundo cobra taxa de ingresso."
+
+[[coluna]]
+nome = "taxa_ingresso_real"
+nome_na_fonte = ["TAXA_INGRESSO_REAL"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de ingresso (Real)."
+
+[[coluna]]
+nome = "taxa_ingresso_pr"
+nome_na_fonte = ["TAXA_INGRESSO_PR"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de ingresso (Percentagem)."
+
+[[coluna]]
+nome = "existe_taxa_saida"
+nome_na_fonte = ["EXISTE_TAXA_SAIDA"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o fundo cobra taxa de saída."
+
+[[coluna]]
+nome = "taxa_saida_real"
+nome_na_fonte = ["TAXA_SAIDA_REAL"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de saída (Real)."
+
+[[coluna]]
+nome = "taxa_saida_pr"
+nome_na_fonte = ["TAXA_SAIDA_PR"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de saída (Percentagem)."
+
+[[coluna]]
+nome = "operacao_derivativos"
+nome_na_fonte = ["OPER_DERIV"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o fundo pode realizar operações com derivativos."
+
+[[coluna]]
+nome = "finalidade_operacao_derivativos"
+nome_na_fonte = ["FINALIDADE_OPER_DERIV"]
+tipo = "string"
+descricao = "Finalidade das operações com derivativos."
+
+[[coluna]]
+nome = "operacao_vl_superior_patrimonio_liquido"
+nome_na_fonte = ["OPER_VL_SUPERIOR_PL"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o fundo pode realizar operações em valor superior ao seu patrimônio líquido."
+
+[[coluna]]
+nome = "fator_operacao_vl_superior_patrimonio_liquido"
+nome_na_fonte = ["FATOR_OPER_VL_SUPERIOR_PL"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "sem unidade definida pela fonte"
+descricao = "Fator limite para o valor total das operações, em relação ao patrimônio líquido."
+
+[[coluna]]
+nome = "contraparte_ligado"
+nome_na_fonte = ["CONTRAP_LIGADO"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o regulamento permite que, em mercado sem contraparte central, o fundo tenha como contraparte o administrador, gestor, fundos de investimento por eles administrados ou geridos, conforme o caso, ou pessoas ligadas."
+
+[[coluna]]
+nome = "investimento_exterior"
+nome_na_fonte = ["INVEST_EXTERIOR"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o fundo pode realizar investimentos no exterior."
+
+[[coluna]]
+nome = "valor_aplicacao_maximo_ativo_exterior"
+nome_na_fonte = ["APLIC_MAX_ATIVO_EXTERIOR"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Limite máximo, em relação ao Patrimônio Líquido do fundo, que pode ser aplicado em ativos no exterior."
+
+[[coluna]]
+nome = "ativo_credito_privado"
+nome_na_fonte = ["ATIVO_CRED_PRIV"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o regulamento permite que o fundo adquira ativos de crédito privado."
+
+[[coluna]]
+nome = "valor_aplicacao_maximo_ativo_credito_privado"
+nome_na_fonte = ["APLIC_MAX_ATIVO_CRED_PRIV"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Limite máximo, em relação ao Patrimônio Líquido do fundo, que pode ser aplicado em ativos de crédito privado."
+
+[[coluna]]
+nome = "percentual_instituicao_financeira_minimo"
+nome_na_fonte = ["PR_INSTITUICAO_FINANC_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para emissor do tipo Instituições Financeiras."
+
+[[coluna]]
+nome = "percentual_instituicao_financeira_maximo"
+nome_na_fonte = ["PR_INSTITUICAO_FINANC_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para emissor do tipo Instituições Financeiras."
+
+[[coluna]]
+nome = "percentual_cia_minimo"
+nome_na_fonte = ["PR_CIA_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para emissor do tipo Companhias Abertas."
+
+[[coluna]]
+nome = "percentual_cia_maximo"
+nome_na_fonte = ["PR_CIA_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para emissor do tipo Companhias Abertas."
+
+[[coluna]]
+nome = "percentual_fi_minimo"
+nome_na_fonte = ["PR_FI_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para emissor do tipo Fundos de Investimento."
+
+[[coluna]]
+nome = "percentual_fi_maximo"
+nome_na_fonte = ["PR_FI_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para emissor do tipo Fundos de Investimento."
+
+[[coluna]]
+nome = "percentual_uniao_minimo"
+nome_na_fonte = ["PR_UNIAO_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para emissor do tipo União Federal."
+
+[[coluna]]
+nome = "percentual_uniao_maximo"
+nome_na_fonte = ["PR_UNIAO_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para emissor do tipo União Federal."
+
+[[coluna]]
+nome = "percentual_administrador_gestor_minimo"
+nome_na_fonte = ["PR_ADMIN_GESTOR_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para emissor do tipo Administrador, Gestor ou Pessoas Ligadas."
+
+[[coluna]]
+nome = "percentual_administrador_gestor_maximo"
+nome_na_fonte = ["PR_ADMIN_GESTOR_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para emissor do tipo Administrador, Gestor ou Pessoas Ligadas."
+
+[[coluna]]
+nome = "percentual_emissor_outro_minimo"
+nome_na_fonte = ["PR_EMISSOR_OUTRO_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para emissor do tipo Outros (art. 102, IV, ICVM 555)."
+
+[[coluna]]
+nome = "percentual_emissor_outro_maximo"
+nome_na_fonte = ["PR_EMISSOR_OUTRO_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para emissor do tipo Outros (art. 102, IV, ICVM 555)."
+
+[[coluna]]
+nome = "percentual_cota_fi_minimo"
+nome_na_fonte = ["PR_COTA_FI_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FI 555."
+
+[[coluna]]
+nome = "percentual_cota_fi_maximo"
+nome_na_fonte = ["PR_COTA_FI_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FI 555."
+
+[[coluna]]
+nome = "percentual_cota_fic_minimo"
+nome_na_fonte = ["PR_COTA_FIC_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FIC 555."
+
+[[coluna]]
+nome = "percentual_cota_fic_maximo"
+nome_na_fonte = ["PR_COTA_FIC_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FIC 555."
+
+[[coluna]]
+nome = "percentual_cota_fi_qualificado_minimo"
+nome_na_fonte = ["PR_COTA_FI_QUALIF_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FI 555 para investidores qualificados."
+
+[[coluna]]
+nome = "percentual_cota_fi_qualificado_maximo"
+nome_na_fonte = ["PR_COTA_FI_QUALIF_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FI 555 para investidores qualificados."
+
+[[coluna]]
+nome = "percentual_cota_fic_qualificado_minimo"
+nome_na_fonte = ["PR_COTA_FIC_QUALIF_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FIC 555 para investidores qualificados."
+
+[[coluna]]
+nome = "percentual_cota_fic_qualificado_maximo"
+nome_na_fonte = ["PR_COTA_FIC_QUALIF_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FIC 555 para investidores qualificados."
+
+[[coluna]]
+nome = "percentual_cota_fi_profissional_minimo"
+nome_na_fonte = ["PR_COTA_FI_PROF_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FI 555 para investidores profissionais."
+
+[[coluna]]
+nome = "percentual_cota_fi_profissional_maximo"
+nome_na_fonte = ["PR_COTA_FI_PROF_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FI 555 para investidores profissionais."
+
+[[coluna]]
+nome = "percentual_cota_fic_profissional_minimo"
+nome_na_fonte = ["PR_COTA_FIC_PROF_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FIC 555 para investidores profissionais."
+
+[[coluna]]
+nome = "percentual_cota_fic_profissional_maximo"
+nome_na_fonte = ["PR_COTA_FIC_PROF_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FIC 555 para investidores profissionais."
+
+[[coluna]]
+nome = "percentual_cota_fii_minimo"
+nome_na_fonte = ["PR_COTA_FII_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FII."
+
+[[coluna]]
+nome = "percentual_cota_fii_maximo"
+nome_na_fonte = ["PR_COTA_FII_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FII."
+
+[[coluna]]
+nome = "percentual_cota_fidc_minimo"
+nome_na_fonte = ["PR_COTA_FIDC_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FIDC."
+
+[[coluna]]
+nome = "percentual_cota_fidc_maximo"
+nome_na_fonte = ["PR_COTA_FIDC_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FIDC."
+
+[[coluna]]
+nome = "percentual_cota_fic_fidc_minimo"
+nome_na_fonte = ["PR_COTA_FICFIDC_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FICFIDC."
+
+[[coluna]]
+nome = "percentual_cota_fic_fidc_maximo"
+nome_na_fonte = ["PR_COTA_FICFIDC_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FICFIDC."
+
+[[coluna]]
+nome = "percentual_cota_fidc_nao_padronizado_minimo"
+nome_na_fonte = ["PR_COTA_FIDC_NP_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FIDC-NP."
+
+[[coluna]]
+nome = "percentual_cota_fidc_nao_padronizado_maximo"
+nome_na_fonte = ["PR_COTA_FIDC_NP_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FIDC-NP."
+
+[[coluna]]
+nome = "percentual_cota_fic_fidc_nao_padronizado_minimo"
+nome_na_fonte = ["PR_COTA_FICFIDC_NP_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FICFIDC-NP."
+
+[[coluna]]
+nome = "percentual_cota_fic_fidc_nao_padronizado_maximo"
+nome_na_fonte = ["PR_COTA_FICFIDC_NP_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FICFIDC-NP."
+
+[[coluna]]
+nome = "percentual_cota_etf_minimo"
+nome_na_fonte = ["PR_COTA_ETF_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de Fundos de Índice de Mercado (ETF)."
+
+[[coluna]]
+nome = "percentual_cota_etf_maximo"
+nome_na_fonte = ["PR_COTA_ETF_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de Fundos de Índice de Mercado (ETF)."
+
+[[coluna]]
+nome = "percentual_cri_minimo"
+nome_na_fonte = ["PR_CRI_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo CRI."
+
+[[coluna]]
+nome = "percentual_cri_maximo"
+nome_na_fonte = ["PR_CRI_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo CRI."
+
+[[coluna]]
+nome = "percentual_titulo_publico_minimo"
+nome_na_fonte = ["PR_TITPUB_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Títulos públicos e operações compromissadas lastreadas nestes títulos."
+
+[[coluna]]
+nome = "percentual_titulo_publico_maximo"
+nome_na_fonte = ["PR_TITPUB_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Títulos públicos e operações compromissadas lastreadas nestes títulos."
+
+[[coluna]]
+nome = "percentual_ouro_minimo"
+nome_na_fonte = ["PR_OURO_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Ouro."
+
+[[coluna]]
+nome = "percentual_ouro_maximo"
+nome_na_fonte = ["PR_OURO_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Ouro."
+
+[[coluna]]
+nome = "percentual_titulo_instituicao_financeira_bacen_minimo"
+nome_na_fonte = ["PR_TIT_INSTITUICAO_FINANC_BACEN_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Títulos de emissão ou coobrigação de instituição financeira autorizada a funcionar pelo Banco Central do Brasil e operações compromissadas lastreadas nestes títulos."
+
+[[coluna]]
+nome = "percentual_titulo_instituicao_financeira_bacen_maximo"
+nome_na_fonte = ["PR_TIT_INSTITUICAO_FINANC_BACEN_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Títulos de emissão ou coobrigação de instituição financeira autorizada a funcionar pelo Banco Central do Brasil e operações compromissadas lastreadas nestes títulos."
+
+[[coluna]]
+nome = "percentual_valores_mobiliarios_minimo"
+nome_na_fonte = ["PR_VLMOB_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Valores mobiliários previstos na alínea (d) do inciso III do art. 103 da ICVM 555."
+
+[[coluna]]
+nome = "percentual_valores_mobiliarios_maximo"
+nome_na_fonte = ["PR_VLMOB_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Valores mobiliários previstos na alínea (d) do inciso III do art. 103 da ICVM 555."
+
+[[coluna]]
+nome = "percentual_acao_minimo"
+nome_na_fonte = ["PR_ACAO_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Ações ou Certificados de Depósito de Ações."
+
+[[coluna]]
+nome = "percentual_acao_maximo"
+nome_na_fonte = ["PR_ACAO_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Ações ou Certificados de Depósito de Ações."
+
+[[coluna]]
+nome = "percentual_debenture_minimo"
+nome_na_fonte = ["PR_DEBENTURE_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Debêntures."
+
+[[coluna]]
+nome = "percentual_debenture_maximo"
+nome_na_fonte = ["PR_DEBENTURE_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Debêntures."
+
+[[coluna]]
+nome = "percentual_nao_padronizado_minimo"
+nome_na_fonte = ["PR_NP_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Notas promissórias."
+
+[[coluna]]
+nome = "percentual_nao_padronizado_maximo"
+nome_na_fonte = ["PR_NP_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Notas promissórias."
+
+[[coluna]]
+nome = "percentual_comprom_minimo"
+nome_na_fonte = ["PR_COMPROM_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Operações compromissadas lastreadas em títulos de crédito privado."
+
+[[coluna]]
+nome = "percentual_comprom_maximo"
+nome_na_fonte = ["PR_COMPROM_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Operações compromissadas lastreadas em títulos de crédito privado."
+
+[[coluna]]
+nome = "percentual_derivativos_minimo"
+nome_na_fonte = ["PR_DERIV_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Derivativos."
+
+[[coluna]]
+nome = "percentual_derivativos_maximo"
+nome_na_fonte = ["PR_DERIV_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Derivativos."
+
+[[coluna]]
+nome = "percentual_ativo_outro_minimo"
+nome_na_fonte = ["PR_ATIVO_OUTRO_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Outros (art. 103, I, j, ICVM 555)."
+
+[[coluna]]
+nome = "percentual_ativo_outro_maximo"
+nome_na_fonte = ["PR_ATIVO_OUTRO_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Outros (art. 103, I, j, ICVM 555)."
+
+[[coluna]]
+nome = "percentual_cota_fmiee_minimo"
+nome_na_fonte = ["PR_COTA_FMIEE_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FMIEE (art. 109, §8º, ICVM 555)."
+
+[[coluna]]
+nome = "percentual_cota_fmiee_maximo"
+nome_na_fonte = ["PR_COTA_FMIEE_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FMIEE (art. 109, §8º, ICVM 555)."
+
+[[coluna]]
+nome = "percentual_cota_fip_minimo"
+nome_na_fonte = ["PR_COTA_FIP_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FIP (art. 109, §8º, ICVM 555)."
+
+[[coluna]]
+nome = "percentual_cota_fip_maximo"
+nome_na_fonte = ["PR_COTA_FIP_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FIP (art. 109, §8º, ICVM 555)."
+
+[[coluna]]
+nome = "percentual_cota_fic_fip_minimo"
+nome_na_fonte = ["PR_COTA_FICFIP_MIN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição mínima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FICFIP (art. 109, §8º, ICVM 555)."
+
+[[coluna]]
+nome = "percentual_cota_fic_fip_maximo"
+nome_na_fonte = ["PR_COTA_FICFIP_MAX"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Exposição máxima (em percentual) permitida pelo Regulamento para ativo do tipo Cotas de FICFIP (art. 109, §8º, ICVM 555)."
+
+[[coluna]]
+nome = "tipo_fundo_classe"
+nome_na_fonte = ["TP_FUNDO_CLASSE"]
+tipo = "string"
+descricao = "Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. No `fi-cad` corresponde a `tipo_classe` (a coluna da fonte é TP_FUNDO_CLASSE: o tipo da classe)."

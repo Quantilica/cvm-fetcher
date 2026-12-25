@@ -35,8 +35,9 @@ _MODULOS = (
 )
 
 #: Sem ano final a acompanhar: cadastros (arquivo único, regerado pela fonte), ofertas
-#: (arquivo único) e o CDA anual de 2021-2022 (série encerrada; de 2023 em diante o
-#: ``fi-cda`` é mensal).
+#: (arquivo único), o extrato vigente (arquivo único) e os históricos anuais de
+#: ``HIST/`` (séries encerradas: o CDA até 2022, o informe diário até 2020, as entregas
+#: até 2024 e o informe mensal de FIDC até 2024; depois delas as séries mensais).
 SEM_PERIODO_CORRENTE = {
     "cia-cad",
     "fi-cad",
@@ -48,6 +49,10 @@ SEM_PERIODO_CORRENTE = {
     "agente-fiduc-cad",
     "ofertas",
     "fi-cda-historico",
+    "fi-inf-diario-historico",
+    "fi-entrega-historico",
+    "fi-extrato-vigente",
+    "fidc-inf-mensal-historico",
 }
 
 

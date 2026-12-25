@@ -91,20 +91,20 @@ def test_fonte_em_dia_nao_acha_nada(entradas, fonte) -> None:
 def test_arquivo_novo_numa_pasta_do_catalogo(entradas, fonte) -> None:
     pasta = "FI/DOC/EXTRATO/DADOS/"
     fonte[pasta] = fonte[pasta].replace(
-        "</pre>", '<a href="extrato_fi.csv">x</a></pre>'
+        "</pre>", '<a href="extrato_fi_prelim.csv">x</a></pre>'
     )
     r = discover(entradas, fetch=_fetch(fonte))
-    assert r.new_files == [{"dir": pasta, "file": "extrato_fi.csv"}]
+    assert r.new_files == [{"dir": pasta, "file": "extrato_fi_prelim.csv"}]
     assert r.has_changes is True
 
 
 def test_diretorio_novo_na_raiz_e_dentro_de_um_produto(entradas, fonte) -> None:
-    fonte[""] = fonte[""].replace("</pre>", '<a href="CROWDFUNDING/">x</a></pre>')
+    fonte[""] = fonte[""].replace("</pre>", '<a href="DOMINIO_NOVO/">x</a></pre>')
     fonte["FI/DOC/"] = fonte["FI/DOC/"].replace(
-        "</pre>", '<a href="COMPL/">x</a></pre>'
+        "</pre>", '<a href="PRODUTO_NOVO/">x</a></pre>'
     )
     r = discover(entradas, fetch=_fetch(fonte))
-    assert r.new_dirs == ["CROWDFUNDING/", "FI/DOC/COMPL/"]
+    assert r.new_dirs == ["DOMINIO_NOVO/", "FI/DOC/PRODUTO_NOVO/"]
     assert r.has_changes is True
 
 
@@ -241,13 +241,16 @@ def test_parser_contra_paginas_gravadas_da_fonte_real() -> None:
 
 
 def test_paginas_gravadas_no_lugar_das_sinteticas(entradas, fonte) -> None:
-    """A pasta ``HIST`` do CDA lista 16 anos fora do catálogo (2005 a 2020)."""
+    """O catálogo cobre o que as páginas reais listam (CDA ``HIST`` e extrato).
+
+    Antes da extensão de 25/12/2026 estas duas páginas rendiam 16 arquivos novos do CDA
+    (2005 a 2020) e o ``extrato_fi.csv``; agora não sobra nada.
+    """
     fonte["FI/DOC/CDA/DADOS/HIST/"] = _lido("indice_hist_cda.html")
     fonte["FI/DOC/EXTRATO/DADOS/"] = _lido("indice_extrato.html")
     r = discover(entradas, fetch=_fetch(fonte))
-    nomes = [i["file"] for i in r.new_files if i["dir"] == "FI/DOC/CDA/DADOS/HIST/"]
-    assert nomes[0] == "cda_fi_2005.zip" and len(nomes) == 16
-    assert {"dir": "FI/DOC/EXTRATO/DADOS/", "file": "extrato_fi.csv"} in r.new_files
+    assert [i for i in r.new_files if i["dir"].startswith("FI/DOC/CDA/")] == []
+    assert [i for i in r.new_files if i["dir"] == "FI/DOC/EXTRATO/DADOS/"] == []
     assert r.missing_files == []
 
 
@@ -282,13 +285,13 @@ def test_comando_sem_novidade_e_json(monkeypatch, fonte) -> None:
 
 
 def test_comando_com_novidade(monkeypatch, fonte) -> None:
-    fonte[""] = fonte[""].replace("</pre>", '<a href="CROWDFUNDING/">x</a></pre>')
+    fonte[""] = fonte[""].replace("</pre>", '<a href="DOMINIO_NOVO/">x</a></pre>')
     r = _cli(monkeypatch, fonte)
     assert r.exit_code == 0, r.output
-    assert "DIRETÓRIO NOVO CROWDFUNDING/" in r.output
+    assert "DIRETÓRIO NOVO DOMINIO_NOVO/" in r.output
     assert _cli(monkeypatch, fonte, "--fail-on-change").exit_code == 1
     assert json.loads(_cli(monkeypatch, fonte, "--json").output)["new_dirs"] == [
-        "CROWDFUNDING/"
+        "DOMINIO_NOVO/"
     ]
 
 

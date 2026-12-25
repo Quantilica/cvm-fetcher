@@ -3,12 +3,12 @@ dataset:
   id: fi-cda-historico
   fonte: cvm
   titulo: "Fundos de Investimento: Documentos: Composição e Diversificação das Aplicações, histórico anual (CVM)"
-  resumo: "Composição e Diversificação das Aplicações (CDA) dos fundos de investimento nos arquivos anuais que a CVM publica para os anos anteriores a 2023 (aqui, 2021 e 2022): as posições de cada fundo por bloco de ativo, em 10 tabelas, no mesmo leiaute do `fi-cda` até 2023-11."
+  resumo: "Composição e Diversificação das Aplicações (CDA) dos fundos de investimento nos arquivos anuais que a CVM publica para os anos anteriores a 2023 (aqui, 2005 a 2022): as posições de cada fundo por bloco de ativo, em 6 a 10 tabelas (conforme o ano), no mesmo leiaute do `fi-cda` até 2023-11."
   orgao: Comissão de Valores Mobiliários (CVM)
   pagina_oficial: https://dados.cvm.gov.br/dataset/fi-doc-cda
   licenca: "Open Data Commons Open Database License (ODbL), conforme o portal de dados abertos da CVM: https://dados.cvm.gov.br/dataset/fi-doc-cda"
   periodicidade: "anual (um arquivo por ano, já fechado); o portal diz que esses arquivos não estão sujeitos à política de atualização"
-  cobertura: {inicio: 2021-01, fim: 2022-12}
+  cobertura: {inicio: 2005-01, fim: 2022-12}
   unidade: "uma posição de um ativo na carteira de um fundo em uma competência (nas tabelas de blocos); o patrimônio líquido de um fundo (em `cda_fi_pl`)"
   granularidade: {espacial: "nacional (sem recorte geográfico)", temporal: "mensal (competência, `DT_COMPTC`), com os 12 meses do ano no mesmo arquivo"}
   formato_bruto: "ZIP anual com um CSV por tabela (ponto e vírgula, ISO-8859-1), na subpasta `HIST` do espelho público da CVM"
@@ -29,7 +29,9 @@ dataset:
     valor_ativo_exterior: "R$"
   dados_pessoais:
     - {coluna: cpf_cnpj_emissor, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
-  eras: []
+  eras:
+    - {desde: 2007-01, mudanca: "surgem os blocos 5, 6 e 7 (nos arquivos de 2005 e 2006 só há os blocos 1 a 4 e 8 e a tabela `cda_fi_pl`)"}
+    - {desde: 2018-01, mudanca: "surge a tabela `cda_fiim` (fundos de índice de mercado)"}
   revisado_em: 2026-12-15
   versao_fetcher: 0.7.0
 ---
@@ -38,7 +40,7 @@ dataset:
 
 ## Resumo
 
-Composição e Diversificação das Aplicações (CDA) dos fundos de investimento nos arquivos anuais que a CVM publica para os anos anteriores a 2023 (aqui, 2021 e 2022): as posições de cada fundo por bloco de ativo (títulos públicos, cotas de fundos, swaps, ativos codificados, depósitos, crédito privado, exterior e outros), em 10 tabelas. É a continuação para trás do [`fi-cda`](fi-cda.md), que começa em 2023-01 com arquivos mensais; os dois datasets não se sobrepõem.
+Composição e Diversificação das Aplicações (CDA) dos fundos de investimento nos arquivos anuais que a CVM publica para os anos anteriores a 2023 (aqui, 2005 a 2022): as posições de cada fundo por bloco de ativo (títulos públicos, cotas de fundos, swaps, ativos codificados, depósitos, crédito privado, exterior e outros), em 6 a 10 tabelas conforme o ano. É a continuação para trás do [`fi-cda`](fi-cda.md), que começa em 2023-01 com arquivos mensais; os dois datasets não se sobrepõem.
 
 ## Ficha técnica
 
@@ -51,7 +53,7 @@ Composição e Diversificação das Aplicações (CDA) dos fundos de investiment
 | Página oficial | https://dados.cvm.gov.br/dataset/fi-doc-cda |
 | Licença | Open Data Commons Open Database License (ODbL), conforme o portal de dados abertos da CVM: https://dados.cvm.gov.br/dataset/fi-doc-cda |
 | Periodicidade | anual (um arquivo por ano, já fechado); o portal diz que esses arquivos não estão sujeitos à política de atualização |
-| Cobertura | 2021-01 a 2022-12 |
+| Cobertura | 2005-01 a 2022-12 |
 | Unidade (uma linha) | uma posição de um ativo na carteira de um fundo em uma competência (nas tabelas de blocos); o patrimônio líquido de um fundo (em `cda_fi_pl`) |
 | Granularidade | espacial: nacional (sem recorte geográfico); temporal: mensal (competência, `DT_COMPTC`), com os 12 meses do ano no mesmo arquivo |
 | Formato bruto | ZIP anual com um CSV por tabela (ponto e vírgula, ISO-8859-1), na subpasta `HIST` do espelho público da CVM |
@@ -61,23 +63,23 @@ Composição e Diversificação das Aplicações (CDA) dos fundos de investiment
 | Colunas | 59 |
 | Unidades de medida | `quantidade_venda_negociacao`: unidades; `valor_venda_negociacao`: R$; `quantidade_aquisicao_negociacao`: unidades; `valor_aquisicao_negociacao`: R$; `quantidade_posicao_final`: unidades; `valor_mercado_posicao_final`: R$; `valor_custo_posicao_final`: R$; `valor_patrimonio_liquido`: R$; `percentual_indexador_posfixado`: %; `percentual_cupom_posfixado`: %; `percentual_taxa_prefixado`: %; `quantidade_ativo_exterior`: unidades; `valor_ativo_exterior`: R$ |
 | Dados pessoais | `cpf_cnpj_emissor` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
-| Eras | nenhuma |
+| Eras | 2007-01: surgem os blocos 5, 6 e 7 (nos arquivos de 2005 e 2006 só há os blocos 1 a 4 e 8 e a tabela `cda_fi_pl`); 2018-01: surge a tabela `cda_fiim` (fundos de índice de mercado) |
 | Revisado em | 2026-12-15 |
 | Versão do fetcher | 0.7.0 |
 
 ## Origem e coleta
 
-- Fonte: Portal de Dados Abertos da CVM (https://dados.cvm.gov.br/dataset/fi-doc-cda). Os arquivos ficam na subpasta `HIST` do espelho público: `https://dados.cvm.gov.br/dados/FI/DOC/CDA/DADOS/HIST/`. A pasta tem um ZIP por ano, de `cda_fi_2005.zip` a `cda_fi_2022.zip`; o fetcher coleta `cda_fi_2021.zip` (128 MB, 10 membros) e `cda_fi_2022.zip` (147 MB, 10 membros), e os anos anteriores entram estendendo o catálogo. Em 2026-12-15 conferimos as duas URLs por `HEAD` (200, `Last-Modified` de 2024-03-10) e a listagem da pasta.
+- Fonte: Portal de Dados Abertos da CVM (https://dados.cvm.gov.br/dataset/fi-doc-cda). Os arquivos ficam na subpasta `HIST` do espelho público: `https://dados.cvm.gov.br/dados/FI/DOC/CDA/DADOS/HIST/`. A pasta tem um ZIP por ano, de `cda_fi_2005.zip` a `cda_fi_2022.zip`; o fetcher coleta os 18 anos, de `cda_fi_2005.zip` (28 MB, 6 membros) a `cda_fi_2022.zip` (147 MB, 10 membros). Em 2026-12-15 conferimos as duas URLs por `HEAD` (200, `Last-Modified` de 2024-03-10) e a listagem da pasta.
 - A pasta mensal `.../CDA/DADOS/` (a do `fi-cda`) começa em `cda_fi_202301.zip`; não há ZIP mensal de 2021 nem de 2022 nela. Os dois conjuntos não se repetem: o último mês deste é 2022-12 e o primeiro do `fi-cda` é 2023-01.
 - O portal descreve a pasta `HIST` como "histórico desde 2005 (arquivos não sujeitos à política de atualização)": a CVM não reenvia esses arquivos todo dia, como faz com os mensais recentes. O catálogo, por isso, não marca nenhuma entrada como publicação pendente.
 - No bruto, o arquivo fica em `fi-cda-historico/fi-cda-historico_AAAA@AAAAMMDD.zip`; o carimbo é a data do `Last-Modified` da fonte (por exemplo, `fi-cda-historico_2021@20240310.zip`). O nome na fonte (`cda_fi_AAAA.zip`) não aparece no bruto.
 - O dicionário de dados (arquivos `META` da CVM, em `.../META/`) não é baixado pelo fetcher; as descrições da seção Variáveis vêm dele, conferidas contra os cabeçalhos dos arquivos.
-- Conferência: os dois arquivos (2021 e 2022) foram baixados e convertidos inteiros em 2026-12-15 (20 Parquet, 58 colunas distintas, 15,4 milhões de linhas). Os cabeçalhos dos 10 membros são idênticos nos dois anos, e todos os membros estão em ISO-8859-1 (não são UTF-8 válido).
+- Conferência: os dois arquivos (2021 e 2022) foram baixados e convertidos inteiros em 2026-12-15 (20 Parquet, 58 colunas distintas, 15,4 milhões de linhas). Os cabeçalhos dos 10 membros são idênticos nos dois anos, e todos os membros estão em ISO-8859-1 (não são UTF-8 válido). Em 2026-12-25 o catálogo passou a cobrir 2005 a 2020: os arquivos de 2005, 2012 e 2020 (28, 58 e 103 MB) foram baixados e convertidos inteiros, sem mudar o contrato (25 Parquet, 10.441.739 linhas, iguais às do bruto, pico de memória de 1,5 GB, 108 s; a segunda execução pulou os 25), e os cabeçalhos dos outros 13 anos (2006 a 2011 e 2013 a 2019) foram lidos por requisição parcial à central do ZIP, sem baixar o arquivo: todos têm só colunas do contrato e o mesmo número de colunas por tabela. O número de tabelas varia: 6 em 2005 e 2006 (blocos 1 a 4 e 8 e `cda_fi_pl`), 9 de 2007 a 2017 (blocos 1 a 8 e `cda_fi_pl`) e 10 de 2018 em diante (com `cda_fiim`). Linhas convertidas: 1.442.877 em 2005, 3.306.166 em 2012 e 5.692.696 em 2020.
 
 ## Conteúdo
 
 - Unidade de análise: uma posição de um ativo na carteira de um fundo em uma competência (nas tabelas de blocos); o patrimônio líquido de um fundo (em `cda_fi_pl`).
-- Particionado só por `ano`; o catálogo cobre 2021 e 2022. Cada arquivo anual traz as 12 competências do ano (`data_competencia` de `AAAA-01-31` a `AAAA-12-31`); `cda_fi_pl` tem de 19,8 mil a 23,6 mil linhas (um fundo por linha) por mês em 2021 e de 23,2 mil a 25,4 mil em 2022.
+- Particionado só por `ano`; o catálogo cobre 2005 a 2022. Cada arquivo anual traz as 12 competências do ano (`data_competencia` de `AAAA-01-31` a `AAAA-12-31`); `cda_fi_pl` tem de 19,8 mil a 23,6 mil linhas (um fundo por linha) por mês em 2021 e de 23,2 mil a 25,4 mil em 2022.
 - Os blocos seguem o padrão XML do Informe CDA. A tabela `cda_fiim` repete as colunas de todos os blocos (31 colunas) numa só tabela, para os fundos de índice de mercado (FIIM).
 - Não há tabelas de posições confidenciais (`cda_fi_confid`, `cda_fie_confid`): elas aparecem só nos arquivos mensais do `fi-cda`, a partir de 2023.
 - Este dataset reúne 10 tabelas (um arquivo por tabela em cada ano), gravadas como arquivos Parquet separados no mesmo dataset; o nome do arquivo no lake é `fi-cda-historico_<ano>__<csv>.parquet`, com o nome do CSV sem maiúsculas e com o ano (`fi-cda-historico_2022__cda_fi_blc_1_2022.parquet`):
@@ -104,64 +106,64 @@ Descrições do dicionário de dados (arquivos `META`) da CVM, escritas no contr
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `tipo_fundo_classe` | `TP_FUNDO` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. No `fi-cad` corresponde a `tipo_fundo` (a coluna da fonte é TP_FUNDO: o tipo do fundo). | — | 2021 a 2022 |
-| `cnpj` | `CNPJ_FUNDO` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. No `fi-cad` corresponde a `cnpj_fundo` (a coluna da fonte é CNPJ_FUNDO: o CNPJ do fundo). | — | 2021 a 2022 |
-| `denominacao_social` | `DENOM_SOCIAL` | texto | Denominação Social. | — | 2021 a 2022 |
-| `data_competencia` | `DT_COMPTC` | data | Data de competência do documento. | — | 2021 a 2022 |
-| `tipo_aplicacao` | `TP_APLIC` | texto | Tipo de aplicação. Presente em 9 das 10 tabelas do dataset. | — | 2021 a 2022 |
-| `tipo_ativo` | `TP_ATIVO` | texto | Tipo de ativo. Presente em 9 das 10 tabelas do dataset. | — | 2021 a 2022 |
-| `emissor_ligado` | `EMISSOR_LIGADO` | lógico | Indica se o emissor da aplicação é ligado ao gestor ou administrador do fundo de investimento. Presente em 9 das 10 tabelas do dataset. | — | 2021 a 2022 |
-| `tipo_negociacao` | `TP_NEGOC` | texto | Tipo de negociação. Presente em 9 das 10 tabelas do dataset. | — | 2021 a 2022 |
-| `quantidade_venda_negociacao` | `QT_VENDA_NEGOC` | decimal | Quantidade de vendas dos negócios realizados no mês. Presente em 9 das 10 tabelas do dataset. | unidades | 2021 a 2022 |
-| `valor_venda_negociacao` | `VL_VENDA_NEGOC` | decimal | Valor das vendas dos negócios realizados no mês. Presente em 9 das 10 tabelas do dataset. | R$ | 2021 a 2022 |
-| `quantidade_aquisicao_negociacao` | `QT_AQUIS_NEGOC` | decimal | Quantidade de aquisições dos negócios realizados no mês. Presente em 9 das 10 tabelas do dataset. | unidades | 2021 a 2022 |
-| `valor_aquisicao_negociacao` | `VL_AQUIS_NEGOC` | decimal | Valor das aquisições dos negócios realizados no mês. Presente em 9 das 10 tabelas do dataset. | R$ | 2021 a 2022 |
-| `quantidade_posicao_final` | `QT_POS_FINAL` | decimal | Quantidade da posição final. Presente em 9 das 10 tabelas do dataset. | unidades | 2021 a 2022 |
-| `valor_mercado_posicao_final` | `VL_MERC_POS_FINAL` | decimal | Valor de mercado da posição final. Presente em 9 das 10 tabelas do dataset. | R$ | 2021 a 2022 |
-| `valor_custo_posicao_final` | `VL_CUSTO_POS_FINAL` | decimal | Valor de custo da posição final. Presente em 9 das 10 tabelas do dataset. | R$ | 2021 a 2022 |
-| `data_confidencial_aplicacao` | `DT_CONFID_APLIC` | data | Prazo de confidencialidade da aplicação. Presente em 9 das 10 tabelas do dataset. | — | 2021 a 2022 |
-| `data_vencimento` | `DT_VENC` | data | Data de vencimento. Presente em 5 das 10 tabelas do dataset. | — | 2021 a 2022 |
-| `nome_emissor` | `EMISSOR` | texto | Nome do Emissor. Presente em 5 das 10 tabelas do dataset. | — | 2021 a 2022 |
-| `descricao_ativo` | `DS_ATIVO` | texto | Descrição do ativo. Só nas tabelas cda_fi_BLC_4, cda_fi_BLC_8, cda_fiim. | — | 2021 a 2022 |
-| `tipo_pessoa_emissor` | `PF_PJ_EMISSOR` | texto | Indica se o emissor é pessoa física ou jurídica. Só nas tabelas cda_fi_BLC_6, cda_fi_BLC_8, cda_fiim. | — | 2021 a 2022 |
-| `cpf_cnpj_emissor` | `CPF_CNPJ_EMISSOR` | texto | Informa o código de identificação do emissor, pessoa física ou jurídica. Só nas tabelas cda_fi_BLC_6, cda_fi_BLC_8, cda_fiim. | — | 2021 a 2022 |
-| `risco_emissor` | `RISCO_EMISSOR` | lógico | Indica se o emissor do título possui classificação de risco. Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_7, cda_fiim. | — | 2021 a 2022 |
-| `valor_patrimonio_liquido` | `VL_PATRIM_LIQ` | decimal | Valor do patrimônio líquido. Só nas tabelas cda_fi_PL, cda_fiim. | R$ | 2021 a 2022 |
-| `codigo_ativo` | `CD_ATIVO` | texto | Código do ativo. Só nas tabelas cda_fi_BLC_4, cda_fiim. | — | 2021 a 2022 |
-| `codigo_selic` | `CD_SELIC` | texto | Código SELIC. Só nas tabelas cda_fi_BLC_1, cda_fiim. | — | 2021 a 2022 |
-| `data_inicio_vigencia` | `DT_INI_VIGENCIA` | data | Data início da vigência. Só nas tabelas cda_fi_BLC_4, cda_fiim. | — | 2021 a 2022 |
-| `codigo_pais` | `CD_PAIS` | texto | Código do país. Só nas tabelas cda_fi_BLC_7, cda_fiim. | — | 2021 a 2022 |
-| `nome_pais` | `PAIS` | texto | País. Só nas tabelas cda_fi_BLC_7, cda_fiim. | — | 2021 a 2022 |
-| `codigo_bv_mercado` | `CD_BV_MERC` | texto | Código da Bolsa ou Mercado de balcão. Só nas tabelas cda_fi_BLC_7, cda_fiim. | — | 2021 a 2022 |
-| `bv_mercado` | `BV_MERC` | texto | Bolsa ou Mercado de balcão. Só nas tabelas cda_fi_BLC_7, cda_fiim. | — | 2021 a 2022 |
-| `codigo_isin` | `CD_ISIN` | texto | Código ISIN (International Securities Identification Number). Só nas tabelas cda_fi_BLC_1, cda_fi_BLC_4. | — | 2021 a 2022 |
-| `titulo_posfixado` | `TITULO_POSFX` | lógico | Indica se é título pós-fixado. Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6. | — | 2021 a 2022 |
-| `codigo_indexador_posfixado` | `CD_INDEXADOR_POSFX` | texto | Código do indexador (somente pós-fixados). Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6. | — | 2021 a 2022 |
-| `descricao_indexador_posfixado` | `DS_INDEXADOR_POSFX` | texto | Descrição do indexador (somente pós-fixados). Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6. | — | 2021 a 2022 |
-| `percentual_indexador_posfixado` | `PR_INDEXADOR_POSFX` | número | Percentual do indexador (somente pós-fixados). Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6. | % | 2021 a 2022 |
-| `percentual_cupom_posfixado` | `PR_CUPOM_POSFX` | número | Percentual do cupom (somente pós-fixados). Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6. | % | 2021 a 2022 |
-| `percentual_taxa_prefixado` | `PR_TAXA_PREFX` | número | Percentual da taxa contratada (somente pré-fixados). Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6. | % | 2021 a 2022 |
-| `nome_agencia_risco` | `AG_RISCO` | texto | Nome da agência de classificação de risco. Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_7. | — | 2021 a 2022 |
-| `data_risco` | `DT_RISCO` | data | Data da classificação de risco. Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_7. | — | 2021 a 2022 |
-| `grau_risco` | `GRAU_RISCO` | texto | Grau de risco atribuído. Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_7. | — | 2021 a 2022 |
-| `codigo_documento` | `ID_DOC` | texto | Código numérico do documento na CVM, que liga as tabelas de um mesmo documento. Só na tabela cda_fiim. | — | 2021 a 2022 |
-| `tipo_titulo_publico` | `TP_TITPUB` | texto | Tipo de título público. Só na tabela cda_fi_BLC_1. | — | 2021 a 2022 |
-| `data_emissao` | `DT_EMISSAO` | data | Data de emissão. Só na tabela cda_fi_BLC_1. | — | 2021 a 2022 |
-| `cnpj_fundo_cota` | `CNPJ_FUNDO_COTA` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj fundo cota. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela cda_fi_BLC_2. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | 2021 a 2022 |
-| `nome_fundo_cota` | `NM_FUNDO_COTA` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nm fundo cota. Só na tabela cda_fi_BLC_2. | — | 2021 a 2022 |
-| `codigo_swap` | `CD_SWAP` | texto | Código SWAP. Só na tabela cda_fi_BLC_3. | — | 2021 a 2022 |
-| `descricao_swap` | `DS_SWAP` | texto | Descrição do tipo de ativo SWAP. Só na tabela cda_fi_BLC_3. | — | 2021 a 2022 |
-| `data_fim_vigencia` | `DT_FIM_VIGENCIA` | data | Data fim da vigência. Só na tabela cda_fi_BLC_4. | — | 2021 a 2022 |
-| `cnpj_emissor` | `CNPJ_EMISSOR` | texto | CNPJ do emissor. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela cda_fi_BLC_5. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | 2021 a 2022 |
-| `titulo_cetip` | `TITULO_CETIP` | lógico | Indica se é título registrado na CETIP. Só na tabela cda_fi_BLC_6. | — | 2021 a 2022 |
-| `titulo_garantia` | `TITULO_GARANTIA` | lógico | Indica se o título possui garantia ou seguro. Só na tabela cda_fi_BLC_6. | — | 2021 a 2022 |
-| `cnpj_instituicao_financeira_coobrigacao` | `CNPJ_INSTITUICAO_FINANC_COOBR` | texto | CNPJ da instituição financeira com coobrigação. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela cda_fi_BLC_6. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | 2021 a 2022 |
-| `investimento_coletivo` | `INVEST_COLETIVO` | lógico | Indica se é veículo de investimento coletivo. Só na tabela cda_fi_BLC_7. `S` (também `s`) é verdadeiro e `N`, falso. | — | 2021 a 2022 |
-| `investimento_coletivo_gestor` | `INVEST_COLETIVO_GESTOR` | lógico | Indica se a gestão da carteira do veículo de investimento coletivo conta com influência, direta ou indireta, do gestor. Só na tabela cda_fi_BLC_7. `S` (também `s`) é verdadeiro e `N`, falso. | — | 2021 a 2022 |
-| `codigo_ativo_bv_mercado` | `CD_ATIVO_BV_MERC` | texto | Código do ativo na Bolsa ou Mercado de balcão onde foi adquirido. Só na tabela cda_fi_BLC_7. | — | 2021 a 2022 |
-| `descricao_ativo_exterior` | `DS_ATIVO_EXTERIOR` | texto | Descrição do ativo no exterior. Só na tabela cda_fi_BLC_7. | — | 2021 a 2022 |
-| `quantidade_ativo_exterior` | `QT_ATIVO_EXTERIOR` | inteiro | Quantidade de ativos no exterior. Só na tabela cda_fi_BLC_7. | unidades | 2021 a 2022 |
-| `valor_ativo_exterior` | `VL_ATIVO_EXTERIOR` | número | Valor do ativo no exterior. Só na tabela cda_fi_BLC_7. | R$ | 2021 a 2022 |
+| `tipo_fundo_classe` | `TP_FUNDO` | texto | Tipo do fundo ou da classe de cotas, como a fonte publica. Até 2023-11 a coluna da fonte é TP_FUNDO (Tipo_Fundo) e, de 2023-12 em diante, TP_FUNDO_CLASSE (Tipo_Fundo_Classe); os domínios de valores mudam entre as duas eras. No `fi-cad` corresponde a `tipo_fundo` (a coluna da fonte é TP_FUNDO: o tipo do fundo). | — | 2005 a 2022 |
+| `cnpj` | `CNPJ_FUNDO` | texto | CNPJ da entidade a que o registro se refere (fundo, classe de fundo, companhia aberta ou instituição, conforme o dataset), sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN em parte das tabelas, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. No `fi-cad` corresponde a `cnpj_fundo` (a coluna da fonte é CNPJ_FUNDO: o CNPJ do fundo). | — | 2005 a 2022 |
+| `denominacao_social` | `DENOM_SOCIAL` | texto | Denominação Social. | — | 2005 a 2022 |
+| `data_competencia` | `DT_COMPTC` | data | Data de competência do documento. | — | 2005 a 2022 |
+| `tipo_aplicacao` | `TP_APLIC` | texto | Tipo de aplicação. Presente em 9 das 10 tabelas do dataset. | — | 2005 a 2022 |
+| `tipo_ativo` | `TP_ATIVO` | texto | Tipo de ativo. Presente em 9 das 10 tabelas do dataset. | — | 2005 a 2022 |
+| `emissor_ligado` | `EMISSOR_LIGADO` | lógico | Indica se o emissor da aplicação é ligado ao gestor ou administrador do fundo de investimento. Presente em 9 das 10 tabelas do dataset. | — | 2005 a 2022 |
+| `tipo_negociacao` | `TP_NEGOC` | texto | Tipo de negociação. Presente em 9 das 10 tabelas do dataset. | — | 2005 a 2022 |
+| `quantidade_venda_negociacao` | `QT_VENDA_NEGOC` | decimal | Quantidade de vendas dos negócios realizados no mês. Presente em 9 das 10 tabelas do dataset. | unidades | 2005 a 2022 |
+| `valor_venda_negociacao` | `VL_VENDA_NEGOC` | decimal | Valor das vendas dos negócios realizados no mês. Presente em 9 das 10 tabelas do dataset. | R$ | 2005 a 2022 |
+| `quantidade_aquisicao_negociacao` | `QT_AQUIS_NEGOC` | decimal | Quantidade de aquisições dos negócios realizados no mês. Presente em 9 das 10 tabelas do dataset. | unidades | 2005 a 2022 |
+| `valor_aquisicao_negociacao` | `VL_AQUIS_NEGOC` | decimal | Valor das aquisições dos negócios realizados no mês. Presente em 9 das 10 tabelas do dataset. | R$ | 2005 a 2022 |
+| `quantidade_posicao_final` | `QT_POS_FINAL` | decimal | Quantidade da posição final. Presente em 9 das 10 tabelas do dataset. | unidades | 2005 a 2022 |
+| `valor_mercado_posicao_final` | `VL_MERC_POS_FINAL` | decimal | Valor de mercado da posição final. Presente em 9 das 10 tabelas do dataset. | R$ | 2005 a 2022 |
+| `valor_custo_posicao_final` | `VL_CUSTO_POS_FINAL` | decimal | Valor de custo da posição final. Presente em 9 das 10 tabelas do dataset. | R$ | 2005 a 2022 |
+| `data_confidencial_aplicacao` | `DT_CONFID_APLIC` | data | Prazo de confidencialidade da aplicação. Presente em 9 das 10 tabelas do dataset. | — | 2005 a 2022 |
+| `data_vencimento` | `DT_VENC` | data | Data de vencimento. Presente em 5 das 10 tabelas do dataset. | — | 2005 a 2022 |
+| `nome_emissor` | `EMISSOR` | texto | Nome do Emissor. Presente em 5 das 10 tabelas do dataset. | — | 2005 a 2022 |
+| `descricao_ativo` | `DS_ATIVO` | texto | Descrição do ativo. Só nas tabelas cda_fi_BLC_4, cda_fi_BLC_8, cda_fiim. | — | 2005 a 2022 |
+| `tipo_pessoa_emissor` | `PF_PJ_EMISSOR` | texto | Indica se o emissor é pessoa física ou jurídica. Só nas tabelas cda_fi_BLC_6, cda_fi_BLC_8, cda_fiim. | — | 2005 a 2022 |
+| `cpf_cnpj_emissor` | `CPF_CNPJ_EMISSOR` | texto | Informa o código de identificação do emissor, pessoa física ou jurídica. Só nas tabelas cda_fi_BLC_6, cda_fi_BLC_8, cda_fiim. | — | 2005 a 2022 |
+| `risco_emissor` | `RISCO_EMISSOR` | lógico | Indica se o emissor do título possui classificação de risco. Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_7, cda_fiim. | — | 2012 a 2022 |
+| `valor_patrimonio_liquido` | `VL_PATRIM_LIQ` | decimal | Valor do patrimônio líquido. Só nas tabelas cda_fi_PL, cda_fiim. | R$ | 2005 a 2022 |
+| `codigo_ativo` | `CD_ATIVO` | texto | Código do ativo. Só nas tabelas cda_fi_BLC_4, cda_fiim. | — | 2005 a 2022 |
+| `codigo_selic` | `CD_SELIC` | texto | Código SELIC. Só nas tabelas cda_fi_BLC_1, cda_fiim. | — | 2005 a 2022 |
+| `data_inicio_vigencia` | `DT_INI_VIGENCIA` | data | Data início da vigência. Só nas tabelas cda_fi_BLC_4, cda_fiim. | — | 2005 a 2022 |
+| `codigo_pais` | `CD_PAIS` | texto | Código do país. Só nas tabelas cda_fi_BLC_7, cda_fiim. | — | 2012 a 2022 |
+| `nome_pais` | `PAIS` | texto | País. Só nas tabelas cda_fi_BLC_7, cda_fiim. | — | 2012 a 2022 |
+| `codigo_bv_mercado` | `CD_BV_MERC` | texto | Código da Bolsa ou Mercado de balcão. Só nas tabelas cda_fi_BLC_7, cda_fiim. | — | 2012 a 2022 |
+| `bv_mercado` | `BV_MERC` | texto | Bolsa ou Mercado de balcão. Só nas tabelas cda_fi_BLC_7, cda_fiim. | — | 2012 a 2022 |
+| `codigo_isin` | `CD_ISIN` | texto | Código ISIN (International Securities Identification Number). Só nas tabelas cda_fi_BLC_1, cda_fi_BLC_4. | — | 2005 a 2022 |
+| `titulo_posfixado` | `TITULO_POSFX` | lógico | Indica se é título pós-fixado. Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6. | — | 2012 a 2022 |
+| `codigo_indexador_posfixado` | `CD_INDEXADOR_POSFX` | texto | Código do indexador (somente pós-fixados). Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6. | — | 2012 a 2022 |
+| `descricao_indexador_posfixado` | `DS_INDEXADOR_POSFX` | texto | Descrição do indexador (somente pós-fixados). Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6. | — | 2012 a 2022 |
+| `percentual_indexador_posfixado` | `PR_INDEXADOR_POSFX` | número | Percentual do indexador (somente pós-fixados). Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6. | % | 2012 a 2022 |
+| `percentual_cupom_posfixado` | `PR_CUPOM_POSFX` | número | Percentual do cupom (somente pós-fixados). Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6. | % | 2012 a 2022 |
+| `percentual_taxa_prefixado` | `PR_TAXA_PREFX` | número | Percentual da taxa contratada (somente pré-fixados). Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_6. | % | 2012 a 2022 |
+| `nome_agencia_risco` | `AG_RISCO` | texto | Nome da agência de classificação de risco. Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_7. | — | 2012 a 2022 |
+| `data_risco` | `DT_RISCO` | data | Data da classificação de risco. Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_7. | — | 2012 a 2022 |
+| `grau_risco` | `GRAU_RISCO` | texto | Grau de risco atribuído. Só nas tabelas cda_fi_BLC_5, cda_fi_BLC_7. | — | 2012 a 2022 |
+| `codigo_documento` | `ID_DOC` | texto | Código numérico do documento na CVM, que liga as tabelas de um mesmo documento. Só na tabela cda_fiim. | — | 2020 a 2022 |
+| `tipo_titulo_publico` | `TP_TITPUB` | texto | Tipo de título público. Só na tabela cda_fi_BLC_1. | — | 2005 a 2022 |
+| `data_emissao` | `DT_EMISSAO` | data | Data de emissão. Só na tabela cda_fi_BLC_1. | — | 2005 a 2022 |
+| `cnpj_fundo_cota` | `CNPJ_FUNDO_COTA` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: cnpj fundo cota. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela cda_fi_BLC_2. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | 2005 a 2022 |
+| `nome_fundo_cota` | `NM_FUNDO_COTA` | texto | Sem descrição no dicionário da CVM; pelo nome da coluna: nm fundo cota. Só na tabela cda_fi_BLC_2. | — | 2005 a 2022 |
+| `codigo_swap` | `CD_SWAP` | texto | Código SWAP. Só na tabela cda_fi_BLC_3. | — | 2005 a 2022 |
+| `descricao_swap` | `DS_SWAP` | texto | Descrição do tipo de ativo SWAP. Só na tabela cda_fi_BLC_3. | — | 2005 a 2022 |
+| `data_fim_vigencia` | `DT_FIM_VIGENCIA` | data | Data fim da vigência. Só na tabela cda_fi_BLC_4. | — | 2005 a 2022 |
+| `cnpj_emissor` | `CNPJ_EMISSOR` | texto | CNPJ do emissor. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela cda_fi_BLC_5. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | 2012 a 2022 |
+| `titulo_cetip` | `TITULO_CETIP` | lógico | Indica se é título registrado na CETIP. Só na tabela cda_fi_BLC_6. | — | 2012 a 2022 |
+| `titulo_garantia` | `TITULO_GARANTIA` | lógico | Indica se o título possui garantia ou seguro. Só na tabela cda_fi_BLC_6. | — | 2012 a 2022 |
+| `cnpj_instituicao_financeira_coobrigacao` | `CNPJ_INSTITUICAO_FINANC_COOBR` | texto | CNPJ da instituição financeira com coobrigação. Sem máscara, com 14 posições (a máscara, quando a fonte a traz, é removida e o zero à esquerda perdido é reposto). Só na tabela cda_fi_BLC_6. Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. | — | 2012 a 2022 |
+| `investimento_coletivo` | `INVEST_COLETIVO` | lógico | Indica se é veículo de investimento coletivo. Só na tabela cda_fi_BLC_7. `S` (também `s`) é verdadeiro e `N`, falso. | — | 2012 a 2022 |
+| `investimento_coletivo_gestor` | `INVEST_COLETIVO_GESTOR` | lógico | Indica se a gestão da carteira do veículo de investimento coletivo conta com influência, direta ou indireta, do gestor. Só na tabela cda_fi_BLC_7. `S` (também `s`) é verdadeiro e `N`, falso. | — | 2012 a 2022 |
+| `codigo_ativo_bv_mercado` | `CD_ATIVO_BV_MERC` | texto | Código do ativo na Bolsa ou Mercado de balcão onde foi adquirido. Só na tabela cda_fi_BLC_7. | — | 2012 a 2022 |
+| `descricao_ativo_exterior` | `DS_ATIVO_EXTERIOR` | texto | Descrição do ativo no exterior. Só na tabela cda_fi_BLC_7. | — | 2012 a 2022 |
+| `quantidade_ativo_exterior` | `QT_ATIVO_EXTERIOR` | inteiro | Quantidade de ativos no exterior. Só na tabela cda_fi_BLC_7. | unidades | 2012 a 2022 |
+| `valor_ativo_exterior` | `VL_ATIVO_EXTERIOR` | número | Valor do ativo no exterior. Só na tabela cda_fi_BLC_7. | R$ | 2012 a 2022 |
 
 ## No lake
 - Dataset `cvm/fi-cda-historico`, particionado por `ano`; um arquivo Parquet por CSV (membro do ZIP), com o nome `<arquivo>__<csv>.parquet` quando o bruto é um ZIP.

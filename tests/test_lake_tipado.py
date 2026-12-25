@@ -199,6 +199,17 @@ REVISADOS_NOS_NOMES = frozenset(
 )
 
 
+# Datasets criados depois da revisão dos contratos (contrato novo, na versão 1).
+CONTRATOS_NOVOS = frozenset(
+    {
+        "fi-entrega-historico",
+        "fi-extrato-vigente",
+        "fi-inf-diario-historico",
+        "fidc-inf-mensal-historico",
+    }
+)
+
+
 @pytest.mark.parametrize("dataset", DATASETS)
 def test_contrato_valido_e_conforme(dataset: str) -> None:
     c = contrato(dataset)
@@ -207,7 +218,11 @@ def test_contrato_valido_e_conforme(dataset: str) -> None:
     assert c.dataset_id == dataset
     base = 4 if any(f.limpeza for f in c.fields) else 2
     assert c.version == (
-        base + (dataset in REVISADOS_NO_RETROFIT) + (dataset in REVISADOS_NOS_NOMES)
+        1
+        if dataset in CONTRATOS_NOVOS
+        else base
+        + (dataset in REVISADOS_NO_RETROFIT)
+        + (dataset in REVISADOS_NOS_NOMES)
     )
     nomes = [f.name for f in c.fields]
     assert len(nomes) == len(set(nomes))

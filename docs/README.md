@@ -2,7 +2,7 @@
 
 O `cvm-fetcher` coleta os dados abertos da Comissão de Valores Mobiliários (CVM), o regulador do mercado de capitais brasileiro, e os converte para o lake em Parquet particionado por ano (e mês, quando o nome do arquivo traz o hífen). Os dados cobrem os cadastros de participantes do mercado, as companhias abertas (demonstrações financeiras, formulários e documentos), os fundos de investimento (cadastro, informe diário, carteiras, balancetes), os fundos estruturados (FIAGRO, FIDC, FII, FIP), as ofertas públicas e a securitização.
 
-O fetcher declara **32 datasets**, um por conjunto de dados do portal; muitos reúnem várias tabelas (um CSV por tabela dentro de cada ZIP).
+O fetcher declara **36 datasets**, um por conjunto de dados do portal; muitos reúnem várias tabelas (um CSV por tabela dentro de cada ZIP).
 
 ## Cadastros de participantes do mercado
 
@@ -32,13 +32,16 @@ O fetcher declara **32 datasets**, um por conjunto de dados do portal; muitos re
 | Dataset | O que é | Arquivos no catálogo | Página |
 |---|---|---|---|
 | `fi-cad` | Cadastro dos fundos de investimento: o cadastro vigente (`cad_fi`), o histórico de alterações (`cad_fi_hist`) e o registro de fundos e classes sob a Resolução CVM 175 (`registro_fundo_classe`) | 3 | [fi-cad](datasets/fi-cad.md) |
-| `fi-balancete` | Balancetes mensais dos fundos de investimento: o saldo de cada conta do plano contábil do fundo, no fim de cada mês | 143 | [fi-balancete](datasets/fi-balancete.md) |
+| `fi-balancete` | Balancetes mensais dos fundos de investimento: o saldo de cada conta do plano contábil do fundo, no fim de cada mês | 264 | [fi-balancete](datasets/fi-balancete.md) |
 | `fi-cda` | Composição e Diversificação das Aplicações (CDA) dos fundos: as posições de cada fundo por tipo de ativo (títulos públicos, ações, cotas de fundos, derivativos e outros), em tabelas separadas | 47 | [fi-cda](datasets/fi-cda.md) |
-| `fi-cda-historico` | Composição e Diversificação das Aplicações (CDA) dos fundos nos arquivos anuais anteriores a 2023 (2021 e 2022), no mesmo leiaute do `fi-cda` até 2023-11, em 10 tabelas; partição só por `ano` | 2 | [fi-cda-historico](datasets/fi-cda-historico.md) |
+| `fi-cda-historico` | Composição e Diversificação das Aplicações (CDA) dos fundos nos arquivos anuais anteriores a 2023 (2005 a 2022), no mesmo leiaute do `fi-cda` até 2023-11, em 6 a 10 tabelas conforme o ano; partição só por `ano` | 18 | [fi-cda-historico](datasets/fi-cda-historico.md) |
 | `fi-entrega` | Registro das entregas de documentos pelos fundos de investimento: o documento, a competência, a data prevista e a data de entrega | 23 | [fi-entrega](datasets/fi-entrega.md) |
+| `fi-entrega-historico` | Registro das entregas de documentos pelos fundos de investimento nos arquivos anuais de 2021 a 2024, anteriores ao `fi-entrega` mensal: o documento, a competência e a data de entrega, em duas tabelas por mês; partição só por `ano` | 4 | [fi-entrega-historico](datasets/fi-entrega-historico.md) |
 | `fi-extrato` | Extrato anual das informações dos fundos de investimento: dados cadastrais e de estrutura do fundo no ano de referência | 12 | [fi-extrato](datasets/fi-extrato.md) |
+| `fi-extrato-vigente` | Último extrato de cada fundo ou classe, em um arquivo único regravado todo dia (uma linha por CNPJ), com as mesmas colunas do `fi-extrato`; sem partição | 1 | [fi-extrato-vigente](datasets/fi-extrato-vigente.md) |
 | `fi-inf-diario` | Informe diário dos fundos de investimento: o valor da cota, o patrimônio líquido, a captação, os resgates e o número de cotistas de cada fundo em cada dia útil | 71 | [fi-inf-diario](datasets/fi-inf-diario.md) |
-| `fi-lamina` | Lâmina de informações essenciais dos fundos de investimento: perfil de risco, objetivos, política de investimento, taxas, rentabilidade histórica e cenários, em tabelas separadas | 95 | [fi-lamina](datasets/fi-lamina.md) |
+| `fi-inf-diario-historico` | Informe diário dos fundos nos arquivos anuais de 2000 a 2020, anteriores ao `fi-inf-diario`: cota, patrimônio líquido, captação, resgate e cotistas por fundo e dia; partição só por `ano` | 21 | [fi-inf-diario-historico](datasets/fi-inf-diario-historico.md) |
+| `fi-lamina` | Lâmina de informações essenciais dos fundos de investimento: perfil de risco, objetivos, política de investimento, taxas, rentabilidade histórica e cenários, em tabelas separadas | 156 | [fi-lamina](datasets/fi-lamina.md) |
 | `fi-perfil` | Perfil mensal dos fundos de investimento: o número de cotistas por tipo de investidor e a política de investimento declarada, por fundo e mês | 95 | [fi-perfil](datasets/fi-perfil.md) |
 
 ## Fundos estruturados (FIAGRO, FIDC, FII e FIP)
@@ -47,6 +50,7 @@ O fetcher declara **32 datasets**, um por conjunto de dados do portal; muitos re
 |---|---|---|---|
 | `fiagro-inf-mensal` | Informe mensal dos Fundos de Investimento nas Cadeias Produtivas Agroindustriais (FIAGRO): ativos, passivos, cotistas e rentabilidade por fundo e subclasse | 19 | [fiagro-inf-mensal](datasets/fiagro-inf-mensal.md) |
 | `fidc-inf-mensal` | Informe mensal dos Fundos de Investimento em Direitos Creditórios (FIDC): carteira, inadimplência, subordinação, cotistas e rentabilidade, em tabelas separadas por tema | 23 | [fidc-inf-mensal](datasets/fidc-inf-mensal.md) |
+| `fidc-inf-mensal-historico` | Informe mensal dos FIDC nos arquivos anuais de 2013 a 2024, anteriores ao `fidc-inf-mensal`, em até 18 tabelas por mês e com três leiautes (até 2019-10, 2019-11 a 2020-10 e desde 2020-11); partição só por `ano` | 12 | [fidc-inf-mensal-historico](datasets/fidc-inf-mensal-historico.md) |
 | `fii-dfin` | Demonstrações financeiras dos Fundos de Investimento Imobiliário (FII), anuais | 11 | [fii-dfin](datasets/fii-dfin.md) |
 | `fii-inf-anual` | Informe anual estruturado dos Fundos de Investimento Imobiliário (FII): dados gerais, administração, ativos, cotistas e demais itens do informe, em tabelas separadas | 11 | [fii-inf-anual](datasets/fii-inf-anual.md) |
 | `fii-inf-mensal` | Informe mensal estruturado dos Fundos de Investimento Imobiliário (FII): dados gerais, ativos, passivos e cotistas por fundo e mês, em três tabelas | 11 | [fii-inf-mensal](datasets/fii-inf-mensal.md) |
@@ -67,7 +71,7 @@ O fetcher declara **32 datasets**, um por conjunto de dados do portal; muitos re
 - Os arquivos são CSV com ponto e vírgula, avulsos ou dentro de ZIP (um CSV por tabela). Os conjuntos de documentos (`DOC`) têm um arquivo por ano ou por mês; os cadastros (`CAD`) têm um arquivo único reenviado todo dia.
 - A CVM reenvia os arquivos do período corrente todos os dias; os de anos fechados mudam quando há reapresentações.
 - Os dicionários de dados são arquivos de texto (ou ZIP de textos) no formato 'Campo, Descrição, Domínio, Tipo, Tamanho', um por tabela.
-- Alguns conjuntos têm, ao lado dos arquivos mensais, uma subpasta `HIST` com ZIPs anuais dos anos mais antigos (o CDA de fundos tem `HIST/cda_fi_2005.zip` a `cda_fi_2022.zip`, e a pasta mensal só começa em 2023-01). O fetcher trata cada recorte como um dataset próprio (`fi-cda-historico` e `fi-cda`), porque a partição de um é só por ano e a do outro é por ano e mês.
+- Alguns conjuntos têm, ao lado dos arquivos mensais, uma subpasta `HIST` com ZIPs anuais dos anos mais antigos (o CDA de fundos tem `HIST/cda_fi_2005.zip` a `cda_fi_2022.zip`, e a pasta mensal só começa em 2023-01). Quando o `HIST` tem ZIPs anuais e a pasta principal tem arquivos mensais, o fetcher trata cada recorte como um dataset próprio (`fi-cda-historico` e `fi-cda`; `fi-inf-diario-historico` e `fi-inf-diario`; `fi-entrega-historico` e `fi-entrega`; `fidc-inf-mensal-historico` e `fidc-inf-mensal`), porque a partição de um é só por ano e a do outro é por ano e mês; quando o `HIST` é mensal como a pasta principal (balancete de 2005 a 2014 e lâmina de 2014 a 2018), os anos antigos entram no mesmo dataset (`fi-balancete` e `fi-lamina`). O arquivo `extrato_fi.csv` (sem ano, o último extrato de cada fundo) é o `fi-extrato-vigente`.
 - A licença do portal é a Open Data Commons Open Database License (ODbL).
 - O catálogo do fetcher lista os arquivos por contagem de períodos desde o primeiro ano publicado; arquivos do mês corrente ainda não publicados respondem 404 (por exemplo, `..._202611` em 2026-11-15).
 - O conversor lê cada CSV como texto e grava Parquet **tipado**, com nomes por extenso conforme o contrato de colunas de cada dataset (`contratos/<dataset>.columns.toml`): `CNPJ_CIA`, `CNPJ_Companhia`, `CNPJ_FUNDO` e `CNPJ_FUNDO_CLASSE` viram `cnpj`; `CD_CVM` e `Codigo_CVM`, `codigo_cvm`; `DT_COMPTC`, `data_competencia`. A coluna "Na fonte" de cada página mostra o cabeçalho original.

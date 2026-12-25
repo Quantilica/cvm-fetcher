@@ -87,9 +87,12 @@ LAKE_LAYOUT_REVISION = 1
 #: Grupos cujo ZIP é lido em fluxo: um membro por vez, extraído do ZIP em blocos
 #: para um arquivo temporário (em UTF-8) e gravado no lake com ``scan_csv`` e
 #: ``sink_parquet``, sem carregar o CSV na memória. Os ZIPs anuais do CDA trazem
-#: membros de até 650 MB; o caminho dos demais ZIPs extrai todos os membros de uma
-#: vez e lê cada CSV inteiro, o que não cabe neles.
-GRUPOS_ZIP_EM_FLUXO: frozenset[str] = frozenset({"fi-cda-historico"})
+#: membros de até 650 MB e os das entregas de documentos (``fi-entrega-historico``),
+#: de até 380 MB (24 membros por ano); o caminho dos demais ZIPs extrai todos os
+#: membros de uma vez e lê cada CSV inteiro, o que não cabe neles.
+GRUPOS_ZIP_EM_FLUXO: frozenset[str] = frozenset(
+    {"fi-cda-historico", "fi-entrega-historico"}
+)
 
 _BLOCO = 1024 * 1024
 

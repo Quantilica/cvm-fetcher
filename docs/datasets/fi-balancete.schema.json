@@ -1,7 +1,7 @@
 {
   "fonte": "cvm",
   "dataset": "fi-balancete",
-  "gerado_em": "2026-12-17T19:39:11+00:00",
+  "gerado_em": "2026-12-25T11:38:40+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -12,7 +12,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2015-01",
+      "periodo_inicio": "2005-01",
       "periodo_fim": "2026-11"
     },
     {
@@ -20,7 +20,7 @@
       "tipos": [
         "date32[day]"
       ],
-      "periodo_inicio": "2015-01",
+      "periodo_inicio": "2005-01",
       "periodo_fim": "2026-11"
     },
     {
@@ -28,7 +28,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2015-01",
+      "periodo_inicio": "2005-01",
       "periodo_fim": "2026-11"
     },
     {
@@ -36,7 +36,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2015-01",
+      "periodo_inicio": "2005-01",
       "periodo_fim": "2026-11"
     },
     {
@@ -44,7 +44,7 @@
       "tipos": [
         "decimal128(18, 2)"
       ],
-      "periodo_inicio": "2015-01",
+      "periodo_inicio": "2005-01",
       "periodo_fim": "2026-11"
     },
     {
@@ -56,5 +56,5 @@
       "periodo_fim": "2026-11"
     }
   ],
-  "arquivos": 3
+  "arquivos": 6
 }

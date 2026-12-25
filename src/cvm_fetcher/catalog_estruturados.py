@@ -30,6 +30,9 @@ _FIP_TRIM_START = 2010
 # o ano corrente geraria URLs com HTTP 404 permanente.
 _FIP_TRIM_END = 2023
 _FIP_QUADRIM_START = 2024
+# O informe mensal do FIDC de 2013 a 2024 vem em ZIPs anuais na subpasta ``HIST/``
+# (a pasta mensal começa em 2025-01). Partição só por ``ano``, em grupo próprio.
+_FIDC_HIST = (2013, 2024)
 
 
 @functools.cache
@@ -82,6 +85,16 @@ def _entries_for(today: dt.date) -> dict[str, list[DatasetEntry]]:
         description="Informe mensal dos fundos de direitos creditórios.",
     )
 
+    _FIDC_INF_MENSAL_HIST: list[DatasetEntry] = annual_datasets(
+        "fidc-inf-mensal-historico",
+        slug="fidc-inf-mensal-historico",
+        path_pattern="FIDC/DOC/INF_MENSAL/DADOS/HIST/inf_mensal_fidc_{year}.zip",
+        start_year=_FIDC_HIST[0],
+        end_year=_FIDC_HIST[1],
+        pending_grace_days=None,
+        description="Informe mensal dos FIDC, arquivos anuais de 2013 a 2024.",
+    )
+
     _FIAGRO_INF_MENSAL: list[DatasetEntry] = monthly_datasets(
         "fiagro-inf-mensal",
         slug="inf_mensal_fiagro",
@@ -119,6 +132,7 @@ def _entries_for(today: dt.date) -> dict[str, list[DatasetEntry]]:
         "fii-inf-anual": _FII_INF_ANUAL,
         "fii-dfin": _FII_DFIN,
         "fidc-inf-mensal": _FIDC_INF_MENSAL,
+        "fidc-inf-mensal-historico": _FIDC_INF_MENSAL_HIST,
         "fiagro-inf-mensal": _FIAGRO_INF_MENSAL,
         "fip-inf": [*dict.fromkeys(_FIP_TRIM + _FIP_QUADRIM)],
     }
@@ -159,6 +173,16 @@ GROUPS: dict[str, GroupInfo] = {
         description="Informe mensal dos fundos de direitos creditórios.",
         macro=macro,
         partition="monthly",
+    ),
+    "fidc-inf-mensal-historico": GroupInfo(
+        id="fidc-inf-mensal-historico",
+        name="Informe Mensal de FIDC, histórico anual",
+        description=(
+            "Informe mensal dos fundos de direitos creditórios, arquivos anuais "
+            "de 2013 a 2024 (anteriores ao mensal de 2025)."
+        ),
+        macro=macro,
+        partition="annual",
     ),
     "fiagro-inf-mensal": GroupInfo(
         id="fiagro-inf-mensal",

@@ -5,14 +5,14 @@ ecossistema Quantilica.
 
 Consome o espelho determinístico `https://dados.cvm.gov.br/dados/` (Nginx
 auto-index) — sem dependência da API CKAN em tempo de sincronização — e cobre
-31 grupos de conjuntos de dados (36 séries de arquivos) organizados em 5 macro-domínios (macro-aliases):
+36 grupos de conjuntos de dados (41 séries de arquivos) organizados em 5 macro-domínios (macro-aliases):
 
 | Macro-alias | Conteúdo |
 |---|---|
 | `cadastros` | Cias abertas, fundos de investimento (ICVM 555 / RCVM 175), intermediários, auditores, agentes autônomos, consultores, administradores de carteira e agentes fiduciários |
 | `cias` | Demonstrações Financeiras Padronizadas (DFP), Informações Trimestrais (ITR), FRE, FCA, IPE e CGVN |
-| `fundos` | Informe diário, CDA (carteiras; mensal desde 2023 e anual em 2021 e 2022), extratos, lâminas, perfil mensal, balancetes e controle de entregas |
-| `estruturados` | FII, FIDC, FIAGRO e FIP |
+| `fundos` | Informe diário (mensal desde 2021 e anual de 2000 a 2020), CDA (carteiras; mensal desde 2023 e anual de 2005 a 2022), extratos (anuais e o vigente), lâminas (desde 2014), perfil mensal, balancetes (desde 2005) e controle de entregas (anuais de 2021 a 2024 e mensais desde 2025) |
+| `estruturados` | FII, FIDC (mensal desde 2025 e anual de 2013 a 2024), FIAGRO e FIP |
 | `ofertas` | Ofertas públicas de distribuição e securitização (CRI/CRA) |
 
 ## Instalação
@@ -72,7 +72,7 @@ origem e data de coleta (`DownloadManifest` de `quantilica-core`).
 
 ## Lake tipado (contrato de colunas)
 
-Com o extra `analysis`, `cvm-fetcher convert` grava Parquet **tipado** (`quantilica.schema_version` 2). Cada um dos 32 datasets tem um contrato de colunas, o arquivo `contratos/<dataset_id>.columns.toml` empacotado com o fetcher, que é a fonte única de nomes e tipos: o nome da coluna no lake (por extenso, sem os prefixos crípticos da fonte: `CD_CVM` vira `codigo_cvm`, `DT_COMPTC` vira `data_competencia`, `VL_PATRIM_LIQ` vira `valor_patrimonio_liquido`), o cabeçalho (ou os cabeçalhos, quando a CVM renomeou a coluna entre eras) no CSV, o tipo, o formato da data, os marcadores que viram nulo, a descrição e a unidade que alimentam a documentação. O conversor o lê por `cvm_fetcher.lake.contrato(dataset_id)` e o aplica ao CSV lido como texto; o rodapé de cada Parquet registra `quantilica.schema_version`, `quantilica.contract.version` e a contagem de valores que viraram nulo por falha de conversão (`quantilica.cast_nulls`).
+Com o extra `analysis`, `cvm-fetcher convert` grava Parquet **tipado** (`quantilica.schema_version` 2). Cada um dos 36 datasets tem um contrato de colunas, o arquivo `contratos/<dataset_id>.columns.toml` empacotado com o fetcher, que é a fonte única de nomes e tipos: o nome da coluna no lake (por extenso, sem os prefixos crípticos da fonte: `CD_CVM` vira `codigo_cvm`, `DT_COMPTC` vira `data_competencia`, `VL_PATRIM_LIQ` vira `valor_patrimonio_liquido`), o cabeçalho (ou os cabeçalhos, quando a CVM renomeou a coluna entre eras) no CSV, o tipo, o formato da data, os marcadores que viram nulo, a descrição e a unidade que alimentam a documentação. O conversor o lê por `cvm_fetcher.lake.contrato(dataset_id)` e o aplica ao CSV lido como texto; o rodapé de cada Parquet registra `quantilica.schema_version`, `quantilica.contract.version` e a contagem de valores que viraram nulo por falha de conversão (`quantilica.cast_nulls`).
 
 - Um dataset reúne várias tabelas (um CSV por tabela dentro do ZIP). O contrato é a **união** das colunas das tabelas, e o Parquet de cada tabela traz todas: as que a tabela não tem ficam nulas e são listadas em `quantilica.missing_columns`. A descrição de cada coluna diz em que tabelas ela existe.
 - Datas viram `date` (`AAAA-MM-DD`), valores monetários e quantidades com casas decimais viram `decimal(p,s)` (o valor da fonte, sem aplicar a escala: `cia-dfp` e `cia-itr` trazem `escala_moeda` `MIL` ou `UNIDADE`), taxas e percentuais viram `float64`, sinalizadores `S`/`N` viram `bool`, e códigos e identificadores (CNPJ, CPF, CEP, telefone, ISIN, código CVM) ficam texto. CNPJ, CPF e CEP saem **só com dígitos** (`limpeza = "digitos"` no contrato, com `tamanho` 14, 11 e 8; o zero à esquerda que a fonte perde é reposto) nas colunas consistentes; as colunas que misturam CPF, CNPJ e texto (`cpf_cnpj_*`, cedentes e devedores de securitização, prestadores do FII anual) ficam **como a fonte publica**.
