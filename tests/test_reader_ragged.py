@@ -17,15 +17,16 @@ from quantilica.analytics.lake import check_dataset, scan_dataset  # noqa: E402
 from cvm_fetcher.lake import SOURCE_ID, converter  # noqa: E402
 from cvm_fetcher.reader import read_csv_smart  # noqa: E402
 
-# Recorte real de inf_mensal_cra_cedente_devedor_2026.csv (CVM, CRA): o campo CNPJ
-# é texto livre e uma linha traz "; " no meio dele.
+# Recorte de inf_mensal_cra_cedente_devedor_2026.csv (CVM, CRA): o campo CNPJ
+# é texto livre e uma linha traz "; " no meio dele. O documento do cedente foi
+# trocado por um valor sintético de mesma forma (11 dígitos, espaço, 22 dígitos).
 CEDENTE_DEVEDOR = (
     "CNPJ_Emissora;Codigo_Identificacao_Certificado;Data_Referencia;Versao;Tipo;"
     "CNPJ;Percentual\r\n"
     "02.773.542/0001-22;BRRBRACRA1Z6;2026-04-01;1;Devedor;"
     "Assembleia publicada em 06042026, 13042026, 170420;1.00000000000000000000\r\n"
     "02.773.542/0001-22;BRRBRACRA1Z6;2026-05-01;1;Cedente;"
-    "93071116934 0058907599303461921963;1.00000000000000000000\r\n"
+    "12345678900 0000000000000000000001;1.00000000000000000000\r\n"
     "02.773.542/0001-22;BRRBRACRA1Z6;2026-05-01;1;Devedor;"
     "Ata da Assembleia (27052026, 04052026); Sumário da;1.00000000000000000000\r\n"
     "02.773.542/0001-22;BRRBRACRA1Z6;2026-06-01;1;Cedente;"
@@ -54,7 +55,7 @@ def test_ponto_e_virgula_no_texto_volta_para_a_coluna(
     assert df.height == 4  # nenhuma linha descartada
     assert df["CNPJ"].to_list() == [
         "Assembleia publicada em 06042026, 13042026, 170420",
-        "93071116934 0058907599303461921963",
+        "12345678900 0000000000000000000001",
         "Ata da Assembleia (27052026, 04052026); Sumário da",
         "12.345.678/0001-95",
     ]
