@@ -104,6 +104,10 @@ uv run ruff format --check cvm-fetcher/
 
 O que cada dataset contém, de onde vem, como chega ao lake e os cuidados de uso: [docs/README.md](docs/README.md).
 
+### Dado pessoal
+
+Alguns conjuntos trazem dado pessoal que a própria CVM publica: nomes de pessoas físicas (administradores, diretores, sócios, responsáveis, acusados e interessados em processos), e-mail, telefone e, em casos pontuais, CPF. O fetcher e a conversão para o lake **espelham a fonte como ela é, sem mascarar nem remover** esses campos. As colunas de cada dataset que têm dado pessoal estão listadas no campo `dados_pessoais` da ficha em `docs/datasets/<dataset>.md`; quem reutiliza os dados responde pelo tratamento adequado deles (por exemplo, nos termos da LGPD).
+
 ## Licença
 
 MIT — consulte [LICENSE](LICENSE).
