@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 import os
 import shutil
 import zipfile
 from pathlib import Path
 from typing import Any
 
+import typer
 from quantilica.cli.sdk import FetcherApp, make_resolve_groups
+from quantilica.cli.ui import get_console
 from quantilica.core.exceptions import EmptyPayloadError
 from quantilica.core.registry import FetcherInfo
 from quantilica.core.sync import FreshnessPolicy
@@ -21,6 +24,14 @@ from .storage import DataRepository
 from .zips import zip_sem_arquivos
 
 __all__ = ["app", "fetcher", "path_builder", "resolve_groups"]
+
+console = get_console()
+
+
+def _out(text: str) -> None:
+    """Imprime texto literal no console Rich compartilhado (sem markup/quebra)."""
+    console.print(text, markup=False, highlight=False, emoji=False, soft_wrap=True)
+
 
 # Resolver canônico — make_resolve_groups espera alias -> lista de ids canônicos.
 resolve_groups = make_resolve_groups(
@@ -198,5 +209,44 @@ def convert(
     return lake.converter.convert(input_dir, lake_dir, datasets=dataset, force=force)
 
 
+def discover_cmd(
+    as_json: bool = typer.Option(False, "--json", help="Saída em JSON"),
+    fail_on_change: bool = typer.Option(
+        False, "--fail-on-change", help="Sai com código 1 se houver novidade"
+    ),
+) -> None:
+    """Detecta diretórios e arquivos novos da CVM que o catálogo não conhece."""
+    from .discover import DiscoverError, discover
+
+    try:
+        report = discover()
+    except DiscoverError as exc:
+        _out(f"Não consegui ler o índice da CVM: {exc}")
+        raise typer.Exit(2) from None
+    except Exception as exc:  # noqa: BLE001 - qualquer falha é erro, nunca "sem novidades"
+        _out(f"Não consegui ler o índice da CVM: {type(exc).__name__}: {exc}")
+        raise typer.Exit(2) from None
+    if as_json:
+        _out(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
+    else:
+        _out(f"{report.known} arquivo(s) da fonte já estão no catálogo.")
+        for path in report.new_dirs:
+            _out(f"DIRETÓRIO NOVO {path}")
+        for item in report.new_files:
+            _out(f"ARQUIVO NOVO   {item['dir']}{item['file']}")
+        for item in report.missing_files:
+            _out(
+                f"SUMIU          {item['dir']}{item['file']} "
+                f"({item['group']}: o catálogo baixa e a pasta não lista)"
+            )
+        for path in report.missing_dirs:
+            _out(f"PASTA SUMIU    {path}")
+        if not report.has_changes:
+            _out("Sem novidades em relação ao catálogo.")
+    if fail_on_change and report.has_changes:
+        raise typer.Exit(1)
+
+
+fetcher.attach_command(discover_cmd, name="discover")
 fetcher.command_convert(convert)
 fetcher.command_pipeline(convert)

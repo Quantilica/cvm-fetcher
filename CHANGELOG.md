@@ -7,6 +7,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- **`quantilica cvm discover [--json] [--fail-on-change]`** (`cvm_fetcher.discover.discover()`): descoberta só de leitura, para o job semanal de descoberta. Não baixa dado, não altera o catálogo e não grava nada. Desce pelo índice Nginx do portal (`dados.cvm.gov.br/dados/`) seguindo a árvore que o catálogo conhece, um GET por pasta (raiz, cada nível e as pastas `DADOS`; cerca de 90 requisições), e relata `new_dirs` (diretório que o catálogo não conhece: domínio novo na raiz, produto novo em `DOC/` ou `CAD/`, subpasta `HIST`), `new_files` (arquivo de uma pasta `DADOS` do catálogo que nenhuma entrada cobre), `missing_files` (entrada do catálogo que a pasta já não lista; as `pending_publication` ficam de fora) e `missing_dirs` (pasta do catálogo que sumiu). As pastas `META` e `Temp` são ignoradas por desenho. `known` é o número de arquivos da fonte que o catálogo já tem (o job trata `known` = 0 como falha). Falha de leitura nunca vira "sem novidades": fonte fora do ar, bloqueio (401, 403, 429), raiz inexistente e resposta que não é um índice de diretório levantam `DiscoverError` com `kind` (`indisponivel`, `bloqueado`, `nao_encontrada`, `layout`), e o comando sai 2 com a causa.
+
 ## [0.8.3] - 2026-12-22
 
 ### Corrigido

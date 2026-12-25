@@ -50,6 +50,11 @@ cvm-fetcher sync cadastros
 # --lake (alias -o/--output) usa por padrão QUANTILICA_LAKE_DIR (~/.local/share/quantilica/lake)
 # e grava em <lake>/cvm/<grupo>/[ano=.../][mes=.../]<arquivo>.parquet
 cvm-fetcher convert -i /data/cvm --lake /data/lake
+
+# Descobrir diretórios e arquivos que a CVM publica e o catálogo não conhece
+# (só lê o índice do portal; sai 2 se não puder lê-lo)
+cvm-fetcher discover
+cvm-fetcher discover --json --fail-on-change
 ```
 
 Comandos equivalentes via CLI do ecossistema: `quantilica cvm <comando> ...`.
