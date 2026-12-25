@@ -1,0 +1,132 @@
+# Contrato de colunas do dataset cvm/crowdfunding-cad.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "crowdfunding-cad"
+contract_version = 1
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ"]
+tipo = "string"
+limpeza = "alfanumerico"
+tamanho = 14
+minimo = 11
+chave_cruzamento = true
+descricao = "Cadastro Nacional de Pessoas Jurídicas. CNPJ da entidade a que o registro se refere, sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`."
+
+[[coluna]]
+nome = "denominacao_social"
+nome_na_fonte = ["DENOM_SOCIAL"]
+tipo = "string"
+descricao = "Denominação Social. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "denominacao_comercial"
+nome_na_fonte = ["DENOM_COMERC"]
+tipo = "string"
+descricao = "Denominação Comercial. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "data_registro"
+nome_na_fonte = ["DT_REG"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de registro. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["SIT"]
+tipo = "string"
+descricao = "Situação. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "data_inicio_situacao"
+nome_na_fonte = ["DT_INI_SIT"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data início da situação. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "site_web"
+nome_na_fonte = ["WEBSITE"]
+tipo = "string"
+descricao = "Website. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "email"
+nome_na_fonte = ["EMAIL"]
+tipo = "string"
+descricao = "Endereço de e-mail. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "tipo_endereco"
+nome_na_fonte = ["TP_ENDER"]
+tipo = "string"
+descricao = "Tipo de endereço. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "logradouro"
+nome_na_fonte = ["LOGRADOURO"]
+tipo = "string"
+descricao = "Logradouro. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "complemento"
+nome_na_fonte = ["COMPL"]
+tipo = "string"
+descricao = "Complemento de endereço. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "bairro"
+nome_na_fonte = ["BAIRRO"]
+tipo = "string"
+descricao = "Bairro. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["MUN"]
+tipo = "string"
+descricao = "Nome do município. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Unidade da Federação. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "cep"
+nome_na_fonte = ["CEP"]
+tipo = "string"
+limpeza = "digitos"
+tamanho = 8
+minimo = 7
+max_invalid_frac = 0.02
+descricao = "CEP do endereço, só dígitos, com 8 posições: a CVM não completa os zeros à esquerda (um CEP que começa por 0 vem com 7 dígitos), e o conversor os repõe. Com menos de 7 dígitos (erro de digitação na fonte) vira nulo e conta em `quantilica.cast_nulls`. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "ddd_telefone"
+nome_na_fonte = ["DDD"]
+tipo = "string"
+descricao = "Código DDD. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "telefone"
+nome_na_fonte = ["TEL"]
+tipo = "string"
+descricao = "Telefone. Só na tabela cad_crowdfunding."
+
+[[coluna]]
+nome = "nome_administrador_responsavel"
+nome_na_fonte = ["ADM_RESP"]
+tipo = "string"
+descricao = "Nome do Administrador Responsável. Só na tabela cad_crowdfunding_adm_resp."
+
+[[coluna]]
+nome = "nome_socio"
+nome_na_fonte = ["SOCIO"]
+tipo = "string"
+descricao = "Nome do Associado. Só na tabela cad_crowdfunding_socios."

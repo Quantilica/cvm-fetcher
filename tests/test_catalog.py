@@ -50,6 +50,15 @@ _EXPECTED_GROUPS = {
     "consultor-cad",
     "adm-cart-cad",
     "agente-fiduc-cad",
+    "adm-fii-cad",
+    "ato-declr-intermed",
+    "cadastro-registro",
+    "cia-estrang-cad",
+    "cia-incent-cad",
+    "coord-oferta-cad",
+    "crowdfunding-cad",
+    "emissor-cepac-cad",
+    "invnr-cad",
     # cias
     "cia-dfp",
     "cia-itr",
@@ -260,7 +269,15 @@ def test_static_urls_deterministic() -> None:
             "oferta_distribuicao.zip"
         ),
     }
-    for entry in list_datasets("cadastros") + list_datasets("oferta"):
+    # os cadastros novos têm ``id`` igual ao grupo (norma de identificadores) e têm
+    # teste próprio (``test_cadastros_novos_sao_estaticos_e_seguem_a_norma``)
+    antigos = [
+        e
+        for e in list_datasets("cadastros") + list_datasets("oferta")
+        if e.id in expected
+    ]
+    assert len(antigos) == len(expected)
+    for entry in antigos:
         assert entry.url == expected[entry.id], (
             f"URL divergente para {entry.id}: {entry.url}"
         )
@@ -512,3 +529,32 @@ def test_securit_ots_entra_no_macro_alias_de_ofertas() -> None:
         "SECURIT/DOC/INF_MENSAL_OTS/DADOS/inf_mensal_ots_2023.zip"
     )
     assert "securit-ots" in MACRO_ALIASES["ofertas"]
+
+
+@pytest.mark.parametrize(
+    ("grupo", "caminho"),
+    [
+        ("adm-fii-cad", "ADM_FII/CAD/DADOS/cad_adm_fii.csv"),
+        ("ato-declr-intermed", "ATO_DECLR/INTERMED/DADOS/ato_declr.csv"),
+        ("cadastro-registro", "CADASTRO/DADOS/registro_cadastro.csv"),
+        ("cia-estrang-cad", "CIA_ESTRANG/CAD/DADOS/cad_cia_estrang.csv"),
+        ("cia-incent-cad", "CIA_INCENT/CAD/DADOS/cad_cia_incent.csv"),
+        ("coord-oferta-cad", "COORD_OFERTA/CAD/DADOS/cad_coord_oferta.zip"),
+        ("crowdfunding-cad", "CROWDFUNDING/CAD/DADOS/cad_crowdfunding.zip"),
+        ("emissor-cepac-cad", "EMISSOR_CEPAC/CAD/DADOS/cad_emissor_cepac.csv"),
+        ("invnr-cad", "INVNR/CAD/DADOS/cad_invnr_repres.zip"),
+    ],
+)
+def test_cadastros_novos_sao_estaticos_e_seguem_a_norma(
+    grupo: str, caminho: str, tmp_path: Path
+) -> None:
+    (entrada,) = list_canonical_datasets(grupo)
+    assert entrada.url == f"{CVM_BASE_URL}/{caminho}"
+    assert entrada.partition == "static" and entrada.id == grupo
+    assert GROUPS[grupo].macro == "cadastros" and grupo in MACRO_ALIASES["cadastros"]
+    from cvm_fetcher.storage import DataRepository
+
+    destino = DataRepository(tmp_path).path_for_entry(entrada.to_dict())
+    assert destino.parent.name == grupo and destino.name.startswith(f"{grupo}@")
+    identifiers = pytest.importorskip("quantilica.core.identifiers")
+    assert identifiers.check_dataset_id(grupo, source_id="cvm") == []

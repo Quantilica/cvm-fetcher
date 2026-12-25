@@ -1,0 +1,51 @@
+{
+  "fonte": "cvm",
+  "dataset": "ato-declr-intermed",
+  "gerado_em": "2026-12-25T11:52:31+00:00",
+  "particoes": [],
+  "colunas": [
+    {
+      "nome": "numero_ato_declaratorio",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_ato_declaratorio",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "denominacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_publicacao_dou",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "documento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "link_download",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "observacao",
+      "tipos": [
+        "string"
+      ]
+    }
+  ],
+  "arquivos": 1
+}

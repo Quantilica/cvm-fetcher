@@ -2,18 +2,27 @@
 
 O `cvm-fetcher` coleta os dados abertos da Comissão de Valores Mobiliários (CVM), o regulador do mercado de capitais brasileiro, e os converte para o lake em Parquet particionado por ano (e mês, quando o nome do arquivo traz o hífen). Os dados cobrem os cadastros de participantes do mercado, as companhias abertas (demonstrações financeiras, formulários e documentos), os fundos de investimento (cadastro, informe diário, carteiras, balancetes), os fundos estruturados (FIAGRO, FIDC, FII, FIP), as ofertas públicas e a securitização.
 
-O fetcher declara **41 datasets**, um por conjunto de dados do portal; muitos reúnem várias tabelas (um CSV por tabela dentro de cada ZIP).
+O fetcher declara **50 datasets**, um por conjunto de dados do portal; muitos reúnem várias tabelas (um CSV por tabela dentro de cada ZIP).
 
 ## Cadastros de participantes do mercado
 
 | Dataset | O que é | Arquivos no catálogo | Página |
 |---|---|---|---|
 | `adm-cart-cad` | Cadastro dos administradores de carteira de valores mobiliários registrados na CVM: pessoas físicas e jurídicas, com diretores, responsáveis e sócios | 1 | [adm-cart-cad](datasets/adm-cart-cad.md) |
+| `adm-fii-cad` | Cadastro dos administradores de Fundos de Investimento Imobiliário (FII) registrados na CVM: situação, datas e endereço de contato | 1 | [adm-fii-cad](datasets/adm-fii-cad.md) |
 | `agente-auton-cad` | Cadastro dos agentes autônomos de investimento registrados na CVM, em duas tabelas: pessoas físicas e pessoas jurídicas | 1 | [agente-auton-cad](datasets/agente-auton-cad.md) |
 | `agente-fiduc-cad` | Cadastro dos agentes fiduciários registrados na CVM (Resolução CVM 17), em duas tabelas: pessoas físicas e pessoas jurídicas | 1 | [agente-fiduc-cad](datasets/agente-fiduc-cad.md) |
+| `ato-declr-intermed` | Atos declaratórios da CVM contra a intermediação irregular de valores mobiliários: o ato, a pessoa (física ou jurídica) a que se refere, a publicação no DOU e o link do documento | 1 | [ato-declr-intermed](datasets/ato-declr-intermed.md) |
 | `auditor-cad` | Cadastro dos auditores independentes registrados na CVM, em duas tabelas: pessoas físicas e pessoas jurídicas | 1 | [auditor-cad](datasets/auditor-cad.md) |
+| `cadastro-registro` | Cadastro geral das pessoas da CVM, reguladas ou não (219.645 registros): tipo de registro, tipo de pessoa, denominação, documento, código CVM, situação e datas | 1 | [cadastro-registro](datasets/cadastro-registro.md) |
+| `cia-estrang-cad` | Cadastro das companhias estrangeiras com registro na CVM: país de origem, situação, categoria, endereço no exterior, responsável e auditor | 1 | [cia-estrang-cad](datasets/cia-estrang-cad.md) |
+| `cia-incent-cad` | Cadastro das companhias incentivadas, registradas ou não: situação, setor, controle, endereço, responsável e auditor | 1 | [cia-incent-cad](datasets/cia-incent-cad.md) |
 | `consultor-cad` | Cadastro dos consultores de valores mobiliários registrados na CVM: pessoas físicas e jurídicas, com diretores, responsáveis e sócios | 1 | [consultor-cad](datasets/consultor-cad.md) |
+| `coord-oferta-cad` | Cadastro dos coordenadores de ofertas de valores mobiliários, em duas tabelas: o coordenador e seus responsáveis | 1 | [coord-oferta-cad](datasets/coord-oferta-cad.md) |
+| `crowdfunding-cad` | Cadastro das plataformas de crowdfunding de investimento, em três tabelas: a plataforma, os administradores responsáveis e os sócios | 1 | [crowdfunding-cad](datasets/crowdfunding-cad.md) |
+| `emissor-cepac-cad` | Cadastro dos emissores de certificados de potencial adicional de construção (CEPAC) | 1 | [emissor-cepac-cad](datasets/emissor-cepac-cad.md) |
 | `intermed-cad` | Cadastro dos participantes intermediários (corretoras, distribuidoras e demais intermediários financeiros) com o responsável por cada um | 1 | [intermed-cad](datasets/intermed-cad.md) |
+| `invnr-cad` | Cadastro dos representantes de investidores não residentes, em duas tabelas: pessoas físicas (só o nome) e pessoas jurídicas | 1 | [invnr-cad](datasets/invnr-cad.md) |
 
 ## Companhias abertas
 

@@ -1,0 +1,166 @@
+# Contrato de colunas do dataset cvm/invnr-cad.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "invnr-cad"
+contract_version = 1
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome"
+nome_na_fonte = ["NOME"]
+tipo = "string"
+descricao = "Nome da Pessoa Física. Só na tabela cad_invnr_repres_pf."
+
+[[coluna]]
+nome = "data_registro"
+nome_na_fonte = ["DT_REG"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de registro."
+
+[[coluna]]
+nome = "data_cancelamento"
+nome_na_fonte = ["DT_CANCEL"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de cancelamento."
+
+[[coluna]]
+nome = "motivo_cancelamento"
+nome_na_fonte = ["MOTIVO_CANCEL"]
+tipo = "string"
+descricao = "Motivo de cancelamento."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["SIT"]
+tipo = "string"
+descricao = "Situação."
+
+[[coluna]]
+nome = "data_inicio_situacao"
+nome_na_fonte = ["DT_INI_SIT"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data início da situação."
+
+[[coluna]]
+nome = "cnpj"
+nome_na_fonte = ["CNPJ"]
+tipo = "string"
+limpeza = "alfanumerico"
+tamanho = 14
+minimo = 11
+chave_cruzamento = true
+descricao = "Cadastro Nacional de Pessoas Jurídicas. CNPJ da entidade a que o registro se refere, sem máscara, com 14 posições (a fonte publica a máscara NN.NNN.NNN/NNNN-NN, que o conversor remove). Aceita letras (o CNPJ alfanumérico da Receita Federal), em maiúsculas; de 11 a 13 dígitos repõe o zero à esquerda e com menos de 11 caracteres vira nulo e conta em `quantilica.cast_nulls`. Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "denominacao_social"
+nome_na_fonte = ["DENOM_SOCIAL"]
+tipo = "string"
+descricao = "Denominação Social. Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "denominacao_comercial"
+nome_na_fonte = ["DENOM_COMERC"]
+tipo = "string"
+descricao = "Denominação Comercial. Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "controle_acionario"
+nome_na_fonte = ["CONTROLE_ACIONARIO"]
+tipo = "string"
+descricao = "Controle Acionário. Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "tipo_endereco"
+nome_na_fonte = ["TP_ENDER"]
+tipo = "string"
+descricao = "Tipo de endereço. Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "logradouro"
+nome_na_fonte = ["LOGRADOURO"]
+tipo = "string"
+descricao = "Logradouro. Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "complemento"
+nome_na_fonte = ["COMPL"]
+tipo = "string"
+descricao = "Complemento de endereço. Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "bairro"
+nome_na_fonte = ["BAIRRO"]
+tipo = "string"
+descricao = "Bairro. Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["MUN"]
+tipo = "string"
+descricao = "Nome do município. Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Unidade da Federação. Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "cep"
+nome_na_fonte = ["CEP"]
+tipo = "string"
+limpeza = "digitos"
+tamanho = 8
+minimo = 7
+max_invalid_frac = 0.02
+descricao = "CEP do endereço, só dígitos, com 8 posições: a CVM não completa os zeros à esquerda (um CEP que começa por 0 vem com 7 dígitos), e o conversor os repõe. Com menos de 7 dígitos (erro de digitação na fonte) vira nulo e conta em `quantilica.cast_nulls`. Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "ddd_telefone"
+nome_na_fonte = ["DDD_TEL"]
+tipo = "string"
+descricao = "Código de DDD (Telefone). Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "telefone"
+nome_na_fonte = ["TEL"]
+tipo = "string"
+descricao = "Telefone. Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "ddd_fax"
+nome_na_fonte = ["DDD_FAX"]
+tipo = "string"
+descricao = "Código de DDD (FAX). Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "fax"
+nome_na_fonte = ["FAX"]
+tipo = "string"
+descricao = "FAX. Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "valor_patrimonio_liquido"
+nome_na_fonte = ["VL_PATRIM_LIQ"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+descricao = "Valor do patrimônio líquido. Só na tabela cad_invnr_repres_pj."
+unidade = "R$"
+
+[[coluna]]
+nome = "data_patrimonio_liquido"
+nome_na_fonte = ["DT_PATRIM_LIQ"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do patrimônio líquido. Só na tabela cad_invnr_repres_pj."
+
+[[coluna]]
+nome = "email"
+nome_na_fonte = ["EMAIL"]
+tipo = "string"
+descricao = "Endereço de e-mail. Só na tabela cad_invnr_repres_pj."

@@ -1,0 +1,106 @@
+# Contrato de colunas do dataset cvm/cadastro-registro.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "cadastro-registro"
+contract_version = 1
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_registro"
+nome_na_fonte = ["Tipo_Registro"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tipo registro."
+
+[[coluna]]
+nome = "tipo_pessoa"
+nome_na_fonte = ["Tipo_Pessoa"]
+tipo = "string"
+descricao = "Tipo de pessoa."
+
+[[coluna]]
+nome = "denominacao_social"
+nome_na_fonte = ["Denominacao_Social"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: denominação social."
+
+[[coluna]]
+nome = "tipo_documento"
+nome_na_fonte = ["Tipo_Documento"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: tipo documento."
+
+[[coluna]]
+nome = "documento"
+nome_na_fonte = ["Documento"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: documento."
+
+[[coluna]]
+nome = "codigo_cvm"
+nome_na_fonte = ["Codigo_CVM"]
+tipo = "string"
+descricao = "Código CVM."
+
+[[coluna]]
+nome = "data_registro"
+nome_na_fonte = ["Data_Registro"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data registro."
+
+[[coluna]]
+nome = "situacao_sistema"
+nome_na_fonte = ["Situacao_Sistema"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: situação sistema."
+
+[[coluna]]
+nome = "data_inicio_situacao_sistema"
+nome_na_fonte = ["Data_Inicio_Situacao_Sistema"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data início situação sistema."
+
+[[coluna]]
+nome = "suspenso"
+nome_na_fonte = ["Suspenso"]
+tipo = "bool"
+verdadeiro = ["Sim"]
+falso = ["Não"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: suspenso."
+
+[[coluna]]
+nome = "motivo_suspensao"
+nome_na_fonte = ["Motivo_Suspensao"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: motivo suspensão."
+
+[[coluna]]
+nome = "data_suspensao"
+nome_na_fonte = ["Data_Suspensao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data suspensão."
+
+[[coluna]]
+nome = "cancelado"
+nome_na_fonte = ["Cancelado"]
+tipo = "bool"
+verdadeiro = ["Sim"]
+falso = ["Não"]
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: cancelado."
+
+[[coluna]]
+nome = "motivo_cancelamento"
+nome_na_fonte = ["Motivo_Cancelamento"]
+tipo = "string"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: motivo cancelamento."
+
+[[coluna]]
+nome = "data_cancelamento"
+nome_na_fonte = ["Data_Cancelamento"]
+tipo = "date"
+formato = "ymd"
+descricao = "Sem descrição no dicionário da CVM; pelo nome da coluna: data cancelamento."

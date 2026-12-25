@@ -211,6 +211,15 @@ CONTRATOS_NOVOS = frozenset(
         "fi-compl",
         "fi-eventual",
         "securit-ots",
+        "adm-fii-cad",
+        "ato-declr-intermed",
+        "cadastro-registro",
+        "cia-estrang-cad",
+        "cia-incent-cad",
+        "coord-oferta-cad",
+        "crowdfunding-cad",
+        "emissor-cepac-cad",
+        "invnr-cad",
     }
 )
 

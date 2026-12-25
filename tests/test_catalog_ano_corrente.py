@@ -38,8 +38,8 @@ _MODULOS = (
 #: (arquivo único), o extrato vigente (arquivo único) e os históricos anuais de
 #: ``HIST/`` (séries encerradas: o CDA até 2022, o informe diário até 2020, as entregas
 #: até 2024 e o informe mensal de FIDC até 2024; depois delas as séries mensais), o
-#: formulário complementar (série encerrada em 2019-04) e a recompra de ações (arquivo
-#: único).
+#: formulário complementar (série encerrada em 2019-04), a recompra de ações e os
+#: cadastros novos (arquivo único cada).
 SEM_PERIODO_CORRENTE = {
     "cia-cad",
     "fi-cad",
@@ -57,6 +57,15 @@ SEM_PERIODO_CORRENTE = {
     "fidc-inf-mensal-historico",
     "fi-compl",
     "cia-recompra-acoes",
+    "adm-fii-cad",
+    "ato-declr-intermed",
+    "cadastro-registro",
+    "cia-estrang-cad",
+    "cia-incent-cad",
+    "coord-oferta-cad",
+    "crowdfunding-cad",
+    "emissor-cepac-cad",
+    "invnr-cad",
 }
 
 

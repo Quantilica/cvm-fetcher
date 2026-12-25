@@ -1,0 +1,52 @@
+# Contrato de colunas do dataset cvm/ato-declr-intermed.
+# Lido por cvm_fetcher.lake.contrato(); descreve os CSV da CVM (ponto e vírgula, ISO-8859-1 ou UTF-8,
+# datas AAAA-MM-DD, ponto decimal) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "ato-declr-intermed"
+contract_version = 1
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "numero_ato_declaratorio"
+nome_na_fonte = ["Numero_Ato_Declaratorio"]
+tipo = "string"
+descricao = "Número do Ato Declaratório."
+
+[[coluna]]
+nome = "data_ato_declaratorio"
+nome_na_fonte = ["Data_Ato_Declaratorio"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do Ato Declaratório."
+
+[[coluna]]
+nome = "denominacao"
+nome_na_fonte = ["Denominacao"]
+tipo = "string"
+descricao = "Denominação Social."
+
+[[coluna]]
+nome = "data_publicacao_dou"
+nome_na_fonte = ["Data_Publicacao_DOU"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de Publicação no Diário Oficial da União."
+
+[[coluna]]
+nome = "documento"
+nome_na_fonte = ["CNPJ_CPF"]
+tipo = "string"
+descricao = "Número do CNPJ ou CPF."
+
+[[coluna]]
+nome = "link_download"
+nome_na_fonte = ["Link_Download"]
+tipo = "string"
+descricao = "Endereço para download do documento."
+
+[[coluna]]
+nome = "observacao"
+nome_na_fonte = ["Observacao"]
+tipo = "string"
+descricao = "Observação."

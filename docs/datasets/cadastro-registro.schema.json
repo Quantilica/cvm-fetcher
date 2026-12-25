@@ -1,0 +1,99 @@
+{
+  "fonte": "cvm",
+  "dataset": "cadastro-registro",
+  "gerado_em": "2026-12-25T11:52:31+00:00",
+  "particoes": [],
+  "colunas": [
+    {
+      "nome": "tipo_registro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_pessoa",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "denominacao_social",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_documento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "documento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_cvm",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_registro",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "situacao_sistema",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_inicio_situacao_sistema",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "suspenso",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "motivo_suspensao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_suspensao",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "cancelado",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "motivo_cancelamento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_cancelamento",
+      "tipos": [
+        "date32[day]"
+      ]
+    }
+  ],
+  "arquivos": 1
+}
