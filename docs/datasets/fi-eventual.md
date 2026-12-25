@@ -17,7 +17,7 @@ dataset:
   eras:
     - {desde: 2023-12, mudanca: "a CVM passou a publicar `TP_FUNDO_CLASSE`, `CNPJ_FUNDO_CLASSE` e `ID_SUBCLASSE` (RCVM 175) no lugar de `TP_FUNDO` e `CNPJ_FUNDO`; as duas formas são a mesma coluna do lake"}
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Fundos de Investimento: Documentos: Eventuais, DFs e Demonstrativos Trimestrais
@@ -49,7 +49,7 @@ Relação dos documentos eventuais, demonstrações financeiras e demonstrativos
 | Dados pessoais | nenhum |
 | Eras | 2023-12: a CVM passou a publicar `TP_FUNDO_CLASSE`, `CNPJ_FUNDO_CLASSE` e `ID_SUBCLASSE` (RCVM 175) no lugar de `TP_FUNDO` e `CNPJ_FUNDO`; as duas formas são a mesma coluna do lake |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 

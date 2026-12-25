@@ -100,7 +100,7 @@ dataset:
   eras:
     - {desde: 2023-12, mudanca: "a CVM passou a chamar o identificador de `CNPJ_FUNDO_CLASSE` (e `TP_FUNDO` de `TP_FUNDO_CLASSE`) com a RCVM 175; o arquivo vigente já usa os nomes novos"}
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Fundos de Investimento: Documentos: Extrato das Informações, versão vigente
@@ -132,7 +132,7 @@ O extrato mais recente de cada fundo ou classe de fundos de investimento, em um 
 | Dados pessoais | nenhum |
 | Eras | 2023-12: a CVM passou a chamar o identificador de `CNPJ_FUNDO_CLASSE` (e `TP_FUNDO` de `TP_FUNDO_CLASSE`) com a RCVM 175; o arquivo vigente já usa os nomes novos |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 

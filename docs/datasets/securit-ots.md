@@ -147,7 +147,7 @@ dataset:
   eras:
     - {desde: 2023-06, mudanca: "primeiros informes de outros títulos de securitização (Suplemento G da Resolução CVM 60); o arquivo de 2023 começa em 2023-06-30"}
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Securitizadoras: Documentos: Informe Mensal de Outros Títulos de Securitização
@@ -179,7 +179,7 @@ Informe mensal das emissões de securitização de outros títulos (Suplemento G
 | Dados pessoais | `documento_cedente_devedor` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
 | Eras | 2023-06: primeiros informes de outros títulos de securitização (Suplemento G da Resolução CVM 60); o arquivo de 2023 começa em 2023-06-30 |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 

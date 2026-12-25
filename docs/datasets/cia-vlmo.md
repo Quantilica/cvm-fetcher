@@ -22,7 +22,7 @@ dataset:
   eras:
     - {desde: 2019-01, mudanca: "o arquivo de 2018 tem só os documentos de 2018-12 (415 documentos e 3.616 movimentações); a coleta mensal vale desde 2019-01"}
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Cias Abertas: Documentos: Valores Mobiliários Negociados e Detidos (VLMO)
@@ -54,7 +54,7 @@ Valores mobiliários da companhia negociados e detidos por seus administradores,
 | Dados pessoais | nenhum |
 | Eras | 2019-01: o arquivo de 2018 tem só os documentos de 2018-12 (415 documentos e 3.616 movimentações); a coleta mensal vale desde 2019-01 |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 

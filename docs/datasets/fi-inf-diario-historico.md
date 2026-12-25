@@ -25,7 +25,7 @@ dataset:
     - {desde: 2000-01, mudanca: "arquivos de 2000 a 2004 trazem o tipo do fundo (`TP_FUNDO`); de 2005 a 2018 a coluna não existe"}
     - {desde: 2019-01, mudanca: "parte dos arquivos de 2019 e todos a partir de 2020-04 voltam a ter o tipo do fundo (`TP_FUNDO`)"}
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Fundos de Investimento: Documentos: Informe Diário, histórico anual
@@ -57,7 +57,7 @@ Informe diário dos fundos de investimento nos arquivos anuais que a CVM publica
 | Dados pessoais | nenhum |
 | Eras | 2000-01: arquivos de 2000 a 2004 trazem o tipo do fundo (`TP_FUNDO`); de 2005 a 2018 a coluna não existe; 2019-01: parte dos arquivos de 2019 e todos a partir de 2020-04 voltam a ter o tipo do fundo (`TP_FUNDO`) |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 

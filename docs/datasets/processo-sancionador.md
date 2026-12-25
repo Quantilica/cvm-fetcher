@@ -19,7 +19,7 @@ dataset:
     - {coluna: ementa, categoria: "texto livre que pode citar nomes de pessoas físicas"}
   eras: []
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Processos Sancionadores
@@ -51,7 +51,7 @@ Processos Administrativos Sancionadores (PAS) da CVM registrados no Sistema Sanc
 | Dados pessoais | `nome_acusado` (nome de pessoa física ou denominação de pessoa jurídica (acusado ou interessado em processo)); `objeto` (texto livre que pode citar nomes de pessoas físicas); `ementa` (texto livre que pode citar nomes de pessoas físicas) |
 | Eras | nenhuma |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 

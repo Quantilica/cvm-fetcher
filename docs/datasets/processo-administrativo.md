@@ -17,7 +17,7 @@ dataset:
     - {coluna: nome_interessado, categoria: "nome de pessoa física ou denominação de pessoa jurídica (acusado ou interessado em processo)"}
   eras: []
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Processos Administrativos
@@ -49,7 +49,7 @@ Processos administrativos instaurados na CVM e cadastrados no Sistema SEI! com n
 | Dados pessoais | `nome_interessado` (nome de pessoa física ou denominação de pessoa jurídica (acusado ou interessado em processo)) |
 | Eras | nenhuma |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 

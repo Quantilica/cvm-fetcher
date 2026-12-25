@@ -18,7 +18,7 @@ dataset:
     - {coluna: denominacao, categoria: "nome de pessoa física ou denominação social de pessoa jurídica"}
   eras: []
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Atos Declaratórios de Intermediação
@@ -50,7 +50,7 @@ Atos declaratórios que a CVM emite, por meio da Superintendência de Relações
 | Dados pessoais | `documento` (CPF de pessoa física (misturado a CNPJ no mesmo campo)); `denominacao` (nome de pessoa física ou denominação social de pessoa jurídica) |
 | Eras | nenhuma |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 

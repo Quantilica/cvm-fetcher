@@ -21,7 +21,7 @@ dataset:
   dados_pessoais: nenhum
   eras: []
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Cias Abertas: Eventos Societários Especiais: Programa de Recompra de Ações
@@ -53,7 +53,7 @@ Programas de recompra de ações de companhias abertas, em andamento e encerrado
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 

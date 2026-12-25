@@ -20,7 +20,7 @@ dataset:
   eras:
     - {desde: 2017-01, mudanca: "o número de cotistas vem em branco em parte dos fundos nos primeiros arquivos (302 de 888 linhas em 2017-01)"}
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Fundos Estruturados: Medidas
@@ -52,7 +52,7 @@ Medidas dos fundos estruturados (FIP, FIDC, FII e outros): o patrimônio líquid
 | Dados pessoais | nenhum |
 | Eras | 2017-01: o número de cotistas vem em branco em parte dos fundos nos primeiros arquivos (302 de 888 linhas em 2017-01) |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 

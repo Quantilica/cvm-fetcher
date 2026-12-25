@@ -16,7 +16,7 @@ dataset:
   dados_pessoais: nenhum
   eras: []
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Fundos de Investimento: Documentos: Formulário de Informações Complementares
@@ -48,7 +48,7 @@ Formulário de Informações Complementares dos fundos de investimento, entregue
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 

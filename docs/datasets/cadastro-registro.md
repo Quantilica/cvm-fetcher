@@ -18,7 +18,7 @@ dataset:
     - {coluna: documento, categoria: "CNPJ (pessoa jurídica); em branco para pessoa física"}
   eras: []
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Cadastro Geral da CVM
@@ -50,7 +50,7 @@ Cadastro geral das pessoas que integram o cadastro da CVM, reguladas ou não: o 
 | Dados pessoais | `denominacao_social` (nome de pessoa física (nas linhas de `Pessoa Física`) ou denominação de pessoa jurídica); `documento` (CNPJ (pessoa jurídica); em branco para pessoa física) |
 | Eras | nenhuma |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 

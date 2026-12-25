@@ -19,7 +19,7 @@ dataset:
   eras:
     - {desde: 2005-01, mudanca: "plano de contas COSIF (arquivo de 2005); no arquivo de 2014 há 16.925 linhas COSIF e 97.649 COFI e no de 2023, só COFI; o ano da troca fica entre 2005 e 2014 e não foi conferido"}
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Fundos Estruturados: Documentos: Balancete, histórico anual
@@ -51,7 +51,7 @@ Balancete dos fundos estruturados (FAPI, FIIM, FMAI, FMP-FGTS e FMP-FGTS CL) nos
 | Dados pessoais | nenhum |
 | Eras | 2005-01: plano de contas COSIF (arquivo de 2005); no arquivo de 2014 há 16.925 linhas COSIF e 97.649 COFI e no de 2023, só COFI; o ano da troca fica entre 2005 e 2014 e não foi conferido |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 

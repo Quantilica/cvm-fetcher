@@ -18,7 +18,7 @@ dataset:
   dados_pessoais: nenhum
   eras: []
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Fundos Estruturados: Documentos: Balancete
@@ -50,7 +50,7 @@ Balancete mensal dos fundos estruturados (FAPI, FIIM, FMAI, FMP-FGTS e FMP-FGTS 
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 

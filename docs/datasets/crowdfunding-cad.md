@@ -26,7 +26,7 @@ dataset:
     - {coluna: nome_socio, categoria: "nome de pessoa física (sócio)"}
   eras: []
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Plataformas de Crowdfunding: Informação Cadastral
@@ -58,7 +58,7 @@ Cadastro das plataformas de crowdfunding de investimento registradas na CVM, em 
 | Dados pessoais | `logradouro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `complemento` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `bairro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `cep` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `ddd_telefone` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `email` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `site_web` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `nome_administrador_responsavel` (nome de pessoa física (diretor, responsável ou representante)); `nome_socio` (nome de pessoa física (sócio)) |
 | Eras | nenhuma |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 

@@ -35,7 +35,7 @@ dataset:
     - {coluna: email_responsavel, categoria: "endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)"}
   eras: []
   revisado_em: 2026-12-25
-  versao_fetcher: 0.8.3
+  versao_fetcher: 0.9.0
 ---
 
 # Cias Estrangeiras: Informação Cadastral
@@ -67,7 +67,7 @@ Cadastro das companhias estrangeiras com registro na CVM: CNPJ, país de origem,
 | Dados pessoais | `logradouro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `complemento` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `bairro` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `cep` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `ddd_telefone` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `ddd_fax` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `fax` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `email` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `responsavel` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `logradouro_responsavel` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `complemento_responsavel` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `bairro_responsavel` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `cep_responsavel` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `ddd_telefone_responsavel` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `telefone_responsavel` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `ddd_fax_responsavel` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `fax_responsavel` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)); `email_responsavel` (endereço, telefone, e-mail ou CPF (pode ser de pessoa jurídica)) |
 | Eras | nenhuma |
 | Revisado em | 2026-12-25 |
-| Versão do fetcher | 0.8.3 |
+| Versão do fetcher | 0.9.0 |
 
 ## Origem e coleta
 
