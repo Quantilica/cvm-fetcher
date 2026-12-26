@@ -98,6 +98,60 @@ def test_arquivo_novo_numa_pasta_do_catalogo(entradas, fonte) -> None:
     assert r.has_changes is True
 
 
+FIDC = "FIDC/DOC/INF_MENSAL/DADOS/"
+
+
+def _com_csv_soltos(fonte, pasta: str, nomes: list[str]) -> None:
+    links = "".join(f'<a href="{n}">{n}</a>\n' for n in nomes)
+    fonte[pasta] = fonte[pasta].replace("</pre>", f"{links}</pre>")
+
+
+def test_csv_solto_de_periodo_que_o_catalogo_cobre_com_zip_e_so_registrado(
+    entradas, fonte
+) -> None:
+    # Ao regerar o ZIP mensal, a CVM deixa por alguns minutos os CSV do período
+    # soltos na pasta, com os nomes dos membros do ZIP (``<zip>_tab_I_202611.csv``).
+    soltos = [f"inf_mensal_fidc_tab_{t}_202611.csv" for t in ("I", "II", "VII")]
+    _com_csv_soltos(fonte, FIDC, soltos)
+    r = discover(entradas, fetch=_fetch(fonte))
+    assert r.new_files == []
+    assert r.has_changes is False
+    assert r.staged_files == [{"dir": FIDC, "file": n} for n in sorted(soltos)]
+    assert r.to_dict()["staged_files"] == r.staged_files
+
+
+def test_csv_solto_de_outro_periodo_ou_sem_zip_continua_arquivo_novo(
+    entradas, fonte
+) -> None:
+    outro_periodo = "inf_mensal_fidc_tab_I_203001.csv"  # o catálogo não tem o ZIP
+    outro_produto = "relatorio_fidc_tab_I_202611.csv"  # não é membro do ZIP da pasta
+    _com_csv_soltos(fonte, FIDC, [outro_periodo, outro_produto])
+    r = discover(entradas, fetch=_fetch(fonte))
+    assert [i["file"] for i in r.new_files] == sorted([outro_periodo, outro_produto])
+    assert r.staged_files == []
+    assert r.has_changes is True
+
+
+def test_csv_solto_numa_pasta_sem_zip_do_catalogo_continua_arquivo_novo(
+    entradas, fonte
+) -> None:
+    pasta = "FIP/DOC/INF_QUADRIMESTRAL/DADOS/"  # só CSV anuais no catálogo
+    _com_csv_soltos(fonte, pasta, ["inf_quadrimestral_fip_geral_2026.csv"])
+    r = discover(entradas, fetch=_fetch(fonte))
+    assert r.new_files == [
+        {"dir": pasta, "file": "inf_quadrimestral_fip_geral_2026.csv"}
+    ]
+    assert r.staged_files == []
+
+
+def test_csv_solto_do_zip_anual_tambem_e_registrado(entradas, fonte) -> None:
+    pasta = "FII/DOC/INF_MENSAL/DADOS/"  # ZIP anual: ``inf_mensal_fii_2026.zip``
+    _com_csv_soltos(fonte, pasta, ["inf_mensal_fii_geral_2026.csv"])
+    r = discover(entradas, fetch=_fetch(fonte))
+    assert r.new_files == []
+    assert r.staged_files == [{"dir": pasta, "file": "inf_mensal_fii_geral_2026.csv"}]
+
+
 def test_diretorio_novo_na_raiz_e_dentro_de_um_produto(entradas, fonte) -> None:
     fonte[""] = fonte[""].replace("</pre>", '<a href="DOMINIO_NOVO/">x</a></pre>')
     fonte["FI/DOC/"] = fonte["FI/DOC/"].replace(
@@ -302,3 +356,16 @@ def test_comando_fonte_fora_do_ar_sai_2_com_a_causa(monkeypatch) -> None:
     r = _cli(monkeypatch, OSError("fora do ar"))
     assert r.exit_code == 2
     assert "fora do ar" in r.output
+
+
+def test_comando_com_csv_solto_mostra_e_nao_falha(monkeypatch, fonte) -> None:
+    _com_csv_soltos(fonte, FIDC, ["inf_mensal_fidc_tab_I_202611.csv"])
+    r = _cli(monkeypatch, fonte, "--fail-on-change")
+    assert r.exit_code == 0, r.output
+    assert "CSV SOLTO" in r.output
+    assert "Sem novidades em relação ao catálogo." in r.output
+    dados = json.loads(_cli(monkeypatch, fonte, "--json").output)
+    assert dados["has_changes"] is False
+    assert dados["staged_files"] == [
+        {"dir": FIDC, "file": "inf_mensal_fidc_tab_I_202611.csv"}
+    ]

@@ -234,6 +234,11 @@ def discover_cmd(
             _out(f"DIRETÓRIO NOVO {path}")
         for item in report.new_files:
             _out(f"ARQUIVO NOVO   {item['dir']}{item['file']}")
+        for item in report.staged_files:
+            _out(
+                f"CSV SOLTO     {item['dir']}{item['file']} "
+                "(membro de ZIP que o catálogo já tem; só registrado)"
+            )
         for item in report.missing_files:
             _out(
                 f"SUMIU          {item['dir']}{item['file']} "
