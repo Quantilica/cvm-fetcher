@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 from collections import defaultdict
 from collections.abc import Callable
@@ -130,6 +131,99 @@ def test_csv_solto_de_outro_periodo_ou_sem_zip_continua_arquivo_novo(
     assert [i["file"] for i in r.new_files] == sorted([outro_periodo, outro_produto])
     assert r.staged_files == []
     assert r.has_changes is True
+
+
+def _sem_zip_na_listagem(entradas, fonte, zip_name: str):
+    """O ZIP vira ``pending_publication`` no catálogo e some da listagem."""
+    fonte[FIDC] = fonte[FIDC].replace(f'<a href="{zip_name}">{zip_name}</a>', "")
+    assert zip_name not in fonte[FIDC]
+    return [
+        dataclasses.replace(e, pending_publication=True)
+        if e.url.endswith(zip_name)
+        else e
+        for e in entradas
+    ]
+
+
+def test_csv_solto_de_periodo_pendente_sem_zip_na_listagem_e_arquivo_novo(
+    entradas, fonte
+) -> None:
+    # Mudança de layout: o período passa a sair como CSV e o ZIP não é gerado.
+    # O ZIP pendente não é "sumido", então só o arquivo novo avisa.
+    entradas = _sem_zip_na_listagem(entradas, fonte, "inf_mensal_fidc_202611.zip")
+    soltos = ["inf_mensal_fidc_tab_I_202611.csv", "inf_mensal_fidc_202611.csv"]
+    _com_csv_soltos(fonte, FIDC, soltos)
+    r = discover(entradas, fetch=_fetch(fonte))
+    assert [i["file"] for i in r.new_files] == sorted(soltos)
+    assert r.staged_files == []
+    assert r.missing_files == []
+    assert r.has_changes is True
+
+
+def test_csv_solto_com_zip_do_catalogo_ausente_da_listagem_e_arquivo_novo(
+    entradas, fonte
+) -> None:
+    zip_name = "inf_mensal_fidc_202611.zip"
+    fonte[FIDC] = fonte[FIDC].replace(f'<a href="{zip_name}">{zip_name}</a>', "")
+    _com_csv_soltos(fonte, FIDC, ["inf_mensal_fidc_tab_I_202611.csv"])
+    r = discover(entradas, fetch=_fetch(fonte))
+    assert [i["file"] for i in r.new_files] == ["inf_mensal_fidc_tab_I_202611.csv"]
+    assert [i["file"] for i in r.missing_files] == [zip_name]
+    assert r.staged_files == []
+
+
+def test_csv_solto_com_o_nome_do_zip_e_registrado_se_o_zip_esta_listado(
+    entradas, fonte
+) -> None:
+    _com_csv_soltos(fonte, FIDC, ["inf_mensal_fidc_202611.csv"])
+    r = discover(entradas, fetch=_fetch(fonte))
+    assert r.new_files == []
+    assert [i["file"] for i in r.staged_files] == ["inf_mensal_fidc_202611.csv"]
+
+
+def test_prefixo_inteiro_do_zip_e_exigido(entradas, fonte) -> None:
+    pasta = "CIA_ABERTA/DOC/DFP/DADOS/"
+    dfp = "dfp_novo_produto_2026.csv"
+    _com_csv_soltos(fonte, pasta, [dfp])
+    _com_csv_soltos(
+        fonte, FIDC, ["inf_trimestral_fidc_202611.csv", "inf_qualquer_coisa_202611.csv"]
+    )
+    r = discover(entradas, fetch=_fetch(fonte))
+    assert sorted(i["file"] for i in r.new_files) == [
+        dfp,
+        "inf_qualquer_coisa_202611.csv",
+        "inf_trimestral_fidc_202611.csv",
+    ]
+    assert r.staged_files == []
+
+
+def test_so_csv_conta_como_solto_e_a_extensao_nao_diferencia_caixa(
+    entradas, fonte
+) -> None:
+    _com_csv_soltos(
+        fonte,
+        FIDC,
+        [
+            "inf_mensal_fidc_tab_I_202611.txt",
+            "inf_mensal_fidc_tab_I_202611.xlsx",
+            "inf_mensal_fidc_tab_II_202611.CSV",
+        ],
+    )
+    r = discover(entradas, fetch=_fetch(fonte))
+    assert [i["file"] for i in r.new_files] == [
+        "inf_mensal_fidc_tab_I_202611.txt",
+        "inf_mensal_fidc_tab_I_202611.xlsx",
+    ]
+    assert [i["file"] for i in r.staged_files] == ["inf_mensal_fidc_tab_II_202611.CSV"]
+
+
+def test_prefixo_do_zip_sem_underscore_depois_e_aceito(entradas, fonte) -> None:
+    pasta = "FI/DOC/CDA/DADOS/"  # ZIP ``cda_fi_202611.zip`` traz ``cda_fie_202611.csv``
+    assert "cda_fi_202611.zip" in fonte[pasta]
+    _com_csv_soltos(fonte, pasta, ["cda_fie_202611.csv"])
+    r = discover(entradas, fetch=_fetch(fonte))
+    assert r.new_files == []
+    assert [i["file"] for i in r.staged_files] == ["cda_fie_202611.csv"]
 
 
 def test_csv_solto_numa_pasta_sem_zip_do_catalogo_continua_arquivo_novo(

@@ -12,11 +12,13 @@ diretório (raiz, cada nível até as pastas ``DADOS``), e relata:
   CVM) são ignoradas por desenho;
 - ``new_files``: arquivo de uma pasta ``DADOS`` do catálogo que nenhuma entrada
   cobre (período fora da janela do catálogo, arquivo de nome novo);
-- ``staged_files``: CSV solto na pasta com o nome de um membro de um ZIP que o
-  catálogo já tem (``inf_mensal_fidc_tab_I_202611.csv`` ao lado de
-  ``inf_mensal_fidc_202611.zip``). A CVM deixa esses CSV na pasta por alguns
-  minutos enquanto regera o ZIP do período. Só são registrados: não contam como
-  mudança, porque o conteúdo já chega pelo ZIP;
+- ``staged_files``: CSV solto na pasta que parece membro de um ZIP do catálogo
+  listado na mesma pasta (``inf_mensal_fidc_tab_I_202611.csv`` ao lado de
+  ``inf_mensal_fidc_202611.zip``: mesmo prefixo, mesmo período). A CVM deixa esses
+  CSV na pasta por alguns minutos enquanto regera o ZIP do período. Só são
+  registrados: não contam como mudança, porque o conteúdo já chega pelo ZIP. A
+  regra olha só os nomes (uma tabela nova com o mesmo prefixo e período também
+  cai aqui) e não vale sem o ZIP do período na listagem;
 - ``missing_files``: entrada do catálogo que a pasta já não lista. As entradas
   ``pending_publication`` ficam de fora: o período que a CVM ainda não publicou é o
   caso esperado, não um achado;
@@ -164,26 +166,40 @@ def _fetch_index(client: Any, url: str) -> str | None:
         ) from exc
 
 
-def _is_staged_member(name: str, catalog: dict[str, DatasetEntry]) -> bool:
-    """O arquivo é um CSV solto com o nome de um membro de um ZIP da mesma pasta?
+def _is_staged_member(
+    name: str, catalog: dict[str, DatasetEntry], listed: Iterable[str]
+) -> bool:
+    """O arquivo parece um CSV solto de um período cujo ZIP está na pasta?
 
     O ZIP ``inf_mensal_fidc_202611.zip`` traz ``inf_mensal_fidc_tab_I_202611.csv``;
-    ``inf_mensal_fii_2026.zip`` traz ``inf_mensal_fii_geral_2026.csv``. Vale
-    quando o catálogo tem o ZIP do mesmo período e o CSV começa pelo mesmo
-    prefixo do ZIP (a primeira palavra do nome) e termina em ``_<período>.csv``.
+    ``inf_mensal_fii_2026.zip`` traz ``inf_mensal_fii_geral_2026.csv``. Vale quando
+    o ZIP do mesmo período está **na listagem atual** da pasta, é do catálogo e não
+    está marcado como ``pending_publication``, e o nome do CSV começa pelo prefixo
+    inteiro do ZIP (``inf_mensal_fidc``; sem exigir ``_`` depois, há membros como
+    ``cda_fie`` num ZIP ``cda_fi``) e termina em ``_<período>.csv``. Sem o ZIP na
+    listagem (período pendente, ZIP ausente), o CSV é arquivo novo: pode ser mudança
+    de layout.
+
+    A regra olha só os nomes: uma tabela nova do mesmo produto e período
+    (``tab_XI``) é indistinguível de um membro do ZIP sem baixá-lo, e também fica
+    em ``staged_files``.
     """
     if not name.lower().endswith(".csv"):
         return False
-    stem = name[: -len(".csv")]
-    head = stem.split("_", 1)[0].lower()
-    for zip_name in catalog:
-        if not zip_name.lower().endswith(".zip"):
+    stem = name[: -len(".csv")].lower()
+    present = set(listed)
+    for zip_name, entry in catalog.items():
+        if (
+            not zip_name.lower().endswith(".zip")
+            or entry.pending_publication
+            or zip_name not in present
+        ):
             continue
         match = _ZIP_STEM_RE.match(zip_name[: -len(".zip")])
         if (
             match
             and stem.endswith(f"_{match['period']}")
-            and match["prefix"].split("_", 1)[0].lower() == head
+            and stem.startswith(match["prefix"].lower())
         ):
             return True
     return False
@@ -290,7 +306,7 @@ def _walk(
         for name in names:
             if name in catalog:
                 report.known += 1
-            elif _is_staged_member(name, catalog):
+            elif _is_staged_member(name, catalog, names):
                 report.staged_files.append({"dir": path, "file": name})
             else:
                 report.new_files.append({"dir": path, "file": name})
