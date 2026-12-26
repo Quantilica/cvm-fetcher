@@ -7,6 +7,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Corrigido
+
+- **`discover` não aponta mais como arquivo novo o CSV solto de um período que o catálogo já cobre pelo ZIP.** Ao regerar o ZIP de um período, a CVM deixa por alguns minutos, na pasta `DADOS`, os CSV com o nome dos membros do ZIP (por exemplo `inf_mensal_fidc_tab_I_202611.csv` ao lado de `inf_mensal_fidc_202611.zip`); uma leitura nessa janela relatava os CSV como `new_files`. Agora o CSV que termina em `_<período>.csv`, começa pelo mesmo prefixo de um ZIP do catálogo na mesma pasta e é do mesmo período vai para o novo campo `staged_files` (e para a linha `CSV SOLTO` da saída em texto), que não conta em `has_changes` nem no `--fail-on-change`. CSV de outro período, de outro produto ou numa pasta sem ZIP no catálogo continua sendo `new_files`.
+
 ## [0.9.0] - 2026-12-25
 
 ### Adicionado

@@ -54,7 +54,8 @@ cvm-fetcher sync cadastros
 cvm-fetcher convert -i /data/cvm --lake /data/lake
 
 # Descobrir diretórios e arquivos que a CVM publica e o catálogo não conhece
-# (só lê o índice do portal; sai 2 se não puder lê-lo)
+# (só lê o índice do portal; sai 2 se não puder lê-lo; CSV solto de um período que
+# o catálogo já cobre pelo ZIP aparece como "CSV SOLTO" e não conta como novidade)
 cvm-fetcher discover
 cvm-fetcher discover --json --fail-on-change
 ```
