@@ -7,6 +7,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Corrigido
+
+- **`fi-lamina`: os arquivos de 2014-02 a 2015-12 (19 dos 60 de `HIST/`) convertem.** Os cabeçalhos eram os do contrato, mas os valores não: `RISCO_PERDA` e `RISCO_PERDA_NEGATIVO` (domínio S/N) trazem `-` em centenas de lâminas, mais `0`, `1`, `F` e `5` em poucas, e três colunas de valor trazem mais dígitos ou casas do que o contrato comportava (`VL_DESPESA_3ANO` e `VL_DESPESA_5ANO` com até 15 dígitos inteiros em 2014-11 e 2014-12; `VL_TAXA_SAIDA_EXEMPLO` com 6 casas de 2014-06 a 2014-10). Nos dois sinalizadores, o `-` (não informado) é marcador de nulo e os demais valores fora do domínio continuam sendo falha de conversão, agora com tolerância de 1% das linhas do arquivo só nessas duas colunas (a das demais segue 0,1%; o pior arquivo tem 0,86%): ficam nulos e contam em `quantilica.cast_nulls`, sem serem lidos como verdadeiro ou falso (os fundos com `0` trazem `S` na maioria dos outros meses). As três colunas de valor passam a `decimal(18,6)` (taxa de saída, antes `decimal(18,4)`) e `decimal(22,6)` (despesas de 3 e 5 anos, antes `decimal(18,6)`, a precisão que o dicionário da CVM declara para elas), e os valores ficam como a fonte publica. **Muda o tipo dessas três colunas** em todas as lâminas, por isso `contract_version` sobe de 5 para 6 e o lake reconverte as lâminas sem `--force`; os valores já convertidos não mudam (conferido em 601 Parquet: mesmos dados, só a precisão das três colunas). Conferido nos 155 arquivos mensais de 2014-01 a 2026-11: 620 Parquet e 10.261.281 linhas, as mesmas dos CSV.
+
 ## [0.9.1] - 2026-12-26
 
 ### Corrigido

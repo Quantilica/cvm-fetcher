@@ -230,6 +230,11 @@ CONTRATOS_NOVOS = frozenset(
 )
 
 
+# Datasets cujo contrato subiu mais uma versão ao receber os arquivos antigos (valores
+# e precisões que só os anos de ``HIST/`` trazem).
+REVISADOS_NOS_ARQUIVOS_ANTIGOS = frozenset({"fi-lamina"})
+
+
 @pytest.mark.parametrize("dataset", DATASETS)
 def test_contrato_valido_e_conforme(dataset: str) -> None:
     c = contrato(dataset)
@@ -243,6 +248,7 @@ def test_contrato_valido_e_conforme(dataset: str) -> None:
         else base
         + (dataset in REVISADOS_NO_RETROFIT)
         + (dataset in REVISADOS_NOS_NOMES)
+        + (dataset in REVISADOS_NOS_ARQUIVOS_ANTIGOS)
     )
     nomes = [f.name for f in c.fields]
     assert len(nomes) == len(set(nomes))

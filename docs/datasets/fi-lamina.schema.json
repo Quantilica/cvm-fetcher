@@ -530,7 +530,7 @@
     {
       "nome": "valor_taxa_saida_exemplo",
       "tipos": [
-        "decimal128(18, 4)"
+        "decimal128(18, 6)"
       ],
       "periodo_inicio": "2014-01",
       "periodo_fim": "2026-11"
@@ -554,7 +554,7 @@
     {
       "nome": "valor_despesa_3ano",
       "tipos": [
-        "decimal128(18, 6)"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2014-01",
       "periodo_fim": "2026-11"
@@ -562,7 +562,7 @@
     {
       "nome": "valor_despesa_5ano",
       "tipos": [
-        "decimal128(18, 6)"
+        "decimal128(22, 6)"
       ],
       "periodo_inicio": "2014-01",
       "periodo_fim": "2026-11"

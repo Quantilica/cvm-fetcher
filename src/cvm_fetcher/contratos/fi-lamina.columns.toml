@@ -4,7 +4,7 @@
 
 [dataset]
 id = "fi-lamina"
-contract_version = 5
+contract_version = 6
 colunas_extras = "erro"
 
 [[coluna]]
@@ -125,7 +125,9 @@ nome_na_fonte = ["RISCO_PERDA"]
 tipo = "bool"
 verdadeiro = ["S"]
 falso = ["N"]
-descricao = "Indica se as estratégias de investimento do fundo podem resultar em perdas patrimoniais significativas para seus cotistas. Só na tabela lamina_fi."
+sentinelas = ["-"]
+max_invalid_frac = 0.01
+descricao = "Indica se as estratégias de investimento do fundo podem resultar em perdas patrimoniais significativas para seus cotistas. Só na tabela lamina_fi. O domínio na fonte é S/N; o `-` (não informado) vira nulo sem contar como falha, e `0`, `1` ou `F` (fora do domínio, em até 1% das linhas, nos arquivos de 2014 e 2015) também viram nulos e contam em `quantilica.cast_nulls`, sem serem lidos como verdadeiro ou falso."
 
 [[coluna]]
 nome = "risco_perda_negativo"
@@ -133,7 +135,9 @@ nome_na_fonte = ["RISCO_PERDA_NEGATIVO"]
 tipo = "bool"
 verdadeiro = ["S"]
 falso = ["N"]
-descricao = "Indica se as estratégias de investimento do fundo podem resultar em perdas superiores ao capital aplicado e a consequente obrigação do cotista de aportar recursos adicionais para cobrir o prejuízo do fundo. Só na tabela lamina_fi."
+sentinelas = ["-"]
+max_invalid_frac = 0.01
+descricao = "Indica se as estratégias de investimento do fundo podem resultar em perdas superiores ao capital aplicado e a consequente obrigação do cotista de aportar recursos adicionais para cobrir o prejuízo do fundo. Só na tabela lamina_fi. O domínio na fonte é S/N; o `-` (não informado) vira nulo sem contar como falha, e `0`, `1` ou `F` (fora do domínio, em até 1% das linhas, nos arquivos de 2014 e 2015) também viram nulos e contam em `quantilica.cast_nulls`, sem serem lidos como verdadeiro ou falso."
 
 [[coluna]]
 nome = "percentual_patrimonio_liquido_aplicacao_maximo_fundo_unico"
@@ -477,7 +481,7 @@ descricao = "Valor da taxa de ingresso (exemplo para comparar custos e benefíci
 [[coluna]]
 nome = "valor_taxa_saida_exemplo"
 nome_na_fonte = ["VL_TAXA_SAIDA_EXEMPLO"]
-tipo = "decimal(18,4)"
+tipo = "decimal(18,6)"
 separador_decimal = "."
 unidade = "R$"
 descricao = "Valor da taxa de saída (exemplo para comparar custos e benefícios de se investir no fundo). Só na tabela lamina_fi."
@@ -501,7 +505,7 @@ descricao = "Valor total das despesas do fundo (exemplo para comparar custos e b
 [[coluna]]
 nome = "valor_despesa_3ano"
 nome_na_fonte = ["VL_DESPESA_3ANO"]
-tipo = "decimal(18,6)"
+tipo = "decimal(22,6)"
 separador_decimal = "."
 unidade = "R$"
 descricao = "Despesas previstas para 3 anos (se a taxa total de despesas se mantiver constante). Só na tabela lamina_fi."
@@ -509,7 +513,7 @@ descricao = "Despesas previstas para 3 anos (se a taxa total de despesas se mant
 [[coluna]]
 nome = "valor_despesa_5ano"
 nome_na_fonte = ["VL_DESPESA_5ANO"]
-tipo = "decimal(18,6)"
+tipo = "decimal(22,6)"
 separador_decimal = "."
 unidade = "R$"
 descricao = "Despesas previstas para 5 anos (se a taxa total de despesas se mantiver constante). Só na tabela lamina_fi."
