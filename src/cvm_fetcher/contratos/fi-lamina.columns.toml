@@ -127,7 +127,7 @@ verdadeiro = ["S"]
 falso = ["N"]
 sentinelas = ["-"]
 max_invalid_frac = 0.01
-descricao = "Indica se as estratégias de investimento do fundo podem resultar em perdas patrimoniais significativas para seus cotistas. Só na tabela lamina_fi. O domínio na fonte é S/N; o `-` (não informado) vira nulo sem contar como falha, e `0`, `1` ou `F` (fora do domínio, em até 1% das linhas, nos arquivos de 2014 e 2015) também viram nulos e contam em `quantilica.cast_nulls`, sem serem lidos como verdadeiro ou falso."
+descricao = "Indica se as estratégias de investimento do fundo podem resultar em perdas patrimoniais significativas para seus cotistas. Só na tabela lamina_fi. O domínio na fonte é S/N (`s` e `n` minúsculos são lidos como S e N); o `-` (não informado) vira nulo sem contar como falha, e `0`, `1`, `F` ou `5`, fora do domínio, também viram nulos e contam em `quantilica.cast_nulls`, sem serem lidos como verdadeiro ou falso. Esses valores aparecem sobretudo nos arquivos de 2014 e 2015, com casos isolados em 2016 e 2023 (inclusive um `5` em 2016-06 e outro em 2016-07); a tolerância é de 1% das linhas de cada arquivo."
 
 [[coluna]]
 nome = "risco_perda_negativo"
@@ -137,7 +137,7 @@ verdadeiro = ["S"]
 falso = ["N"]
 sentinelas = ["-"]
 max_invalid_frac = 0.01
-descricao = "Indica se as estratégias de investimento do fundo podem resultar em perdas superiores ao capital aplicado e a consequente obrigação do cotista de aportar recursos adicionais para cobrir o prejuízo do fundo. Só na tabela lamina_fi. O domínio na fonte é S/N; o `-` (não informado) vira nulo sem contar como falha, e `0`, `1` ou `F` (fora do domínio, em até 1% das linhas, nos arquivos de 2014 e 2015) também viram nulos e contam em `quantilica.cast_nulls`, sem serem lidos como verdadeiro ou falso."
+descricao = "Indica se as estratégias de investimento do fundo podem resultar em perdas superiores ao capital aplicado e a consequente obrigação do cotista de aportar recursos adicionais para cobrir o prejuízo do fundo. Só na tabela lamina_fi. O domínio na fonte é S/N (`s` e `n` minúsculos são lidos como S e N); o `-` (não informado) vira nulo sem contar como falha, e `0` ou `1`, fora do domínio, também viram nulos e contam em `quantilica.cast_nulls`, sem serem lidos como verdadeiro ou falso. Esses valores aparecem sobretudo nos arquivos de 2014 e 2015, com casos isolados em 2016; a tolerância é de 1% das linhas de cada arquivo."
 
 [[coluna]]
 nome = "percentual_patrimonio_liquido_aplicacao_maximo_fundo_unico"
