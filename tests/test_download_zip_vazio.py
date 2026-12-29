@@ -136,6 +136,13 @@ def _cliente_real(corpo: bytes, last_modified: str) -> HttpClient:
 LM = "Tue, 22 Dec 2026 15:10:00 GMT"
 
 
+def _envelhecer(*caminhos: Path) -> None:
+    """O mtime de uma edição baixada de manhã (o do ``Last-Modified`` dela)."""
+    manha = 1_797_911_688  # 2026-12-22 03:54:48 GMT
+    for caminho in caminhos:
+        os.utime(caminho, (manha, manha))
+
+
 def _nome_pelo_dia(pasta: Path):  # noqa: ANN202
     """O destino pelo dia do ``Last-Modified``, como o ``download_entry`` o passa."""
     return lambda m: pasta / f"oferta_distribuicao@{m:%Y%m%d}.zip"
@@ -154,6 +161,7 @@ def test_mesmo_nome_regravado_vazio_nao_leva_a_versao_legitima(
     sidecar.write_text(
         json.dumps({"sha256": hashlib.sha256(bom).hexdigest(), "size_bytes": len(bom)})
     )
+    _envelhecer(alvo)
     antes = (alvo.read_bytes(), sidecar.read_bytes())
     monkeypatch.setattr(fetcher, "client", _cliente_real(_zip({}), LM))
 
@@ -179,6 +187,7 @@ def test_mesmo_nome_com_conteudo_novo_vai_ao_lado_sem_lateral_oculta(
             {"sha256": hashlib.sha256(antigo).hexdigest(), "size_bytes": len(antigo)}
         )
     )
+    _envelhecer(alvo)
     novo = _zip({"b.csv": "y\n"})
     monkeypatch.setattr(fetcher, "client", _cliente_real(novo, LM))
 
