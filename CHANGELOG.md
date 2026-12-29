@@ -5,6 +5,13 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Alterado
+
+- **O carimbo do nome do bruto passa a ser a data do arquivo baixado, e um bruto existente nunca é sobrescrito com conteúdo diferente.** O `cvm-fetcher` liga `stamp_from_response` (do `quantilica-cli`): o `@AAAAMMDD` sai do `Last-Modified` da resposta do GET, não do HEAD feito antes (o do `check`, o do plano ou o do `sync`). Caso real de 22/12/2026: a CVM regravou `inf_diario_fi_2026-11.zip` entre o HEAD e o GET, e o conteúdo da edição de 22/12 (`Last-Modified` 03:54:48 GMT) foi gravado como `inf_diario_fi_2026-11@20261221.zip`, sobrescrevendo a edição anterior. Agora a edição nova vai para `@20261222`, e a de 21/12 fica intacta. Quando o nome do dia já guarda outro conteúdo (a CVM regrava o mesmo ZIP várias vezes no dia), a edição nova é gravada ao lado, com carimbo de hora (`@20261222T151000`); com o mesmo conteúdo nada é regravado, e uma edição já baixada sob o nome certo não é baixada de novo no `check` seguinte. O conversor do lake já lê o nome com hora e escolhe a edição mais recente. **Pede `quantilica-core` e `quantilica-cli` que tragam o carimbo pelo download** (o piso sobe quando forem lançados); com versões anteriores a opção é ignorada e o comportamento é o de antes.
+- **A guarda do ZIP sem arquivos não faz mais a cópia lateral do arquivo anterior.** O cliente HTTP não sobrescreve mais um bruto que confere com o próprio manifesto, então não há versão legítima a restaurar: o ZIP vazio recém-gravado (sempre em nome livre, o do dia ou o irmão com hora) é removido com o manifesto e o download falha, como antes. O hard link oculto `.<nome>.antes` deixa de existir.
+
 ## [0.11.0] - 2026-12-28
 
 ### Removido

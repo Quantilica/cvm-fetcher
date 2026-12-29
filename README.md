@@ -73,6 +73,16 @@ Arquivos são gravados atomicamente em `/data/cvm/{grupo}/` com carimbo temporal
 Cada download gera um manifesto sidecar `*.manifest.json` com SHA-256, URL de
 origem e data de coleta (`DownloadManifest` de `quantilica-core`).
 
+O carimbo é a data de modificação (`Last-Modified`) do arquivo que foi baixado,
+lida na resposta do próprio download, não a de uma consulta anterior. A CVM
+regrava os ZIPs por cima, às vezes mais de uma vez no mesmo dia, e o bruto é
+append-only: um arquivo existente nunca é sobrescrito com conteúdo diferente. A
+edição nova de um nome já ocupado vai ao lado, com carimbo de hora
+(`inf_diario_fi_2026-11@20261222T151000.zip`); com o mesmo conteúdo nada é
+regravado. A conversão para o lake escolhe a edição mais recente de cada arquivo
+(a com hora vale mais que a do mesmo dia sem hora). Isso pede `quantilica-core` e
+`quantilica-cli` com `stamp_from_response`.
+
 ## Lake tipado (contrato de colunas)
 
 Com o extra `analysis`, `cvm-fetcher convert` grava Parquet **tipado** (`quantilica.schema_version` 2). Cada um dos 56 datasets tem um contrato de colunas, o arquivo `contratos/<dataset_id>.columns.toml` empacotado com o fetcher, que é a fonte única de nomes e tipos: o nome da coluna no lake (por extenso, sem os prefixos crípticos da fonte: `CD_CVM` vira `codigo_cvm`, `DT_COMPTC` vira `data_competencia`, `VL_PATRIM_LIQ` vira `valor_patrimonio_liquido`), o cabeçalho (ou os cabeçalhos, quando a CVM renomeou a coluna entre eras) no CSV, o tipo, o formato da data, os marcadores que viram nulo, a descrição e a unidade que alimentam a documentação. O conversor o lê por `cvm_fetcher.lake.contrato(dataset_id)` e o aplica ao CSV lido como texto; o rodapé de cada Parquet registra `quantilica.schema_version`, `quantilica.contract.version` e a contagem de valores que viraram nulo por falha de conversão (`quantilica.cast_nulls`).

@@ -2,15 +2,20 @@
 
 from __future__ import annotations
 
+import hashlib
 import inspect
 import io
+import json
 import os
 import zipfile
 from pathlib import Path
 from typing import Any
 
+import httpx2
 import pytest
+from helpers_carimbo import exige_carimbo_pelo_download
 from quantilica.core.exceptions import EmptyPayloadError
+from quantilica.core.http import HttpClient
 
 from cvm_fetcher.plugin import fetcher
 from cvm_fetcher.zips import zip_sem_arquivos
@@ -116,35 +121,80 @@ def _laterais(pasta: Path) -> list[str]:
     return sorted(p.name for p in pasta.iterdir() if p.name.startswith("."))
 
 
-def test_mesmo_nome_regravado_vazio_restaura_a_versao_legitima(
-    tmp_path: Path, com_cliente
+def _cliente_real(corpo: bytes, last_modified: str) -> HttpClient:
+    """O cliente HTTP do núcleo diante de uma fonte que entrega ``corpo``."""
+
+    def fonte(request: httpx2.Request) -> httpx2.Response:
+        cab = {"Content-Length": str(len(corpo)), "Last-Modified": last_modified}
+        if request.method == "HEAD":
+            return httpx2.Response(200, headers=cab)
+        return httpx2.Response(200, headers=cab, content=corpo)
+
+    return HttpClient(attempts=1, transport=httpx2.MockTransport(fonte))
+
+
+LM = "Tue, 22 Dec 2026 15:10:00 GMT"
+
+
+def _nome_pelo_dia(pasta: Path):  # noqa: ANN202
+    """O destino pelo dia do ``Last-Modified``, como o ``download_entry`` o passa."""
+    return lambda m: pasta / f"oferta_distribuicao@{m:%Y%m%d}.zip"
+
+
+@exige_carimbo_pelo_download
+def test_mesmo_nome_regravado_vazio_nao_leva_a_versao_legitima(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    alvo = tmp_path / "oferta_distribuicao@20261114.zip"
+    """O núcleo não sobrescreve o bruto vigente: o ZIP vazio cai no irmão com hora
+    e é o único a ser descartado."""
+    alvo = tmp_path / "oferta_distribuicao@20261222.zip"
     sidecar = tmp_path / f"{alvo.name}.manifest.json"
     bom = _zip({"oferta_distribuicao.csv": "a\n1\n"})
     alvo.write_bytes(bom)
-    sidecar.write_text('{"sha256": "legitimo"}')
-    com_cliente(_zip({}))  # o núcleo regrava o mesmo nome com um ZIP vazio
+    sidecar.write_text(
+        json.dumps({"sha256": hashlib.sha256(bom).hexdigest(), "size_bytes": len(bom)})
+    )
+    antes = (alvo.read_bytes(), sidecar.read_bytes())
+    monkeypatch.setattr(fetcher, "client", _cliente_real(_zip({}), LM))
 
     with pytest.raises(EmptyPayloadError):
-        fetcher._download_file(URL, alvo)
+        fetcher._download_file(
+            URL, alvo, force=True, target_for_last_modified=_nome_pelo_dia(alvo.parent)
+        )
 
-    assert alvo.read_bytes() == bom
-    assert sidecar.read_text() == '{"sha256": "legitimo"}'
-    assert _laterais(tmp_path) == []
+    assert (alvo.read_bytes(), sidecar.read_bytes()) == antes
+    assert sorted(p.name for p in tmp_path.iterdir()) == [alvo.name, sidecar.name]
 
 
-def test_mesmo_nome_regravado_com_conteudo_nao_deixa_lateral(
-    tmp_path: Path, com_cliente
+@exige_carimbo_pelo_download
+def test_mesmo_nome_com_conteudo_novo_vai_ao_lado_sem_lateral_oculta(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    alvo = tmp_path / "oferta_distribuicao@20261114.zip"
-    alvo.write_bytes(_zip({"a.csv": "x\n"}))
-    alvo.with_name(f"{alvo.name}.manifest.json").write_text("{}")
+    alvo = tmp_path / "oferta_distribuicao@20261222.zip"
+    antigo = _zip({"a.csv": "x\n"})
+    alvo.write_bytes(antigo)
+    sidecar = alvo.with_name(f"{alvo.name}.manifest.json")
+    sidecar.write_text(
+        json.dumps(
+            {"sha256": hashlib.sha256(antigo).hexdigest(), "size_bytes": len(antigo)}
+        )
+    )
     novo = _zip({"b.csv": "y\n"})
-    com_cliente(novo)
-    assert fetcher._download_file(URL, alvo) == alvo
-    assert alvo.read_bytes() == novo
+    monkeypatch.setattr(fetcher, "client", _cliente_real(novo, LM))
+
+    path = fetcher._download_file(
+        URL, alvo, force=True, target_for_last_modified=_nome_pelo_dia(alvo.parent)
+    )
+
+    assert path == tmp_path / "oferta_distribuicao@20261222T151000.zip"
+    assert path.read_bytes() == novo
+    assert alvo.read_bytes() == antigo  # o que a CVM regravou não apaga a anterior
     assert _laterais(tmp_path) == []
+
+
+@exige_carimbo_pelo_download
+def test_o_host_liga_o_carimbo_pelo_arquivo_baixado() -> None:
+    assert fetcher.stamp_from_response is True
 
 
 def test_arquivo_em_dia_nao_deixa_lateral(tmp_path: Path, com_cliente) -> None:
