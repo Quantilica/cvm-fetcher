@@ -34,6 +34,9 @@ class _FakeSdkHttp:
         self.host_policies: dict[str, Any] = kwargs.get("host_policies") or {}
         self.limits = kwargs.get("limits", None)
         self.emulate_browser = kwargs.get("emulate_browser", False)
+        self.max_resumes = kwargs.get("max_resumes", 5)
+        self.jitter = kwargs.get("jitter", 0.0)
+        self.http2 = kwargs.get("http2", False)
 
     def __enter__(self) -> _FakeSdkHttp:
         return self
