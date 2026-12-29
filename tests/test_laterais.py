@@ -168,3 +168,46 @@ def test_so_o_nome_pedido_e_as_versoes_recentes_ganham_lateral(tmp_path: Path) -
     assert len(pares) == 4
     assert marcas(alvo)  # as marcas continuam cobrindo todas as versões (só stat)
     assert len(marcas(alvo)) == 60
+
+
+@pytest.mark.parametrize("codigo", [errno.EMLINK, errno.EINVAL, errno.EIO, errno.EPERM])
+def test_qualquer_erro_do_link_tenta_a_copia_exclusiva(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, codigo: int
+) -> None:
+    alvo = _versao(tmp_path, f"{NOME}@20261222.zip", b"PK-bom")
+
+    def link_falha(*a: object, **k: object) -> None:
+        raise OSError(codigo, "o link falhou")
+
+    monkeypatch.setattr(lat.os, "link", link_falha)
+
+    pares = dict(guardar(alvo))
+
+    lateral = pares[alvo]
+    assert lateral.read_bytes() == b"PK-bom"
+    assert lateral.stat().st_ino != alvo.stat().st_ino
+    assert alvo.read_bytes() == b"PK-bom"
+
+
+def test_sem_link_nem_copia_o_aviso_vai_para_o_log_e_nada_quebra(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    alvo = _versao(tmp_path, f"{NOME}@20261222.zip", b"PK-bom")
+
+    def link_falha(*a: object, **k: object) -> None:
+        raise OSError(errno.EMLINK, "muitos links")
+
+    def copia_falha(*a: object, **k: object) -> None:
+        raise OSError(errno.EIO, "erro de E/S")
+
+    monkeypatch.setattr(lat.os, "link", link_falha)
+    monkeypatch.setattr(lat.shutil, "copyfileobj", copia_falha)
+
+    with caplog.at_level("WARNING"):
+        pares = guardar(alvo)
+
+    assert pares == []
+    assert not _ocultos(tmp_path)  # nenhuma cópia pela metade
+    assert alvo.read_bytes() == b"PK-bom"
+    avisos = [r.getMessage() for r in caplog.records if r.levelname == "WARNING"]
+    assert any(alvo.name in a for a in avisos)

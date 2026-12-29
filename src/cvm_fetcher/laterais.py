@@ -20,7 +20,7 @@ mudando a cada download faria outro processo (que decide por ``ctime``) reproces
 
 from __future__ import annotations
 
-import errno
+import logging
 import os
 import re
 import secrets
@@ -29,11 +29,18 @@ from pathlib import Path
 
 from quantilica.core.lake import _version_stamp, file_key
 
-__all__ = ["guardar", "limpar_orfaos", "marca", "marcas", "sidecar", "versoes"]
+__all__ = [
+    "guardar",
+    "guardar_destino",
+    "limpar_orfaos",
+    "marca",
+    "marcas",
+    "sidecar",
+    "versoes",
+]
 
 _LATERAL = re.compile(r"^\.(?P<base>.+)\.(?P<pid>\d+)-[0-9a-f]+\.antes$")
-_SEM_LINK = {errno.EPERM, errno.ENOTSUP, errno.EXDEV, errno.ENOSYS, errno.EACCES}
-"""Os erros de ``os.link`` que dizem que o sistema de arquivos não faz hard link."""
+_LOG = logging.getLogger(__name__)
 
 
 def sidecar(path: Path) -> Path:
@@ -106,7 +113,12 @@ def _nome_lateral(original: Path) -> Path:
 
 
 def _criar_lateral(original: Path) -> Path | None:
-    """O lateral de ``original`` (hard link ou cópia exclusiva), ou ``None``."""
+    """O lateral de ``original`` (hard link ou cópia exclusiva), ou ``None``.
+
+    Qualquer erro do ``os.link`` que não seja nome já existente ou original sumido
+    (sem hard link no sistema de arquivos, ``EMLINK``, ``EINVAL``, ``EIO``...) tenta a
+    cópia exclusiva; se nem ela dá certo, avisa no log (o arquivo fica sem lateral).
+    """
     for _ in range(5):
         lateral = _nome_lateral(original)
         try:
@@ -116,17 +128,31 @@ def _criar_lateral(original: Path) -> Path | None:
         except FileNotFoundError:
             return None
         except OSError as exc:
-            if exc.errno not in _SEM_LINK:
+            try:
+                if _copiar_exclusivo(original, lateral):
+                    return lateral
+            except FileNotFoundError:
                 return None
-            if _copiar_exclusivo(original, lateral):
-                return lateral
+            except OSError as erro:
+                _LOG.warning(
+                    "sem cópia lateral de %s (link: %s; cópia: %s): se o ZIP novo "
+                    "for vazio, este arquivo não poderá ser devolvido",
+                    original.name,
+                    exc,
+                    erro,
+                )
+                return None
             continue
         return lateral
+    _LOG.warning("sem cópia lateral de %s: sem nome livre", original.name)
     return None
 
 
 def _copiar_exclusivo(original: Path, lateral: Path) -> bool:
-    """Copia para ``lateral`` só se ele não existe; ``False`` se já existe."""
+    """Copia para ``lateral`` só se ele não existe; ``False`` se já existe.
+
+    Qualquer outro erro de E/S sobe (depois de remover a cópia pela metade).
+    """
     try:
         with open(original, "rb") as origem, open(lateral, "xb") as destino:
             shutil.copyfileobj(origem, destino)
@@ -134,7 +160,7 @@ def _copiar_exclusivo(original: Path, lateral: Path) -> bool:
         return False
     except OSError:
         lateral.unlink(missing_ok=True)
-        return False
+        raise
     shutil.copystat(original, lateral)
     return True
 
@@ -170,15 +196,37 @@ def limpar_orfaos(output: Path) -> None:
             oculto.unlink(missing_ok=True)
 
 
+def _guardar_arquivos(originais: list[Path], ja: set[Path]) -> list[tuple[Path, Path]]:
+    pares: list[tuple[Path, Path]] = []
+    for original in originais:
+        if original in ja or not original.is_file():
+            continue
+        lateral = _criar_lateral(original)
+        if lateral is not None:
+            pares.append((original, lateral))
+    return pares
+
+
 def guardar(output: Path) -> list[tuple[Path, Path]]:
     """Laterais (original, lateral) do nome pedido e das versões recentes da chave."""
     limpar_orfaos(output)
-    pares: list[tuple[Path, Path]] = []
-    for versao in _a_proteger(output):
-        for original in (versao, sidecar(versao)):
-            if not original.is_file():
-                continue
-            lateral = _criar_lateral(original)
-            if lateral is not None:
-                pares.append((original, lateral))
-    return pares
+    originais = [
+        arquivo
+        for versao in _a_proteger(output)
+        for arquivo in (versao, sidecar(versao))
+    ]
+    return _guardar_arquivos(originais, set())
+
+
+def guardar_destino(
+    destino: Path, existentes: list[tuple[Path, Path]]
+) -> list[tuple[Path, Path]]:
+    """Laterais do destino final que o cliente escolheu (e do manifesto dele).
+
+    O destino pode ser um nome que ``guardar`` não cobriu (a resposta traz a data de
+    um dia que não é o pedido nem o mais recente): quem o substitui por provar-se
+    corrompido precisa devolvê-lo, com o manifesto, se o ZIP novo for vazio. O que já
+    tem lateral nesta chamada (``existentes``) não ganha outro.
+    """
+    ja = {original for original, _ in existentes}
+    return _guardar_arquivos([destino, sidecar(destino)], ja)

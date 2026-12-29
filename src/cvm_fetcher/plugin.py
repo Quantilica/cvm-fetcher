@@ -6,6 +6,7 @@ import datetime as dt
 import json
 import os
 import zipfile
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -19,7 +20,7 @@ from quantilica.core.sync import FreshnessPolicy
 from .catalog import GROUP_ALIASES as CATALOG_GROUP_ALIASES
 from .catalog import GROUPS, MACRO_ALIASES, list_canonical_datasets
 from .contracts import DatasetEntry
-from .laterais import guardar, marca, marcas, sidecar
+from .laterais import guardar, guardar_destino, marca, marcas, sidecar
 from .storage import DataRepository
 from .zips import zip_sem_arquivos
 
@@ -113,6 +114,7 @@ class _CvmFetcherApp(FetcherApp):
     def _download_file(self, url: str, output: Path, *args: Any, **kwargs: Any) -> Path:
         antes = marcas(output)
         laterais = guardar(output)
+        kwargs = _com_guarda_do_destino(kwargs, antes, laterais)
         try:
             path = super()._download_file(url, output, *args, **kwargs)
             if path.suffix.lower() == ".zip" and marca(path) != antes.get(path.name):
@@ -127,6 +129,10 @@ class _CvmFetcherApp(FetcherApp):
                     # anterior, ou uma cópia que se provou corrompida) volta, com o
                     # manifesto; o que o ZIP vazio criou de novo fica removido.
                     for original, lateral in laterais:
+                        # Só o que ESTA chamada trocou: outro processo pode ter
+                        # consertado outra versão nesse meio tempo.
+                        if original not in (path, sidecar(path)):
+                            continue
                         trocado = marca(original) != antes.get(original.name)
                         if lateral.exists() and trocado:
                             os.replace(lateral, original)
@@ -138,6 +144,33 @@ class _CvmFetcherApp(FetcherApp):
         finally:
             for _, lateral in laterais:
                 lateral.unlink(missing_ok=True)
+
+
+def _com_guarda_do_destino(
+    kwargs: dict[str, Any],
+    antes: dict[str, tuple[int, int] | None],
+    laterais: list[tuple[Path, Path]],
+) -> dict[str, Any]:
+    """Embrulha ``target_for_last_modified`` para guardar também o destino final.
+
+    O destino que o cliente escolhe pela data da resposta pode ser um nome que a guarda
+    não cobriu; ao ser calculado ele ganha lateral (sem duplicar o que já tem) e a
+    marca de antes, para que um ZIP vazio o devolva com o manifesto.
+    """
+    destino_de: Callable[[dt.datetime], Path] | None = kwargs.get(
+        "target_for_last_modified"
+    )
+    if not callable(destino_de):
+        return kwargs
+
+    def com_guarda(modificado: dt.datetime) -> Path:
+        destino = destino_de(modificado)
+        antes.setdefault(destino.name, marca(destino))
+        antes.setdefault(sidecar(destino).name, marca(sidecar(destino)))
+        laterais.extend(guardar_destino(destino, laterais))
+        return destino
+
+    return {**kwargs, "target_for_last_modified": com_guarda}
 
 
 fetcher = _CvmFetcherApp(

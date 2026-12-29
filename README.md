@@ -83,7 +83,8 @@ regravado. A conversão para o lake escolhe a edição mais recente de cada arqu
 (a com hora vale mais que a do mesmo dia sem hora). Isso pede `quantilica-core` e
 `quantilica-cli` com `stamp_from_response`. Uma edição servida com data anterior à da
 versão que o disco já tem (réplica defasada da CVM) não é gravada e o log avisa; é o
-único caso em que uma republicação real com data para trás no mesmo dia não é guardada.
+único caso em que uma republicação real com data para trás no mesmo dia não é guardada. Um CSV truncado no disco não é detectado pelo formato (só o ZIP é): o
+bruto não é substituído, a cópia boa vai ao lado, com hora, e passa a ser a vigente.
 
 ## Lake tipado (contrato de colunas)
 
