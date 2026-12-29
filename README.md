@@ -81,7 +81,9 @@ edição nova de um nome já ocupado vai ao lado, com carimbo de hora
 (`inf_diario_fi_2026-11@20261222T151000.zip`); com o mesmo conteúdo nada é
 regravado. A conversão para o lake escolhe a edição mais recente de cada arquivo
 (a com hora vale mais que a do mesmo dia sem hora). Isso pede `quantilica-core` e
-`quantilica-cli` com `stamp_from_response`.
+`quantilica-cli` com `stamp_from_response`. Uma edição servida com data anterior à da
+versão que o disco já tem (réplica defasada da CVM) não é gravada e o log avisa; é o
+único caso em que uma republicação real com data para trás no mesmo dia não é guardada.
 
 ## Lake tipado (contrato de colunas)
 
