@@ -36,7 +36,8 @@ dependencies = [
 
 [project.optional-dependencies]
 analysis = [
-    "quantilica-analytics>=0.24.0",
+    # 0.28.0: o formato de hora hora_h (15h00, 13h) do horário da lâmina dos fundos.
+    "quantilica-analytics>=0.28.0",
     "polars>=1.30.0",
 ]
 

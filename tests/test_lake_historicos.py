@@ -155,7 +155,7 @@ def test_lamina_de_2016_usa_o_contrato_atual(tmp_path: Path) -> None:
     principal = pl.read_parquet(pasta / "lamina_fi_2016-06__lamina_fi_201606.parquet")
     assert principal.height == linhas(P, "lamina_fi_201606.csv")
     assert principal.schema["data_competencia"] == pl.Date
-    assert contrato("fi-lamina").version == 6
+    assert contrato("fi-lamina").version == 7
 
 
 def test_cda_historico_de_2005_tem_so_algumas_tabelas(tmp_path: Path) -> None:

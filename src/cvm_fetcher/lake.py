@@ -63,6 +63,7 @@ except ImportError as exc:
 
 from cvm_fetcher import __version__
 from cvm_fetcher.catalog import GROUPS
+from cvm_fetcher.preparo import preservar_texto_original
 from cvm_fetcher.reader import read_csv_smart
 from cvm_fetcher.zips import zip_sem_arquivos
 
@@ -269,6 +270,7 @@ def _escrever_csv_em_fluxo(
                 infer_schema=False,
             )
             lazy.collect_schema()
+            lazy = preservar_texto_original(contract.dataset_id, lazy)
             return writer.write_polars(lazy, zip_path, contract=contract, **kwargs)
         except (pl.exceptions.PolarsError, TiposError, LakeError) as exc:
             # O motor embrulha a falha de leitura do plano em ``TiposError`` (e este
@@ -304,7 +306,7 @@ def _escrever_csv_em_fluxo(
         "%s: leitura em fluxo falhou; lido inteiro na memória", csv_path.name
     )
     return writer.write_polars(
-        _ler_csv_texto(csv_path),
+        preservar_texto_original(contract.dataset_id, _ler_csv_texto(csv_path)),
         zip_path,
         contract=contract,
         **kwargs,
@@ -614,7 +616,9 @@ class LakeConverter:
                     if writer.is_current(path, partitions=part_vals, contract=contract):
                         result.skipped += 1
                         continue
-                    df = _ler_csv_texto(path)
+                    df = preservar_texto_original(
+                        contract.dataset_id, _ler_csv_texto(path)
+                    )
                     written = writer.write_polars(
                         df,
                         path,
@@ -722,7 +726,9 @@ class LakeConverter:
                                 ):
                                     result.skipped += 1
                                     continue
-                                df = _ler_csv_texto(member)
+                                df = preservar_texto_original(
+                                    contract.dataset_id, _ler_csv_texto(member)
+                                )
                                 written = zip_writer.write_polars(
                                     df,
                                     path,

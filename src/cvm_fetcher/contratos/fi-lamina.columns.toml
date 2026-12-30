@@ -4,7 +4,7 @@
 
 [dataset]
 id = "fi-lamina"
-contract_version = 6
+contract_version = 7
 colunas_extras = "erro"
 
 [[coluna]]
@@ -172,10 +172,18 @@ unidade = "R$"
 descricao = "Resgate mínimo. Só na tabela lamina_fi."
 
 [[coluna]]
-nome = "horario_aplicacao_resgate"
+nome = "hora_aplicacao_resgate"
 nome_na_fonte = ["HORA_APLIC_RESGATE"]
+tipo = "time"
+formato = ["hms_ou_hm", "hhmm", "hh", "hora_h"]
+max_invalid_frac = 0.08
+descricao = "Horário-limite para aplicação e resgate. Só na tabela lamina_fi. A fonte escreve a hora de quatro maneiras: `15:00` e `15:00:00` (97,8% dos valores), `15h00` e `13h` (1,9%), `1500` (quatro dígitos) e `16` (dois dígitos, a hora cheia), que juntos são 0,09%; uma hora de um dígito (`9:30`) também vale. O que não é uma hora do dia fica nulo e conta em `quantilica.cast_nulls`: dois horários colados (`09:0016:00`), `2:30 PM`, `14:00h`, `13:00:`, `Até 14:00`, `9h às 16 h`, `Não há`, `*`, `0`. São 1.496 dos 543.052 valores preenchidos (0,28%) nos 155 meses; oito meses passam de 1% (2014-03 a 2014-09 e 2016-07; o pior, 2014-03, tem 5,2%) e nos outros 147 a fração é menor que 1%, e por isso o limite desta coluna é 8%. Os dígitos soltos foram conferidos por CNPJ entre meses: os fundos com `16`, `1500` e `1700` aparecem em outros meses com horas-limite do dia (`16:00`, `15:50`, `14:30`, `15:00`, `17:00`). O texto original está em `texto_hora_aplicacao_resgate`."
+
+[[coluna]]
+nome = "texto_hora_aplicacao_resgate"
+nome_na_fonte = ["HORA_APLIC_RESGATE (texto original)"]
 tipo = "string"
-descricao = "Horário para aplicação e resgate. Só na tabela lamina_fi."
+descricao = "Horário para aplicação e resgate como a CVM publica, sem leitura (`15:00`, `15h00`, `09:0016:00`, `2:30 PM`, `Não há`...). Só na tabela lamina_fi. Antes desta versão a coluna se chamava `horario_aplicacao_resgate`. O conversor a copia da coluna `HORA_APLIC_RESGATE` do CSV."
 
 [[coluna]]
 nome = "valor_minimo_permanente"

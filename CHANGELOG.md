@@ -5,6 +5,24 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Unreleased]
+
+### Alterado
+
+- **BREAKING (para quem lê o lake): `fi-lamina`: o horário de aplicação e resgate vira `time`, com o texto original ao lado (contrato em versão 7; exige `quantilica-analytics>=0.28.0`).** `horario_aplicacao_resgate` (texto) deixa de existir:
+
+  | Coluna do lake anterior | Agora |
+  |---|---|
+  | `horario_aplicacao_resgate` (texto) | `hora_aplicacao_resgate` (`time`, o nome do glossário para hora do dia) **e** `texto_hora_aplicacao_resgate` (texto, o valor que `horario_aplicacao_resgate` tinha) |
+
+  O conversor copia a coluna `HORA_APLIC_RESGATE` antes de lê-la (o contrato não aceita duas colunas com o mesmo cabeçalho; a cópia leva o rótulo `HORA_APLIC_RESGATE (texto original)`), então o valor que não é hora nunca se perde. Mapa de renomeação para o catálogo do portal: `horario_aplicacao_resgate` para `texto_hora_aplicacao_resgate`. O lake só muda na reconstrução do `fi-lamina`.
+  - **Formatos** `["hms_ou_hm", "hhmm", "hh", "hora_h"]`, medidos nos 155 meses da lâmina (2014-01 a 2026-11; 546.597 linhas, 543.052 preenchidas): `15:00` e `15:00:00` 530.850 (97,8%), `15h00` e `13h` 10.210 (1,9%), `1500` 185 e `16` 311.
+  - **Os dígitos soltos foram conferidos, não adivinhados.** `16` (295 valores), `15` (16), `1500` (120), `1300` (35) e `1700` (30) são hora do dia: conferido por CNPJ entre meses, os fundos que têm `16` aparecem noutros meses com `16:00`, `15:50`, `14:30` e `14:00`; os de `15`, com `15h00`; os de `1500`, com `15:00`, `16:00`, `14:00` e `20:00`; os de `1700`, com `17:00`. São horas-limite do dia, nenhuma é duração ou quantidade. `1600` não existe na fonte; `0` (4) e `3` (1) têm um dígito e não são lidos (`hh` pede dois), ficam nulos.
+  - **Falhas contadas** (`quantilica.cast_nulls`): 1.496 valores (0,28% dos preenchidos) que não são hora do dia: dois horários colados (`16:3016:30`, `09:0016:00`) 382, `2:30 PM` e semelhantes 279, `18:00h` 264, dois-pontos sobrando (`15:00:`, `19:00 :`) 203, `9h às 16 h` e `09 às 14` 135, `Até 14:00` 124, `Não há` 45, `*` 22, `h:00` 14, `{}` 6 e o resto (`19:00 hrs`, `0,75`, `0`...) 22. Nada é lido pela metade. Oito meses passam de 1% de falha (2014-03 a 2014-09 e 2016-07; o pior, 2014-03, 5,2%) e por isso `max_invalid_frac = 0,08` na coluna; nos outros 147 meses a fração é menor que 1%.
+  - Prova com o dado real: os 155 meses (620 Parquet, 546.597 linhas de `lamina_fi`) convertidos de novo do bruto (120 s, 0,6 GB de memória máxima) dão as mesmas linhas, as colunas não tocadas idênticas e o texto original idêntico ao do lake anterior; cada hora bate com uma leitura independente dos desenhos e as falhas contadas no rodapé batem com a contagem.
+- O piso do `quantilica-analytics` do extra `analysis` sobe para 0.28.0 (formato de hora `hora_h`).
+- Esquema de referência e página de `fi-lamina` regerados do lake inteiro (620 arquivos).
+
 ## [0.12.0] - 2026-12-30
 
 ### Alterado

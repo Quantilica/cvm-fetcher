@@ -1,7 +1,7 @@
 {
   "fonte": "cvm",
   "dataset": "fi-lamina",
-  "gerado_em": "2026-12-25T11:38:40+00:00",
+  "gerado_em": "2026-12-30T14:08:47+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -29,22 +29,6 @@
         "date32[day]"
       ],
       "periodo_inicio": "2014-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "tipo_fundo_classe",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2019-01",
-      "periodo_fim": "2026-11"
-    },
-    {
-      "nome": "codigo_subclasse",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2019-01",
       "periodo_fim": "2026-11"
     },
     {
@@ -184,7 +168,15 @@
       "periodo_fim": "2026-11"
     },
     {
-      "nome": "horario_aplicacao_resgate",
+      "nome": "hora_aplicacao_resgate",
+      "tipos": [
+        "time64[us]"
+      ],
+      "periodo_inicio": "2014-01",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "texto_hora_aplicacao_resgate",
       "tipos": [
         "string"
       ],
@@ -726,7 +718,23 @@
       ],
       "periodo_inicio": "2014-01",
       "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "tipo_fundo_classe",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023-11",
+      "periodo_fim": "2026-11"
+    },
+    {
+      "nome": "codigo_subclasse",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023-11",
+      "periodo_fim": "2026-11"
     }
   ],
-  "arquivos": 24
+  "arquivos": 620
 }

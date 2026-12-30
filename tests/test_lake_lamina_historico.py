@@ -10,6 +10,7 @@ o contrato comportava.
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 from decimal import Decimal
 from pathlib import Path
@@ -156,3 +157,95 @@ def test_taxa_de_saida_e_despesas_mantem_os_valores_da_fonte(tmp_path: Path) -> 
     ]
     assert df["valor_despesa_5ano"][0] == Decimal("985376604692235.000000")
     assert "quantilica.cast_nulls" not in pl.read_parquet_metadata(saida)
+
+
+# --- horário de aplicação e resgate: ``time`` com o texto original ao lado --------
+
+
+HORAS = {
+    "15:00": dt.time(15, 0),
+    "9:30": dt.time(9, 30),
+    "15:00:00": dt.time(15, 0),
+    "15h00": dt.time(15, 0),
+    "7h30": dt.time(7, 30),
+    "23H00": dt.time(23, 0),
+    "13h": dt.time(13, 0),
+    "1500": dt.time(15, 0),
+    "0730": dt.time(7, 30),
+    "16": dt.time(16, 0),
+}
+
+# Textos reais que NÃO são uma hora do dia: não são lidos (nem pela metade), ficam
+# nulos e contam como falha; o texto fica na coluna irmã.
+NAO_HORAS = [
+    "09:0016:00",  # dois horários colados
+    "16:3016:30",
+    "2:30 PM",
+    "14:00h",
+    "13:00:",
+    "Até 14:00",
+    "Não há",
+    "*",
+    "0",  # um dígito: nem a hora cheia (`hh` pede dois)
+    "730",  # o zero à esquerda perdido não é adivinhado
+    "2400",
+    "24h",
+    "09 às 14",
+]
+
+
+def test_horario_le_os_quatro_desenhos_e_guarda_o_texto(tmp_path: Path) -> None:
+    textos = list(HORAS)
+    # 500 linhas sem problema para ficar abaixo do limite de falhas do contrato
+    linhas = [_linha(i, HORA_APLIC_RESGATE=textos[i % len(textos)]) for i in range(500)]
+    res, saida = _converter(tmp_path, linhas)
+    assert not res.errors, res.errors
+    df = pl.read_parquet(saida)
+    assert df.schema["hora_aplicacao_resgate"] == pl.Time
+    assert df.schema["texto_hora_aplicacao_resgate"] == pl.String
+    for i, linha in enumerate(df.iter_rows(named=True)):
+        texto = textos[i % len(textos)]
+        assert linha["texto_hora_aplicacao_resgate"] == texto
+        assert linha["hora_aplicacao_resgate"] == HORAS[texto], texto
+    assert "quantilica.cast_nulls" not in pl.read_parquet_metadata(saida)
+
+
+@pytest.mark.parametrize("texto", NAO_HORAS)
+def test_texto_que_nao_e_hora_vira_nulo_conta_e_o_texto_fica(
+    tmp_path: Path, texto: str
+) -> None:
+    linhas = [_linha(i, HORA_APLIC_RESGATE="15:00") for i in range(500)]
+    linhas[7]["HORA_APLIC_RESGATE"] = texto
+    res, saida = _converter(tmp_path, linhas)
+    assert not res.errors, res.errors
+    df = pl.read_parquet(saida)
+    assert df["hora_aplicacao_resgate"][7] is None
+    assert df["texto_hora_aplicacao_resgate"][7] == texto
+    assert df["hora_aplicacao_resgate"].null_count() == 1
+    assert _cast_nulls(saida) == {"hora_aplicacao_resgate": 1}
+
+
+def test_horario_vazio_e_nulo_nos_dois_e_nao_conta(tmp_path: Path) -> None:
+    linhas = [_linha(i, HORA_APLIC_RESGATE="15:00") for i in range(10)]
+    linhas[2]["HORA_APLIC_RESGATE"] = ""
+    res, saida = _converter(tmp_path, linhas)
+    assert not res.errors, res.errors
+    df = pl.read_parquet(saida)
+    assert df["hora_aplicacao_resgate"][2] is None
+    assert df["texto_hora_aplicacao_resgate"][2] is None
+    assert "quantilica.cast_nulls" not in pl.read_parquet_metadata(saida)
+
+
+def test_outras_tabelas_do_fi_lamina_nao_ganham_a_copia() -> None:
+    from cvm_fetcher.preparo import preservar_texto_original
+
+    carteira = pl.DataFrame({"TP_ATIVO": ["x"]})
+    assert preservar_texto_original("fi-lamina", carteira).equals(carteira)
+    lamina = pl.DataFrame({"HORA_APLIC_RESGATE": ["15:00"], "OUTRA": ["a"]})
+    saida = preservar_texto_original("fi-lamina", lamina)
+    assert saida.columns[-1] == "HORA_APLIC_RESGATE (texto original)"
+    assert saida["HORA_APLIC_RESGATE (texto original)"].to_list() == ["15:00"]
+    assert preservar_texto_original("fi-cad", lamina).equals(lamina)
+    # o lazy (conversão em fluxo) leva o mesmo
+    lazy = preservar_texto_original("fi-lamina", lamina.lazy())
+    assert lazy.collect().equals(saida)
