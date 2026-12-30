@@ -5,8 +5,8 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
-import shutil
 import zipfile
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +20,7 @@ from quantilica.core.sync import FreshnessPolicy
 from .catalog import GROUP_ALIASES as CATALOG_GROUP_ALIASES
 from .catalog import GROUPS, MACRO_ALIASES, list_canonical_datasets
 from .contracts import DatasetEntry
+from .laterais import guardar, guardar_destino, marca, marcas, sidecar
 from .storage import DataRepository
 from .zips import zip_sem_arquivos
 
@@ -74,7 +75,15 @@ def path_builder(
 
 
 class _CvmFetcherApp(FetcherApp):
-    """``FetcherApp`` que recusa o ZIP sem arquivos publicado pela fonte.
+    """``FetcherApp`` da CVM: carimbo pelo arquivo baixado e ZIP sem arquivos recusado.
+
+    ``stamp_from_response``: o nome do bruto (``@AAAAMMDD``) leva a data do
+    ``Last-Modified`` do arquivo que veio no GET, não a da consulta anterior, e uma
+    edição que cai num nome já ocupado por outro conteúdo (a CVM regrava o ZIP do
+    mês por cima, várias vezes) é gravada ao lado, com carimbo de hora
+    (``@AAAAMMDDTHHMMSS``), em vez de sobrescrever a anterior. Isso depende do
+    ``quantilica-core`` e do ``quantilica-cli`` que trazem o carimbo pelo download;
+    com versões anteriores a opção é ignorada e o cliente grava no nome pedido.
 
     A CVM chegou a publicar o ZIP de ofertas vazio (22 bytes, só o registro de
     fim). O cliente HTTP aceita essa assinatura, então o download gravava uma
@@ -82,26 +91,50 @@ class _CvmFetcherApp(FetcherApp):
     baixado é aberto; sem nenhum membro, a versão e o manifesto são removidos e o
     download falha (falha transitória: a próxima rodada tenta de novo, e a versão
     anterior segue vigente). Um ZIP que já estava no disco e foi dado como em dia
-    não é tocado.
+    (ou já tinha o mesmo conteúdo) não é tocado.
+
+    Antes do download, o nome pedido, as versões do dia dele e as do dia mais recente
+    da chave (e o manifesto de cada uma) ganham uma cópia lateral oculta (hard link
+    ``.<nome>.<pid>-<token>.antes``, nome único por chamada; ver
+    :mod:`cvm_fetcher.laterais`). Com o carimbo pelo download o cliente já não troca o
+    conteúdo de um bruto íntegro, mas a guarda não sabe qual cliente está instalado (um
+    ``quantilica-core`` ou um ``quantilica-cli`` anterior grava por cima do nome
+    pedido), e um arquivo que o cliente substituiu por provar-se corrompido também deve
+    voltar, com o manifesto da edição boa, se o que o substituiu é um ZIP vazio. Por
+    isso a cópia lateral é sempre feita: se o ZIP novo é vazio, o que foi trocado volta
+    ao lugar e o que é novo é removido.
+
+    Uma edição que a fonte serve com data anterior à da versão que o disco já tem (uma
+    réplica defasada) não é gravada, e o cliente avisa no log; é o único caso em que uma
+    republicação real da CVM, com data para trás no mesmo dia, não é guardada.
     """
 
+    stamp_from_response = True
+
     def _download_file(self, url: str, output: Path, *args: Any, **kwargs: Any) -> Path:
-        antes = _marca(output)
-        laterais = _guardar(output)
+        antes = marcas(output)
+        laterais = guardar(output)
+        kwargs = _com_guarda_do_destino(kwargs, antes, laterais)
         try:
             path = super()._download_file(url, output, *args, **kwargs)
-            if path.suffix.lower() == ".zip" and _marca(path) != antes:
+            if path.suffix.lower() == ".zip" and marca(path) != antes.get(path.name):
                 try:
                     vazio = zip_sem_arquivos(path)
                 except (OSError, zipfile.BadZipFile):
                     return path  # corrompido é assunto da validação do cliente
                 if vazio:
                     path.unlink(missing_ok=True)
-                    _sidecar(path).unlink(missing_ok=True)
-                    # Se o núcleo regravou o mesmo nome (uma versão legítima já no
-                    # disco), a cópia lateral volta ao lugar.
+                    sidecar(path).unlink(missing_ok=True)
+                    # O que o cliente trocou (o nome pedido regravado por um núcleo
+                    # anterior, ou uma cópia que se provou corrompida) volta, com o
+                    # manifesto; o que o ZIP vazio criou de novo fica removido.
                     for original, lateral in laterais:
-                        if lateral.exists():
+                        # Só o que ESTA chamada trocou: outro processo pode ter
+                        # consertado outra versão nesse meio tempo.
+                        if original not in (path, sidecar(path)):
+                            continue
+                        trocado = marca(original) != antes.get(original.name)
+                        if lateral.exists() and trocado:
                             os.replace(lateral, original)
                     raise EmptyPayloadError(
                         f"{url}: a fonte publicou um ZIP sem arquivos; "
@@ -113,37 +146,31 @@ class _CvmFetcherApp(FetcherApp):
                 lateral.unlink(missing_ok=True)
 
 
-def _sidecar(path: Path) -> Path:
-    return path.with_name(f"{path.name}.manifest.json")
+def _com_guarda_do_destino(
+    kwargs: dict[str, Any],
+    antes: dict[str, tuple[int, int] | None],
+    laterais: list[tuple[Path, Path]],
+) -> dict[str, Any]:
+    """Embrulha ``target_for_last_modified`` para guardar também o destino final.
 
-
-def _guardar(output: Path) -> list[tuple[Path, Path]]:
-    """Cópias laterais ocultas do arquivo e do manifesto que já estão no disco.
-
-    Hard link (ou cópia, se o link falhar): ``temp.replace(target)`` do núcleo
-    troca o nome, e o link mantém o conteúdo anterior.
+    O destino que o cliente escolhe pela data da resposta pode ser um nome que a guarda
+    não cobriu; ao ser calculado ele ganha lateral (sem duplicar o que já tem) e a
+    marca de antes, para que um ZIP vazio o devolva com o manifesto.
     """
-    pares = []
-    for original in (output, _sidecar(output)):
-        if not original.is_file():
-            continue
-        lateral = original.with_name(f".{original.name}.antes")
-        lateral.unlink(missing_ok=True)
-        try:
-            os.link(original, lateral)
-        except OSError:
-            shutil.copy2(original, lateral)
-        pares.append((original, lateral))
-    return pares
+    destino_de: Callable[[dt.datetime], Path] | None = kwargs.get(
+        "target_for_last_modified"
+    )
+    if not callable(destino_de):
+        return kwargs
 
+    def com_guarda(modificado: dt.datetime) -> Path:
+        destino = destino_de(modificado)
+        antes.setdefault(destino.name, marca(destino))
+        antes.setdefault(sidecar(destino).name, marca(sidecar(destino)))
+        laterais.extend(guardar_destino(destino, laterais))
+        return destino
 
-def _marca(path: Path) -> tuple[int, int] | None:
-    """(mtime, tamanho) do arquivo, ou ``None`` se não existe."""
-    try:
-        stat = path.stat()
-    except OSError:
-        return None
-    return stat.st_mtime_ns, stat.st_size
+    return {**kwargs, "target_for_last_modified": com_guarda}
 
 
 fetcher = _CvmFetcherApp(
