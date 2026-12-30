@@ -1,6 +1,6 @@
 [project]
 name = "cvm-fetcher"
-version = "0.11.0"
+version = "0.12.0"
 description = "Coletor de dados abertos da CVM (Comissão de Valores Mobiliários)"
 readme = "README.md"
 authors = [
@@ -31,7 +31,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "quantilica-core>=0.38.0",
+    "quantilica-core>=0.44.0",
 ]
 
 [project.optional-dependencies]
@@ -62,11 +62,10 @@ dev = [
     "pytest>=8.0.0",
     # Só para os testes: tests/test_plugin.py exercita o FetcherApp do host e
     # typer.testing. Nunca em [project].dependencies — o plugin consome o que o
-    # host já traz. Piso = 0.30.0, primeira versão que reconhece a marca
-    # ``pending_publication`` na entrada do catálogo (404 do período corrente
-    # vira "ainda não publicado"); o convert do lake vem do 0.13.0.
-    "quantilica-cli>=0.30.0",
-    "quantilica-core[docs]>=0.38.0",
+    # host já traz. Piso = 0.39.0, primeira versão que lê
+    # ``stamp_from_response`` (o carimbo do nome pelo arquivo baixado).
+    "quantilica-cli>=0.39.0",
+    "quantilica-core[docs]>=0.44.0",
     "typer>=0.15.0",
     "rich>=13.0.0",
 ]
