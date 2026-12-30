@@ -44,7 +44,10 @@ _CSV = "CNPJ_FUNDO;DT_COMPTC;VL_TOTAL\n11.111.111/0001-11;2026-11-30;{valor}\n"
 def _zip(valor: str) -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
-        z.writestr("inf_diario_fi_202611.csv", _CSV.format(valor=valor))
+        # Data fixa: writestr com o nome grava a hora atual, e dois ZIPs iguais
+        # montados em instantes diferentes teriam bytes diferentes.
+        membro = zipfile.ZipInfo("inf_diario_fi_202611.csv", (2026, 1, 1, 0, 0, 0))
+        z.writestr(membro, _CSV.format(valor=valor))
     return buf.getvalue()
 
 
