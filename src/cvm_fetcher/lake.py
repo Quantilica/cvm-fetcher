@@ -29,19 +29,18 @@ import os
 import re
 import tempfile
 import zipfile
-from dataclasses import dataclass, field
-from functools import cache
-from importlib import resources
 from pathlib import Path
 from typing import Any
 
 try:
     import polars as pl
     from quantilica.analytics.lake import (
+        ConvertResult,
         LakeError,
         LakeWriter,
         output_id,
     )
+    from quantilica.analytics.lake_comum import load_packaged_contract, one_line
     from quantilica.analytics.lake_tipos import TiposError
     from quantilica.analytics.schema import DataContract
     from quantilica.core.files import decompress_archive
@@ -70,8 +69,6 @@ from cvm_fetcher.zips import zip_sem_arquivos
 SOURCE_ID = "cvm"
 
 CONTRACTS_PACKAGE = "cvm_fetcher"
-CONTRACTS_DIR = "contratos"
-CONTRACT_SUFFIX = ".columns.toml"
 
 logger = logging.getLogger(__name__)
 
@@ -123,7 +120,6 @@ _YM = re.compile(r"[-_](?P<ano>(?:19|20)\d{2})-(?P<mes>0[1-9]|1[0-2])(?:@|\.|$|\
 _Y = re.compile(r"[-_](?P<ano>(?:19|20)\d{2})(?:@|\.|$|\b)")
 
 
-@cache
 def contrato(dataset_id: str) -> DataContract:
     """Devolve o contrato de colunas empacotado de ``dataset_id`` (com cache).
 
@@ -134,24 +130,11 @@ def contrato(dataset_id: str) -> DataContract:
         FileNotFoundError: O dataset não tem contrato empacotado.
         ContratoInvalido: O contrato quebra as regras de um contrato tipado.
     """
-    recurso = (
-        resources.files(CONTRACTS_PACKAGE)
-        / CONTRACTS_DIR
-        / f"{dataset_id}{CONTRACT_SUFFIX}"
-    )
-    if not recurso.is_file():
-        raise FileNotFoundError(
-            f"sem contrato de colunas empacotado para {dataset_id!r}"
-        )
-    return DataContract.from_toml(recurso.read_text(encoding="utf-8"))
+    return load_packaged_contract(CONTRACTS_PACKAGE, dataset_id)
 
 
-def _uma_linha(exc: BaseException, limite: int = 600) -> str:
-    """A mensagem de erro numa linha só, para que a coluna, a contagem e os exemplos
-    da falha de conversão não se percam (o motor os lista depois da primeira)."""
-    partes = [linha.strip() for linha in str(exc).splitlines() if linha.strip()]
-    texto = " ".join(partes) if partes else repr(exc)
-    return texto if len(texto) <= limite else texto[: limite - 1] + "…"
+#: Corte, em caracteres, da mensagem de erro no relatório da conversão.
+ERROR_LIMIT = 600
 
 
 def _ler_csv_texto(path: Path) -> pl.DataFrame:
@@ -375,7 +358,9 @@ def _converter_zip_em_fluxo(
                     result.converted += 1
             except Exception as exc:  # noqa: BLE001 - erro só deste membro
                 erros += 1
-                result.errors.append(f"{path.name}:{info.filename}: {_uma_linha(exc)}")
+                result.errors.append(
+                    f"{path.name}:{info.filename}: {one_line(exc, ERROR_LIMIT)}"
+                )
         if not erros:
             _prune_stale_zip_outputs(writer, path, part_vals, set(keys.values()))
 
@@ -467,15 +452,6 @@ def _revisao_do_layout_velha(
         contract_version=contract.version,
         converter=_zip_converter_tag(contract),
     )
-
-
-@dataclass
-class ConvertResult:
-    """Counts of a conversion run; ``errors`` holds one message per failure."""
-
-    converted: int = 0
-    skipped: int = 0
-    errors: list[str] = field(default_factory=list)
 
 
 def resolve_group(path: Path) -> str | None:
@@ -587,7 +563,7 @@ class LakeConverter:
             try:
                 contract = contrato(group)
             except Exception as exc:  # noqa: BLE001 - erro só deste arquivo
-                result.errors.append(f"{path.name}: {_uma_linha(exc)}")
+                result.errors.append(f"{path.name}: {one_line(exc, ERROR_LIMIT)}")
                 continue
 
             part_keys, part_vals = resolve_partitions(path)
@@ -636,7 +612,7 @@ class LakeConverter:
                     pl.exceptions.PolarsError,
                     Exception,
                 ) as exc:
-                    result.errors.append(f"{path.name}: {_uma_linha(exc)}")
+                    result.errors.append(f"{path.name}: {one_line(exc, ERROR_LIMIT)}")
                     continue
 
             elif path.suffix.lower() == ".zip":
@@ -672,7 +648,7 @@ class LakeConverter:
                 except Exception as exc:  # noqa: BLE001 - erro só deste arquivo
                     # Inclui UnicodeDecodeError (nome de membro inválido com a
                     # flag UTF-8): um ZIP ruim não derruba o convert() inteiro.
-                    result.errors.append(f"{path.name}: {_uma_linha(exc)}")
+                    result.errors.append(f"{path.name}: {one_line(exc, ERROR_LIMIT)}")
                     continue
                 if vazio:
                     # Retratos vazios não substituem a conversão anterior: nada é
@@ -690,7 +666,9 @@ class LakeConverter:
                             zip_writer, path, contract, part_vals, result
                         )
                     except Exception as exc:  # noqa: BLE001 - erro só deste arquivo
-                        result.errors.append(f"{path.name}: {_uma_linha(exc)}")
+                        result.errors.append(
+                            f"{path.name}: {one_line(exc, ERROR_LIMIT)}"
+                        )
                     continue
                 with tempfile.TemporaryDirectory() as tmp:
                     try:
@@ -741,7 +719,8 @@ class LakeConverter:
                             except Exception as exc:  # noqa: BLE001 - erro só deste membro
                                 erros_do_zip += 1
                                 result.errors.append(
-                                    f"{path.name}:{member.name}: {_uma_linha(exc)}"
+                                    f"{path.name}:{member.name}: "
+                                    f"{one_line(exc, ERROR_LIMIT)}"
                                 )
                                 continue
                             if written.status == "skipped":
@@ -759,7 +738,9 @@ class LakeConverter:
                         pl.exceptions.PolarsError,
                         Exception,
                     ) as exc:
-                        result.errors.append(f"{path.name}: {_uma_linha(exc)}")
+                        result.errors.append(
+                            f"{path.name}: {one_line(exc, ERROR_LIMIT)}"
+                        )
                         continue
 
         return result

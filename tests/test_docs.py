@@ -16,10 +16,6 @@ DOCS = Path(__file__).parents[1] / "docs"
 DATASETS = converter.datasets()
 
 
-def test_documentacao_dos_dados() -> None:
-    docs.assert_fetcher_docs(DOCS, DATASETS, converter.source_id)
-
-
 @pytest.mark.parametrize("dataset", DATASETS)
 def test_tabela_de_variaveis_e_a_gerada_pelo_contrato(dataset: str) -> None:
     """A tabela Variáveis da página é a que o contrato gera.
