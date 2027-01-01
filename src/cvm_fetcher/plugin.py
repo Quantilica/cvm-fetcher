@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import logging
 import os
 import zipfile
 from collections.abc import Callable
@@ -11,7 +12,11 @@ from pathlib import Path
 from typing import Any
 
 import typer
-from quantilica.cli.sdk import FetcherApp, make_resolve_groups
+from quantilica.cli.sdk import (
+    PENDING_PUBLICATION_REASON,
+    FetcherApp,
+    make_resolve_groups,
+)
 from quantilica.cli.ui import get_console
 from quantilica.core.exceptions import EmptyPayloadError
 from quantilica.core.lazy_convert import lazy_lake_convert
@@ -21,13 +26,14 @@ from quantilica.core.sync import FreshnessPolicy
 from .catalog import GROUP_ALIASES as CATALOG_GROUP_ALIASES
 from .catalog import GROUPS, MACRO_ALIASES, list_canonical_datasets
 from .contracts import DatasetEntry
-from .laterais import guardar, guardar_destino, marca, marcas, sidecar
+from .laterais import guardar, guardar_destino, marca, marcas, sidecar, versoes
 from .storage import DataRepository
 from .zips import zip_sem_arquivos
 
 __all__ = ["app", "fetcher", "path_builder", "resolve_groups"]
 
 console = get_console()
+_LOG = logging.getLogger(__name__)
 
 
 def _out(text: str) -> None:
@@ -75,6 +81,24 @@ def path_builder(
     return DataRepository(output_dir).path_for_entry(entry, last_modified=last_modified)
 
 
+class _ZipSemArquivosError(EmptyPayloadError):
+    """A fonte publicou um ZIP sem arquivos (e a versão foi descartada)."""
+
+
+class _AindaNaoPublicado(Path):
+    """O destino de uma entrada que a fonte ainda não publicou: o arquivo não existe.
+
+    O tipo leva o aviso de ``download_entry`` a ``download_skip_reason`` sem estado no
+    app (os downloads correm em várias threads).
+    """
+
+
+def _do_mes_corrente(entry: dict[str, Any]) -> bool:
+    """A entrada é mensal e do mês de hoje (anual e de outro mês: ``False``)."""
+    hoje = dt.date.today()
+    return (entry.get("year"), entry.get("month")) == (hoje.year, hoje.month)
+
+
 class _CvmFetcherApp(FetcherApp):
     """``FetcherApp`` da CVM: carimbo pelo arquivo baixado e ZIP sem arquivos recusado.
 
@@ -108,9 +132,36 @@ class _CvmFetcherApp(FetcherApp):
     Uma edição que a fonte serve com data anterior à da versão que o disco já tem (uma
     réplica defasada) não é gravada, e o cliente avisa no log; é o único caso em que uma
     republicação real da CVM, com data para trás no mesmo dia, não é guardada.
+
+    ZIP vazio do mês corrente: na virada do mês a CVM cria o arquivo do mês novo antes
+    de ele ter conteúdo. A versão vazia é descartada do mesmo jeito, mas a entrada conta
+    como ainda não publicada (pulada, motivo ``pending-publication``), como o 404 de
+    :mod:`cvm_fetcher._catalog_base`, e não como erro. Só vale para a entrada mensal do
+    mês de hoje da qual o disco não tem nenhuma versão: se já houve uma com conteúdo, o
+    ZIP vazio é um defeito da fonte; em mês anterior, também.
     """
 
     stamp_from_response = True
+
+    def download_entry(
+        self, entry: dict[str, Any], output_dir: Path, **kwargs: Any
+    ) -> Path:
+        try:
+            return super().download_entry(entry, output_dir, **kwargs)
+        except _ZipSemArquivosError:
+            destino = self.path_builder(output_dir, entry, None)
+            if not _do_mes_corrente(entry) or versoes(destino):
+                raise
+            _LOG.info(
+                "%s: ZIP do mês corrente ainda sem arquivos na fonte; entrada pulada",
+                entry.get("url"),
+            )
+            return _AindaNaoPublicado(destino)
+
+    def download_skip_reason(self, entry: dict[str, Any], path: Path) -> str | None:
+        if isinstance(path, _AindaNaoPublicado):
+            return PENDING_PUBLICATION_REASON
+        return super().download_skip_reason(entry, path)
 
     def _download_file(self, url: str, output: Path, *args: Any, **kwargs: Any) -> Path:
         antes = marcas(output)
@@ -137,7 +188,7 @@ class _CvmFetcherApp(FetcherApp):
                         trocado = marca(original) != antes.get(original.name)
                         if lateral.exists() and trocado:
                             os.replace(lateral, original)
-                    raise EmptyPayloadError(
+                    raise _ZipSemArquivosError(
                         f"{url}: a fonte publicou um ZIP sem arquivos; "
                         "versão descartada"
                     )

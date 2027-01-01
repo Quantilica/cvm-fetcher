@@ -5,6 +5,12 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Corrigido
+
+- **O ZIP vazio do mês corrente conta como ainda não publicado, e não como erro.** Na virada do mês a CVM cria o arquivo do mês novo antes de ele ter conteúdo (01/01/2027: `fi_entrega_documento_202701.zip`, 22 bytes), e o `sync` saía como parcial (código 3) por causa dele. A versão vazia continua sendo descartada, mas a entrada agora é pulada com o motivo `pending-publication`, sem efeito no código de saída, e a próxima rodada tenta de novo. Só vale para a entrada mensal do mês de hoje que ainda não tem nenhuma versão no disco: o ZIP vazio de mês anterior, de arquivo anual ou sem período, ou no lugar de um que já veio com conteúdo, continua sendo erro.
+
 ## [0.13.1] - 2027-01-01
 
 ### Alterado
