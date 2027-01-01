@@ -247,28 +247,6 @@ fetcher = _CvmFetcherApp(
 
 app = fetcher.app
 
-
-def _convert_impl(input_dir: Path, output_dir: Path) -> int:
-    """Converter CSVs (diretos ou dentro de ZIPs) para Parquet.
-
-    Args:
-        input_dir: Diretório de origem com dados brutos.
-        output_dir: Diretório de destino dos Parquet.
-
-    Returns:
-        int: Quantidade de Parquet gerados.
-    """
-    try:
-        from .wrangling import convert_all
-    except ImportError as exc:
-        raise ImportError(
-            "Conversão para Parquet requer o extra 'analysis'. "
-            "Instale com: quantilica install cvm --extra analysis"
-        ) from exc
-
-    return convert_all(input_dir, output_dir)
-
-
 convert = lazy_lake_convert(
     "cvm_fetcher",
     install_name="cvm",

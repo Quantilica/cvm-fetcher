@@ -17,7 +17,7 @@ from quantilica.core.manifests import (  # noqa: E402
     write_manifest_sidecar,
 )
 
-from cvm_fetcher.plugin import _convert_impl  # noqa: E402
+from cvm_fetcher.wrangling import convert_all  # noqa: E402
 
 
 def _write_manifest(raw: Path) -> None:
@@ -43,7 +43,7 @@ def test_convert_csv_herda_proveniencia(tmp_path: Path) -> None:
     csv.write_bytes(b"col1;col2\n1;2\n3;4\n")
     _write_manifest(csv)
 
-    assert _convert_impl(src, dst) == 1
+    assert convert_all(src, dst) == 1
 
     out = dst / "a.parquet"
     assert pl.read_parquet(out).shape == (2, 2)
@@ -61,7 +61,7 @@ def test_convert_zip_herda_proveniencia_do_zip(tmp_path: Path) -> None:
         zf.writestr("inner.csv", "x;y\n1;2\n")
     _write_manifest(zpath)
 
-    assert _convert_impl(src, dst) == 1
+    assert convert_all(src, dst) == 1
 
     meta = _meta(dst / "b__inner.parquet")
     assert meta["quantilica.dataset_id"] == "teste"
@@ -73,6 +73,6 @@ def test_convert_sem_manifest_nao_injeta_metadados(tmp_path: Path) -> None:
     src.mkdir()
     (src / "c.csv").write_bytes(b"a;b\n1;2\n")
 
-    assert _convert_impl(src, dst) == 1
+    assert convert_all(src, dst) == 1
 
     assert not any(k.startswith("quantilica.") for k in _meta(dst / "c.parquet"))
