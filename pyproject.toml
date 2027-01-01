@@ -31,7 +31,8 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "quantilica-core>=0.44.0",
+    # 0.45.0: a CLI autônoma expande os argumentos no Windows.
+    "quantilica-core>=0.45.0",
 ]
 
 [project.optional-dependencies]
@@ -66,7 +67,7 @@ dev = [
     # host já traz. Piso = 0.39.0, primeira versão que lê
     # ``stamp_from_response`` (o carimbo do nome pelo arquivo baixado).
     "quantilica-cli>=0.39.0",
-    "quantilica-core[docs]>=0.44.0",
+    "quantilica-core[docs]>=0.45.0",
     "typer>=0.15.0",
     "rich>=13.0.0",
 ]
