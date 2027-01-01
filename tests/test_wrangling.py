@@ -19,6 +19,8 @@ from quantilica.core.manifests import (  # noqa: E402
 
 from cvm_fetcher.wrangling import convert_all  # noqa: E402
 
+pytestmark = pytest.mark.filterwarnings("ignore:convert_all:DeprecationWarning")
+
 
 def _write_manifest(raw: Path) -> None:
     manifest = DownloadManifest.from_content(

@@ -9,7 +9,11 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ### Removido
 
-- Código interno sem chamador sai: `plugin._convert_impl`, que só os testes usavam (o comando `convert` usa o lake). `wrangling.convert_all` segue como estava. Nada muda nos comandos, no catálogo nem no que chega ao lake.
+- Código interno sem chamador sai: `plugin._convert_impl`, que só os testes usavam (o comando `convert` usa o lake). Nada muda nos comandos, no catálogo nem no que chega ao lake.
+
+### Descontinuado
+
+- **`wrangling.convert_all` e `wrangling.write_parquet` emitem `DeprecationWarning` quando usados** (importar não avisa) e serão removidos na próxima versão MAJOR. Use `cvm_fetcher.lake.converter.convert` (comando `cvm-fetcher convert`), que grava o lake particionado, com outro layout, e `quantilica.analytics.writer.to_parquet`.
 
 ## [0.13.2] - 2027-01-01
 

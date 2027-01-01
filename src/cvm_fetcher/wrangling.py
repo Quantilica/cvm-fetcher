@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import tempfile
+import warnings
 from pathlib import Path
 
 try:
@@ -26,6 +27,11 @@ def write_parquet(
 ) -> Path:
     """Gravar Parquet herdando a proveniência ``quantilica.*`` do bruto.
 
+    .. deprecated::
+        Sai na próxima versão MAJOR. Use
+        :func:`quantilica.analytics.writer.to_parquet`, com os mesmos
+        argumentos.
+
     Args:
         df: DataFrame a gravar.
         target: Caminho do Parquet de destino.
@@ -35,11 +41,22 @@ def write_parquet(
     Returns:
         Path: Caminho do Parquet gravado.
     """
+    warnings.warn(
+        "write_parquet está obsoleto e sai na próxima versão MAJOR; use "
+        "quantilica.analytics.writer.to_parquet, com os mesmos argumentos",
+        DeprecationWarning,
+        stacklevel=2,
+    )
     return to_parquet(df, target, source_path=source_path)
 
 
 def convert_all(input_dir: Path, output_dir: Path) -> int:
     """Converter CSVs (diretos ou dentro de ZIPs) para Parquet.
+
+    .. deprecated::
+        Sai na próxima versão MAJOR. Use
+        :func:`cvm_fetcher.lake.converter.convert` (comando ``cvm-fetcher
+        convert``), que grava o lake particionado, com outro layout.
 
     Args:
         input_dir: Diretório de origem com dados brutos.
@@ -48,6 +65,13 @@ def convert_all(input_dir: Path, output_dir: Path) -> int:
     Returns:
         int: Quantidade de Parquet gerados.
     """
+    warnings.warn(
+        "convert_all está obsoleto e sai na próxima versão MAJOR; use "
+        "cvm_fetcher.lake.converter.convert (comando cvm-fetcher convert), que grava o "
+        "lake particionado, com outro layout",
+        DeprecationWarning,
+        stacklevel=2,
+    )
     converted = 0
     input_path = Path(input_dir)
     output_path = Path(output_dir)
@@ -56,7 +80,7 @@ def convert_all(input_dir: Path, output_dir: Path) -> int:
     for csv_path in sorted(input_path.rglob("*.csv")):
         rel = csv_path.relative_to(input_path)
         df = read_csv_smart(csv_path)
-        write_parquet(
+        to_parquet(
             df,
             output_path / rel.parent / f"{csv_path.stem}.parquet",
             source_path=csv_path,
@@ -79,6 +103,6 @@ def convert_all(input_dir: Path, output_dir: Path) -> int:
                         / rel.parent
                         / f"{zip_path.stem}__{member.stem}.parquet"
                     )
-                    write_parquet(read_csv_smart(member), target, source_path=zip_path)
+                    to_parquet(read_csv_smart(member), target, source_path=zip_path)
                     converted += 1
     return converted
